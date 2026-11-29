@@ -27478,13 +27478,21 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
 /* ошибки – аккуратные плашки (Алина 20:15): светло-красный фон, значок, текст; «Повторить» – белая кнопка сайта */
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .cnote.err{display:flex!important;align-items:flex-start!important;gap:8px!important;margin:0 0 8px!important;padding:10px 12px!important;border-radius:12px!important;background:#FBEDEF!important;color:#A32637!important;font-size:14px!important;line-height:21px!important}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .cnote.err>.ic{width:16px;height:16px;margin-top:2px;flex:none}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .ro-w6-fail{align-self:flex-end;display:flex;align-items:center;gap:8px;max-width:92%;margin:-4px 0 4px;padding:6px 6px 6px 12px;border-radius:12px;background:#FBEDEF;color:#A32637;font-size:14px;line-height:21px}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .ro-w6-fail{align-self:stretch;display:flex;align-items:center;gap:8px;max-width:none;margin:-4px 0 4px;padding:6px 6px 6px 12px;border-radius:12px;background:#FBEDEF;color:#A32637;font-size:14px;line-height:21px}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .ro-w6-fail>span{flex:1;min-width:0}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .ro-w6-fail>.ic{width:16px;height:16px;flex:none}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .ro-w6-fail>.btn{flex:none;height:36px!important;min-height:36px!important;padding:0 12px!important;font-size:14px!important;line-height:20px!important;color:#152A4B!important;background:#fff!important;border:1px solid #BCDDE2!important;border-radius:8px!important}
 /* подсказки под приветствием – белые с контуром, 40, как маленькие белые кнопки сайта (§2) */
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .ro-aisug{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .ro-aisug>button{min-height:40px!important;height:auto!important;padding:9px 12px!important;border:1px solid #BCDDE2!important;border-radius:10px!important;background:#fff!important;color:#152A4B!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;box-shadow:none!important;text-align:left!important;white-space:normal!important}
 @media (hover:hover){html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .ro-aisug>button:hover{border-color:#7FB9C2!important}}
+/* W6-11 (Алина 20:43): ответы читаются строками – каждая мысль с новой строки (шаг 4), служебная пометка – серая 14 */
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .acard .at+.at{margin-top:4px!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .acard .an2{margin:8px 0 0!important;font-size:14px!important;line-height:21px!important;color:#566273!important;font-style:normal!important}
+/* телефон, полэкрана: шапка компактнее (ручка внутри шапки, 48), чтобы переписке осталось больше места */
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g).ro-w6-half.dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.ro-w6-hdl{height:14px!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g).ro-w6-half.dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.ro-w6-hdl>i{margin:6px auto 4px!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g).ro-w6-half.dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.sh{min-height:0!important;height:48px!important;padding-top:0!important;padding-bottom:0!important;align-items:center!important}
 </style>
 <script id="ro-w6-ai">
 /* W6-1/W6-2 (26.11): ИИ-помощник.
@@ -27658,7 +27666,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   /* убрать отдельное сообщение базы «К обоям понадобятся … Добавить?» */
   for(var q=E.chat.length-1;q>=n0;q--){var mq=E.chat[q];if(mq!==ok&&mq.w==='a'&&mq.o&&mq.o.some(function(x){return /^kitadd:/.test(x[1])}))E.chat.splice(q,1)}
   var c=cost(E,id,k,'base'),d=was&&MAT[was]?c.sum-cost(E,was,k,'base').sum:0;
-  var t=aCap(surfName(k))+' – '+aMN(id)+': '+c.qty+', '+rub(c.sum)+(d>0?', дороже на '+rub(d):d<0?', дешевле на '+rub(-d):'')+'.';
+  var t=aCap(surfName(k))+' – '+aMN(id)+'.\n'+aCap(c.qty)+', '+rub(c.sum)+(d>0?', дороже на '+rub(d):d<0?', дешевле на '+rub(-d):'')+'.';
   ok.c.title=ok.t=t;ok.c.prod=null;ok.q='';
   var T=E.est||(E.est={});T.kon=T.kon||{};var K=ownKit(E,id);
   if(K&&K.L.length){K.L.forEach(function(l){if(l.role==='need'&&!(seen&&seen[l.id]))delete T.kon[l.id]});K=ownKit(E,id);
@@ -27674,7 +27682,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   var t='';
   if(need.length)t='Для '+KWD[w.kd]+' '+(need.length>1?'понадобятся ':'понадобится ')+nomL(need)+'.';
   else if(non.length)t=aCap(nomL(non))+' для '+KWD[w.kd]+' уже в смете.';
-  if(rec.length)t+=(t?' Также рекомендуем ':'Для '+KWD[w.kd]+' рекомендуем ')+recPh(rec,w.kd)+'.';
+  if(rec.length)t+=(t?'\nТакже рекомендуем ':'Для '+KWD[w.kd]+' рекомендуем ')+recPh(rec,w.kd)+'.';
   return {t:t.trim(),need:need,rec:rec}}
  var GRP=function(sku,role){return PREP[sku]?'Подготовка':/^(TL-|ML-)/.test(sku)?'Инструмент':/^(PL-|PR-)/.test(sku)?'К покрытию':'Для монтажа'};
  function kitHTML(m,last){var w=m.c.w6k;if(!w)return '';var E=S.E,x=kitText(w);if(!x)return '';var L=x.need.concat(x.rec),G={},ord=[];
@@ -27713,10 +27721,10 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
    if(!ids.length){aText(E,cur?'Другого варианта нет: '+aMN(cur)+' уже '+KON[surfKind(k)]+'.':'Подходящих вариантов в каталоге нет.');return}
    var b0=String(say).replace(/\s*Показываю \d+ из \d+[^.]*\./,'').replace(/\s*(Какой|Какое) (ещё )?примерить\?\s*$/,'').replace(/\s*Примерить\?\s*$/,'').trim();if(b0&&!/[.!?:]$/.test(b0))b0+='.';
    if(ids.length===1){var id=ids[0],c=cost(E,id,k,'base'),d=c.sum-c0;
-    aSay(E,'info',(/:$/.test(b0)?b0.replace(/:$/,' –')+' ':'Подходит один вариант – ')+aMN(id)+': '+c.qty+', '+rub(c.sum)+(cur?(d>0?', дороже на '+rub(d):d<0?', дешевле на '+rub(-d):''):'')+'. Показал на плане, пока не применено.',{w6:{mode:'fin',k:k,ids:[id],cur:cur,sel:id,one:1}});
+    aSay(E,'info',(/:$/.test(b0)?b0:'Подходит один вариант:')+'\n'+aCap(noCol(aMN(id)))+' – '+c.qty+', '+rub(c.sum)+(cur?(d>0?', дороже на '+rub(d):d<0?', дешевле на '+rub(-d):''):'')+'.',{note:'Показал на плане, пока не применено.',w6:{mode:'fin',k:k,ids:[id],cur:cur,sel:id,one:1}});
     tryW6(E,k,id);if(E.view==='3d'&&k[0]==='w'&&typeof faceWall==='function')faceWall(E,+k.slice(1));return}
    var L=ids.slice(0,4),more=ids.length-L.length;
-   aSay(E,'info',(/:$/.test(b0)?b0:(b0||'Вот что подходит.')+now)+(HINT++<1?' Нажмите на вариант – покажу на плане.':''),{w6:{mode:'fin',k:k,ids:L,all:more,cat:MAT[L[0]].cat,cur:cur,sel:null}});
+   aSay(E,'info',(/:$/.test(b0)?b0:(b0||'Вот что подходит.')+(now?'\n'+now.trim():'')),{note:HINT++<1?'Нажмите на вариант – покажу на плане.':''},{w6:{mode:'fin',k:k,ids:L,all:more,cat:MAT[L[0]].cat,cur:cur,sel:null}});
    if(E.view==='3d'&&k[0]==='w'&&typeof faceWall==='function')faceWall(E,+k.slice(1))};finOffer.__w6=1}catch(e){}}
  function wrapEstAlts(){try{if(estAlts.__w6)return;estAlts=function(E,l,cheap){var A=alts(l),all=A.filter(function(a){return a.id!==l.eff}),ch=all.filter(function(a){return a.sum<l.sum});
    if(cheap&&!ch.length){aText(E,'Дешевле '+aMNg(l.eff)+' в каталоге нет – это самый доступный вариант для этого расчёта.');return}
@@ -27727,7 +27735,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  function estCheap(s,raw){var E=s.E,C=estCalc(s),R=[];C.lines.forEach(function(l){if(l.kit||!MAT[l.id]||!l.on||l.sum==null)return;var a=alts(l).filter(function(x){return x.id!==l.eff&&x.sum<l.sum}).sort(function(x,y){return x.sum-y.sum})[0];if(a)R.push({line:l.id,from:l.eff,to:a.id,buy:a.buy,sum:a.sum,save:l.sum-a.sum,pl:(l.places||[]).map(function(p){return p.label}).slice(0,2).join('; ')})});
   aUser(E,raw);if(!R.length){aText(E,'Дешевле заменить нечего: в смете уже самые доступные варианты.');return true}
   R.sort(function(x,y){return y.save-x.save});var L=R.slice(0,4),tot=R.reduce(function(a,x){return a+x.save},0);
-  aSay(E,'info','Сэкономить можно на '+R.length+' '+pl(R.length,['позиции','позициях','позициях'])+', до '+rub(tot)+'. Выберите замену:',{w6:{mode:'estall',items:L,ids:L.map(function(x){return x.to}),sel:null}});return true}
+  aSay(E,'info','Сэкономить можно на '+R.length+' '+pl(R.length,['позиции','позициях','позициях'])+' – до '+rub(tot)+'.\nВыберите замену:',{w6:{mode:'estall',items:L,ids:L.map(function(x){return x.to}),sel:null}});return true}
  function qOf(E,w,id){if(w.mode==='est')return w.q[id]||{buy:'',sum:0};var c=cost(E,id,w.k,'base');return {buy:c.qty,sum:c.sum}}
  function selOf(E,m){var F=E.fin,w=m.c.w6;if(w.mode==='fin'&&F.mode==='try'&&F.surf===w.k&&w.ids.indexOf(F.tryMat)>=0)return F.tryMat;return w.mode==='fin'?null:w.sel}
  function rowHTML(m,w,i,on,live){var E=S.E,id,sub,pr;
@@ -27780,7 +27788,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  /* «добавь всё в корзину» – подтверждение с итогом словами сметы, после – «Перейти в корзину» */
  function fixCart(E,n0){for(var i=Math.max(0,n0);i<E.chat.length;i++){var m=E.chat[i];if(m.w!=='a'||m.__w6c)continue;
    var o=m.o&&m.o.filter(function(x){return x[1]==='ecart'})[0];
-   if(o){m.__w6c=1;var C=estCalc(S),on=C.lines.filter(function(l){return l.on});var t='Добавить в корзину '+on.length+' '+pl(on.length,['товар','товара','товаров'])+' на '+rub(C.total)+'?';m.o=[['Добавить в корзину','ecart'],['Не добавлять','no']];if(m.c){m.c.o=m.o;m.c.title=t;m.c.w6s=1}m.t=t;continue}
+   if(o){m.__w6c=1;var C=estCalc(S),on=C.lines.filter(function(l){return l.on});var t='Добавить в корзину всё, что отмечено в смете?';m.o=[['Добавить в корзину','ecart'],['Не добавлять','no']];if(m.c){m.c.o=m.o;m.c.title=t;m.c.w6s=1}m.t=t;continue}
    var tt=String((m.c&&m.c.title)||'');if(m.c&&m.c.k==='ok'&&/^Добавил в корзину \d+/.test(tt)){m.__w6c=1;m.c.title=m.t=tt.replace(/ Оформить заказ можно в корзине\.$/,'');m.c.w6go=1}}}
  function sumHTML(m,last){try{var C=estCalc(S),on=C.lines.filter(function(l){return l.on}),g={};
    on.forEach(function(l){var k=l.kit?'Материалы к покрытиям':MAT[l.id]?'Покрытия':'Другое';(g[k]=g[k]||{n:0,s:0});g[k].n++;g[k].s+=l.sum||0});
@@ -27811,7 +27819,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  function estRemove(s,raw,t){var E=s.E,mm=t.match(/стен[а-яё]*\s*(\d+)/),k=mm?'w'+(+mm[1]-1):/(^| )пол([а-я]*)?( |$)/.test(t)&&!/полов/.test(t)?'floor':/потол/.test(t)?'ceil':'';if(!k)return false;
   if(k[0]==='w'&&!E.pts[+k.slice(1)])return false;aUser(E,raw);var b=sm(E,k).base;if(!b){aText(E,'На '+surfLoc(k)+' покрытия нет.');return true}
   var t0=estCalc(s).total;commit(E,'удаление покрытия, '+surfName(k).toLowerCase());sm(E,k).base=null;E.saved='';var t1=estCalc(s).total;
-  aSay(E,'ok','Убрал '+aMN(b)+' '+surfFrom(k)+'. Смета '+rub(t1)+' вместо '+rub(t0)+'.');return true}
+  aSay(E,'ok','Убрал '+aMN(b)+' '+surfFrom(k)+'.\nСмета – '+rub(t1)+' вместо '+rub(t0)+'.');return true}
 
  /* названия без цвета после запятой («Краска «Базис», белая» → «Краска «Базис»»): цвет – внутри карточки товара (Алина 29.11 20:01) */
  var NOCOL=/(«[^»]+»),\s+[а-яё][а-яё\- ]*?(?=[.;:)]|,\s|\s(?:на|вместо|к|со|с|из|в|у)\s|$)/g;
@@ -27820,13 +27828,15 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  /* дизайн-проект (PM 29.11 20:20, правила W3): 2 990 ₽, бесплатно при заказе материалов от 50 000 ₽. Кнопка – та же, что сделает W3 (ждём образец). */
  var DPRX=/дизайн[\s-]?проект|проект (комнаты|ремонта|интерьера)|(скача|получ|распечат|выгруз)[а-яё]*\s+(план|проект|чертеж|чертёж)/;
  function dpAnswer(s,raw){var E=s.E,tot=0;try{tot=estCalc(s).total||0}catch(e){}aUser(E,raw);
-  aText(E,'Дизайн-проект комнаты стоит 2 990 ₽, при заказе материалов от 50 000 ₽ – бесплатно.'+(tot?(tot>=50000?' Ваша смета – '+rub(tot)+', так что для вас бесплатно.':' Сейчас смета '+rub(tot)+', до бесплатного не хватает '+rub(50000-tot)+'.'):''));var m=E.chat[E.chat.length-1];m.q='';return true}
+  aText(E,'Дизайн-проект комнаты – 2 990 ₽.\nПри заказе материалов от 50 000 ₽ – бесплатно.'+(tot?(tot>=50000?'\nВаша смета – '+rub(tot)+', для вас бесплатно.':'\nСейчас смета '+rub(tot)+', до бесплатного не хватает '+rub(50000-tot)+'.'):''));var m=E.chat[E.chat.length-1];m.q='';return true}
  /* обёртки ai / aiOpt: всё, что меняет готовые ответы базы */
  function wrapF(name){var f=window[name];if(typeof f!=='function'||f.__w6)return;var g=function(s,key){var E=s&&s.E,n0=E&&E.chat?E.chat.length:0,nl=name==='aiOpt'&&key==='no'?noPick(E):'';
    var ft=name==='aiOpt'&&/^ftry:/.test(String(key))?String(key).slice(5):null,fk=ft?E.fin.surf:null,was=ft?sm(E,fk).base:null,seen=null;if(ft){try{estCalc(S)}catch(x){}seen=Object.assign({},(E.est&&E.est.kseen)||{})}
+   /* новая просьба (не «примени») снимает пробу на плане – чтобы она не «зависала» (разбор логики 29.11) */
+   var dropTry=false;if(name==='ai'&&E&&E.fin&&E.fin.mode==='try'&&!/примени|беру|подходит|нравится|оставь так|не нравится|не подходит/.test(aiNorm(String(key||'')))){rejectTry(E);var lw=lastW6(E);if(lw)lw.c.w6.done=1;dropTry=true}
    if(name==='ai'&&DPRX.test(aiNorm(String(key||'')))){var r0;AI_ON++;try{r0=dpAnswer(s,String(key).trim())}finally{AI_ON--}return r0}
    var r=f.apply(this,arguments);
-   try{if(ft)afterTry(E,n0,ft,fk,was,seen);gram(E,n0);relabel(E,n0);fixCart(E,n0);batchGo(s,n0);noQ(E,n0);if(nl)noReply(E,n0,nl);cleanNames(E,n0);
+   try{if(dropTry){for(var di=E.chat.length-1;di>=n0;di--){var dm=E.chat[di];if(dm.w==='a'&&dm.c&&!dm.c.w6){dm.c.note=(dm.c.note?dm.c.note+' ':'')+'Пробу на плане убрал.';break}}}if(ft)afterTry(E,n0,ft,fk,was,seen);gram(E,n0);relabel(E,n0);fixCart(E,n0);batchGo(s,n0);noQ(E,n0);if(nl)noReply(E,n0,nl);cleanNames(E,n0);
     for(var i=n0;i<E.chat.length;i++){var m=E.chat[i];if(m.w==='a'&&m.c&&m.c.k==='ok'&&m.c.prod&&!ft)m.c.prod=null}}catch(x){}
    window.__aLab=null;return r};g.__w6=1;window[name]=g}
  /* разметка ответа: блоки W6 – перед кнопками ответа («Отменить» остаётся последней) */
