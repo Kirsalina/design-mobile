@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>W9 Контент интерьеров – тренды 2026</title>
+<title>W9 Контент интерьеров – 4 интерьера</title>
 <style>
 html,body{margin:0;height:100%;background:#EEF1F3;font:600 14px/20px Manrope,system-ui,sans-serif;color:#152A4B;overflow:hidden}
 .bar{position:fixed;top:0;left:0;right:0;height:48px;z-index:10;display:flex;align-items:center;gap:4px;padding:0 12px;background:#152A4B;color:#fff;overflow-x:auto}
@@ -18,7 +18,7 @@ iframe{border:0;background:#fff;display:block;transform-origin:top left;position
 var fr=document.getElementById('fr'),st=document.getElementById('st'),bx=document.getElementById('bx'),W=0;
 try{W=+(localStorage.getItem('ro-pv-w9')||0)}catch(_){}
 if([0,768,390].indexOf(W)<0)W=0;
-fr.src='board.html';
+fr.src='final.html';
 function fit(){document.querySelectorAll('.bar button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.w===W))});
  st.classList.toggle('full',!W);if(!W)return;
  var H={768:1024,390:844}[W],k=Math.min(1,(st.clientWidth-16)/W),h=Math.max(H,Math.floor((st.clientHeight-16)/k));

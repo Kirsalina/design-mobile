@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W9 Контент интерьеров – 4 готовых интерьера</title>
+<style>
+@font-face{font-family:Manrope;src:url("../../assets/4b4ec43c70e7.woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#152A4B;font:400 16px/24px Manrope,system-ui,sans-serif}
+a{color:#006B79;text-decoration:none}a:hover{color:#19CBD8}
+.wrap{max-width:1360px;margin:0 auto;padding:32px 24px 64px}
+h1{font:800 32px/40px Manrope,system-ui,sans-serif;margin:0 0 8px}
+.lead{margin:0 0 24px;color:#4A5B70;max-width:820px}
+.how{background:#EEF5F6;border:1px solid #BCDDE2;border-radius:16px;padding:16px 20px;margin:0 0 40px;display:flex;gap:24px;flex-wrap:wrap}
+.how div{flex:1 1 260px}.how b{display:block;font-weight:700;margin-bottom:4px}
+h2{font:700 24px/32px Manrope,system-ui,sans-serif;margin:40px 0 16px;display:flex;align-items:baseline;gap:12px}
+h2 small{font:400 14px/20px Manrope,system-ui,sans-serif;color:#4A5B70}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:#fff;border:1px solid #BCDDE2;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(21,42,75,.04),0 10px 26px -18px rgba(21,42,75,.25);display:flex;flex-direction:column}
+.pic{display:block;width:100%;aspect-ratio:4/3;background:#EEF5F6}
+.body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.code{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid #BCDDE2;border-radius:8px;font:700 13px/20px Manrope,system-ui,sans-serif;color:#006B79}
+.tag{font:400 13px/20px Manrope,system-ui,sans-serif;color:#4A5B70}
+h3{font:700 20px/28px Manrope,system-ui,sans-serif;margin:0}
+.why{margin:0;color:#4A5B70;font-size:14px;line-height:20px}
+.pal{display:flex;gap:6px}
+.sw{flex:1;min-width:0}
+.sw i{display:block;height:36px;border-radius:8px;border:1px solid rgba(21,42,75,.08)}
+.sw span{display:block;font-size:12px;line-height:16px;color:#4A5B70;margin-top:4px;overflow-wrap:anywhere}
+dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:6px 12px;font-size:14px;line-height:20px}
+dt{color:#4A5B70}dd{margin:0}
+.refs{margin-top:auto;padding-top:12px;border-top:1px solid #E3EEF0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;line-height:20px}
+.code.ok{background:#E6FAFB;border-color:#19CBD8;color:#152A4B}.g12{margin-bottom:24px}.old{margin-top:64px;padding-top:32px;border-top:1px solid #E3EEF0}
+.src{margin-top:48px;font-size:14px;line-height:20px;color:#4A5B70}
+.src a{display:inline-block;margin-right:16px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.wrap{padding:20px 16px 48px}h1{font-size:24px;line-height:32px}h2{font-size:20px;line-height:28px;flex-direction:column;gap:0}.grid{grid-template-columns:1fr;gap:16px}dl{grid-template-columns:76px 1fr}}
+
+.it{padding:32px 0 8px;border-top:1px solid #E3EEF0;margin-top:32px}
+.it:first-child{border-top:0;margin-top:0}
+.it-head{display:flex;gap:8px;align-items:center}
+.it-t{font:800 28px/36px Manrope,system-ui,sans-serif;margin:8px 0 4px}
+.it-meta{margin:0;color:#4A5B70;font-size:14px;line-height:20px}
+.it-desc{margin:12px 0 20px;max-width:760px}
+.vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 20px}
+.vis figure{margin:0;border:1px solid #BCDDE2;border-radius:16px;overflow:hidden;background:#fff}
+.vis .pic,.vis .plan{display:block;width:100%;aspect-ratio:4/3}
+.vis figcaption{padding:8px 16px;font-size:13px;line-height:20px;color:#4A5B70;border-top:1px solid #E3EEF0}
+.mt{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.mt th{text-align:left;font-weight:600;color:#4A5B70;padding:8px 12px;border-bottom:1px solid #BCDDE2}
+.mt td{padding:10px 12px;border-bottom:1px solid #E3EEF0;vertical-align:top}
+.mt small{display:block;color:#4A5B70;font-size:13px;line-height:18px}
+.mt .r{text-align:right;white-space:nowrap}
+.mt .sub td{color:#4A5B70}
+.mt .tot td{font-weight:700;font-size:16px;border-bottom:0;background:#EEF5F6}
+.new{display:inline-flex;height:20px;align-items:center;padding:0 6px;border:1px solid #19CBD8;border-radius:8px;font-size:12px;font-weight:700;color:#006B79;margin-left:4px}
+.rec{font-size:13px;line-height:20px;color:#4A5B70;margin:8px 0 0}
+.chip{display:block;width:28px;height:28px;border-radius:8px;border:1px solid rgba(21,42,75,.12)}
+.sec{margin-top:56px;padding-top:32px;border-top:1px solid #BCDDE2}
+.sec h2{margin-top:0}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.team div{border:1px solid #BCDDE2;border-radius:16px;padding:16px 20px;font-size:14px;line-height:20px}
+.team b{display:block;font-size:16px;margin-bottom:6px}
+.team ul{margin:0;padding-left:18px}
+h3{margin:28px 0 12px}
+.pr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pr{border:1px solid #BCDDE2;border-radius:16px;padding:16px;font-size:14px;line-height:20px;display:flex;flex-direction:column;gap:8px}
+.pr p{margin:0}
+.pr small{color:#4A5B70}
+.pr-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{height:36px;padding:0 12px;border:1px solid #BCDDE2;border-radius:10px;background:#fff;color:#152A4B;font:600 14px/20px Manrope,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(21,42,75,.06);white-space:nowrap}
+.btn:hover{border-color:#7FB9C2;background:#F7FBFC}
+.sumall{font-size:14px;color:#4A5B70;margin:4px 0 0}
+@media (max-width:1100px){.pr-g,.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.vis,.pr-g,.team{grid-template-columns:1fr}.it-t{font-size:22px;line-height:30px}
+ .mt thead{display:none}.mt tr{display:grid;grid-template-columns:1fr auto;padding:8px 0;border-bottom:1px solid #E3EEF0}.mt td{border:0;padding:2px 0}
+ .mt td:first-child{grid-column:1/-1}.mt .tot,.mt .sub{display:flex;justify-content:space-between;gap:12px;padding:10px 8px}.mt .tot td,.mt .sub td{background:transparent}.mt .tot{background:#EEF5F6;border-radius:8px}
+ .np tr{grid-template-columns:36px 1fr auto}.np td:first-child{grid-column:auto}.np td:nth-child(2){grid-column:2/-1}.np td:nth-child(3){grid-column:2}.np td:nth-child(5){grid-column:2/-1;color:#4A5B70}}
+</style></head><body>
+<div class="wrap">
+<h1>Готовые интерьеры: 4 комнаты</h1>
+<p class="lead">Выбранные интерьеры, собранные полностью: размеры типовой квартиры, план с мебелью, товары с количеством и ценой, описание для сайта. Количества посчитаны так же, как в конструкторе, поэтому сумма здесь совпадёт со сметой.</p>
+<p class="sumall">Все четыре комнаты вместе: <b id="sumall"></b></p>
+<div id="its"></div>
+
+<div class="sec"><h2>Новые товары<small>8 штук, остальное уже есть в каталоге</small></h2><div id="newp"></div></div>
+
+<div class="sec"><h2>Кто что делает<small>задачи отправлены</small></h2>
+<div class="team">
+<div><b>W1 Конструктор</b><ul><li>10 материалов в отделке (7 новых), новые фактуры: ёлочка, узкая плитка, зеллиж, терраццо, рейки</li><li>4 комнаты по плану: размеры, окна, двери, отделка каждой стены, фартук</li><li>Мебель: 9 новых предметов (кухня, пенал, тумбы, зеркало и др.)</li><li>Виды сверху для раздела</li></ul></div>
+<div><b>W2 Готовые интерьеры</b><ul><li>4 интерьера в раздел первыми в своих папках, на главную</li><li>Описания</li><li>8 новых товаров в каталог</li><li>Фото по ТЗ ниже, когда будут готовы</li></ul></div>
+<div><b>W3 Каталог</b><ul><li>Новая категория «Стеновые панели» в отделке стен (реечные панели)</li><li>Место в «Все категории» и фильтры, как у остальных</li></ul></div>
+</div></div>
+
+<div class="sec"><h2>ТЗ на фото для ChatGPT<small>по 3 кадра на комнату, плюс баннеры и вид сверху</small></h2><div id="ph"></div></div>
+<p class="src"><a href="board.html">Доска выбора, круг 1 и 2</a></p>
+</div>
+<script>
+var REF={
+ hgTr:['Тренды 2026, Homes & Gardens','https://www.homesandgardens.com/interior-design/interior-design-trends-2026'],
+ hgLiv:['Гостиные 2026, Homes & Gardens','https://www.homesandgardens.com/interior-design/living-rooms/living-room-trends-2026'],
+ cap:['Цвет на потолок, Livingetc','https://www.livingetc.com/whats-news/the-biggest-interior-trends-195539'],
+ coy:['Цвета года 2026','https://www.younghouselove.com/2026-color-of-the-year/'],
+ rtvi:['Тренды 2026, RTVI','https://rtvi.com/lifestyle/interernye-trendy-2026-goda-chto-uhodit-i-chto-prihodit/'],
+ houzz:['Кухни 2026, Houzz','https://pro.houzz.com/pro-learn/blog/2026-houzz-kitchen-trends-article'],
+ houzz10:['10 трендов кухни, Houzz','https://www.houzz.com/magazine/10-kitchen-remodeling-trends-to-know-for-2026-stsetivw-vs~184007085'],
+ btile:['Плитка в ванной 2026, H&G','https://homesandgardens.com/bathrooms/bathroom-tile-trends-2026'],
+ btile2:['Плитка 2026, Livingetc','https://www.livingetc.com/us/ideas/bathroom-tile-trends-2026'],
+ bcol:['Цвета ванной 2026, H&G','https://www.homesandgardens.com/bathrooms/bathroom-color-trends-2026'],
+ fixr:['Опрос дизайнеров, Fixr','https://www.fixr.com/resources/bathroom-color-trends'],
+ bedc:['Цвета спальни 2026, H&G','https://www.homesandgardens.com/interior-design/bedrooms/bedroom-color-trends-2026'],
+ bedout:['Что уходит в спальне, H&G','https://www.homesandgardens.com/interior-design/bedroom-colors-going-out-of-style-in-2026'],
+ bedl:['Спальни 2026, Livingetc','https://www.livingetc.com/us/ideas/bedroom-trends-2026'],
+ dgl:['Тренды 2026, DGL','https://www.dgl.ru/entertainment/culture/trendy-interera-2026.html']
+};
+function pin(q){return['Фото на Pinterest','https://www.pinterest.com/search/pins/?q='+encodeURIComponent(q)]}
+
+/* f: тип мебели; fl: пол {t:planks|herr|tile|check|slab, c, c2}; w: стена; side: боковые; ce: потолок; ac: акцент; bt: плитка на задней стене */
+function shade(h,k){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;function f(x){return Math.max(0,Math.min(255,Math.round(x*k)))}return'#'+((1<<24)|(f(r)<<16)|(f(g)<<8)|f(b)).toString(16).slice(1)}
+
+function pat(id,o){/* узор плитки / пола в плоскости */
+ var t=o.t,c=o.c,g=o.g||shade(c,.9),c2=o.c2||shade(c,.92);
+ if(t==='planks')return'<pattern id="'+id+'" width="96" height="12" patternUnits="userSpaceOnUse"><rect width="96" height="12" fill="'+c+'"/><rect x="0" y="0" width="48" height="6" fill="'+c2+'" opacity=".5"/><rect x="48" y="6" width="48" height="6" fill="'+c2+'" opacity=".5"/><path d="M0 6H96M0 12H96M48 0V6M0 6V12" stroke="'+shade(c,.8)+'" stroke-width=".7"/></pattern>';
+ if(t==='herr')return'<pattern id="'+id+'" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="'+c+'"/><path d="M0 10L10 0M10 20L20 10M0 10L10 20M10 0L20 10" stroke="'+g+'" stroke-width="1.2"/><path d="M5 5L15 15" stroke="'+(o.c2||shade(c,.93))+'" stroke-width="5" opacity=".35"/></pattern>';
+ if(t==='tile')return'<pattern id="'+id+'" width="'+(o.s||30)+'" height="'+(o.s||30)+'" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="'+c+'"/><path d="M0 0H40M0 0V40" stroke="'+g+'" stroke-width="1.4"/></pattern>';
+ if(t==='slab')return'<pattern id="'+id+'" width="44" height="88" patternUnits="userSpaceOnUse"><rect width="44" height="88" fill="'+c+'"/><rect x="0" y="0" width="44" height="88" fill="url(#n)" opacity=".2"/><path d="M0 0H44M0 0V88" stroke="'+g+'" stroke-width="1"/></pattern>';
+ if(t==='check')return'<pattern id="'+id+'" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="'+c+'"/><rect width="20" height="20" fill="'+c2+'"/><rect x="20" y="20" width="20" height="20" fill="'+c2+'"/></pattern>';
+ if(t==='terr')return'<pattern id="'+id+'" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="'+c+'"/><circle cx="6" cy="8" r="1.6" fill="#B9A991"/><circle cx="22" cy="5" r="1" fill="#8F9C90"/><circle cx="31" cy="18" r="1.8" fill="#C7B8A3"/><circle cx="12" cy="26" r="1.1" fill="#9AA69A"/><circle cx="27" cy="33" r="1.4" fill="#B9A991"/><path d="M0 0H40M0 0V40" stroke="#C7BFB0" stroke-width=".8"/></pattern>';
+ if(t==='vsub')return'<pattern id="'+id+'" width="8" height="30" patternUnits="userSpaceOnUse"><rect width="8" height="30" fill="'+c+'"/><path d="M0 0H8M0 0V30" stroke="'+g+'" stroke-width="1"/></pattern>';
+ if(t==='sq')return'<pattern id="'+id+'" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="'+c+'"/><path d="M0 0H10M0 0V10" stroke="'+g+'" stroke-width="1"/></pattern>';
+ if(t==='zel')return'<pattern id="'+id+'" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="8" fill="'+c+'"/><rect x="0" y="8" width="8" height="8" fill="'+c2+'"/><rect x="8" y="8" width="8" height="8" fill="'+c+'"/><rect x="8" y="0" width="8" height="8" fill="'+c2+'"/><path d="M0 0H16M0 8H16M0 0V16M8 0V16" stroke="'+g+'" stroke-width="1"/></pattern>';
+ if(t==='marble')return'<pattern id="'+id+'" width="280" height="60" patternUnits="userSpaceOnUse"><rect width="280" height="60" fill="'+c+'"/><path d="M-10 50C40 30 70 44 120 20S210 8 290 30" stroke="'+g+'" stroke-width="1.2" fill="none" opacity=".7"/><path d="M30 60C70 40 120 52 160 36S230 30 280 12" stroke="'+g+'" stroke-width=".7" fill="none" opacity=".6"/><path d="M140 0V60" stroke="'+g+'" stroke-width=".6" opacity=".5"/></pattern>';
+ if(t==='finger')return'<pattern id="'+id+'" width="5" height="25" patternUnits="userSpaceOnUse"><rect width="5" height="25" fill="'+c+'"/><path d="M0 0H5M0 0V25" stroke="'+g+'" stroke-width=".8"/></pattern>';
+ if(t==='flute')return'<pattern id="'+id+'" width="6" height="10" patternUnits="userSpaceOnUse"><rect width="6" height="10" fill="'+c+'"/><rect x="3.5" width="2.5" height="10" fill="'+g+'" opacity=".55"/></pattern>';
+ return'';
+}
+
+function art(v){return(v.art||[]).map(function(r){return'<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" fill="'+(r[5]||'#3B2E26')+'"/><rect x="'+(r[0]+2)+'" y="'+(r[1]+2)+'" width="'+(r[2]-4)+'" height="'+(r[3]-4)+'" fill="#FBF8F2"/><rect x="'+(r[0]+5)+'" y="'+(r[1]+5)+'" width="'+(r[2]-10)+'" height="'+(r[3]-10)+'" fill="'+r[4]+'"/>'}).join('')}
+function furn(v){var a=v.fc,b=v.fc2,s='';
+ if(v.f==='sofa'){s+='<rect x="140" y="80" width="56" height="40" rx="2" fill="#fff" stroke="'+shade(v.w,.75)+'" stroke-width="2"/><rect x="146" y="86" width="44" height="28" fill="'+shade(v.w,.85)+'" opacity=".6"/>';
+  s+='<rect x="104" y="142" width="192" height="30" rx="10" fill="'+a+'"/><rect x="98" y="160" width="204" height="30" rx="9" fill="'+shade(a,.94)+'"/><rect x="110" y="190" width="6" height="8" fill="'+b+'"/><rect x="284" y="190" width="6" height="8" fill="'+b+'"/><rect x="128" y="148" width="34" height="18" rx="6" fill="'+b+'" opacity=".55"/>';
+  s+='<line x1="318" y1="120" x2="318" y2="198" stroke="'+b+'" stroke-width="2"/><path d="M306 120h24l-5-18h-14z" fill="#FBF7EF" stroke="'+shade(v.w,.8)+'"/>';
+  s+='<ellipse cx="200" cy="246" rx="120" ry="20" fill="'+shade(a,.98)+'" opacity=".7"/>'}
+ if(v.f==='kit2'){var K=v.k;
+  if(K.up==='shelf'){s+='<rect x="72" y="84" width="150" height="4" fill="'+a+'"/><rect x="72" y="60" width="150" height="4" fill="'+a+'"/><rect x="84" y="68" width="10" height="16" rx="2" fill="#E9E4DA"/><rect x="98" y="72" width="14" height="12" rx="6" fill="#C9B9A2"/><rect x="170" y="46" width="20" height="14" rx="3" fill="#F4F1EA"/><path d="M196 46c6-10 12-10 14 0" stroke="#7E8F6E" stroke-width="3" fill="none"/>'}
+  else if(K.up){s+='<rect x="60" y="44" width="180" height="51" fill="'+K.up+'"/><path d="M120 44V95M180 44V95" stroke="'+shade(K.up,.88)+'"/>'}
+  s+='<rect x="60" y="146" width="240" height="5" fill="'+(K.top||'#EDEAE4')+'"/><rect x="60" y="151" width="240" height="49" fill="'+a+'"/><path d="M60 154H300" stroke="'+shade(a,.7)+'" stroke-width="1.5"/><path d="M120 154V200M180 154V200M240 154V200" stroke="'+shade(a,.85)+'"/>';
+  s+='<rect x="300" y="44" width="40" height="156" fill="'+(K.col||a)+'"/><path d="M300 120H340" stroke="'+shade(K.col||a,.85)+'"/><rect x="250" y="124" width="30" height="22" rx="2" fill="#2E3A44" opacity=".85"/>';
+  if(K.lamp){s+='<line x1="150" y1="40" x2="150" y2="112" stroke="#3B3A38"/><path d="M140 112h20l-4-10h-12z" fill="'+K.lamp+'"/>'}}
+ if(v.f==='kitchen'){s+='<rect x="60" y="50" width="180" height="45" fill="'+b+'"/><path d="M120 50V95M180 50V95" stroke="'+shade(b,.85)+'"/>';
+  s+='<rect x="60" y="146" width="240" height="6" fill="#EDEAE4"/><rect x="60" y="152" width="240" height="48" fill="'+a+'"/><path d="M120 152V200M180 152V200M240 152V200" stroke="'+shade(a,.8)+'"/><path d="M84 160h12M144 160h12M204 160h12M264 160h12" stroke="'+shade(a,.65)+'" stroke-width="2"/>';
+  s+='<rect x="300" y="60" width="40" height="140" fill="'+a+'"/><path d="M308 120v18" stroke="'+shade(a,.65)+'" stroke-width="2"/><rect x="250" y="120" width="34" height="26" rx="2" fill="#2E3A44" opacity=".85"/>'}
+ if(v.f==='bed'){if(v.panel){for(var px=v.panel[0];px<v.panel[1];px+=10)s+='<rect x="'+px+'" y="'+v.panel[2]+'" width="6" height="'+(200-v.panel[2])+'" fill="'+v.panel[3]+'"/>'}
+  if(v.mold){s+='<rect x="78" y="60" width="64" height="124" fill="none" stroke="'+shade(v.w,.88)+'" stroke-width="2"/><rect x="258" y="60" width="64" height="124" fill="none" stroke="'+shade(v.w,.88)+'" stroke-width="2"/>'}
+  s+=art(v);s+='<rect x="128" y="112" width="144" height="56" rx="12" fill="'+a+'"/><path d="M152 112v56M176 112v56M200 112v56M224 112v56M248 112v56" stroke="'+shade(a,.9)+'"/>';
+  s+='<rect x="112" y="160" width="176" height="36" rx="6" fill="'+b+'"/><rect x="134" y="148" width="54" height="20" rx="8" fill="#FBF8F3"/><rect x="212" y="148" width="54" height="20" rx="8" fill="#FBF8F3"/><rect x="112" y="172" width="176" height="24" rx="5" fill="'+shade(b,.93)+'"/>';
+  s+='<rect x="76" y="166" width="30" height="30" rx="3" fill="'+shade(a,.8)+'"/><rect x="294" y="166" width="30" height="30" rx="3" fill="'+shade(a,.8)+'"/><circle cx="91" cy="152" r="9" fill="#FBF3E2"/><circle cx="309" cy="152" r="9" fill="#FBF3E2"/>';
+  s+='<ellipse cx="200" cy="248" rx="130" ry="22" fill="'+shade(v.w,1.06)+'" opacity=".55"/>'}
+ if(v.f==='bath'){if(v.cap)s+='<rect x="60" y="'+v.cap+'" width="280" height="3" fill="'+v.capc+'"/>';if(v.niche)s+='<rect x="'+v.niche[0]+'" y="'+v.niche[1]+'" width="'+v.niche[2]+'" height="'+v.niche[3]+'" rx="2" fill="'+shade(v.niche[4],.78)+'"/><rect x="'+(v.niche[0]+6)+'" y="'+(v.niche[1]+v.niche[3]-14)+'" width="8" height="12" rx="2" fill="#F4F1EA"/><rect x="'+(v.niche[0]+17)+'" y="'+(v.niche[1]+v.niche[3]-11)+'" width="7" height="9" rx="2" fill="#C9B9A2"/>';s+=art(v);s+='<rect x="72" y="150" width="150" height="48" rx="10" fill="#FFFFFF" stroke="#E3DED5" stroke-width="2"/><path d="M196 132v18M190 132h12" stroke="#B08A4E" stroke-width="3" fill="none"/>';
+  s+='<rect x="252" y="140" width="76" height="40" rx="3" fill="'+a+'"/><rect x="262" y="134" width="56" height="8" rx="4" fill="#FFFFFF"/><circle cx="290" cy="96" r="24" fill="#E9F1F3" stroke="#B08A4E" stroke-width="2"/>'}
+ return s}
+
+function svg(v){var id='p'+encodeURIComponent(v.id).replace(/%/g,'');
+ var d='<defs>'+pat(id+'f',v.fl)+(v.bt?pat(id+'t',v.bt):'')+'</defs>';
+ var side=v.side||shade(v.w,.93),s='<svg class="pic" viewBox="0 0 400 300" role="img" aria-label="'+v.name+'" preserveAspectRatio="xMidYMid slice">'+d;
+ s+='<polygon points="0,0 400,0 340,40 60,40" fill="'+v.ce+'"/><polygon points="0,0 400,0 340,40 60,40" fill="#000" opacity=".03"/>';
+ s+='<polygon points="0,0 60,40 60,200 0,300" fill="'+side+'"/><polygon points="400,0 340,40 340,200 400,300" fill="'+shade(side,.97)+'"/>';
+ s+='<rect x="60" y="40" width="280" height="160" fill="'+v.w+'"/>';
+ if(v.ac){s+='<rect x="'+v.ac.x+'" y="40" width="'+v.ac.w+'" height="160" fill="'+v.ac.c+'"/>';if(v.ac.slats){for(var x=v.ac.x+6;x<v.ac.x+v.ac.w;x+=9)s+='<rect x="'+x+'" y="40" width="5" height="160" fill="'+shade(v.ac.c,1.15)+'"/>'}}
+ if(v.bt){var x1=v.bt.x1||60,x2=v.bt.x2||340;s+='<rect x="'+x1+'" y="'+v.bt.y1+'" width="'+(x2-x1)+'" height="'+(v.bt.y2-v.bt.y1)+'" fill="url(#'+id+'t)"/>';
+  if(v.bt.y1===40&&x1===60&&x2===340){s+='<polygon points="0,0 60,40 60,200 0,300" fill="url(#'+id+'t)" opacity=".85"/><polygon points="400,0 340,40 340,200 400,300" fill="url(#'+id+'t)" opacity=".8"/>'}}
+ s+='<polygon points="60,200 340,200 400,300 0,300" fill="url(#'+id+'f)"/><polygon points="60,200 340,200 400,300 0,300" fill="url(#g)" />';
+ s+='<line x1="60" y1="200" x2="340" y2="200" stroke="#000" stroke-opacity=".12"/>';
+ if(v.f!=='bath'&&v.f!=='kitchen')s+='<rect x="60" y="194" width="280" height="6" fill="'+(v.id==='Г2'?v.w:'#FFFFFF')+'" opacity=".9"/>';
+ s+=furn(v);
+ s+='<rect width="400" height="300" fill="url(#lt)"/></svg>';return s}
+
+var defs='<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="lt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF6E5" stop-opacity=".22"/><stop offset=".5" stop-color="#FFF6E5" stop-opacity="0"/></linearGradient><filter id="nf"><feTurbulence baseFrequency=".9" numOctaves="2"/></filter><pattern id="n" width="44" height="88" patternUnits="userSpaceOnUse"><rect width="44" height="88" filter="url(#nf)"/></pattern></defs></svg>';
+var CALC=[{"id": "liv-mocha", "folder": "living", "name": "Гостиная «Мокко»", "area": 18.0, "size": "3,6 × 5,0", "h": 2.6, "groups": [["Стены", 27.8, [["KR-D10", 2]]], ["Акцентная стена", 13.0, [["KR-D11", 1]]], ["Пол", 18.0, [["LM-D07", 14]]], ["Потолок", 18.0, [["NT-D02", 18.0]]]], "mains": [{"surf": "Стены", "m2": 27.8, "sku": "KR-D10", "q": 2, "sum": 2980, "name": "Краска «Мокко»", "unit": "ведро 5 л", "var": "Тёплый беж, матовая"}, {"surf": "Акцентная стена", "m2": 13.0, "sku": "KR-D11", "q": 1, "sum": 1590, "name": "Краска «Шоколад»", "unit": "ведро 5 л", "var": "Шоколадная, матовая"}, {"surf": "Пол", "m2": 18.0, "sku": "LM-D07", "q": 14, "sum": 44660, "name": "Ламинат «Ёлочка Медовая»", "unit": "упаковка 1,44 м²", "var": "Дуб медовый, ёлочка, 8 мм"}, {"surf": "Потолок", "m2": 18.0, "sku": "NT-D02", "q": 18.0, "sum": 12780, "name": "Натяжной потолок «Молочный»", "unit": "м²", "var": "Матовый"}], "main": 62010, "need": [{"sku": "TL-V01", "q": 2, "role": "need", "sum": 900, "name": "Валик малярный 25 см", "for": "Стены"}, {"sku": "PD-01", "q": 3, "role": "need", "sum": 2670, "name": "Подложка под ламинат", "for": "Пол"}, {"sku": "PL-01", "q": 7, "role": "need", "sum": 2730, "name": "Плинтус напольный", "for": "Пол"}], "rec": [{"sku": "GR-010", "q": 2, "role": "rec", "sum": 1900, "name": "Грунтовка «Контакт»", "for": "Стены"}, {"sku": "SH-020", "q": 10, "role": "rec", "sum": 6200, "name": "Шпаклёвка «Гладь»", "for": "Стены"}, {"sku": "PZ-01", "q": 1, "role": "rec", "sum": 690, "name": "Плёнка пароизоляционная", "for": "Пол"}], "needsum": 6300, "total": 68310, "recsum": 8790}, {"id": "kit-oak-graphite", "folder": "kitchen", "name": "Кухня «Дуб и графит»", "area": 8.96, "size": "2,8 × 3,2", "h": 2.6, "groups": [["Стены", 25.9, [["KR-006", 1]]], ["Фартук", 1.56, [["PL-D07", 4]]], ["Пол", 8.96, [["LM-201", 5]]], ["Потолок", 8.96, [["NT-01", 8.96]]]], "mains": [{"surf": "Стены", "m2": 25.9, "sku": "KR-006", "q": 1, "sum": 1750, "name": "Краска «Профи»", "unit": "ведро 5 л", "var": "Тёплый серый, матовая, моющаяся"}, {"surf": "Фартук", "m2": 1.56, "sku": "PL-D07", "q": 4, "sum": 5800, "name": "Плитка «Палочки Белые»", "unit": "упаковка 0,5 м²", "var": "Белая, глянец, 5 × 25 см"}, {"surf": "Пол", "m2": 8.96, "sku": "LM-201", "q": 5, "sum": 14300, "name": "Ламинат «Дуб Натур»", "unit": "упаковка 2,2 м²", "var": "Светлый дуб, 10 мм, влагостойкий"}, {"surf": "Потолок", "m2": 8.96, "sku": "NT-01", "q": 8.96, "sum": 5824, "name": "Полотно натяжное матовое", "unit": "м²", "var": "Белое, один уровень"}], "main": 27674, "need": [{"sku": "TL-V01", "q": 1, "role": "need", "sum": 450, "name": "Валик малярный 25 см", "for": "Стены"}, {"sku": "KL-D01", "q": 2, "role": "need", "sum": 1180, "name": "Клей «Керамика»", "for": "Фартук"}, {"sku": "ZT-101", "q": 1, "role": "need", "sum": 580, "name": "Затирка «Белая»", "for": "Фартук"}, {"sku": "PD-01", "q": 2, "role": "need", "sum": 1780, "name": "Подложка под ламинат", "for": "Пол"}, {"sku": "PL-01", "q": 5, "role": "need", "sum": 1950, "name": "Плинтус напольный", "for": "Пол"}], "rec": [{"sku": "GR-010", "q": 1, "role": "rec", "sum": 950, "name": "Грунтовка «Контакт»", "for": "Стены"}, {"sku": "SH-020", "q": 6, "role": "rec", "sum": 3720, "name": "Шпаклёвка «Гладь»", "for": "Стены"}, {"sku": "GR-011", "q": 1, "role": "rec", "sum": 1090, "name": "Грунтовка «Минеральное основание»", "for": "Фартук"}, {"sku": "PZ-01", "q": 1, "role": "rec", "sum": 690, "name": "Плёнка пароизоляционная", "for": "Пол"}], "needsum": 5940, "total": 33614, "recsum": 6450}, {"id": "bed-cocoon", "folder": "bed", "name": "Спальня «Кокон»", "area": 12.8, "size": "3,2 × 4,0", "h": 2.6, "groups": [["Стены", 25.4, [["OB-103", 4]]], ["Акцентная стена", 8.3, [["SP-D01", 6]]], ["Пол", 12.8, [["LM-D02", 7]]], ["Потолок", 12.8, [["NT-D02", 12.8]]]], "mains": [{"surf": "Стены", "m2": 25.4, "sku": "OB-103", "q": 4, "sum": 7560, "name": "Обои «Лён Тёплый»", "unit": "рулон 1,06 × 10,05 м", "var": "Тёплый бежевый"}, {"surf": "Акцентная стена", "m2": 8.3, "sku": "SP-D01", "q": 6, "sum": 38940, "name": "Панель реечная «Дуб Тёплый»", "unit": "панель 2 700 × 600 мм", "var": "Дуб, на войлоке"}, {"surf": "Пол", "m2": 12.8, "sku": "LM-D02", "q": 7, "sum": 20020, "name": "Ламинат «Ясень Тёплый»", "unit": "упаковка 2,2 м²", "var": "Ясень, 8 мм"}, {"surf": "Потолок", "m2": 12.8, "sku": "NT-D02", "q": 12.8, "sum": 9088, "name": "Натяжной потолок «Молочный»", "unit": "м²", "var": "Матовый"}], "main": 75608, "need": [{"sku": "KL-02", "q": 1, "role": "need", "sum": 520, "name": "Клей «Винил»", "for": "Стены"}, {"sku": "KL-P01", "q": 6, "role": "need", "sum": 2340, "name": "Клей монтажный «Панели»", "for": "Акцентная стена"}, {"sku": "PD-01", "q": 2, "role": "need", "sum": 1780, "name": "Подложка под ламинат", "for": "Пол"}, {"sku": "PL-01", "q": 6, "role": "need", "sum": 2340, "name": "Плинтус напольный", "for": "Пол"}], "rec": [{"sku": "GR-010", "q": 1, "role": "rec", "sum": 950, "name": "Грунтовка «Контакт»", "for": "Стены"}, {"sku": "SH-020", "q": 6, "role": "rec", "sum": 3720, "name": "Шпаклёвка «Гладь»", "for": "Стены"}, {"sku": "PZ-01", "q": 1, "role": "rec", "sum": 690, "name": "Плёнка пароизоляционная", "for": "Пол"}], "needsum": 6980, "total": 82588, "recsum": 5360}, {"id": "bath-malachite", "folder": "bath", "name": "Ванная «Малахит»", "area": 2.55, "size": "1,7 × 1,5", "h": 2.5, "groups": [["Акцентная стена", 4.25, [["PL-D08", 10]]], ["Стены", 10.55, [["PL-D01", 10]]], ["Пол", 2.55, [["KN-D07", 2]]], ["Потолок", 2.55, [["NT-01", 2.55]]]], "mains": [{"surf": "Акцентная стена", "m2": 4.25, "sku": "PL-D08", "q": 10, "sum": 18900, "name": "Плитка «Малахит»", "unit": "упаковка 0,5 м²", "var": "Зелёная, глянец, 7,5 × 15 см"}, {"surf": "Стены", "m2": 10.55, "sku": "PL-D01", "q": 10, "sum": 13200, "name": "Плитка «Молоко»", "unit": "упаковка 1,2 м²", "var": "Белая, 20 × 30 см"}, {"surf": "Пол", "m2": 2.55, "sku": "KN-D07", "q": 2, "sum": 5180, "name": "Керамогранит «Терраццо Светлый»", "unit": "упаковка 1,44 м²", "var": "Светлый, 60 × 60 см"}, {"surf": "Потолок", "m2": 2.55, "sku": "NT-01", "q": 2.55, "sum": 1657, "name": "Полотно натяжное матовое", "unit": "м²", "var": "Белое, один уровень"}], "main": 38937, "need": [{"sku": "KL-D01", "q": 14, "role": "need", "sum": 8260, "name": "Клей «Керамика»", "for": "Акцентная стена"}, {"sku": "ZT-101", "q": 3, "role": "need", "sum": 1740, "name": "Затирка «Белая»", "for": "Акцентная стена"}, {"sku": "KL-D02", "q": 4, "role": "need", "sum": 3160, "name": "Клей «Камень»", "for": "Пол"}, {"sku": "ZT-102", "q": 1, "role": "need", "sum": 640, "name": "Затирка «Светлый камень»", "for": "Пол"}], "rec": [{"sku": "GR-011", "q": 3, "role": "rec", "sum": 3270, "name": "Грунтовка «Минеральное основание»", "for": "Акцентная стена"}], "needsum": 13800, "total": 52737, "recsum": 3270}];
+/* ---------- описание четырёх интерьеров ---------- */
+var NEWSKU={'KR-D10':1,'KR-D11':1,'LM-D07':1,'PL-D07':1,'PL-D08':1,'KN-D07':1,'SP-D01':1,'KL-P01':1};
+var X={
+'liv-mocha':{code:'Г1',tag:'Тёплый модерн',
+ desc:'Тёплый беж на стенах, шоколадная стена за диваном и пол «ёлочкой» под медовый дуб. Цвета мокко сейчас на пике моды, а гостиная выглядит дорого и по-домашнему.',
+ pic:{name:'Гостиная «Мокко»',w:'#C9B49B',ac:{x:110,w:180,c:'#6B4E3D'},ce:'#F4EFE8',fl:{t:'herr',c:'#B88B5E',c2:'#A77A4F'},f:'sofa',fc:'#E9DFD2',fc2:'#8C6A52'},
+ plan:{W:500,L:360,acc:0,open:[[1,'win',105,150],[2,'door',20,80]],
+  fur:[['Диван 220 × 95',140,0,220,95,'#E9DFD2'],['Ковёр 200 × 140',150,115,200,140,'#EFE6DA',1],['Столик',205,160,90,50,'#C9A27B'],['ТВ-тумба 180 × 40',160,320,180,40,'#8C6A52'],['Кресло',400,40,80,85,'#D8C6B2'],['Торшер',380,0,36,36,'#F4EFE8'],['Растение',440,300,40,40,'#7E8F6E']]}},
+'kit-oak-graphite':{code:'К5',tag:'Контраст, без ручек',
+ desc:'Тёплый дуб внизу, графитовый верх и белый фартук из узкой глянцевой плитки. Фасады без ручек, ничего лишнего: на такой кухне легко держать порядок и приятно готовить.',
+ pic:{name:'Кухня «Дуб и графит»',w:'#E7E3DC',side:'#DDD8D0',ce:'#FFFFFF',bt:{y1:95,y2:146,t:'finger',c:'#FFFFFF',g:'#DAD5CC'},fl:{t:'planks',c:'#D4BC9A',c2:'#C6AC88'},f:'kit2',fc:'#C9A27B',k:{up:'#3E3833',col:'#3E3833',top:'#F1EEE8',lamp:'#3E3833'}},
+ plan:{W:320,L:280,zone:[0,0,260],open:[[1,'win',70,140],[3,'door',180,80]],
+  fur:[['Кухня дуб 260 × 60',0,0,260,60,'#C9A27B'],['Пенал графит',260,0,60,60,'#3E3833'],['Стол Ø 90',150,145,90,90,'#EFE9DE',0,1],['Стул',120,170,40,40,'#3E3833'],['Стул',245,170,40,40,'#3E3833'],['Стул',175,240,40,40,'#3E3833']]}},
+'bed-cocoon':{code:'С1б',tag:'Тауп и дерево',
+ desc:'Вся стена за кроватью в дубовых рейках, на остальных стенах обои под лён, пол под тёплый ясень. Спальня окутывает теплом и тишиной, а рейки на войлоке ещё и приглушают звук.',
+ pic:{name:'Спальня «Кокон»',w:'#D8C6B2',side:'#CDB9A3',ce:'#EFE6DA',fl:{t:'planks',c:'#B89470',c2:'#A88462'},f:'bed',fc:'#C4AE97',fc2:'#EFE6DA',panel:[60,340,40,'#A98563']},
+ plan:{W:320,L:400,acc:0,open:[[2,'win',90,140],[3,'door',300,80]],
+  fur:[['Кровать 160 × 200',80,0,160,210,'#C4AE97'],['Тумба',25,0,45,40,'#A98563'],['Тумба',250,0,45,40,'#A98563'],['Ковёр',60,130,200,140,'#EFE6DA',1],['Шкаф 180 × 60',260,215,60,180,'#E4D6C6'],['Комод',0,180,45,100,'#A98563']]}},
+'bath-malachite':{code:'В2а',tag:'Ручная плитка',
+ desc:'Стена у ванны из зелёной глянцевой плитки ручной фактуры с нишей для шампуней, остальное светлое, пол под терраццо. Небольшая ванная выглядит как в бутик-отеле.',
+ pic:{name:'Ванная «Малахит»',w:'#EFEBE3',side:'#E6E1D7',ce:'#FFFFFF',bt:{y1:40,y2:200,x1:60,x2:230,t:'zel',c:'#6F9A8A',c2:'#7FA898',g:'#E7EFEA'},fl:{t:'terr',c:'#D9D2C4'},f:'bath',fc:'#B8936A',fc2:'#FFFFFF',niche:[150,92,40,40,'#6F9A8A']},
+ plan:{W:170,L:150,acc:0,open:[[3,'door',80,60]],niche:[70,30],
+  fur:[['Ванна 170 × 70',0,0,170,70,'#FFFFFF'],['Тумба дуб',125,85,45,60,'#B8936A'],['Стиральная',62,95,58,55,'#E3E6E8']]}}
+};
+var ORDER=['liv-mocha','kit-oak-graphite','bed-cocoon','bath-malachite'];
+
+function money(n){return Math.round(n).toLocaleString('ru-RU').replace(/ /g,' ')+' ₽'}
+function qn(x){return String(x).replace('.',',')}
+function unitText(sku,q,u){if(u==='м²')return qn(q)+' м²';var m=u.split(' ')[0];var f={ведро:['ведро','ведра','вёдер'],упаковка:['упаковка','упаковки','упаковок'],рулон:['рулон','рулона','рулонов'],панель:['панель','панели','панелей']}[m];if(!f)return q+' шт.';var k=q%100,j=k%10;return q+' '+(k>10&&k<20?f[2]:j>1&&j<5?f[1]:j===1?f[0]:f[2])}
+function pcs(q){return q+' шт.'}
+
+/* план сверху, размеры в см */
+function plan(d,p){var W=p.W,L=p.L,pad=46,k=Math.min((400-2*pad)/W,(300-2*pad)/L),ox=(400-W*k)/2,oy=(300-L*k)/2,X=function(x){return ox+x*k},Y=function(y){return oy+y*k},t=8;
+ var s='<svg class="plan" viewBox="0 0 400 300" role="img" aria-label="План: '+d.name+', '+d.size+' м">';
+ s+='<rect x="'+X(0)+'" y="'+Y(0)+'" width="'+W*k+'" height="'+L*k+'" fill="#FBFAF7"/>';
+ if(p.zone)s+='<rect x="'+X(p.zone[0])+'" y="'+Y(0)+'" width="'+(p.zone[2]-p.zone[0])*k+'" height="5" fill="#FFFFFF" stroke="#BCDDE2"/>';
+ p.fur.slice().sort(function(a,b){return (b[6]?1:0)-(a[6]?1:0)}).forEach(function(f){var x=X(f[1]),y=Y(f[2]),w=f[3]*k,h=f[4]*k;
+  if(f[7])s+='<ellipse cx="'+(x+w/2)+'" cy="'+(y+h/2)+'" rx="'+w/2+'" ry="'+h/2+'" fill="'+f[5]+'" stroke="#7D8996" stroke-width=".8"/>';
+  else s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(f[6]?6:2)+'" fill="'+f[5]+'" stroke="'+(f[6]?'none':'#7D8996')+'" stroke-width=".8" '+(f[6]?'opacity=".8"':'')+'/>';
+  if(!f[6]&&w>48&&h>16)s+='<text x="'+(x+w/2)+'" y="'+(y+h/2+4)+'" text-anchor="middle" font-size="10" fill="'+(f[5]==='#3E3833'?'#fff':'#152A4B')+'">'+f[0]+'</text>'});
+ if(p.niche)s+='<rect x="'+X(p.niche[0])+'" y="'+(Y(0)-3)+'" width="'+p.niche[1]*k+'" height="6" fill="#6F9A8A"/>';
+ s+='<rect x="'+X(0)+'" y="'+Y(0)+'" width="'+W*k+'" height="'+L*k+'" fill="none" stroke="#152A4B" stroke-width="'+t/2+'"/>';
+ if(p.acc!=null){var col=d.id==='bath-malachite'?'#6F9A8A':d.id==='bed-cocoon'?'#A98563':'#6B4E3D';s+='<rect x="'+X(0)+'" y="'+(Y(0)-5)+'" width="'+W*k+'" height="6" fill="'+col+'"/>'}
+ p.open.forEach(function(o){var w=o[0],a=o[2]*k,b=o[3]*k,x,y,hz=(w===0||w===2);
+  if(w===0){x=X(0)+a;y=Y(0)}if(w===2){x=X(0)+a;y=Y(L)}if(w===1){x=X(W);y=Y(0)+a}if(w===3){x=X(0);y=Y(0)+a}
+  if(o[1]==='win'){s+=hz?'<rect x="'+x+'" y="'+(y-4)+'" width="'+b+'" height="8" fill="#fff" stroke="#152A4B" stroke-width="1.5"/>':'<rect x="'+(x-4)+'" y="'+y+'" width="8" height="'+b+'" fill="#fff" stroke="#152A4B" stroke-width="1.5"/>';return}
+  var L1,E1,J2,sw;
+  if(w===0){L1=[x,y];E1=[x,y+b];J2=[x+b,y];sw=0}
+  if(w===2){L1=[x,y];E1=[x,y-b];J2=[x+b,y];sw=1}
+  if(w===3){L1=[x,y];E1=[x+b,y];J2=[x,y+b];sw=1}
+  if(w===1){L1=[x,y];E1=[x-b,y];J2=[x,y+b];sw=0}
+  s+=hz?'<rect x="'+x+'" y="'+(y-4)+'" width="'+b+'" height="8" fill="#FBFAF7"/>':'<rect x="'+(x-4)+'" y="'+y+'" width="8" height="'+b+'" fill="#FBFAF7"/>';
+  s+='<path d="M'+L1+' L'+E1+' A'+b+' '+b+' 0 0 '+sw+' '+J2+'" fill="none" stroke="#7D8996" stroke-width="1.2" stroke-dasharray="3 3"/>'});
+ s+='<text x="'+(X(W/2))+'" y="'+(Y(0)-14)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#152A4B">'+qn(W/100)+' м</text>';
+ s+='<text x="'+(X(0)-14)+'" y="'+(Y(L/2))+'" text-anchor="middle" font-size="12" font-weight="700" fill="#152A4B" transform="rotate(-90 '+(X(0)-14)+' '+Y(L/2)+')">'+qn(L/100)+' м</text>';
+ return s+'</svg>'}
+
+function interior(d){var x=X[d.id],v=x.pic;v.id=x.code;
+ var h='<section class="it" id="'+d.id+'"><div class="it-head"><span class="code ok">'+x.code+'</span><span class="tag">'+x.tag+'</span></div><h2 class="it-t">'+d.name+'</h2>';
+ h+='<p class="it-meta">'+qn(d.area)+' м², '+d.size+' м, потолок '+qn(d.h)+' м</p><p class="it-desc">'+x.desc+'</p>';
+ h+='<div class="vis"><figure>'+svg(v)+'<figcaption>Как выглядит</figcaption></figure><figure>'+plan(d,x.plan)+'<figcaption>План с мебелью</figcaption></figure></div>';
+ h+='<table class="mt"><thead><tr><th>Где</th><th>Товар</th><th>Сколько</th><th class="r">Сумма</th></tr></thead><tbody>';
+ d.mains.forEach(function(m){h+='<tr><td>'+m.surf+'<small>'+qn(m.m2)+' м²</small></td><td><b>'+m.name+'</b>'+(NEWSKU[m.sku]?' <span class="new">Новый</span>':'')+'<small>'+m.var+', '+m.sku+'</small></td><td>'+unitText(m.sku,m.q,m.unit)+'</td><td class="r">'+money(m.sum)+'</td></tr>'});
+ h+='<tr class="sub"><td colspan="3">Нужно для работы: '+d.need.map(function(n){return n.name+' '+(n.sku==='TL-V01'||n.sku==='KL-P01'||n.sku==='PL-01'?pcs(n.q):'× '+n.q)}).join(', ')+'</td><td class="r">'+money(d.needsum)+'</td></tr>';
+ h+='<tr class="tot"><td colspan="3">Материалы на '+qn(d.area)+' м²</td><td class="r">'+money(d.total)+'</td></tr></tbody></table>';
+ h+='<p class="rec">По желанию (не входит в сумму): '+d.rec.map(function(n){return n.name}).join(', ')+', '+money(d.recsum)+'</p></section>';
+ return h}
+
+/* ---------- ТЗ на фото ---------- */
+var BASE='Фотореалистичный снимок интерьера для каталога магазина отделочных материалов, как у профессионального интерьерного фотографа. Квартира в обычном панельном доме в России: потолок 2,6 м, окно ПВХ с белой рамой и подоконником, под окном белый радиатор. Тёплый дневной свет из окна, мягкие тени, общая гамма тёплая, бежево-песочная. Минимализм: мало декора, ничего лишнего, всё аккуратно. Прямые вертикали, естественная перспектива, объектив 24 мм, камера на высоте 1,2 м. Без людей, без текста, без логотипов и узнаваемых брендов. Не «уютная картинка от ИИ»: никаких свечей, пледов на всём подряд, дымки и пересвета. Формат 4:3, 2048 × 1536 px.';
+function baseFor(id){return id==='bath-malachite'?BASE.replace('потолок 2,6 м, окно ПВХ с белой рамой и подоконником, под окном белый радиатор. Тёплый дневной свет из окна, мягкие тени','потолок 2,5 м, окна нет. Свет тёплый (3000 K) от встроенных потолочных светильников, мягкие тени'):BASE}
+var PH=[
+ {id:'liv-mocha',shots:[
+  ['Общий план','Гостиная 3,6 × 5,0 м. Камера в углу у двери, смотрит по диагонали на длинную стену с диваном. Стена за диваном – матовая краска цвета шоколада (#6B4E3D), остальные стены – матовый тёплый беж мокко (#C9B49B). Пол – ламинат под медовый дуб, укладка «ёлочкой». Потолок натяжной матовый, молочный, без люстры-«тарелки», только встроенные точечные светильники и торшер. Мебель: прямой диван 220 см светлый, буклированный; низкий журнальный столик из дуба; светлый ковёр с коротким ворсом; кресло у окна; торшер с латунной ножкой; растение в керамическом горшке. На шоколадной стене одна картина в тонкой светлой раме. Справа видно окно 1,5 × 1,5 м с белой рамой.'],
+  ['Второй ракурс','Та же гостиная. Камера у окна, смотрит на стену напротив дивана: на ней низкая ТВ-тумба 180 см цвета ореха, над ней телевизор на стене, справа дверь в коридор, белая. Видны пол «ёлочкой» и угол шоколадной стены слева. Тот же свет и те же цвета, что на общем плане.'],
+  ['Крупно отделка','Крупный план: угол, где шоколадная стена встречается с бежевой, внизу пол «ёлочкой» под медовый дуб и светлый плинтус. Видна фактура матовой краски и рисунок ламината. Край дивана и ковра в кадре, свет из окна сбоку.']]},
+ {id:'kit-oak-graphite',shots:[
+  ['Общий план','Кухня 2,8 × 3,2 м. Прямая кухня 3,2 м вдоль длинной стены: нижние шкафы из тёплого дуба без ручек (открываются нажатием), столешница светлая под камень, встроенная варочная панель и мойка. Верхние шкафы матовые графитовые (#3E3833), до потолка нет, над ними видна стена. Справа высокий графитовый пенал со встроенным холодильником. Фартук между столешницей и верхними шкафами – белая глянцевая плитка 5 × 25 см, уложена вертикально. Стены – светлый тёплый серый (#E7E3DC). Пол – ламинат под светлый дуб, доски вдоль кухни. Потолок натяжной белый матовый. У окна круглый обеденный стол Ø 90 см из дуба, три стула графитового цвета, над столом подвесной светильник. Камера у двери, смотрит на кухню и окно.'],
+  ['Второй ракурс','Та же кухня. Камера у окна, смотрит вдоль кухонного гарнитура к двери: видны дубовые фасады, графитовый пенал на переднем плане, фартук из узкой белой плитки, обеденный стол слева.'],
+  ['Крупно отделка','Крупный план фартука: белая глянцевая плитка 5 × 25 см вертикально, тонкие светлые швы, под ней светлая столешница и край дубового фасада, сверху низ графитового шкафа. На столешнице одна доска для нарезки и маленькое растение.']]},
+ {id:'bed-cocoon',shots:[
+  ['Общий план','Спальня 3,2 × 4,0 м. Вся стена за кроватью (3,2 м, от пола до потолка) закрыта дубовыми реечными панелями на тёмном войлоке, рейки вертикальные, тёплый дуб (#A98563). Остальные стены – обои под лён, тёплый тауп (#D8C6B2). Пол – ламинат под тёплый ясень, широкая доска. Потолок натяжной матовый, молочный. Кровать 160 × 200 см с мягким изголовьем цвета тауп, бельё льняное молочное, две прикроватные тумбы из дуба, над ними настенные бра. Под кроватью светлый ковёр. Камера у окна, смотрит на кровать и стену с рейками.'],
+  ['Второй ракурс','Та же спальня. Камера у кровати, смотрит на окно 1,4 × 1,5 м: льняные шторы молочного цвета до пола, слева у стены комод из дуба, над ним небольшая картина 30 × 40 см в тонкой тёмной раме, справа светлый шкаф 180 см. Видна часть реечной стены у края кадра.'],
+  ['Крупно отделка','Крупный план: угол, где реечная дубовая стена встречается со стеной в обоях под лён. Видна фактура реек и войлока между ними, фактура обоев, сверху молочный потолок. В кадре край изголовья и тумба с лампой.']]},
+ {id:'bath-malachite',shots:[
+  ['Общий план','Ванная 1,7 × 1,5 м, потолок 2,5 м, окна нет. Стена у ванны (1,7 м) от пола до потолка – зелёная глянцевая плитка 7,5 × 15 см с неровной поверхностью ручной работы, оттенки чуть разные (#6F9A8A), швы светлые. В этой стене над ванной ниша 30 × 60 см, тоже в зелёной плитке, в ней две бутылочки. Остальные стены – белая плитка 20 × 30 см. Пол – керамогранит под светлое терраццо 60 × 60 см. Ванна белая 170 см, экран белый. Смеситель и лейка – латунь. Справа подвесная тумба из дуба с белой раковиной, над ней круглое зеркало в латунной раме. Потолок натяжной белый матовый, точечные светильники. Камера в дверном проёме.'],
+  ['Второй ракурс','Та же ванная. Камера чуть сбоку, видна тумба из дуба с раковиной и круглое зеркало, слева край зелёной стены и ванна, справа стиральная машина под столешницей. Мягкий тёплый свет.'],
+  ['Крупно отделка','Крупный план зелёной плитки ручной фактуры и ниши: видны неровный блеск, разные оттенки зелёного, светлые швы, бутылочки в нише, край латунного смесителя.']]}
+];
+var BAN=[
+ ['Баннер на главной «Готовые интерьеры»','Широкий фотореалистичный кадр гостиной «Мокко»: шоколадная стена за светлым диваном, бежевые стены, пол «ёлочкой» под медовый дуб, через открытый проём на заднем плане видна кухня с дубовыми фасадами и графитовым верхом. Тёплый дневной свет. Главное по центру; левая треть кадра спокойная (стена и свет), чтобы рядом читался заголовок сайта. Без текста и людей. Формат 2:1, 2400 × 1200 px. Одна и та же картинка на компьютере, планшете и телефоне, поэтому всё важное держать в центральной половине кадра.'],
+ ['Шапка раздела «Готовые интерьеры»','Коллаж не нужен: один кадр-деталь, где в одном углу квартиры видны три отделки из подборки: дубовые рейки, тёплый беж стен и пол под медовый дуб, сбоку кресло. Спокойная, светлая картинка без мебельной перегрузки. Формат 3:1, 2400 × 800 px, всё важное в центральной половине. Без текста и людей.']
+];
+var TOP='Скриншот «вид сверху» из конструктора, по одному на каждый интерьер. Делает W1 или Алина после того, как W1 соберёт комнаты. Как снять: открыть комнату интерьера, этап «Отделка», режим 3D, камера строго сверху, вся комната в кадре с полями 5–8%, мебель включена, панели и кнопки скрыты (полный экран холста). Формат 4:3, 2048 × 1536 px, PNG. Название файла: liv-mocha-top.png, kit-oak-graphite-top.png, bed-cocoon-top.png, bath-malachite-top.png.';
+
+function prompts(){var h='<div class="how"><div><b>Как делать</b>Три кадра одной комнаты делайте в одном чате ChatGPT подряд: так комната получится одинаковой на всех кадрах. Кнопка «Скопировать» берёт текст кадра вместе с общими требованиями ниже.</div><div><b>Общие требования (добавляются сами)</b>'+BASE+'</div></div>';
+ PH.forEach(function(p){var d=CALC.filter(function(c){return c.id===p.id})[0];h+='<h3>'+d.name+'</h3><div class="pr-g">';
+  p.shots.forEach(function(s,i){h+='<div class="pr" data-full="'+(s[1]+' '+baseFor(p.id)).replace(/"/g,'&quot;')+'"><div class="pr-h"><b>'+(i+1)+'. '+s[0]+'</b><button class="btn" type="button" data-copy>Скопировать</button></div><p>'+s[1]+'</p><small>Файл: '+p.id+'-'+(i+1)+'.jpg</small></div>'});
+  h+='</div>'});
+ h+='<h3>Баннеры</h3><div class="pr-g">';BAN.forEach(function(b){h+='<div class="pr" data-full="'+(b[1]+' '+BASE.replace(' Формат 4:3, 2048 × 1536 px.','')).replace(/"/g,'&quot;')+'"><div class="pr-h"><b>'+b[0]+'</b><button class="btn" type="button" data-copy>Скопировать</button></div><p>'+b[1]+'</p></div>'});h+='</div>';
+ h+='<h3>Вид сверху из конструктора</h3><div class="pr"><p>'+TOP+'</p></div>';
+ return h}
+
+/* ---------- новые товары ---------- */
+var NEWP=[
+ ['KR-D10','Краска «Мокко»','Тёплый беж, матовая','Ведро 5 л','1 490 ₽','#C9B49B','Гостиная, стены'],
+ ['KR-D11','Краска «Шоколад»','Шоколадная, матовая','Ведро 5 л','1 590 ₽','#6B4E3D','Гостиная, стена за диваном'],
+ ['LM-D07','Ламинат «Ёлочка Медовая»','Дуб медовый, ёлочка, 8 мм, 33 класс, планка 600 × 100 мм','Упаковка 1,44 м²','3 190 ₽','#B88B5E','Гостиная, пол'],
+ ['PL-D07','Плитка «Палочки Белые»','Белая, глянец, 5 × 25 см','Упаковка 0,5 м²','1 450 ₽','#FFFFFF','Кухня, фартук'],
+ ['SP-D01','Панель реечная «Дуб Тёплый»','МДФ в шпоне дуба на войлоке, 2 700 × 600 мм','1 панель, 1,62 м²','6 490 ₽','#A98563','Спальня, стена за кроватью'],
+ ['KL-P01','Клей монтажный «Панели»','Для стеновых панелей','Туба 290 мл','390 ₽','#E8E4DB','Спальня, «Нужно для монтажа»'],
+ ['PL-D08','Плитка «Малахит»','Зелёная, глянец, ручная фактура, 7,5 × 15 см','Упаковка 0,5 м²','1 890 ₽','#6F9A8A','Ванная, стена у ванны'],
+ ['KN-D07','Керамогранит «Терраццо Светлый»','Светлый, с крошкой, 60 × 60 см','Упаковка 1,44 м², 4 плитки','2 590 ₽','#D9D2C4','Ванная, пол']];
+
+function render(){var h='';
+ ORDER.forEach(function(id){h+=interior(CALC.filter(function(d){return d.id===id})[0])});
+ document.getElementById('its').innerHTML=h;
+ document.getElementById('newp').innerHTML='<table class="mt np"><thead><tr><th></th><th>Товар</th><th>Фасовка</th><th class="r">Цена</th><th>Куда</th></tr></thead><tbody>'+NEWP.map(function(p){return'<tr><td><i class="chip" style="background:'+p[5]+'"></i></td><td><b>'+p[1]+'</b><small>'+p[2]+', '+p[0]+'</small></td><td>'+p[3]+'</td><td class="r">'+p[4]+'</td><td>'+p[6]+'</td></tr>'}).join('')+'</tbody></table>';
+ document.getElementById('ph').innerHTML=prompts();
+ var tot=CALC.reduce(function(a,d){return a+d.total},0);document.getElementById('sumall').textContent=money(tot);
+}
+render();
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var t=b.closest('.pr').getAttribute('data-full');
+ function ok(){b.textContent='Скопировано';setTimeout(function(){b.textContent='Скопировать'},1600)}
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(b.closest('.pr').querySelector('p'));var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');ok()}});
+
+</script></body></html>
