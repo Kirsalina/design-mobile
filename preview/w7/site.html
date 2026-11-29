@@ -33766,7 +33766,7 @@ const block = (id,h,body) => `<section class="block" aria-labelledby="${id}"><h2
 const warn = t => `<p class="warn">${icon('alert-circle')}<span>${t}</span></p>`;
 const arrowLink = (t,href,attrs='') => `<a class="text-link arrow" href="${href}" ${attrs}>${t}${icon('arrow')}</a>`;
 const W7C = () => { try { return parent.roW7City(); } catch(_) { return {name:'Тольятти',by:'Тольятти',zones:[],perKm:45,rub:n=>n+' ₽'}; } };
-const W7Z = () => { const c = W7C(), R = c.rub; const rows = c.zones.length ? c.zones.map(z=>[z.name, R(z.price)+(z.free!=null?', бесплатно от '+R(z.free):'')]) : [[c.name, 'Рассчитаем по адресу']];
+const W7Z = () => { const c = W7C(), R = c.rub; const rows = c.zones.length ? c.zones.map(z=>[z.name, 'от '+R(z.price)+(z.free!=null?', бесплатно от '+R(z.free):'')]) : [[c.name, 'Рассчитаем по адресу']];
   return card('d-zones','Стоимость доставки по '+c.by, rows, 'Подъём на этаж и занос – отдельно, по весу заказа. Точную сумму покажем при оформлении.'); };
 const MAIL = 'example@mail.ru';
 const PRICE = 'N ₽', DAYS = 'N дней', REPLY = 'N часов';
@@ -34285,11 +34285,11 @@ function cur(){var n='Тольятти';try{n=JSON.parse(localStorage.getItem(KE
 function rub(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'}
 function info(n){var c=D.cities.find(function(x){return x.name===n})||D.cities[0];
   var zs=D.zones.filter(function(z){return z.city===c.name});return {name:c.name,to:c.to,by:c.by,zones:zs,perKm:D.perKm,rub:rub}}
-/* одна формулировка на всех экранах (лист W7-W3 п. 5): до адреса «от» – если цены районов разные; «бесплатно от» – только если порог у всех районов один */
+/* одна формулировка на всех экранах (Алина 29.11 15:41): цена всегда «от» (подъём и вес – сверху); «бесплатно от» – только если порог у всех районов один */
 function line(n){var z=info(n).zones;if(!z.length)return 'Доставка – рассчитаем по адресу';
   var pr=z.map(function(x){return x.price}),p=Math.min.apply(null,pr),diff=pr.some(function(x){return x!==p});
   var f=z[0].free,same=f!=null&&z.every(function(x){return x.free===f});
-  return 'Доставка '+(diff?'от ':'')+rub(p)+(same?', бесплатно от '+rub(f):'')}
+  return 'Доставка от '+rub(p)+(same?', бесплатно от '+rub(f):'')}
 window.roW7Line=line;
 window.roW7City=function(){return info(cur())};
 window.roW7Zones=function(n){return info(n||cur())};
