@@ -20337,6 +20337,30 @@ html body #ui.ro-w5-est .estimate-group>article.ro-w5-out{background:#FFF7F8!imp
  html body #ui.ro-w5-est .estimate-name .mut.sm:has(.ro-w5-an)>.ro-w5-an{font-size:12px!important;line-height:18px!important;display:inline-block}
  #ui .ro-w5-oos .btn{margin-left:0}
 }
+/* W5-17 (29.11, Алина 17:34): ровные отступы. Шаг: вкладки → 16 → «Выбрать всё» (40) → 16 → заголовок группы → 8 → карточка → 24 → следующая группа.
+   Блок «Материалы к …» – отступ от карточки 14 снизу, стрелка внутри блока с полем 8 (не у края), без белой полосы под заголовком.
+   Строка материала не меняет ширину при снятой/поставленной галочке (колонка цены фиксированная). */
+html body #ui.ro-w5-est .estimate-list>.estimate-list-head:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){min-height:40px!important;height:40px!important;margin:0 0 16px!important;padding-top:0!important;padding-bottom:0!important}
+html body #ui.ro-w5-est .estimate-list h4.eg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){padding-top:0!important;padding-bottom:8px!important;min-height:0!important}
+html body #ui.ro-w5-est .estimate-group{margin:0 0 24px!important}
+html body #ui.ro-w5-est .estimate-group:last-of-type{margin-bottom:0!important}
+#ui .ro-w5-k>div[id^="w5b-"]{display:flow-root;padding-top:4px!important}
+#ui .ro-w5-k>div[id^="w5b-"]>.ro-w5-rh:first-child{margin-top:0!important}
+@media (min-width:701px){
+ #ui .ro-w5-k{padding:0 6px 14px 124px!important}
+ #ui .ro-w5-kh{padding:0 8px 0 12px!important}
+ #ui .ro-w5-rh{padding:0 8px 0 12px!important}
+ #ui .ro-w5-gl{margin:0 8px 8px 12px!important}
+ #ui .ro-w5-gl>.ro-w5-r{grid-template-columns:22px 32px minmax(0,1fr) 120px 110px 39px!important}
+}
+@media (max-width:700px){
+ #ui .ro-w5-k{padding:0 4px 12px 8px!important}
+ #ui .ro-w5-kh{padding:6px 8px 6px 8px!important}
+ #ui .ro-w5-rh{padding:0 8px!important}
+ #ui .ro-w5-gl{margin:0 4px 8px!important}
+ #ui .ro-w5-gl>.ro-w5-r{grid-template-columns:22px 28px minmax(0,1fr) 72px 37px!important;column-gap:6px!important;padding:10px 0 10px 8px!important}
+ #ui .ro-w5-gl .ro-w5-s,#ui .ro-w5-gl .ro-w5-r.off .ro-w5-s{text-align:right}
+}
 </style>
 <script id="ro-w5-smeta">
 /* W5, S1 v5 (25.11, 22:40: фидбэк Алины 19:55 – улучшить в контексте конструктора, не «как корзина»).
