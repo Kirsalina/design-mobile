@@ -8847,7 +8847,7 @@ html body :is(.brand,.brand>span,.brand .wordmark):not(#ro-w4-a):not(#ro-w4-b):n
 @media (prefers-reduced-motion:reduce){html body :is(.button,.btn,.v-btn,.icon-button,.cart-stepper):not(#ro-w4-a):not(#ro-w4-b):not(#ro-w4-c){transition:none!important}}
 </style>
 <style id="ro-w2-home-css">
-/* W2 v20 (28.11 09:30): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
+/* W2 v21 (28.11 12:30): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
    сетка 45/55, метка-строка 12 caps, заголовок 32 (тел. 28), описание 16/24, пункты с контурными иконками 24, кнопка 52. Справа – карусель популярных. */
 #design-app .ro-w2-banner{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);column-gap:32px;align-items:start;margin:24px 0 0;padding:48px;border-radius:16px;background:#EEF5F6;color:#152A4B}
 #design-app .ro-w2-hhead{grid-column:1;grid-row:1}
@@ -8931,16 +8931,14 @@ html body :is(.brand,.brand>span,.brand .wordmark):not(#ro-w4-a):not(#ro-w4-b):n
  #design-app .ro-w2-hinfo .ro-w2-hcard b{grid-area:name}
  #design-app .ro-w2-hinfo .ro-w2-hprice{grid-area:price;margin-top:2px}
  #design-app .ro-w2-hlist{margin:20px 0 24px;gap:12px}}
-/* 28.11: одна листалка на всех ширинах – полоса [‹ • • • ›] под фото (стили .ro-w2-cbar в ro-w2-css не видны модулю главной – дублируем) */
-#design-app .ro-w2-hnav{display:none!important}
-#design-app .ro-w2-cbar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
-#design-app .ro-w2-hdots{display:flex;align-items:center;gap:6px}
-#design-app .ro-w2-hdot{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:4px;background:#BCDDE2;cursor:pointer;transition:width .2s ease,background .2s ease}
-#design-app .ro-w2-hdot::after{content:"";position:absolute;inset:-14px -5px}
-#design-app .ro-w2-hdot[aria-current=true]{width:20px;background:#19CBD8}
-#design-app .ro-w2-hdot:focus-visible{outline:1px solid #006B79;outline-offset:3px}
-#design-app .ro-w2-cbar .ro-w2-harr{width:40px;height:40px;border:1px solid #BCDDE2;border-radius:10px;background:#fff}
-@media (hover:hover){#design-app .ro-w2-cbar .ro-w2-harr:hover{border-color:#7FB9C2;background:#fff}}
+/* 28.11 12:30 (Алина): листалка встроенная – белая плашка [‹ 1 / 4 ›] в углу; на ПК поверх фото, на телефоне – внизу карточки рядом с ценой */
+#design-app .ro-w2-hnav{display:flex!important;position:absolute;right:16px;bottom:16px;z-index:3}
+#design-app .ro-w2-harr{border-radius:8px}
+@media (max-width:700px){
+ #design-app .ro-w2-hnav{top:auto!important;right:12px!important;bottom:12px!important;margin:0!important;position:absolute!important}
+ #design-app .ro-w2-hinfo .ro-w2-hcard{padding-bottom:14px}
+ #design-app .ro-w2-hprice{display:flex;flex-direction:column;min-height:52px;justify-content:flex-end}
+ #design-app .ro-w2-hprice strong{margin:0}}
 /* пункты: иконка по центру строки, все в одну строку */
 #design-app .ro-w2-hlist li{align-items:center}
 #design-app .ro-w2-hlist li span{white-space:nowrap}
@@ -8965,14 +8963,14 @@ html body :is(.brand,.brand>span,.brand .wordmark):not(#ro-w4-a):not(#ro-w4-b):n
  function show(i){var d=F[i];return '<a class="ro-w2-hshow" href="#" data-w2-path="/design/'+d.id+'" aria-label="'+esc(d.n)+', '+rub(d.t)+' за все материалы"><img src="'+d.i+'" alt="" loading="lazy"></a>'}
  /* Вид как у блока «ИИ-помощник» на главной (Алина 27.11 18:02/18:06: один вариант баннера): метка-строка 12 caps, заголовок, описание, 3 пункта с контурными иконками, кнопка; справа – карусель вместо видео */
  function html(){return '<div class="ro-w2-hhead"><p class="ro-w2-hkicker">Готовые интерьеры</p><h2 id="ro-w2-bt">Ремонт как с картинки\u00A0–<br class="ro-w2-br"> в\u00A0вашей квартире</h2></div>'+
-  '<p class="ro-w2-hlead">Интерьеры, где стены, пол и потолок уже подобраны друг к другу. Примерьте любой на свою квартиру – смета будет готова за пару минут.</p>'+
+  '<p class="ro-w2-hlead">Лучшие дизайнерские решения для гостиной, кухни, спальни и ванной. Примерьте любой на свою квартиру – смета будет готова за пару минут.</p>'+
   '<div class="ro-w2-hvis" role="region" aria-roledescription="карусель" aria-label="Популярные интерьеры"><div class="ro-w2-hframe"><div class="ro-w2-hslide">'+show(cur)+'</div><div class="ro-w2-hinfo" aria-live="polite">'+card(cur)+'</div></div>'+
-  '<div class="ro-w2-cbar" role="group" aria-label="Листать интерьеры"><button type="button" class="ro-w2-harr is-prev" data-w2-step="-1" aria-label="Предыдущий интерьер">'+chev+'</button><span class="ro-w2-hdots">'+F.map(function(d,k){return '<button type="button" class="ro-w2-hdot" data-w2-go="'+k+'" aria-label="'+esc(d.n)+'" aria-current="'+(k===cur)+'"></button>'}).join('')+'</span><button type="button" class="ro-w2-harr" data-w2-step="1" aria-label="Следующий интерьер">'+chev+'</button></div></div>'+
-  '<ul class="ro-w2-hlist"><li>'+'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'+'<span>Планировка вашего дома уже в базе</span></li><li>'+'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>'+'<span>Размеры возьмёт ИИ-помощник</span></li><li>'+'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>'+'<span>Смета и заказ в пару кликов</span></li></ul>'+
+  '<div class="ro-w2-hnav" role="group" aria-label="Листать интерьеры"><button type="button" class="ro-w2-harr is-prev" data-w2-step="-1" aria-label="Предыдущий интерьер">'+chev+'</button><span class="ro-w2-hpos" aria-live="polite">'+(cur+1)+' / '+F.length+'</span><button type="button" class="ro-w2-harr" data-w2-step="1" aria-label="Следующий интерьер">'+chev+'</button></div></div>'+
+  '<ul class="ro-w2-hlist"><li>'+'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'+'<span>Выберите свою планировку из готовых</span></li><li>'+'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>'+'<span>С размерами поможет ИИ-помощник</span></li><li>'+'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>'+'<span>Смета и заказ в пару кликов</span></li></ul>'+
   '<a href="#" data-w2-path="/designs" class="v-btn v-theme--desiign bg-primary v-btn--density-default elevation-0 rounded-lg v-btn--size-default v-btn--variant-flat button ro-w2-hgo"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><span class="v-btn__content">Смотреть интерьеры '+arrow+'</span></a>'}
  /* аккуратная смена слайда: старый уезжает и гаснет, новый приезжает с другой стороны (без анимации при «уменьшить движение») */
  function slide(b,dir){var box=b.querySelector('.ro-w2-hslide'),old=box.firstElementChild,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  b.querySelector('.ro-w2-hinfo').innerHTML=card(cur);b.querySelectorAll('.ro-w2-hdot').forEach(function(x){x.setAttribute('aria-current',String(+x.getAttribute('data-w2-go')===cur))});
+  b.querySelector('.ro-w2-hinfo').innerHTML=card(cur);b.querySelector('.ro-w2-hpos').textContent=(cur+1)+' / '+F.length;
   var t=document.createElement('div');t.innerHTML=show(cur);var nw=t.firstElementChild;
   [].slice.call(box.querySelectorAll('.is-gone')).forEach(function(x){x.remove()});old=box.firstElementChild;
   if(red||!old){box.innerHTML='';box.appendChild(nw);return}
@@ -18305,6 +18303,26 @@ html body .shop .ro-w2-card .product-card-actions .button svg,html body .shop .r
 html body .shop .ro-w2-cbar .ro-w2-farr{border:1px solid #BCDDE2!important;border-radius:10px!important;background:#fff!important;width:40px!important;height:40px!important}
 @media (max-width:700px){#ro-w2 .ro-w2-fbuy{margin-top:16px!important}#ro-w2 .ro-w2-mlist{min-height:0!important}}
 #ro-w2-dlg .ro-w2-s2 legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ===== 28.11 12:30 ===== */
+/* «Популярное»: листалка встроенная, стоит на месте (поверх смены слайда), без точек; без списка материалов */
+#ro-w2 .ro-w2-fnav2{position:absolute;right:32px;bottom:28px;z-index:3;display:flex;align-items:center;gap:4px;padding:4px;border:1px solid #BCDDE2;border-radius:10px;background:#fff;font-size:14px;line-height:21px;color:#566273;font-variant-numeric:tabular-nums}
+#ro-w2 .ro-w2-fnav2 .ro-w2-fpos{min-width:40px;text-align:center}
+html body .shop #ro-w2 .ro-w2-fnav2 .ro-w2-farr{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0!important;border-radius:8px!important;background:transparent!important;color:#152A4B;cursor:pointer}
+#ro-w2 .ro-w2-fnav2 .ro-w2-farr svg{width:20px;height:20px}
+#ro-w2 .ro-w2-fnav2 .ro-w2-farr.is-prev svg{transform:rotate(180deg)}
+@media (hover:hover){html body .shop #ro-w2 .ro-w2-fnav2 .ro-w2-farr:hover{background:#EEF5F6!important}}
+#ro-w2 .ro-w2-fnav2 .ro-w2-farr:focus-visible{outline:1px solid #006B79}
+#ro-w2 .ro-w2-fdesc{min-height:0}
+@media (min-width:701px){#ro-w2 .ro-w2-fslide{height:380px!important}}
+@media (max-width:1100px){#ro-w2 .ro-w2-fslide{height:auto!important}}
+@media (max-width:700px){#ro-w2 .ro-w2-fnav2{right:16px;bottom:20px}#ro-w2 .ro-w2-fbody{padding-bottom:20px!important}#ro-w2 .ro-w2-fbuy .offer-price{min-height:52px}}
+/* окно: «Новая комната» – обычный вариант, без пунктира; выпадающие списки – тот же контур, что у полей */
+#ro-w2-dlg .pay-option:has(input[value=new]){border-style:solid!important;border-color:#BCDDE2!important}
+#ro-w2-dlg .pay-option:has(input[value=new]:checked){border-color:#19CBD8!important}
+#ro-w2-dlg .pay-option:has(input[value=new]) b{color:inherit}
+html body #ro-w2-dlg .ro-w2-ddt.field{border:1px solid #BCDDE2!important;border-radius:10px!important;box-shadow:none!important;background:#fff!important}
+@media (hover:hover){html body #ro-w2-dlg .ro-w2-ddt.field:hover{border-color:#7FB9C2!important}}
+html body #ro-w2-dlg .ro-w2-ddt.field[aria-expanded=true]{border-color:#19CBD8!important}
 </style>
 <script id="ro-w2-img">window.RO_W2_IMG={"bath1": "../../assets/972574c2df2c.webp", "bath2": "../../assets/46f053a07089.webp", "bath3": "../../assets/4b0e4f082cf3.webp", "bed1": "../../assets/753c61eaf0e1.webp", "bed2": "../../assets/0c0ab3d38df6.webp", "ent1": "../../assets/b83c41478fb7.webp", "ent2": "../../assets/c119c242477c.webp", "ent3": "../../assets/34a8f50df3d1.webp", "kid1": "../../assets/6b1510b9ff0a.webp", "kid2": "../../assets/c706497259ec.webp", "kit1": "../../assets/2f6be14c1a94.webp", "kit2": "../../assets/b13cfe991feb.webp", "kit3": "../../assets/0b64cb4693cf.webp", "liv1": "../../assets/75fbbb6487de.webp", "liv2": "../../assets/97637cf44d3d.webp", "liv3": "../../assets/c8f12a628526.webp", "liv4": "../../assets/0991e2e588f1.webp"};<%/script>
 <script id="ro-w2">
@@ -18392,7 +18410,7 @@ html body .shop .ro-w2-cbar .ro-w2-farr{border:1px solid #BCDDE2!important;borde
   return '<a class="ro-w2-fimg2" href="#design='+F.id+'" data-route tabindex="-1" aria-hidden="true"><img src="'+img(F.img[0])+'" alt="" loading="lazy"></a>'+
    '<div class="ro-w2-fbody"><span class="ro-w2-badge2">Популярное</span><h2 id="ro-w2-ft"><a href="#design='+F.id+'" data-route>'+esc(F.name)+'</a></h2><p class="meta">'+esc(folderName(F.folder))+', '+nb(num(F.area)+' м²')+'</p>'+
    (first?'<p class="ro-w2-fdesc">'+esc(first.replace(/\.$/,''))+'.</p>':'')+
-   (function(){var M=mats(F),L=M.slice(0,3),more=M.length-L.length;return '<ul class="ro-w2-mlist">'+L.map(function(m){return '<li><a href="#product='+m.p.sku+'" data-route><span class="ro-w2-sw">'+productVisual(m.p)+'</span><span class="ro-w2-mt"><b>'+esc(m.s)+'</b> '+esc(m.p.name)+'</span></a></li>'}).join('')+'</ul>'+(more>0?'<a class="ro-w2-more" href="#design='+F.id+'" data-route>и ещё '+more+' '+pl(more,'материал','материала','материалов')+' в интерьере</a>':'<span class="ro-w2-more" aria-hidden="true"></span>')})()+
+   ''+
    '<div class="ro-w2-fbuy"><p class="offer-price"><strong class="price">'+rub(total(F))+'</strong><span class="price-note">за все материалы</span></p>'+
    '</div></div>'}
  var popI=0;var arrowR='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
@@ -18401,10 +18419,10 @@ html body .shop .ro-w2-cbar .ro-w2-farr{border:1px solid #BCDDE2!important;borde
   var hero=['liv-olive','bath-stone','kit-stone'].map(function(id){var d=D.filter(function(x){return x.id===id})[0];return d?img(d.img[0]):''});
   page.innerHTML=loc('','')+
    '<div class="ro-w2-hero"><div class="ro-w2-hcopy"><h1 id="ro-w2-t" tabindex="-1">Готовые интерьеры</h1>'+
-    '<p class="ro-w2-lead">Стены, пол и потолок уже подобраны друг к другу. Примерьте любой интерьер на свою квартиру – смета будет готова за пару минут.</p>'+
+    '<p class="ro-w2-lead">Лучшие дизайнерские решения для любой комнаты. Примерьте любой интерьер на свою квартиру – смета будет готова за пару минут.</p>'+
     '</div>'+
     '<div class="ro-w2-mosaic" aria-hidden="true">'+hero.map(function(src,i){return '<img class="m'+i+'" src="'+src+'" alt="" loading="'+(i?'lazy':'eager')+'">'}).join('')+'</div></div>'+
-   '<section class="ro-w2-feat" aria-roledescription="карусель" aria-label="Популярные интерьеры"><div class="ro-w2-fslide">'+feat(POPS[0],0)+'</div></section><div class="ro-w2-cbar" role="group" aria-label="Листать интерьеры"><button type="button" class="ro-w2-farr is-prev" data-w2-pop="-1" aria-label="Предыдущий интерьер">'+icon('right')+'</button><span class="ro-w2-hdots">'+POPS.map(function(id,k){var x=D.filter(function(d){return d.id===id})[0];return '<button type="button" class="ro-w2-hdot" data-w2-popgo="'+k+'" aria-label="'+esc(x?x.name:'')+'" aria-current="'+(k===0)+'"></button>'}).join('')+'</span><button type="button" class="ro-w2-farr" data-w2-pop="1" aria-label="Следующий интерьер">'+icon('right')+'</button></div>'+
+   '<section class="ro-w2-feat" aria-roledescription="карусель" aria-label="Популярные интерьеры"><div class="ro-w2-fslide">'+feat(POPS[0],0)+'</div><div class="ro-w2-fnav2" role="group" aria-label="Листать интерьеры"><button type="button" class="ro-w2-farr is-prev" data-w2-pop="-1" aria-label="Предыдущий интерьер">'+icon('right')+'</button><span class="ro-w2-fpos" aria-live="polite">1 / '+POPS.length+'</span><button type="button" class="ro-w2-farr" data-w2-pop="1" aria-label="Следующий интерьер">'+icon('right')+'</button></div></section>'+
 
 
    FOLDERS.map(function(f){var L=inFolder(f[0]);if(!L.length)return '';
@@ -18416,9 +18434,9 @@ html body .shop .ro-w2-cbar .ro-w2-farr{border:1px solid #BCDDE2!important;borde
   function popTo(nx,dir){if(nx===popI)return;popI=nx;
    var red=matchMedia('(prefers-reduced-motion: reduce)').matches,old=fs.querySelector('.ro-w2-fslide:not(.is-gone)'),nw=document.createElement('div');nw.className='ro-w2-fslide';nw.innerHTML=feat(POPS[popI],popI);
    fs.querySelectorAll('.is-gone').forEach(function(x){x.remove()});
-   if(red||!old){fs.innerHTML='';fs.appendChild(nw)}else{nw.classList.add(dir>0?'from-r':'from-l');old.classList.add('is-gone',dir>0?'to-l':'to-r');fs.appendChild(nw);requestAnimationFrame(function(){requestAnimationFrame(function(){nw.classList.remove('from-r','from-l')})});setTimeout(function(){if(old.parentNode)old.remove()},450)}
-   bar.querySelectorAll('[data-w2-popgo]').forEach(function(x){x.setAttribute('aria-current',String(+x.getAttribute('data-w2-popgo')===popI))})}
-  var bar=fs.nextElementSibling;
+   if(red||!old){if(old)old.remove();fs.insertBefore(nw,bar)}else{nw.classList.add(dir>0?'from-r':'from-l');old.classList.add('is-gone',dir>0?'to-l':'to-r');fs.insertBefore(nw,bar);requestAnimationFrame(function(){requestAnimationFrame(function(){nw.classList.remove('from-r','from-l')})});setTimeout(function(){if(old.parentNode)old.remove()},450)}
+   bar.querySelector('.ro-w2-fpos').textContent=(popI+1)+' / '+POPS.length}
+  var bar=fs.querySelector('.ro-w2-fnav2');
   bar.addEventListener('click',function(e){var b=e.target.closest('[data-w2-pop]');if(b){var dir=+b.getAttribute('data-w2-pop');popTo((popI+dir+POPS.length)%POPS.length,dir);return}
    var g=e.target.closest('[data-w2-popgo]');if(g){var nx=+g.getAttribute('data-w2-popgo');popTo(nx,nx>popI?1:-1)}});
   var px=null;fs.addEventListener('touchstart',function(e){px=e.touches[0].clientX},{passive:true});fs.addEventListener('touchend',function(e){if(px==null)return;var dx=e.changedTouches[0].clientX-px;px=null;if(Math.abs(dx)<50)return;var dir=dx<0?1:-1;popTo((popI+dir+POPS.length)%POPS.length,dir)},{passive:true});
@@ -18454,7 +18472,7 @@ html body .shop .ro-w2-cbar .ro-w2-farr{border:1px solid #BCDDE2!important;borde
     (d.img.length>1?'<div class="gallery-thumbs" role="group" aria-label="Выбор фотографии">'+d.img.map(function(k,i){return '<button type="button" class="gallery-thumb" data-w2-slide="'+i+'" aria-current="'+(i===0)+'" aria-label="Фото '+(i+1)+' из '+d.img.length+'"><img src="'+img(k)+'" alt="" draggable="false"></button>'}).join('')+'</div>':'')+'</div>'+
    '<div class="detail-copy">'+(DESC[d.id]?'<p class="ro-w2-story">'+esc(DESC[d.id])+'</p>':'')+'<div class="ro-w2-sum"><p class="ro-w2-buyl">Все материалы для комнаты '+nb(num(d.area)+' м²')+'</p><p class="offer-price"><strong class="price">'+rub(t)+'</strong></p>'+
     '<dl class="ro-w2-split"><div><dt>Отделка</dt><dd>'+rub(f)+'</dd></div><div><dt>Для монтажа</dt><dd>'+rub(A.need)+'</dd></div>'+''+'</dl>'+
-    '<button type="button" class="button ro-w2-open" data-w2-open="'+d.id+'">Примерить у себя</button><ol class="ro-w2-how2"><li>Примерьте на планировку своего дома</li><li>Посмотрите, как будет, поправьте под себя</li><li>Получите смету и закажите в один клик</li></ol></div>'+
+    '<button type="button" class="button ro-w2-open" data-w2-open="'+d.id+'">Примерить у себя</button><ol class="ro-w2-how2"><li>Примерьте на планировку своего дома</li><li>Оцените, как он смотрится у вас дома</li><li>Получите смету и закажите в один клик</li></ol></div>'+
     ''+
     '<section class="detail-info ro-w2-mat" aria-labelledby="ro-w2-mt"><h2 id="ro-w2-mt">Материалы</h2><p class="ro-w2-msub">Количество посчитано на комнату '+nb(num(d.area)+' м²')+'. Для вашей комнаты пересчитаем в конструкторе.</p>'+
     d.groups.map(function(g){return '<div class="ro-w2-grp"><h3>'+esc(g[0])+'<span class="meta">'+nb(num(g[1])+' м²')+'</span></h3><div class="ro-w2-rows">'+g[2].map(function(x){var p=P(x[0]);return p?rowHTML(p,x[1],Math.round(p.price*x[1])):''}).join('')+'</div></div>'}).join('')+
@@ -18462,7 +18480,7 @@ html body .shop .ro-w2-cbar .ro-w2-farr{border:1px solid #BCDDE2!important;borde
      var N=Object.keys(M.need).map(function(k){return M.need[k]}),R=Object.keys(M.rec).filter(function(k){return !M.need[k]}).map(function(k){return M.rec[k]});
      if(!N.length&&!R.length)return '';
      return '<div class="ro-w2-grp ro-w2-work"><h3>Для монтажа</h3><div class="ro-w2-rows">'+N.map(function(x){return rowHTML(x.p,x.q,x.sum)}).join('')+'</div>'+
-      '</div>'+(R.length?'<div class="ro-w2-grp ro-w2-work"><h3>Может понадобиться</h3><div class="ro-w2-rows">'+R.map(function(x){return rowHTML(x.p,x.q,x.sum)}).join('')+'</div></div>':'')})()+
+      '</div>'+(R.length?'<div class="ro-w2-grp ro-w2-work"><h3>Рекомендуем</h3><div class="ro-w2-rows">'+R.map(function(x){return rowHTML(x.p,x.q,x.sum)}).join('')+'</div></div>':'')})()+
     '</section></div></div>';
   var i=0,main=detail.querySelector('.ro-w2-main'),pos=detail.querySelector('.gallery-position'),th=[].slice.call(detail.querySelectorAll('[data-w2-slide]'));
   function show(n){i=(n+d.img.length)%d.img.length;main.src=img(d.img[i]);if(pos)pos.textContent=(i+1)+' / '+d.img.length;th.forEach(function(b,j){b.setAttribute('aria-current',String(j===i))})}
@@ -18578,7 +18596,7 @@ html body .shop .ro-w2-cbar .ro-w2-farr{border:1px solid #BCDDE2!important;borde
   function label(){go.textContent=needLogin()?'Войти':step===1?'Далее':roomVal()!=='new'?'Применить к комнате':'Открыть';
    /* Алина 26.11: интерьер на свою комнату – предупредить, что отделка заменится */
    var w=f.querySelector('.ro-w2-warn'),v=objVal(),rv=roomVal(),o=v!=='new'&&v!=null?O[+v]:null;
-   if(step===2&&o&&rv!=='new'&&rv!=null&&!needLogin()){w.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>'+'<span>Отделку стен, пола и потолка в комнате «'+esc(o.rooms[+rv])+'» заменим на этот интерьер. Мебель останется. Сначала покажем, как будет, – можно отменить.</span>';w.hidden=false}else{w.hidden=true;w.innerHTML=''}}
+   if(step===2&&o&&rv!=='new'&&rv!=null&&!needLogin()){w.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>'+'<span>Отделку стен, пола и потолка в этой комнате заменим на интерьер, мебель останется на месте. Вы сначала увидите результат и сможете всё отменить.</span>';w.hidden=false}else{w.hidden=true;w.innerHTML=''}}
   f.addEventListener('change',function(e){if(e.target.name==='obj')drawSlot();else label()});
   function err(n,t){var e=f.querySelector('[data-err="'+n+'"]'),i=f.elements[n];if(!e)return;e.innerHTML=t?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>'+t:'';i.toggleAttribute('aria-invalid',!!t)}
   f.addEventListener('submit',function(e){e.preventDefault();
