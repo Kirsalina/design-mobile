@@ -18795,6 +18795,13 @@ try{if(typeof renderShelf==='function')renderShelf()}catch(e){}
 #transaction .ro-w3-msg{margin:0;padding:16px;border-radius:12px;background:#EEF5F6;font-size:14px;line-height:21px;color:#152A4B}
 #transaction .ro-w3-msg b{display:block;font-size:16px;line-height:24px;margin-bottom:4px}
 html body .shop #transaction label.ro-w3-save.ro-w3-hid,html body #transaction label.ro-w3-save.ro-w3-hid{display:none!important}
+#transaction .ro-w3-ordm{display:inline-flex;align-items:center;gap:10px}
+#transaction .ord-dl dd b{display:block;font-weight:600}
+#transaction .ord-dl dd .meta{display:block}
+#transaction .ro-w3-trk{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+#transaction .ro-w3-trk .ro-w3-tklink{display:inline-flex;align-items:center;gap:6px;padding:0}
+#transaction .ro-w3-trk svg{width:18px;height:18px}
+#transaction .ro-w3-ordnote{margin:8px 0 0;font-size:14px;line-height:21px;color:#566273}
 html.ro-w3-lock,html.ro-w3-lock body{overflow:hidden!important}
 #transaction dialog.order-return-dialog.ro-w3-ptdlg{width:min(100% - 32px,880px)!important;max-width:none!important}
 #transaction .ro-w3-ptdlg[open]{display:flex!important;flex-direction:column}
@@ -18964,9 +18971,9 @@ html.ro-w3-lock,html.ro-w3-lock body{overflow:hidden!important}
   if((s&&!s.disabled&&!s.checked)||(form.elements.how&&how(form)==='pick')){var u=roUser();if(u&&!u.name&&form.elements.recipient.value.trim()){u.name=form.elements.recipient.value.trim();roUserSave(u)}return}
   return _rc(form)};
  /* окно выбора пункта: ПК и планшет – список и карта рядом; телефон – на весь экран, карта сверху; фон не прокручивается */
- function openPick(k){var dlg=document.getElementById('ro-w3-ptdlg');if(!dlg){dlg=document.createElement('dialog');dlg.id='ro-w3-ptdlg';dlg.className='order-return-dialog ro-w3-ptdlg';dlg.setAttribute('aria-labelledby','ro-w3-pt-t');document.getElementById('transaction').appendChild(dlg);
+function openPick(k,onOk){var dlg=document.getElementById('ro-w3-ptdlg');if(!dlg){dlg=document.createElement('dialog');dlg.id='ro-w3-ptdlg';dlg.className='order-return-dialog ro-w3-ptdlg';dlg.setAttribute('aria-labelledby','ro-w3-pt-t');document.getElementById('transaction').appendChild(dlg);
    dlg.addEventListener('close',function(){document.documentElement.classList.remove('ro-w3-lock')})}
-  var list=PTS[k]||[],cur=st.point[k]||(list[0]&&list[0].id),m=M[k],price=rub(tkPrice(k,kgNow()));
+  var list=PTS[k]||[],cur=st.point[k]||(list[0]&&list[0].id),m=M[k],price=onOk?'цена та же':rub(tkPrice(k,kgNow()));
   function mark(){dlg.querySelectorAll('.ro-w3-pin').forEach(function(b){b.classList.toggle('on',b.dataset.pt===cur)})}
   function draw(q){var ls=list.filter(function(p){return !q||p.a.toLowerCase().indexOf(q.toLowerCase())>=0});
    dlg.querySelector('.ro-w3-pts').innerHTML=ls.length?ls.map(function(p){return '<label class="pay-option"><input type="radio" name="ro-pt" value="'+p.id+'"'+(p.id===cur?' checked':'')+'><span class="ro-w3-ot"><b>'+esc(p.a)+'</b><span>'+esc(p.h)+', '+esc(p.d)+'</span></span></label>'}).join(''):'<p class="meta">Ничего не нашли. Попробуйте другую улицу.</p>';mark()}
@@ -18979,18 +18986,85 @@ html.ro-w3-lock,html.ro-w3-lock body{overflow:hidden!important}
   dlg.onchange=function(e){if(e.target.name==='ro-pt'){cur=e.target.value;mark()}};
   dlg.onclick=function(e){var pin=e.target.closest('.ro-w3-pin');if(pin){cur=pin.dataset.pt;var r=dlg.querySelector('input[name=ro-pt][value="'+cur+'"]');if(r){r.checked=true;r.closest('label').scrollIntoView({block:'nearest'})}mark();return}
    if(e.target.closest('[data-pt-close]')||e.target===dlg){dlg.close();return}
-   if(e.target.closest('[data-pt-ok]')){st.point[k]=cur;dlg.close();var form=document.getElementById('checkout-form');if(form){var pi=form.elements.point;if(pi){pi.value=cur;showCheckoutError(pi,'')}form.dispatchEvent(new Event('input'))}var b=document.querySelector('#ro-w3-ptrow [data-tk-pick]');if(b)b.focus({preventScroll:true})}};
+   if(e.target.closest('[data-pt-ok]')){if(onOk){dlg.close();onOk(cur);return}st.point[k]=cur;dlg.close();var form=document.getElementById('checkout-form');if(form){var pi=form.elements.point;if(pi){pi.value=cur;showCheckoutError(pi,'')}form.dispatchEvent(new Event('input'))}var b=document.querySelector('#ro-w3-ptrow [data-tk-pick]');if(b)b.focus({preventScroll:true})}};
   document.documentElement.classList.add('ro-w3-lock');
   dlg.showModal();var c=dlg.querySelector('input[name=ro-pt]:checked')||dlg.querySelector('input[name=ro-pt]');if(c)c.focus({preventScroll:true});
  }
- document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tk-pick]');if(b){e.preventDefault();openPick(b.dataset.tkPick);return}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tk-pick]');if(b&&b.closest('.ord'))return;if(b){e.preventDefault();openPick(b.dataset.tkPick);return}
   var r=e.target.closest&&e.target.closest('[data-tk-retry]');if(r){e.preventDefault();try{var t=window.top.location;t.hash=t.hash.replace(/[?&]tk=[^&]*/,'')}catch(x){}var cf=document.getElementById('checkout-form');if(cf)setTimeout(function(){st.addr='';syncDelivery(cf)},50)}});
  document.addEventListener('change',function(e){var t=e.target;if(!t.form||t.form.id!=='checkout-form')return;
   if(t.name==='ship'||t.name==='how'){var pi=t.form.elements.point;if(pi)showCheckoutError(pi,'');if(t.name==='how'){var fl=t.form.elements.floor;if(fl&&t.value!=='in')showCheckoutError(fl,'')}t.form.dispatchEvent(new Event('input'))}});
  /* заказ: способ и пункт – в «Доставка» заказа, и после перезагрузки */
  var KEY='ro-w3-dest';function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
- var _co=createOrder;createOrder=function(quote,delivery,lines){var o=_co(quote,delivery,lines);try{var cf=document.getElementById('checkout-form');if(cf&&cf.elements.how){var hw=how(cf),sh=cf.elements.ship&&cf.elements.ship.value,L={city:roCity().name,how:hw,ship:sh,point:{}};if(sh&&st.point[sh])L.point[sh]=st.point[sh];localStorage.setItem(LK,JSON.stringify(L))}}catch(e){}try{if(quote&&quote.tk){var m=load();m[o.id]=quote.destination;localStorage.setItem(KEY,JSON.stringify(m))}}catch(e){}return o};
+ var _co=createOrder;createOrder=function(quote,delivery,lines){var o=_co(quote,delivery,lines);try{var cf=document.getElementById('checkout-form');if(cf&&cf.elements.how){var hw=how(cf),sh=cf.elements.ship&&cf.elements.ship.value,L={city:roCity().name,how:hw,ship:sh,point:{}};if(sh&&st.point[sh])L.point[sh]=st.point[sh];localStorage.setItem(LK,JSON.stringify(L))}}catch(e){}try{if(quote&&quote.tk){var m=load();m[o.id]=quote.destination;localStorage.setItem(KEY,JSON.stringify(m));var t=tko();t[o.id]={k:quote.tk,pt:st.point[quote.tk]||'',city:roCity().name,at:Date.now()};localStorage.setItem(TKO,JSON.stringify(t))}}catch(e){}return o};
+
+ /* W3-11: страница заказа для СДЭК / ПЭК – статусы, даты, пункт, трек, отмена до передачи.
+    Демо-состояния после оплаты: в адресе заказа &tks=shipping | ready | lastday | closed | returning | delivered */
+ var TKO='ro-w3-tko';function tko(){try{return JSON.parse(localStorage.getItem(TKO)||'{}')}catch(e){return {}}}
+ function dd(t){var d=new Date(t);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()}
+ function ddm(t){var d=new Date(t);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')}
+ var DAY=864e5,RNG={'sdek-c':[3,5],'sdek-p':[3,5],'pek-c':[4,6],'pek-p':[4,6]},KEEP={'sdek-p':7,'pek-p':5};
+ function track(id,co){var n=0;for(var i=0;i<id.length;i++)n=(n*31+id.charCodeAt(i))>>>0;return (co==='sdek'?'10':'ПЭК-')+String(n%1e8).padStart(8,'0')}
+ function trackUrl(co,t){return co==='sdek'?'https://www.cdek.ru/ru/tracking?order_id='+encodeURIComponent(t):'https://pecom.ru/services-are/order-status/?code='+encodeURIComponent(t)}
+ function tksDemo(){try{var m=(window.top.location.hash||'').match(/[?&]tks=([a-z]+)/);return m?m[1]:''}catch(e){return ''}}
+ var COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+ var _ro=renderOrder;renderOrder=function(){_ro.apply(this,arguments);try{tkOrder()}catch(e){}};
+ try{window.top.addEventListener('hashchange',function(){if(document.querySelector('#transaction .ord'))try{tkOrder()}catch(e){}})}catch(e){}
+ function tkOrder(){
+  var sec=document.querySelector('#transaction .ord');if(!sec)return;
+  var cur=listedOrder(new URLSearchParams(activeRoute));if(!cur)return;
+  var meta=tko()[cur.id];if(!meta||!M[meta.k])return;
+  var k=meta.k,m=M[k],co=m.co,coN=co==='sdek'?'СДЭК':'ПЭК',pick=m.grp==='pick',pt=(PTS[k]||[]).filter(function(x){return x.id===meta.pt})[0];
+  var base=cur.created||meta.at,r=RNG[k],d1=base+r[0]*DAY,d2=base+r[1]*DAY,keep=d2+(KEEP[k]||7)*DAY,tr=track(cur.id,co);
+  var pay=cur.payment,demo=['paid','shipping','delivered'].indexOf(pay)>=0?tksDemo():'';
+  var stt=demo||pay;
+  var T={
+   paid:{s:2,t:'Оплачен, собираем',c:'Передадим в '+coN+' до '+dd(base+DAY)+'. Пока заказ у нас, можно '+(pick?'сменить пункт или ':'')+'отменить заказ.'},
+   shipping:{s:3,t:'Передан в '+coN,c:pick?('Приедет в пункт '+ddm(d1)+'–'+dd(d2)+'. '+coN+' пришлёт SMS, когда заказ будет вас ждать.'):('Курьер '+coN+' привезёт '+ddm(d1)+'–'+dd(d2)+' и позвонит заранее. Разгрузка до подъезда, без подъёма.')},
+   ready:{s:4,t:'Ждёт в пункте',c:'Заберите до '+dd(keep)+'. Нужен паспорт и код из SMS '+coN+'.'+(k==='pek-p'?' Погрузка в машину – ваша.':'')},
+   lastday:{s:4,t:'Хранение заканчивается завтра',c:'Заберите до '+dd(keep)+', иначе заказ вернётся к нам.'},
+   closed:{s:3,t:'Пункт закрылся',c:'Выберите другой пункт – перевезём бесплатно. Если не выбрать за 2 дня, заказ вернётся к нам.'},
+   returning:{s:-1,t:'Не забрали, возвращается',c:'Когда заказ придёт на склад, вернём '+rub(cur.subtotal)+' за товары. Доставку туда и обратно не возвращаем.'},
+   delivered:{s:5,t:'Получен',c:'Вернуть можно до '+dd(Date.now()+7*DAY)+'. Оформите возврат у позиции.'}
+  };
+  var S=T[stt];
+  if(S){
+   var h=document.getElementById('ord-status-title');if(h)h.textContent=S.t;
+   var tx=sec.querySelector('.ord-status-text');if(tx){var ps=tx.querySelectorAll('p:not(.payment-note)');ps.forEach(function(x){x.remove()});var np=document.createElement('p');np.textContent=S.c;tx.insertBefore(np,tx.querySelector('.payment-note'))}
+   var steps=sec.querySelectorAll('.ord-steps li');if(steps.length===5){if(pick){steps[3].lastChild.textContent='В пути';steps[4].lastChild.textContent='В пункте'}
+    steps.forEach(function(li,i){li.classList.toggle('done',S.s>=0&&i<S.s);li.classList.toggle('now',i===S.s);if(i===S.s)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');var dot=li.querySelector('.ord-dot');if(dot)dot.innerHTML=S.s>=0&&i<S.s?icon('check'):''})}
+   var ol=sec.querySelector('.ord-steps');if(ol)ol.hidden=S.s<0;var cap=sec.querySelector('.ord-step-cap');if(cap){cap.hidden=S.s<0;if(S.s>=0)cap.textContent=S.s>=5?'Все этапы пройдены':'Этап '+(S.s+1)+' из 5, '+steps[S.s].lastChild.textContent}
+   var act=sec.querySelector('.ord-actions');if(!act){act=document.createElement('div');act.className='ord-actions';(tx||sec).after(act)}
+   var a='';
+   if(stt==='paid'){a=(pick?'<button class="button secondary" type="button" data-tk-change>Сменить пункт</button>':'')}
+   else if(stt==='closed'){a='<button class="button" type="button" data-tk-change>Выбрать другой пункт</button>'}
+   else if(['shipping','ready','lastday'].indexOf(stt)>=0){a='<a class="button secondary" href="'+trackUrl(co,tr)+'" target="_blank" rel="noopener">Отследить на сайте '+coN+'</a><button class="button secondary" type="button" data-receipt>Посмотреть чек</button>'}
+   else if(stt==='delivered'){a='<button class="button secondary" type="button" data-reorder>Повторить заказ</button><button class="button secondary" type="button" data-receipt>Посмотреть чек</button>'}
+   else if(stt==='returning'){a='<button class="button secondary" type="button" data-reorder>Повторить заказ</button>'}
+   act.innerHTML=a;act.hidden=!a;
+   sec.querySelectorAll('.ro-w3-ordnote').forEach(function(x){x.remove()});
+   var cl0=sec.querySelector('.ord-cancel');if(cl0&&stt!=='paid'&&cl0.hasAttribute('data-tk-cl'))cl0.remove();
+   var cl=sec.querySelector('.ord-cancel');if(stt==='paid'&&!cl){cl=document.createElement('button');cl.className='link-button ord-cancel';cl.type='button';cl.setAttribute('data-order-cancel','');cl.setAttribute('data-tk-cl','');cl.textContent='Отменить заказ';act.after(cl)}
+   if(['shipping','ready','lastday'].indexOf(stt)>=0){var nt=document.createElement('p');nt.className='meta ro-w3-ordnote';nt.textContent='Заказ уже у '+coN+', отменить его здесь нельзя. Можно отказаться при получении: вернём деньги за товары, доставку не возвращаем.';act.after(nt)}
+  }
+  /* блок «Доставка»: способ, пункт или адрес, даты, трек */
+  var info=sec.querySelector('.ord-info .ord-dl');
+  if(info){var where=pick?(pt?'<b>'+esc(pt.a)+'</b><span class="meta">'+esc(meta.city||'')+'</span><span class="meta">'+esc(pt.h)+'</span>':'<b>Пункт не выбран</b>'):'<b>'+esc(orderDestinations.get(cur)||roTkDest(cur)||'')+'</b>';
+   var when=stt==='ready'||stt==='lastday'?'Ждёт до '+dd(keep):stt==='delivered'?'Получен':(pick?'В пункте ':'Привезём ')+ddm(d1)+'–'+dd(d2);
+   var showTr=['shipping','ready','lastday','closed','returning','delivered'].indexOf(stt)>=0;
+   info.innerHTML='<div><dt>Доставка</dt><dd><span class="ro-w3-ordm">'+LOGO[co]+'<span>'+m.name+'</span></span></dd></div>'+
+    '<div><dt>'+(pick?(k==='pek-p'?'Терминал':'Пункт выдачи'):'Адрес')+'</dt><dd>'+where+'</dd></div>'+
+    '<div><dt>Срок</dt><dd>'+when+'</dd></div>'+
+    (showTr?'<div><dt>Трек-номер</dt><dd><span class="ro-w3-trk"><b>'+tr+'</b><button type="button" class="ro-w3-tklink" data-tk-copy="'+tr+'" aria-label="Скопировать трек-номер">'+COPY+'<span>Копировать</span></button></span></dd></div>':'');}
+ }
+ document.addEventListener('click',function(e){
+  var c=e.target.closest&&e.target.closest('[data-tk-copy]');if(c){try{navigator.clipboard.writeText(c.dataset.tkCopy)}catch(x){}var sp=c.querySelector('span');if(sp){sp.textContent='Скопировано';setTimeout(function(){sp.textContent='Копировать'},1500)}return}
+  var ch=e.target.closest&&e.target.closest('[data-tk-change]');if(ch){var cur=listedOrder(new URLSearchParams(activeRoute));var meta=cur&&tko()[cur.id];if(!meta)return;
+   st.point[meta.k]=meta.pt;openPick(meta.k,function(id){var t=tko();t[cur.id].pt=id;localStorage.setItem(TKO,JSON.stringify(t));var p=(PTS[meta.k]||[]).filter(function(x){return x.id===id})[0];
+    var d=load();d[cur.id]=M[meta.k].name+': '+(meta.city||'')+', '+(p?p.a:'');localStorage.setItem(KEY,JSON.stringify(d));orderDestinations.delete&&orderDestinations.delete(cur);cur.notice=null;renderOrder();
+    var h=document.getElementById('ord-status-title');if(h)h.focus()})}});
  try{var cf=document.getElementById('checkout-form');if(cf)syncDelivery(cf)}catch(e){}
+ try{if(document.querySelector('#transaction .ord'))tkOrder()}catch(e){}
 })();
 <%/script>
 </body>
