@@ -20415,6 +20415,15 @@ html body #ui.ro-w5-est .ro-w5-t>.ro-w5-w{white-space:nowrap;overflow:hidden;tex
  #ui .ro-w5-gl>.ro-w5-r{grid-template-columns:22px 40px minmax(0,1fr) auto 38px!important;column-gap:8px!important;padding:10px 0 10px 10px!important}
  #ui .ro-w5-gl>.ro-w5-r>.ro-w5-th{margin-right:0!important;width:32px;height:32px}
 }
+/* W5-20 (29.11, Алина 18:39): светлый фон «Материалы к …» доходит до низа (до следующего покрытия); плотнее вертикальный шаг:
+   вкладки → 12 → «Выбрать всё» → 8 → «Стены» → 6 → карточка → 12 → следующая группа. Внутренний отступ поля (12) – как на других этапах, не меняю. */
+#ui .ro-w5-k{padding:0!important}
+#ui .ro-w5-k>div[id^="w5b-"]{padding-bottom:12px!important}
+#ui .ro-w5-k>.ro-w5-kh[aria-expanded="false"]{margin-bottom:0}
+html body #ui.ro-w5-est .ed .ctr:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){row-gap:12px!important}
+html body #ui.ro-w5-est .estimate-list>.estimate-list-head:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-bottom:8px!important}
+html body #ui.ro-w5-est .estimate-list h4.eg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){padding-bottom:6px!important}
+html body #ui.ro-w5-est .estimate-group{margin:0 0 12px!important}
 </style>
 <script id="ro-w5-smeta">
 /* W5, S1 v5 (25.11, 22:40: фидбэк Алины 19:55 – улучшить в контексте конструктора, не «как корзина»).
