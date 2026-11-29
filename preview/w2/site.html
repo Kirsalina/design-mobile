@@ -8847,7 +8847,7 @@ html body :is(.brand,.brand>span,.brand .wordmark):not(#ro-w4-a):not(#ro-w4-b):n
 @media (prefers-reduced-motion:reduce){html body :is(.button,.btn,.v-btn,.icon-button,.cart-stepper):not(#ro-w4-a):not(#ro-w4-b):not(#ro-w4-c){transition:none!important}}
 </style>
 <style id="ro-w2-home-css">
-/* W2 v24 (29.11 18:40): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
+/* W2 v25 (29.11 18:35): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
    сетка 45/55, метка-строка 12 caps, заголовок 32 (тел. 28), описание 16/24, пункты с контурными иконками 24, кнопка 52. Справа – карусель популярных. */
 #design-app .ro-w2-banner{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);column-gap:32px;align-items:start;margin:24px 0 0;padding:48px;border-radius:16px;background:#EEF5F6;color:#152A4B}
 #design-app .ro-w2-hhead{grid-column:1;grid-row:1}
@@ -18356,6 +18356,17 @@ html body #ro-w2-dlg .ro-w2-warn{align-items:center!important}
 /* 29.11 15:40: цена вплотную к кнопке, как в каталоге; предупреждение отделено тенью, как шапка */
 .ro-w2-card .product-card-actions{margin-top:0!important;padding-top:8px!important}
 html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px rgba(21,42,75,.04),0 10px 26px -18px rgba(21,42,75,.25)}
+/* 29.11 18:30 (Алина): товары интерьера на телефоне компактнее – одна строка: миниатюра · название · цена и количество справа; описание и артикул – на странице товара */
+@media (max-width:700px){
+ #detail .detail-info a.ro-w2-row{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"m n q";gap:12px;padding:10px 12px;align-items:center}
+ #detail .ro-w2-rm{width:40px;height:40px}
+ #detail .ro-w2-rn>.meta{display:none}
+ #detail .ro-w2-rn b{font-size:15px;line-height:21px}
+ #detail .ro-w2-rq{flex-direction:column;align-items:flex-end;justify-content:center;gap:0}
+ #detail .ro-w2-rq strong{font-size:15px;line-height:21px}
+ #detail .ro-w2-rq .meta{font-size:13px;line-height:18px}
+ #detail .ro-w2-grp h3{margin-bottom:6px}
+}
 </style>
 <script id="ro-w2-img">window.RO_W2_IMG={"bath1": "../../assets/972574c2df2c.webp", "bath2": "../../assets/46f053a07089.webp", "bath3": "../../assets/4b0e4f082cf3.webp", "bed1": "../../assets/753c61eaf0e1.webp", "bed2": "../../assets/0c0ab3d38df6.webp", "ent1": "../../assets/b83c41478fb7.webp", "ent2": "../../assets/c119c242477c.webp", "ent3": "../../assets/34a8f50df3d1.webp", "kid1": "../../assets/6b1510b9ff0a.webp", "kid2": "../../assets/c706497259ec.webp", "kit1": "../../assets/2f6be14c1a94.webp", "kit2": "../../assets/b13cfe991feb.webp", "kit3": "../../assets/0b64cb4693cf.webp", "liv1": "../../assets/75fbbb6487de.webp", "liv2": "../../assets/97637cf44d3d.webp", "liv3": "../../assets/c8f12a628526.webp", "liv4": "../../assets/0991e2e588f1.webp"};<%/script>
 <script id="ro-w2">
