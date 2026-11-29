@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W3 – доставка и заказ, все состояния</title>
+<style>
+html,body{margin:0;height:100%;background:#EEF1F3;font:600 14px/20px Manrope,system-ui,sans-serif;color:#152A4B;overflow:hidden}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;background:#152A4B;color:#fff}
+.row{display:flex;align-items:center;gap:4px;padding:6px 12px;overflow-x:auto;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.row+.row{border-top:1px solid rgba(255,255,255,.12)}
+.row b{margin-right:6px;white-space:nowrap;color:#9FB0C2;font-weight:600}
+.row button{flex:none;height:32px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#C9D3DD;font:inherit;cursor:pointer;white-space:nowrap}
+.row button:hover{color:#fff}
+.row button[aria-pressed=true]{background:#fff;color:#152A4B}
+.stage{position:absolute;left:0;right:0;bottom:0;overflow:auto}
+.box{margin:8px auto;position:relative;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(21,42,75,.12)}
+iframe{border:0;background:#fff;display:block;transform-origin:top left;position:absolute;top:0;left:0}
+.full .box{margin:0;width:100%!important;height:100%!important;box-shadow:none}
+.full iframe{width:100%!important;height:100%!important;transform:none!important}
+</style></head><body>
+<div class="top" id="top">
+ <div class="row" id="dev"><b>Экран</b><button data-w="1440">Компьютер</button><button data-w="768">Планшет</button><button data-w="390">Телефон</button></div>
+ <div class="row" id="sc1"><b>Оформление</b></div>
+ <div class="row" id="sc2"><b>Заказ</b></div>
+</div>
+<div class="stage" id="st"><div class="box" id="bx"><iframe id="fr" title="Сайт"></iframe></div></div>
+<script>
+/* Одна ссылка: все состояния доставки и заказа. Каждая кнопка заново готовит данные (корзина, город, заказ) и открывает нужный экран. */
+var USER={phone:'79001234567',name:'Анна',email:'',addresses:[{id:'a1',street:'ул. Юбилейная, д. 25',flat:'14',entrance:'2',floor:'5',liftType:'yes',main:true}]};
+var CART=[['SH-020',6,true],['OB-102',3,true]];
+var S=[
+ {g:1,n:'До подъезда',h:'#/checkout',last:{how:'door'}},
+ {g:1,n:'Поднять в квартиру',h:'#/checkout',last:{how:'in'}},
+ {g:1,n:'Забрать в пункте',h:'#/checkout',last:{how:'pick',ship:'sdek-p',point:{'sdek-p':'s2'}}},
+ {g:1,n:'Пункт не выбран',h:'#/checkout',last:{how:'pick',ship:'sdek-p'}},
+ {g:1,n:'Окно пунктов',h:'#/checkout',last:{how:'pick',ship:'sdek-p'},click:'#ro-w3-ptrow [data-tk-pick]'},
+ {g:1,n:'Тяжёлый заказ',h:'#/checkout',cart:[['SH-020',60,true]],last:{how:'door'}},
+ {g:1,n:'Сызрань (только ПЭК)',h:'#/checkout',city:'Сызрань',user:'guest',last:{how:'pick',ship:'pek-p'}},
+ {g:1,n:'Самара, нет адресов',h:'#/checkout',city:'Самара',last:{how:'door'}},
+ {g:1,n:'Гость',h:'#/checkout',user:'guest',last:{how:'door'}},
+ {g:1,n:'Цены СДЭК и ПЭК не загрузились',h:'#/checkout?tk=fail'},
+ {g:1,n:'Нет способа доставки',h:'#/checkout?tk=none'},
+ {g:2,n:'Оплачен, собираем',h:'#/order/RO-1001',order:'sdek-p'},
+ {g:2,n:'Передан в СДЭК',h:'#/order/RO-1001?tks=shipping',order:'sdek-p'},
+ {g:2,n:'Ждёт в пункте',h:'#/order/RO-1001?tks=ready',order:'sdek-p'},
+ {g:2,n:'Хранение заканчивается',h:'#/order/RO-1001?tks=lastday',order:'sdek-p'},
+ {g:2,n:'Пункт закрылся',h:'#/order/RO-1001?tks=closed',order:'sdek-p'},
+ {g:2,n:'Не забрали',h:'#/order/RO-1001?tks=returning',order:'sdek-p'},
+ {g:2,n:'Получен',h:'#/order/RO-1001?tks=delivered',order:'sdek-p'},
+ {g:2,n:'Курьер СДЭК в пути',h:'#/order/RO-1001?tks=shipping',order:'sdek-c'},
+ {g:2,n:'Терминал ПЭК ждёт',h:'#/order/RO-1001?tks=ready',order:'pek-p'}
+];
+var fr=document.getElementById('fr'),st=document.getElementById('st'),bx=document.getElementById('bx'),top_=document.getElementById('top'),W=1440,CUR=0,seq=0;
+try{W=+(localStorage.getItem('ro-pv-w')||1440)||1440;CUR=+(sessionStorage.getItem('ro-pv-s')||0)||0}catch(_){}
+S.forEach(function(s,i){var b=document.createElement('button');b.textContent=s.n;b.dataset.s=i;document.getElementById(s.g===1?'sc1':'sc2').appendChild(b)});
+function ls(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(_){}}
+function prep(s){
+ ['ro-user','remonline-catalog-demo-cart','ro-w3-last','remonline-catalog-demo-orders-v1','ro-w3-dest','ro-w3-tko','ro-w3-addr'].forEach(function(k){ls(k,null)});
+ ls('ro-pv-w',String(W));ls('ro-cookies','1');ls('remonline-cookies-ok','1');ls('ro-city',JSON.stringify(s.city||'Тольятти'));ls('ro-city-asked','1');
+ if(s.user!=='guest')ls('ro-user',USER);
+ ls('remonline-catalog-demo-cart',s.cart||CART);
+ if(s.last)ls('ro-w3-last',Object.assign({city:s.city||'Тольятти',point:{}},s.last));
+ if(s.order){var now=Date.now(),at=now-864e5,k=s.order,pick=k!=='sdek-c',cost={'sdek-p':380,'sdek-c':770,'pek-p':1040}[k];
+  ls('remonline-catalog-demo-orders-v1',[{id:'RO-1001',created:at,payment:'paid',statusChecks:0,delivery:'Доставка',caseName:'',cost:cost,window:k.indexOf('pek')===0?'Через 4–6 дней':'Через 3–5 дней',lift:0,liftLabel:'',lines:[{sku:'SH-020',name:'Шпаклёвка «Гладь»',pack:'Коробка 5 кг',price:620,quantity:6}],returns:[]}]);
+  var name={'sdek-p':'Пункт СДЭК','sdek-c':'Курьер СДЭК','pek-p':'Терминал ПЭК'}[k],pt={'sdek-p':'s2','pek-p':'p1'}[k]||'';
+  var d={};d['RO-1001']=pick?name+': Тольятти, '+(k==='pek-p'?'Южное шоссе, 22':'Ленинский пр-т, 12'):name+': Тольятти, ул. Юбилейная, д. 25, кв. 14';ls('ro-w3-dest',d);
+  var t={};t['RO-1001']={k:k,pt:pt,city:'Тольятти',at:at};ls('ro-w3-tko',t)}
+}
+function go(i){CUR=i;var s=S[i];try{sessionStorage.setItem('ro-pv-s',String(i))}catch(_){}
+ document.querySelectorAll('[data-s]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===i))});
+ prep(s);history.replaceState(null,'',s.h);seq++;fr.src='site.html?s='+seq+s.h;
+ if(s.h.indexOf('#/checkout')===0&&!s.click){var my0=seq,n0=0,t0=setInterval(function(){n0++;if(my0!==seq||n0>40){clearInterval(t0);return}var el=find(fr.contentWindow,'#ro-w3-how3 label');if(el){clearInterval(t0);setTimeout(function(){var f=el.closest('fieldset');(f||el).scrollIntoView({block:'start'})},500)}},250)}
+ if(s.click){var my=seq,n=0,t=setInterval(function(){n++;if(my!==seq||n>40){clearInterval(t);return}var el=find(fr.contentWindow,s.click);if(el){clearInterval(t);setTimeout(function(){el.click()},300)}},250)}}
+function find(w,sel){try{var e=w.document.querySelector(sel);if(e)return e;for(var i=0;i<w.frames.length;i++){var r=find(w.frames[i],sel);if(r)return r}}catch(_){}return null}
+function fit(){document.querySelectorAll('#dev button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.w===W))});
+ st.style.top=top_.offsetHeight+'px';
+ var H={1440:900,768:1024,390:844}[W],k=Math.min(1,(st.clientWidth-16)/W),h=Math.max(H,Math.floor((st.clientHeight-16)/k));
+ fr.style.width=W+'px';fr.style.height=h+'px';fr.style.transform='scale('+k+')';bx.style.width=Math.round(W*k)+'px';bx.style.height=Math.round(h*k)+'px'}
+top_.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.w){W=+b.dataset.w;ls('ro-pv-w',String(W));fit();return}if(b.dataset.s)go(+b.dataset.s)});
+addEventListener('resize',fit);fit();go(CUR<S.length?CUR:0);
+function noBars(w){try{var d=w.document;if(!d.getElementById('pv-nb')){var x=d.createElement('style');x.id='pv-nb';x.textContent='html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0}';(d.head||d.documentElement).appendChild(x)}
+ for(var i=0;i<w.frames.length;i++)noBars(w.frames[i])}catch(_){}}
+setInterval(function(){if(W<1000)noBars(fr.contentWindow)},800);
+</script></body></html>
