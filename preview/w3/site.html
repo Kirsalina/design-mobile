@@ -15515,7 +15515,7 @@ function roW3Consent(){ if (!phoneAuth.account) window.roW3Guest = 1; return !!w
 /* W3-11: способ и пункт ТК в заказе (до первой отрисовки заказа); подсказки улиц любого города */
 function roTkDest(o){ try { return JSON.parse(localStorage.getItem('ro-w3-dest')||'{}')[o.id]||''; } catch(e) { return ''; } }
 function roAddrSugC(v){ var c=roCity(); if(c.name==='Тольятти') return addrSug(v); var q=String(v||'').trim().toLowerCase().replace(/ё/g,'е'); if(!q) return [];
- var w=q.replace(/[.,]/g,' ').split(/\s+/).filter(Boolean); return (c.streets||[]).filter(function(st){var s=st.toLowerCase().replace(/ё/g,'е');return w.some(function(x){return !/^\d+$/.test(x)&&x.length>1&&s.split(/\s+/).some(function(y){return y.indexOf(x)===0})})})
+ var w=q.replace(/[.,]/g,' ').split(/\s+/).filter(function(x){return x&&!/^(ул|улица|пр|пр-т|проспект|б-р|бульвар|д|дом|ш|шоссе)$/.test(x)});if(!w.length) return []; return (c.streets||[]).filter(function(st){var s=st.toLowerCase().replace(/ё/g,'е');return w.some(function(x){return !/^\d+$/.test(x)&&x.length>1&&s.split(/\s+/).some(function(y){return y.indexOf(x)===0})})})
   .flatMap(function(st){var n=(q.match(/\d+/)||[''])[0];return (n?[n]:[3,12,25]).map(function(h){return (/шоссе|пр-т|проспект|б-р/.test(st)?st:'ул. '+st)+', д. '+h})}).slice(0,7); }
 const addressComplete = value => /\d/.test(value) && /[а-яё]{2}/i.test(value);
 function deliveryQuote(form) {
@@ -18741,11 +18741,27 @@ try{if(typeof renderShelf==='function')renderShelf()}catch(e){}
 <style id="ro-w3-11-css">
 /* W3-11 v2: «Как получить», «Чем везти», пункты СДЭК / ПЭК */
 #transaction .ro-w3-segf{display:none!important}
+/* иерархия: номер шага у каждого блока, разделитель между блоками */
+#transaction #checkout-form{counter-reset:rostep}
+#transaction #checkout-form>h2,#transaction #checkout-form>fieldset>legend{counter-increment:rostep;display:flex!important;align-items:center;gap:12px}
+#transaction #checkout-form>h2::before,#transaction #checkout-form>fieldset>legend::before{content:counter(rostep);flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#152A4B;color:#fff;font:600 16px/1 Manrope,system-ui,sans-serif}
+#transaction #checkout-form>fieldset{border-top:1px solid #E3EDEF!important;padding-top:24px!important;margin-top:28px!important}
+#transaction #checkout-form>fieldset>legend{float:left;width:100%;margin-bottom:16px!important}
+#transaction #checkout-form>fieldset>legend+*{clear:both}
+#transaction .other-recipient{margin-top:-10px!important}
+#transaction #checkout-form>.checkout-fields{margin-bottom:0!important;padding-bottom:0!important}
+#transaction #checkout-form>.checkout-fields>#phone-verify:empty,#transaction #checkout-form .phone-verify:empty{display:none!important}
+#transaction .ro-w3-cnote{margin:0 0 12px;padding:12px 16px;border-radius:12px;background:#FFF6E5;color:#152A4B;font-size:14px;line-height:21px}
+#transaction .ro-w3-cnote.ro-w3-hid{display:none!important}
+#transaction .ro-w3-hwi{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:#EEF5F6;color:#006B79;margin-bottom:8px;font-style:normal;transition:background .15s,color .15s}
+#transaction .ro-w3-hwi svg{width:24px;height:24px}
+#transaction label.pay-option.ro-w3-hw:has(input:checked) .ro-w3-hwi{background:#19CBD8;color:#fff}
+#transaction label.pay-option.ro-w3-hw .ro-w3-hwp{margin-top:auto;padding-top:6px}
 #transaction .ro-w3-blk{display:grid;gap:8px}
 #transaction .ro-w3-how3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #transaction .ro-w3-how3.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 #transaction label.pay-option.ro-w3-hw{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start;gap:2px!important;padding:14px 44px 14px 16px!important;min-height:0}
-#transaction label.pay-option.ro-w3-hw::after{top:24px!important}
+#transaction label.pay-option.ro-w3-hw::after{top:34px!important}
 #transaction .ro-w3-hw b{font-size:16px;line-height:24px;font-weight:600;color:#152A4B}
 #transaction .ro-w3-hw span{font-size:14px;line-height:21px;color:#566273}
 #transaction .ro-w3-hw .ro-w3-hwp{color:#152A4B;font-weight:600}
@@ -18799,6 +18815,11 @@ html.ro-w3-lock,html.ro-w3-lock body{overflow:hidden!important}
 #transaction .ro-w3-ptact{display:flex;justify-content:flex-end;margin-top:16px;flex:none}
 @media (max-width:760px){
  #transaction .ro-w3-how3,#transaction .ro-w3-how3.n2{grid-template-columns:1fr}
+ #transaction label.pay-option.ro-w3-hw{display:grid!important;grid-template-columns:40px minmax(0,1fr);gap:0 12px!important;align-items:center!important}
+ #transaction label.pay-option.ro-w3-hw .ro-w3-hwi{grid-row:1 / span 3;margin:0;align-self:start}
+ #transaction label.pay-option.ro-w3-hw .ro-w3-hwp{padding-top:2px}
+ #transaction label.pay-option.ro-w3-hw::after{top:50%!important}
+ #transaction #checkout-form>h2::before,#transaction #checkout-form>fieldset>legend::before{width:28px;height:28px;font-size:14px}
  #transaction label.pay-option.ro-w3-tk{grid-template-columns:40px minmax(0,1fr) auto;column-gap:10px;padding:10px 40px 10px 10px!important;min-height:60px}
  #transaction label.pay-option.ro-w3-tk.ro-w3-off{grid-template-columns:40px minmax(0,1fr)}
  #transaction label.pay-option.ro-w3-tk::after{right:12px!important}
@@ -18825,7 +18846,7 @@ html.ro-w3-lock,html.ro-w3-lock body{overflow:hidden!important}
   'sdek-c':{grp:'door',co:'sdek',name:'Курьер СДЭК',win:'Через 3–5 дней',price:function(kg){return 590+8*kg},max:150},
   'pek-c':{grp:'door',co:'pek',name:'Курьер ПЭК',win:'Через 4–6 дней',price:function(kg){return 1300+10*kg}},
   'sdek-p':{grp:'pick',co:'sdek',name:'Пункт СДЭК',win:'Через 3–5 дней',keep:'Хранение 7 дней',price:function(kg){return 290+5*kg},max:100},
-  'pek-p':{grp:'pick',co:'pek',name:'Терминал ПЭК',win:'Через 4–6 дней',keep:'Хранение 5 дней',price:function(kg){return 900+6*kg}}
+  'pek-p':{grp:'pick',co:'pek',name:'Терминал ПЭК',win:'Через 4–6 дней',keep:'Хранение 5 дней',note:'Погрузка в машину – ваша',price:function(kg){return 900+6*kg}}
  };
  var PTS={
   'sdek-p':[{id:'s1',a:'ул. Юбилейная, 31',h:'Пн–Вс 10:00–21:00',d:'0,6 км',x:46,y:44},{id:'s2',a:'Ленинский пр-т, 12',h:'Пн–Сб 9:00–20:00',d:'1,4 км',x:62,y:30},{id:'s3',a:'ул. 40 лет Победы, 54',h:'Пн–Вс 10:00–20:00',d:'2,1 км',x:70,y:64},{id:'s4',a:'б-р Королёва, 8',h:'Пн–Пт 10:00–19:00',d:'2,8 км',x:24,y:70}],
@@ -18833,6 +18854,12 @@ html.ro-w3-lock,html.ro-w3-lock body{overflow:hidden!important}
  };
  var PIN='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>';
  var NO='Не возит такой вес и длину';
+ var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
+ var HI={door:SV+'<path d="M4 21V9l8-5 8 5v12"/><path d="M10 21v-6h4v6"/><path d="M2 21h20"/></svg>',
+  'in':SV+'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 15V8M9 11l3-3 3 3"/></svg>',
+  house:SV+'<path d="M3 11l9-7 9 7"/><path d="M5 10v11h14V10"/><path d="M12 18v-6M9.5 14.5 12 12l2.5 2.5"/></svg>',
+  pick:SV+'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="M9.5 9.5 12 8l2.5 1.5V12L12 13.5 9.5 12z"/></svg>'};
+ var LK='ro-w3-last';function last(){try{return JSON.parse(localStorage.getItem(LK)||'null')||{}}catch(e){return {}}}
  var st={addr:'',loading:false,timer:0,point:{},city:'',ourQ:null};
  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function mode(){var v='';try{v=new URLSearchParams(activeRoute).get('tk')||''}catch(e){}if(!v){try{var h=(window.top.location.hash||'').split('?')[1]||'';v=new URLSearchParams(h).get('tk')||''}catch(e){}}return v}
@@ -18843,7 +18870,7 @@ html.ro-w3-lock,html.ro-w3-lock body{overflow:hidden!important}
  function inCity(k){return methods().indexOf(M[k].co)>=0}
  function off(k,kg){if(k==='our')return '';var m=M[k];if(m.max&&kg>m.max)return NO;return ''}
  function hasPick(){return mode()!=='fail'&&(inCity('sdek-p')||inCity('pek-p'))}
- function how(form){var v=form.elements.how&&form.elements.how.value;if(v==='pick'&&!hasPick())v='door';return v||'door'}
+ function how(form){var v=form.elements.how&&form.elements.how.value;if(!v&&st.initHow)v=st.initHow;if(v==='pick'&&!hasPick())v='door';return v||'door'}
  function keysFor(h){if(h==='in')return ['our'];var ks=h==='pick'?['sdek-p','pek-p']:['our','sdek-c','pek-c'];
   return ks.filter(function(k){return inCity(k)&&(k==='our'||mode()!=='fail')})}
  function ptOf(k){var id=st.point[k];return (PTS[k]||[]).filter(function(p){return p.id===id})[0]}
@@ -18861,11 +18888,11 @@ html.ro-w3-lock,html.ro-w3-lock body{overflow:hidden!important}
   var pk=['sdek-p','pek-p'].filter(function(k){return inCity(k)&&!off(k,kg)});
   var co=pk.map(function(k){return M[k].co==='sdek'?'СДЭК':'ПЭК'}).join(' или ');
   var minP=pk.length?Math.min.apply(null,pk.map(function(k){return tkPrice(k,kg)})):0;
-  var items=[['door',house?'До ворот':'До подъезда',house?'Выгрузим у ворот':'Выгрузим у подъезда',''],
-   ['in',house?'Занести в дом':'Поднять в квартиру','Только доставка RemOnLine',inPr]];
+  var items=[['door',house?'До ворот':'До подъезда',house?'Выгрузим у ворот':'Выгрузим у подъезда','Без доплаты'],
+   ['in',house?'Занести в дом':'Поднять в квартиру','Только доставка RemOnLine',inPr?(inPr.indexOf('от')===0?'Доплата '+inPr:'Доплата '+inPr.replace('+','')):'']];
   if(hasPick())items.push(['pick','Забрать в пункте',pk.length?co+', рядом с адресом':NO.replace('Не возит','Не возят'),pk.length?'от '+rub(minP):'']);
   box.classList.toggle('n2',items.length===2);
-  box.innerHTML=items.map(function(it){var dis=it[0]==='pick'&&!pk.length;return '<label class="pay-option ro-w3-hw"><input type="radio" name="how" value="'+it[0]+'"'+(h===it[0]&&!dis?' checked':'')+(dis?' disabled':'')+'><b>'+it[1]+'</b><span>'+it[2]+'</span>'+(it[3]?'<span class="ro-w3-hwp">'+esc(it[3])+'</span>':'')+'</label>'}).join('');
+  box.innerHTML=items.map(function(it){var dis=it[0]==='pick'&&!pk.length;return '<label class="pay-option ro-w3-hw"><input type="radio" name="how" value="'+it[0]+'"'+(h===it[0]&&!dis?' checked':'')+(dis?' disabled':'')+'><i class="ro-w3-hwi" aria-hidden="true">'+HI[it[0]==='in'&&house?'house':it[0]]+'</i><b>'+it[1]+'</b><span>'+it[2]+'</span>'+(it[3]?'<span class="ro-w3-hwp">'+esc(it[3])+'</span>':'')+'</label>'}).join('');
   if(h==='pick'&&!pk.length){var d=box.querySelector('input[value=door]');if(d)d.checked=true}
  }
  function row(k,kg,sel,pre){
@@ -18885,15 +18912,16 @@ html.ro-w3-lock,html.ro-w3-lock body{overflow:hidden!important}
   var c=roCity().name;if(c!==st.city){if(st.city)st.point={};st.city=c}
   if(ok&&addr!==st.addr){st.addr=addr;st.loading=true;clearTimeout(st.timer);st.timer=setTimeout(function(){st.loading=false;syncDelivery(form)},700)}
   if(!ok)st.addr='';
-  if(mode()==='none'&&ok){box.innerHTML='<div class="ro-w3-msg"><b>К сожалению, не нашли способ доставки на этот адрес</b>Проверьте адрес или напишите нам, подберём вариант: <a href="mailto:help@remonline.ru">help@remonline.ru</a></div>';pr.innerHTML='';fr.hidden=true;setSel(form,'');return}
-  var ks=keysFor(h),cur=f.ship&&f.ship.value;
+  if(mode()==='none'&&ok){box.innerHTML='<div class="ro-w3-msg"><b>К сожалению, не нашли способ доставки на этот адрес</b>Проверьте адрес или напишите нам на help@remonline.ru, подберём вариант.</div>';var hb=document.getElementById('ro-w3-how3');if(hb)hb.closest('fieldset').hidden=true;pr.innerHTML='';fr.hidden=true;setSel(form,'');return}
+  var hb0=document.getElementById('ro-w3-how3');if(hb0)hb0.closest('fieldset').hidden=false;
+  var ks=keysFor(h),cur=(f.ship&&f.ship.value)||st.initShip;
   var av=ks.filter(function(k){return !off(k,kg)});
   var sel=av.indexOf(cur)>=0?cur:(av[0]||'');
   ks.sort(function(a,b){return (off(a,kg)?1:0)-(off(b,kg)?1:0)});
-  var html=ks.map(function(k){return row(k,kg,sel,!ok)}).join('');
+  var html=ks.map(function(k){return row(k,kg,sel,!ok&&h!=='pick')}).join('');
   if(mode()==='fail')html+='<p class="ro-w3-msg">Не получилось узнать цены СДЭК и ПЭК. <button type="button" class="ro-w3-tklink" data-tk-retry>Обновить</button></p>';
   box.innerHTML=html;setSel(form,sel);
-  pr.innerHTML=sel&&M[sel].grp==='pick'&&!st.loading?pickRow(sel):'';
+  pr.innerHTML=sel&&M[sel].grp==='pick'&&!(st.loading&&ok)?pickRow(sel):'';
   /* «бесплатно от»: до адреса – наименьший порог города, после – порог района (W7 18:15) */
   var sub=cartTotals(selectedCartLines()).subtotal,zs=roZones(c),z=ok?roZone(c,addr):null,free=null;
   if(z)free=z.free;else{var fs=zs.filter(function(x){return x.free!=null}).map(function(x){return x.free});free=fs.length?Math.min.apply(null,fs):null}
@@ -18909,24 +18937,31 @@ html.ro-w3-lock,html.ro-w3-lock body{overflow:hidden!important}
   var f=form.elements,house=f.home&&f.home.value==='house',h=how(form);
   slot.hidden=h!=='in';
   if(lb){var offL=house||h!=='in';lb.hidden=offL;lb.querySelectorAll('input').forEach(function(i){i.disabled=offL})}
-  var sv=form.querySelector('.ro-w3-save');if(sv){var fa=form.elements,ad=fa.address.value.trim(),mine=(typeof roMyAddrs==='function'&&roMyAddrs())||[],key=savedAddrKey({street:ad,flat:fa.unit.value});var show=!!phoneAuth.account&&cart!==exampleCart&&addressComplete(ad)&&!mine.some(function(a){return savedAddrKey(a)===key});sv.hidden=!show;sv.classList.toggle('ro-w3-hid',!show);sv.querySelector('input').disabled=!show}
+  var cn=document.getElementById('ro-w3-cnote'),u=phoneAuth.account&&roUser(),cc=roCity();if(!cn){cn=document.createElement('p');cn.id='ro-w3-cnote';cn.className='ro-w3-cnote';var af=document.getElementById('address-fields');if(af)af.before(cn)}
+  var none=!!(u&&u.addresses.length&&!(roMyAddrs()||[]).length);cn.hidden=!none;cn.classList.toggle('ro-w3-hid',!none);if(none)cn.textContent='В '+(cc.by||cc.name)+' у вас ещё нет сохранённых адресов. Укажите новый.';
+  var sv=form.querySelector('.ro-w3-save');if(sv){var fa=form.elements,ad=fa.address.value.trim(),mine=(typeof roMyAddrs==='function'&&roMyAddrs())||[],key=savedAddrKey({street:ad,flat:fa.unit.value});var show=!!phoneAuth.account&&cart!==exampleCart&&addressComplete(ad)&&how(form)!=='pick'&&!mine.some(function(a){return savedAddrKey(a)===key});sv.hidden=!show;sv.classList.toggle('ro-w3-hid',!show);sv.querySelector('input').disabled=!show}
  }
- var _dq=deliveryQuote;deliveryQuote=function(form){var q=_dq(form);st.ourQ=q;return roTkQuote(form,q)};
+ var _dq=deliveryQuote;deliveryQuote=function(form){if(mode()==='none')return null;var q=_dq(form);st.ourQ=q;
+  var f=form.elements,k=f.ship&&f.ship.value;
+  if(!q&&f.how&&how(form)==='pick'&&M[k]&&M[k].grp==='pick'){var c=roCity().name;q={cost:0,ship:0,lift:0,liftPending:false,carry:false,house:false,km:0,kg:kgNow(),free:false,zone:'',window:'',where:c,liftLabel:'',destination:c}}
+  return roTkQuote(form,q)};
  var _sd=syncDelivery;syncDelivery=function(form){
   if(!document.getElementById('ro-w3-how3'))return _sd(form);
+  if(form.dataset.w3i!=='1'){form.dataset.w3i='1';var d=(typeof checkoutDrafts!=='undefined'&&checkoutDrafts.get(cart))||{},L=last();
+   var same=L.city===roCity().name;st.initHow=d.how||(same?L.how:'');st.initShip=d.ship||(same?L.ship:'');if(same&&L.point){st.point=Object.assign({},L.point,st.point);st.city=L.city}}
   carryFor(form);try{st.ourQ=_dq(form)}catch(e){}
   _sd(form);              /* пересчёт нашей доставки и подписей (roW3Sync) */
   drawHow(form);render(form);layout(form);
   _sd(form);              /* итог с выбранным способом */
-  layout(form);
+  layout(form);st.initHow='';st.initShip='';
  };
  var _ce=checkoutError;checkoutError=function(field,strict){var f=field.form&&field.form.elements;
   if(field.name==='point'){var k=f.ship&&f.ship.value;if(field.disabled||!M[k]||M[k].grp!=='pick')return '';return st.point[k]?'':(k==='pek-p'?'Выберите терминал ПЭК.':'Выберите пункт выдачи.')}
-  if(f&&f.how&&how(field.form)==='pick'&&/^(unit|entrance|floor|lift)$/.test(field.name))return '';
+  if(f&&f.how&&how(field.form)==='pick'&&/^(unit|entrance|floor|lift|address)$/.test(field.name))return '';
   return _ce(field,strict)};
  var _vc=validateCheckout;validateCheckout=function(form){if(mode()==='none')return false;var ok=_vc(form);if(!ok){var inv=form.querySelector('[aria-invalid=true]');if(inv&&inv.name==='point'){var b=document.getElementById('ro-w3-ptrow');if(b)b.scrollIntoView({block:'center'});var pb=b&&b.querySelector('[data-tk-pick]');if(pb)pb.focus({preventScroll:true})}}return ok};
  var _rc=rememberCheckoutUser;rememberCheckoutUser=function(form){var s=form.elements.saveAddr;
-  if(s&&!s.disabled&&!s.checked){var u=roUser();if(u&&!u.name&&form.elements.recipient.value.trim()){u.name=form.elements.recipient.value.trim();roUserSave(u)}return}
+  if((s&&!s.disabled&&!s.checked)||(form.elements.how&&how(form)==='pick')){var u=roUser();if(u&&!u.name&&form.elements.recipient.value.trim()){u.name=form.elements.recipient.value.trim();roUserSave(u)}return}
   return _rc(form)};
  /* окно выбора пункта: ПК и планшет – список и карта рядом; телефон – на весь экран, карта сверху; фон не прокручивается */
  function openPick(k){var dlg=document.getElementById('ro-w3-ptdlg');if(!dlg){dlg=document.createElement('dialog');dlg.id='ro-w3-ptdlg';dlg.className='order-return-dialog ro-w3-ptdlg';dlg.setAttribute('aria-labelledby','ro-w3-pt-t');document.getElementById('transaction').appendChild(dlg);
@@ -18936,7 +18971,7 @@ html.ro-w3-lock,html.ro-w3-lock body{overflow:hidden!important}
   function draw(q){var ls=list.filter(function(p){return !q||p.a.toLowerCase().indexOf(q.toLowerCase())>=0});
    dlg.querySelector('.ro-w3-pts').innerHTML=ls.length?ls.map(function(p){return '<label class="pay-option"><input type="radio" name="ro-pt" value="'+p.id+'"'+(p.id===cur?' checked':'')+'><span class="ro-w3-ot"><b>'+esc(p.a)+'</b><span>'+esc(p.h)+', '+esc(p.d)+'</span></span></label>'}).join(''):'<p class="meta">Ничего не нашли. Попробуйте другую улицу.</p>';mark()}
   dlg.innerHTML='<div class="order-return-heading"><h2 id="ro-w3-pt-t">'+(k==='pek-p'?'Терминалы ПЭК':'Пункты СДЭК')+'</h2><button class="button secondary" type="button" data-pt-close aria-label="Закрыть">'+icon('close')+'</button></div>'+
-   '<p class="ro-w3-ptsub">'+m.win+', '+m.keep.toLowerCase()+', '+price+'</p><input class="field ro-w3-ptsearch" type="search" placeholder="Поиск по улице" aria-label="Поиск по улице">'+
+   '<p class="ro-w3-ptsub">'+m.win+', '+m.keep.toLowerCase()+', '+price+(m.note?'. '+m.note:'')+'</p><input class="field ro-w3-ptsearch" type="search" placeholder="Поиск по улице" aria-label="Поиск по улице">'+
    '<div class="ro-w3-ptg"><div class="ro-w3-pts" role="radiogroup" aria-label="Пункты"></div><div class="ro-w3-map">'+list.map(function(p){return '<button type="button" class="ro-w3-pin" data-pt="'+p.id+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="'+esc(p.a)+'">'+PIN+'</button>'}).join('')+'<p class="ro-w3-mapn">Схема. На сайте здесь будет карта</p></div></div>'+
    '<div class="ro-w3-ptact"><button class="button" type="button" data-pt-ok>Забрать здесь</button></div>';
   draw('');
@@ -18954,7 +18989,7 @@ html.ro-w3-lock,html.ro-w3-lock body{overflow:hidden!important}
   if(t.name==='ship'||t.name==='how'){var pi=t.form.elements.point;if(pi)showCheckoutError(pi,'');if(t.name==='how'){var fl=t.form.elements.floor;if(fl&&t.value!=='in')showCheckoutError(fl,'')}t.form.dispatchEvent(new Event('input'))}});
  /* заказ: способ и пункт – в «Доставка» заказа, и после перезагрузки */
  var KEY='ro-w3-dest';function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
- var _co=createOrder;createOrder=function(quote,delivery,lines){var o=_co(quote,delivery,lines);try{if(quote&&quote.tk){var m=load();m[o.id]=quote.destination;localStorage.setItem(KEY,JSON.stringify(m))}}catch(e){}return o};
+ var _co=createOrder;createOrder=function(quote,delivery,lines){var o=_co(quote,delivery,lines);try{var cf=document.getElementById('checkout-form');if(cf&&cf.elements.how){var hw=how(cf),sh=cf.elements.ship&&cf.elements.ship.value,L={city:roCity().name,how:hw,ship:sh,point:{}};if(sh&&st.point[sh])L.point[sh]=st.point[sh];localStorage.setItem(LK,JSON.stringify(L))}}catch(e){}try{if(quote&&quote.tk){var m=load();m[o.id]=quote.destination;localStorage.setItem(KEY,JSON.stringify(m))}}catch(e){}return o};
  try{var cf=document.getElementById('checkout-form');if(cf)syncDelivery(cf)}catch(e){}
 })();
 <%/script>
