@@ -242,10 +242,55 @@ main{padding:24px 0 64px}
 .ft .bt{margin-top:24px;padding-top:16px;border-top:1px solid #E3E6EA;font-size:14px}
 @media(max-width:767px){.ft .g{grid-template-columns:1fr 1fr}.ft a{line-height:44px}}
 @media(hover:hover){.ft a:hover{color:#006B79}}
+
+/* v2: этапы пошагово, помощник, интерьеры */
+.hero{background:#EEF5F6;border-radius:16px;display:grid;grid-template-columns:5fr 6fr;overflow:hidden;min-height:520px}
+.hero .tx{padding:56px 48px 48px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font:600 40px/48px Manrope;margin:8px 0 16px}
+.hero p.t{color:#566273;margin-bottom:24px;max-width:480px}
+.hero .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pts{list-style:none;margin:0 0 32px;padding:0;display:flex;flex-direction:column;gap:12px}
+.pts li{display:flex;gap:12px;align-items:flex-start}
+.pts li svg.i{color:#006B79;margin-top:2px}
+@media(max-width:1023px){.hero{grid-template-columns:1fr;min-height:0}.hero .ph{order:-1;aspect-ratio:16/9}.hero .tx{padding:32px}}
+@media(max-width:767px){.hero .tx{padding:24px}.hero h1{font:600 28px/36px Manrope}}
+.sec2{margin-top:64px}
+@media(max-width:767px){.sec2{margin-top:48px}}
+.sec2>.hd2{max-width:720px;margin-bottom:32px}
+.sec2>.hd2 p{color:#566273;margin-top:8px}
+.flow{display:flex;flex-direction:column;gap:64px}
+@media(max-width:767px){.flow{gap:40px}}
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.fs:nth-child(even) .ph{order:2}
+.fs .ph{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#EEF5F6}
+.fs .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.fs h3{font:600 32px/38px Manrope;margin:20px 0 12px}
+.fs p.t{color:#566273;margin-bottom:20px}
+.fs .pts{margin:0}
+.fs .steps{max-width:440px}
+@media(max-width:1023px){.fs{grid-template-columns:1fr;gap:24px}.fs:nth-child(even) .ph{order:0}.fs h3{font:600 24px/32px Manrope}}
+@media(max-width:767px){.fs h3{font:600 20px/28px Manrope;margin:16px 0 8px}}
+.ai{background:#EEF5F6;border-radius:16px;padding:48px;display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center}
+.ai h2{font:600 40px/48px Manrope;margin:8px 0 16px}
+.ai p.t{color:#566273;margin-bottom:24px;max-width:560px}
+.ai .ph{border-radius:12px;overflow:hidden;aspect-ratio:1}
+.ai .ph img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:1023px){.ai{grid-template-columns:1fr;padding:32px;gap:24px}.ai .ph{order:-1;aspect-ratio:16/10}.ai .ph img{object-position:50% 35%}}
+@media(max-width:767px){.ai{padding:24px}.ai h2{font:600 28px/36px Manrope}}
+.mos{display:grid;grid-template-columns:7fr 5fr;grid-template-rows:1fr 1fr;gap:24px;height:600px}
+.mos a.card{display:flex;flex-direction:column;overflow:hidden;padding:0;min-height:0}
+.mos a.card:first-child{grid-row:1/3}
+.mos .ph{flex:1;min-height:0;overflow:hidden}
+.mos .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+@media(hover:hover){.mos a.card:hover .ph img{transform:scale(1.03)}}
+.mos .cp{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mos .cp svg.i{color:#006B79}
+@media(max-width:1023px){.mos{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}.mos a.card:first-child{grid-column:1/3;grid-row:auto}.mos .ph{aspect-ratio:4/3}.mos a.card:first-child .ph{aspect-ratio:16/9}}
+@media(max-width:599px){.mos{grid-template-columns:1fr;gap:16px}.mos a.card:first-child{grid-column:auto}.mos .ph,.mos a.card:first-child .ph{aspect-ratio:4/3}}
 </style></head><body>
 <div id="app"></div>
 <script>
-var Q=new URLSearchParams(location.search),V=Q.get('v')||'a',S=Q.get('s')||'0',U=Q.get('u')||'0';
+var Q=new URLSearchParams(location.search),V=Q.get('v')||'2',S=Q.get('s')||'0',U=Q.get('u')||'0';
 var A='../../assets/',LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=';
 function ic(n){var P={
 plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
@@ -256,6 +301,7 @@ cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.0
 menu:'<path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/>',
 search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
 more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
 spark:'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>',
 ruler:'<path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
 roller:'<rect width="16" height="6" x="2" y="2" rx="2"/><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="4" height="6" x="8" y="16" rx="1"/>',
@@ -301,13 +347,33 @@ function footer(){return '<footer class="ft"><div class="wrap"><div class="g"><d
  '<div><h4>Покупателям</h4><a href="#">Доставка</a><a href="#">Оплата</a><a href="#">Контакты</a></div></div><p class="bt">© RemOnLine, 2026</p></div></footer>'}
 
 var INTS=[
- {n:'Оливковая гостиная',m:'Гостиная, 18,4 м²',img:'c8f12a628526.webp'},
+ {n:'Светлая прихожая',m:'Прихожая, 6,8 м²',img:'b83c41478fb7.webp'},
  {n:'Ванная в светлом камне',m:'Ванная, 4,2 м²',img:'972574c2df2c.webp'},
- {n:'Светлая прихожая',m:'Прихожая, 6,8 м²',img:'b83c41478fb7.webp'}];
+ {n:'Оливковая гостиная',m:'Гостиная, 18,4 м²',img:'75fbbb6487de.webp'}];
 
 function altBlock(){return '<section class="sec"><div class="sec-h"><h2 class="h2">Ещё способы начать</h2></div><div class="alt">'+
  '<a class="card" href="#"><div class="ph"><img src="'+A+'1c223a1e2980.webp" alt=""></div><div><h3 class="h3">С ИИ-помощником</h3><p class="muted sm">Опишите комнату словами или голосом, помощник подберёт отделку и посчитает материалы.</p><span class="lnk sm">Начать с помощником'+ic('arrow')+'</span></div></a>'+
  '<a class="card" href="#"><div class="ph"><img src="'+A+'c8f12a628526.webp" alt=""></div><div><h3 class="h3">Готовые интерьеры</h3><p class="muted sm">Выберите дизайн и примерьте его на размеры своей комнаты.</p><span class="lnk sm">Смотреть интерьеры'+ic('arrow')+'</span></div></a></div></section>'}
+
+
+/* ---------- v2 ---------- */
+var CK=ic('check');
+function pts(a){return '<ul class="pts">'+a.map(function(x){return '<li>'+CK+'<span>'+x+'</span></li>'}).join('')+'</ul>'}
+function stLine(k){var n=['Планировка','Отделка','Обстановка','Смета'];return '<div class="steps k4">'+n.map(function(x,i){var c=i<k?'done':i===k?'cur':'';return '<div class="st '+c+'"><i>'+(i<k?CHK:'')+'</i>'+x+'</div>'}).join('')+'</div>'}
+function flow(){var F=[
+ {img:'798b82f324b8.webp',ov:'Планировка',h:'Комната по вашим размерам',t:'Начните с готовой планировки своего дома или нарисуйте стены сами. Окна и двери ставятся на свои места, площадь считается сразу.',p:['Типовые планировки домов вашего города','Любая форма: угловые комнаты, ниши, выступы','Вид сверху и в 3D в одно касание']},
+ {img:'c90509508026.webp',ov:'Отделка',h:'Примерьте материалы на свои стены',t:'Выбирайте обои, краску, плитку, ламинат и потолок из каталога и сразу смотрите, как они лягут в вашей комнате.',p:['Каждая стена, пол и потолок отдельно','Акцентная полоса, фартук и другие зоны на стене','Понравилось – примените на другие стены и комнаты']},
+ {img:'97637cf44d3d.webp',ov:'Обстановка',tag:1,h:'Посмотрите на готовую комнату',t:'Расставьте мебель, чтобы увидеть, как отделка смотрится вместе с диваном, шкафом и светом из окна.',p:['Мебель по реальным размерам','Фотореалистичный вид в 3D','Можно пропустить и сразу перейти к смете']},
+ {img:'3700cf512944.jpg',ov:'Смета',h:'Точный список покупок',t:'Помещение посчитано до упаковки: окна и двери вычтены, запас на подрезку учтён. Ничего не нужно пересчитывать в магазине.',p:['Количество в упаковках и рулонах, цены','Клей, грунтовка и всё, что нужно для работы','Вся смета в корзину одной кнопкой, доставка до двери']}];
+ return '<section class="sec2"><div class="hd2"><h2 class="h2">Как это работает</h2><p>От пустой комнаты до заказа материалов. Сохраняется само, можно вернуться в любой момент.</p></div><div class="flow">'+
+ F.map(function(f,i){return '<article class="fs"><div class="ph"><img src="'+A+f.img+'" alt=""></div><div>'+stLine(i)+'<h3>'+f.h+(f.tag?' <span class="tag" style="vertical-align:middle">По желанию</span>':'')+'</h3><p class="t">'+f.t+'</p>'+pts(f.p)+'</div></article>'}).join('')+'</div></section>'}
+function aiBlock(){return '<section class="sec2"><div class="ai"><div><p class="ov">ИИ-помощник</p><h2>В ремонте десятки решений. Помощник возьмёт их на себя</h2><p class="t">Не нужно чертить, считать и помнить о мелочах вроде клея. Скажите, что хотите, и помощник сделает остальное.</p>'+
+ pts(['Можно просто сказать голосом','Сам спросит, если чего-то не хватает','Подберёт материалы и посчитает, сколько купить'])+'<div class="btns" style="margin-top:32px"><a class="btn p" href="#">Начать с помощником</a></div></div><div class="ph"><img src="'+A+'1c223a1e2980.webp" alt=""></div></div></section>'}
+function intBlock(){return '<section class="sec2"><div class="sec-h"><h2 class="h2">Или начните с готового интерьера</h2><a class="lnk" href="#">Все интерьеры</a></div><div class="mos">'+
+ INTS.map(function(x){return '<a class="card" href="#"><div class="ph"><img src="'+A+x.img+'" alt=""></div><div class="cp"><div><h3 class="h3">'+x.n+'</h3><p class="muted sm">'+x.m+'</p></div>'+ic('arrow')+'</div></a>'}).join('')+'</div></section>'}
+function v2Empty(){return '<section class="hero"><div class="tx"><p class="ov">Ваш ремонт онлайн</p><h1>Создать свой интерьер</h1><p class="t">Нарисуйте комнату или выберите готовую планировку. ИИ-помощник подберёт отделку, покажет её в 3D и посчитает материалы.</p>'+
+ '<div class="btns"><a class="btn p" href="#">Создать комнату</a><a class="btn w" href="#">'+ic('spark')+'Начать с помощником</a></div></div><div class="ph"><img src="'+A+'c8f12a628526.webp" alt=""></div></section>'+flow()+aiBlock()+intBlock()}
+function v2Full(){var h=aFull();h=h.slice(0,h.lastIndexOf('<section class="sec"><div class="sec-h"><h2 class="h2">Ещё способы начать'));return h+aiBlock()+intBlock()}
 
 /* ---------- ВАРИАНТ А ---------- */
 function aEmpty(){
@@ -356,7 +422,7 @@ function bFull(){var o=OBJ[0],r=o.rooms[1];
  '<aside class="card summ"><div class="tot"><h3 class="h3" style="margin-bottom:8px">Смета объекта</h3><span>3 комнаты, 27 м²</span><b>'+o.sum+'</b></div><ul>'+
  o.rooms.map(function(x){return '<li><span>'+x.n+'</span>'+(x.sum?'<b>'+x.sum+'</b>':'<b class="n">Без отделки</b>')+'</li>'}).join('')+'</ul><a class="btn w m" href="#">Открыть смету</a></aside></div></section>'+altBlock();return h}
 
-var body=V==='a'?(S==='1'?aFull():aEmpty()):(S==='1'?bFull():bEmpty());
+var body=V==='2'?(S==='1'?v2Full():v2Empty()):V==='a'?(S==='1'?aFull():aEmpty()):(S==='1'?bFull():bEmpty());
 document.getElementById('app').innerHTML=header()+'<main><div class="wrap">'+body+'</div></main>'+footer();
 document.addEventListener('click',function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()});
 </script>
