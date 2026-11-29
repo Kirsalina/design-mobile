@@ -19956,7 +19956,8 @@ html body #ui .estimate-list h4.eg>small{font-size:16px!important;line-height:24
 #ui.ro-w5-est .mbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 #ui.ro-w5-est .mbar>[data-act="sheet-tools"]{display:none!important}
 html body #ui.ro-w5-est .sub .crumbs.ro-w5-cr{display:flex!important}
-html body #ui.ro-w5-est .sub .crumbs.ro-w5-cr>:not(.ro-w5-rf):not(.saved){display:none!important}
+html body #ui.ro-w5-est .sub .crumbs.ro-w5-cr>:not(.ro-w5-rf):not(.saved):not(.ro-gsv-b){display:none!important}
+html body #ui.ro-w5-est .sub .crumbs.ro-w5-cr>.ro-gsv-b{margin-left:auto;flex:0 0 auto}
 #ui .ro-w5-cr>.ro-w5-rf{position:relative;width:auto;flex:0 1 auto;min-width:0}
 #ui .ro-w5-cr>.ro-w5-rf .room-trigger{width:auto;min-width:128px;max-width:260px;gap:8px}
 #ui .ro-w5-cr>.ro-w5-rf .room-options{min-width:240px}
@@ -20228,6 +20229,32 @@ html body #ui .estimate-list h4.eg>small{grid-column:2;text-align:right;white-sp
 html body #ui.ro-w5-est .estimate-list .estimate-row.r2>input,html body #ui.ro-w5-est .estimate-list .estimate-row.r2>.estimate-th,html body #ui.ro-w5-est .estimate-list .estimate-row.r2>.estimate-toggle{align-self:center!important;margin-top:0!important;margin-bottom:0!important}
 html body #ui.ro-w5-est .estimate-list .estimate-detail.r2:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-left:14px!important;margin-right:14px!important;width:auto!important;max-width:none!important;grid-column:1/-1!important;box-sizing:border-box}
 @media (max-width:700px){html body #ui.ro-w5-est .estimate-list .estimate-detail.r2:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-left:16px!important;margin-right:12px!important}}
+/* W5-14 (29.11, Алина 11:34): телефон – в раскрытых материалах один левый край: заголовок «Нужно для… / Рекомендуем» и материалы начинаются
+   от колонки галочек покрытий (без лесенки); заголовок – 14/600 с отступом сверху, материал – с миниатюрой без бирюзовой рамки.
+   «Смета неполная» – по левому краю вкладки «Все». Гость: выбор комнаты сжимается с «…», «Войдите, чтобы сохранить» – своя кнопка справа, как на других этапах.
+   Метки «Аналог» и «Нет в наличии» – компактные, в одну строку, своими цветами (не «ошибка» у аналога). */
+@media (max-width:700px){
+ #ui .ro-w5-rh{grid-template-columns:22px minmax(0,1fr) 32px!important;column-gap:12px!important;margin-top:12px!important;min-height:32px!important}
+ #ui .ro-w5-rh>input{grid-column:1!important}
+ #ui .ro-w5-rh .t{grid-column:2/4!important}
+ #ui .ro-w5-r,#ui .ro-w5-k .ro-w5-r{grid-template-columns:22px 32px minmax(0,1fr) auto 32px!important;column-gap:12px!important}
+ #ui .ro-w5-r>input{grid-column:1!important}
+ #ui .ro-w5-r>.ro-w5-th{grid-column:2!important}
+ #ui .ro-w5-t{grid-column:3!important}
+ #ui .ro-w5-r .ro-w5-q{grid-column:3!important}
+ #ui .ro-w5-s,#ui .ro-w5-r.off .ro-w5-s{grid-column:4!important}
+ html body #ui.ro-w5-est .ed .ctr>.tb.estimate-toolbar:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-left:0!important;padding-left:0!important}
+ html body #ui.ro-w5-est .ed .ctr>.tb.estimate-toolbar>.ro-ew:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-left:0!important}
+ html body #ui.ro-w5-est .ed .ctr>.tb.estimate-toolbar>.saved.ro-gsv{display:none!important}
+ #ui .ro-w5-cr>.ro-w5-rf{flex:0 1 auto!important;min-width:0!important}
+ #ui .ro-w5-cr>.ro-w5-rf .room-trigger{min-width:0!important;max-width:100%!important}
+}
+#ui .ro-w5-th{border:0!important;background:#fff;border-radius:6px}
+/* метки в строке сметы: компактные, в одну строку */
+html body #ui.ro-w5-est .estimate-name .rbs,#ui .ro-w5-t .pbadge{margin-top:4px}
+html body #ui.ro-w5-est .estimate-name .rbs{display:flex!important;flex-wrap:wrap;gap:6px}
+html body #ui.ro-w5-est .estimate-name .rbs .pbadge:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6),html body #ui.ro-w5-est .ro-w5-t .pbadge:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){display:inline-flex!important;align-items:center;height:22px!important;min-height:0!important;padding:0 8px!important;border:0!important;border-radius:6px!important;box-shadow:none!important;font:600 12px/18px Manrope,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;background:#EEF5F6!important;color:#006B79!important;width:auto!important;position:static!important}
+html body #ui.ro-w5-est .estimate-name .rbs .pbadge.out:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){background:#FCEDEF!important;color:#A32637!important}
 </style>
 <script id="ro-w5-smeta">
 /* W5, S1 v5 (25.11, 22:40: фидбэк Алины 19:55 – улучшить в контексте конструктора, не «как корзина»).
@@ -20389,7 +20416,7 @@ document.addEventListener('DOMContentLoaded',function(){
  /* телефон: выбор комнаты и «Сохранено» – в верхней строке, там же, где на «Планировке / Отделке / Обстановке» */
  function mob(){var ui=document.getElementById('ui');if(!ui||!ui.classList.contains('ro-w5-est')||!matchMedia('(max-width:1100px)').matches)return;
   var cr=ui.querySelector('.sub .crumbs'),rf=ui.querySelector('.ctr .ro-w5-rf'),sv=ui.querySelector('.ctr>.tb .saved');if(!cr)return;
-  cr.classList.add('ro-w5-cr');if(rf&&rf.parentNode!==cr)cr.insertBefore(rf,cr.firstChild);if(sv&&sv.parentNode!==cr&&matchMedia('(max-width:700px)').matches)cr.appendChild(sv)}
+  cr.classList.add('ro-w5-cr');if(rf&&rf.parentNode!==cr)cr.insertBefore(rf,cr.firstChild);if(sv&&sv.parentNode!==cr&&matchMedia('(max-width:700px)').matches&&!sv.classList.contains('ro-gsv'))cr.appendChild(sv)}
  if(S.page==='editor'&&S.E&&S.E.stage==='est')render();
 });
 <%/script>
