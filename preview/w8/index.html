@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W8 Создать свой интерьер – варианты</title>
+<style>
+html,body{margin:0;height:100%;background:#EEF1F3;font:600 14px/20px Manrope,system-ui,sans-serif;color:#152A4B;overflow:hidden}
+.bar{position:fixed;top:0;left:0;right:0;min-height:48px;z-index:10;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:6px 12px;background:#152A4B;color:#fff;box-sizing:border-box}
+.bar b{white-space:nowrap}
+.g{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:10px;padding:2px}
+.g button{height:32px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#C9D3DD;font:inherit;cursor:pointer;white-space:nowrap}
+.g button[aria-pressed=true]{background:#fff;color:#152A4B}
+.stage{position:absolute;left:0;right:0;bottom:0;overflow:auto}
+.box{margin:8px auto;position:relative;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(21,42,75,.12)}
+iframe{border:0;background:#fff;display:block;transform-origin:top left;position:absolute;top:0;left:0}
+.full .box{margin:0;width:100%!important;height:100%!important;box-shadow:none}
+.full iframe{width:100%!important;height:100%!important;transform:none!important}
+</style></head><body>
+<div class="bar" id="bar"><b>W8 Создать свой интерьер</b>
+<div class="g" data-k="v"><button data-x="a">Вариант А</button><button data-x="b">Вариант Б</button></div>
+<div class="g" data-k="s"><button data-x="0">Объектов нет</button><button data-x="1">Есть объекты</button></div>
+<div class="g" data-k="u"><button data-x="0">Гость</button><button data-x="1">Вошёл</button></div>
+<div class="g" data-k="w"><button data-x="0">Компьютер</button><button data-x="768">Планшет</button><button data-x="390">Телефон</button><button data-x="360">360</button></div></div>
+<div class="stage" id="st"><div class="box" id="bx"><iframe id="fr" title="Страница"></iframe></div></div>
+<script>
+var fr=document.getElementById('fr'),st=document.getElementById('st'),bx=document.getElementById('bx'),bar=document.getElementById('bar');
+var C={v:'a',s:'0',u:'0',w:'0'};try{Object.assign(C,JSON.parse(localStorage.getItem('ro-pv-w8')||'{}'))}catch(_){}
+function load(){fr.src='page.html?v='+C.v+'&s='+C.s+'&u='+C.u}
+function fit(){document.querySelectorAll('.g').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.x===C[g.dataset.k]))})});
+ st.style.top=bar.offsetHeight+'px';var W=+C.w;st.classList.toggle('full',!W);if(!W)return;
+ var H=W===768?1024:844,k=Math.min(1,(st.clientWidth-16)/W),h=Math.max(H,Math.floor((st.clientHeight-16)/k));
+ fr.style.width=W+'px';fr.style.height=h+'px';fr.style.transform='scale('+k+')';bx.style.width=Math.round(W*k)+'px';bx.style.height=Math.round(h*k)+'px'}
+bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.parentNode.dataset.k;C[k]=b.dataset.x;try{localStorage.setItem('ro-pv-w8',JSON.stringify(C))}catch(_){}if(k!=='w')load();fit()});
+addEventListener('resize',fit);load();fit();
+</script></body></html>
