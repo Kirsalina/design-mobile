@@ -21,7 +21,7 @@ iframe{border:0;background:#fff;display:block;transform-origin:top left;position
 <div class="stage" id="st"><div class="box" id="bx"><iframe id="fr" title="Страница"></iframe></div></div>
 <script>
 var fr=document.getElementById('fr'),st=document.getElementById('st'),bx=document.getElementById('bx'),bar=document.getElementById('bar');
-var C={v:"2",s:'0',u:'0',w:'0'};try{Object.assign(C,JSON.parse(localStorage.getItem('ro-pv-w8')||'{}'));C.v='5'}catch(_){}
+var C={v:"2",s:'0',u:'0',w:'0'};try{Object.assign(C,JSON.parse(localStorage.getItem('ro-pv-w8')||'{}'));C.v='6'}catch(_){}
 function load(){fr.src='page.html?v='+C.v+'&s='+C.s+'&u='+C.s}
 function fit(){document.querySelectorAll('.g').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.x===C[g.dataset.k]))})});
  st.style.top=bar.offsetHeight+'px';var W=+C.w;st.classList.toggle('full',!W);if(!W)return;
