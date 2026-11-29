@@ -27407,29 +27407,32 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b).dev-t .sheet[aria-label="ИИ-по�
 
 /* W6-8: сообщение человека – светлое (#EEF5F6, текст тёмный), как на странице «Система помощника»; тёмно-бирюзовое было не из нового стиля (Алина 27.11 20:13) */
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .chat .msg.u{background:#EEF5F6!important;color:#152A4B!important}
-/* W6-8: строка товара – одна для примерки, замены в смете, «дешевле» и материалов («Система помощника» §3).
-   Фото 56, название 1–2 строки, ниже слева количество / метка, справа сумма. Выбранная – контур #19CBD8 и фон #E6FAFB, как выбранный вариант в «Отделке». */
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-r{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;align-items:center;min-height:82px;padding:12px;margin:0;border:1px solid #BCDDE2;border-radius:12px;background:#fff;box-shadow:none;cursor:pointer;text-align:left;font:inherit;color:#152A4B;width:100%;box-sizing:border-box;transition:border-color .15s ease,background-color .15s ease}
-@media (hover:hover){html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-r:not([aria-disabled=true]):hover{border-color:#7FB9C2}}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-r[aria-pressed=true]{border-color:#19CBD8;background:#E6FAFB}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-r[aria-disabled=true]{cursor:default}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-r:focus-visible{outline:2px solid #006B79;outline-offset:2px}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-th{width:56px;height:56px;border-radius:8px;overflow:hidden;display:block;border:1px solid #E3E6EA;box-sizing:border-box}
+/* W6-9 (Алина 29.11 19:01, аудит): один тонкий список для всех выборов в чате – товары, стены, места. Строки без своих рамок,
+   разделитель #E3E6EA, общий контур #BCDDE2 r12. Фото 40. Выбранная – фон #EDF6F7 (DS §5), без колец и тёмных рамок. */
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-list,html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.col,html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.chips{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:0!important;margin-top:4px!important;border:1px solid #BCDDE2;border-radius:12px;background:#fff;overflow:hidden}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-r,html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.col>.btn,html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.chips>.btn{display:grid!important;width:100%!important;min-height:56px!important;height:auto!important;margin:0!important;padding:8px 12px!important;border:0!important;border-top:1px solid #E3E6EA!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;text-align:left!important;justify-content:stretch!important;align-items:center!important;font:inherit!important;color:#152A4B!important;cursor:pointer;transition:background-color .15s ease;box-sizing:border-box}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-r:first-child,html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.col>.btn:first-child,html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.chips>.btn:first-child{border-top:0!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-r{grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.col>.btn,html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.chips>.btn{grid-template-columns:minmax(0,1fr);row-gap:0;font-size:16px!important;line-height:24px!important;font-weight:600!important;white-space:normal!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.col>.btn>span{display:block!important;text-align:left!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.col>.btn>span.sm{font-size:14px!important;line-height:21px!important;font-weight:400!important;color:#566273!important}
+@media (hover:hover){html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-r:not([aria-disabled=true]):hover,html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.col>.btn:hover,html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.chips>.btn:hover{background:#F7FBFC!important}}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-r[aria-pressed=true]{background:#EDF6F7!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-r:focus-visible,html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.col>.btn:focus-visible,html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.chips>.btn:focus-visible{outline:none!important;box-shadow:inset 0 0 0 1px #006B79!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-th{width:40px;height:40px;border-radius:8px;overflow:hidden;display:block;border:1px solid #BCDDE2;box-sizing:border-box;background:#fff}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-th>*{display:block;width:100%!important;height:100%!important;border-radius:0!important;object-fit:cover}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-t{display:flex;flex-direction:column;min-width:0;gap:2px}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-r .ro-w6-nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;overflow-wrap:anywhere;font-size:16px;line-height:24px;font-weight:600;color:#152A4B}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-l2{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-q{min-width:0;font-size:14px;line-height:21px;color:#566273;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-p{flex:none;font-size:16px;line-height:24px;font-weight:700;white-space:nowrap}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-tag{display:inline-flex;align-items:center;height:24px;padding:0 6px;border:1px solid #BCDDE2;border-radius:6px;font-size:12px;line-height:18px;font-weight:700;color:#006B79;background:#fff}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-tag.ro-w6-off{color:#566273}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-more{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 12px;font-size:16px;line-height:24px;font-weight:600}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-t{display:flex;flex-direction:column;min-width:0}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-nm{font-size:16px;line-height:24px;font-weight:600;color:#152A4B;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-q{font-size:14px;line-height:21px;color:#566273;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-p{font-size:16px;line-height:24px;font-weight:700;white-space:nowrap;color:#152A4B}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-more{grid-template-columns:minmax(0,1fr) 20px!important;min-height:48px!important;font-size:16px!important;line-height:24px!important;font-weight:600!important}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-more>.ic{width:20px;height:20px;color:#566273}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-note{margin:8px 0 0;font-size:14px;line-height:21px;color:#566273}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-kt{margin-top:8px!important}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-ao{display:flex!important;flex-direction:column!important;gap:8px!important;margin-top:12px!important}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-ao>.btn{width:100%!important;min-width:0!important;white-space:nowrap}
 /* итог («добавь всё в корзину») */
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-sum{display:flex;flex-direction:column;gap:4px;margin-top:4px;padding:12px 16px;border:1px solid #BCDDE2;border-radius:12px;background:#EEF5F6}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-sum{display:flex;flex-direction:column;gap:4px;margin-top:8px}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-sr{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:21px;color:#566273}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-sr b{color:#152A4B;font-weight:600;white-space:nowrap}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-st{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:8px;padding-top:8px;border-top:1px solid #BCDDE2;font-size:14px;line-height:21px;color:#566273}
@@ -27439,16 +27442,13 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ro-w6-sum+.ao>.btn{width:10
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .cnote.ro-w6-under{margin:6px 0 0!important;padding:0 2px!important;background:none!important}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .ro-w6-fail{align-self:flex-end;display:flex;align-items:center;gap:8px;margin:-4px 0 4px;font-size:14px;line-height:21px;color:#A32637}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .ro-w6-fail>.ic{width:16px;height:16px;flex:none}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .ro-w6-fail>.btn{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:14px!important;line-height:20px!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .ro-w6-fail>.btn{color:#152A4B!important;height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:14px!important;line-height:20px!important}
 /* телефон: ручка окна помощника – весь экран / полэкрана */
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]{transition:top .2s ease}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b).dev-m:not(.dev-t) .ro-w6-hdl{display:block;width:100%;height:20px;margin:0;padding:0;border:0;background:none;box-shadow:none;cursor:grab;flex:none;touch-action:none}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b).dev-m:not(.dev-t) .ro-w6-hdl>i{display:block;width:40px;height:4px;margin:8px auto;border-radius:2px;background:#BCDDE2}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b).ro-w6-half.dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]{top:46%!important;border-top-left-radius:16px!important;border-top-right-radius:16px!important}
 @media (prefers-reduced-motion:reduce){html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b).dev-m .sheet[aria-label="ИИ-помощник"]{transition:none}}
-/* чипы ответа («Добавь окно на стену 2») – компактные 40, контур §0, без тёмной рамки */
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.chips{gap:8px!important}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.chips>.btn{min-height:40px!important;height:40px!important;padding:0 12px!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;border-color:#BCDDE2!important}
 /* окно помощника не сворачивается в строку (нет сводки) – пустая зона ручки сверху (32 px) не нужна; закрытие – крестиком */
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .sheet[aria-label="ИИ-помощник"]>.ro-grab{display:none!important}
 /* W6-7: ПК 1200–1290 px – правая панель уже 360: «Параметры / ИИ-помощник» не помещались (вкладка уходила за край), подсказка поля переносилась на 2 строки.
@@ -27503,46 +27503,11 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) #chat-in::placeholder{white-space:n
  var NOUNW={'KL-01':'клей','GR-010':'грунтовку','SH-D02':'шпаклёвку','TL-V01':'валик','TL-K01':'кювету','ML-D02':'малярный скотч','KL-D01':'плиточный клей','KL-D02':'клей для керамогранита','ZT-101':'затирку','KR-S01':'крестики','TL-G01':'шпатель','TL-R01':'резиновый шпатель','PD-01':'подложку','PL-01':'плинтус','PZ-01':'плёнку','PR-01':'порог'};
  var NOUNI={'клей':'клей','грунтовку':'грунтовка','шпаклёвку':'шпаклёвка','валик':'валик','кювету':'кювета','малярный скотч':'малярный скотч','плиточный клей':'плиточный клей','клей для керамогранита':'клей для керамогранита','затирку':'затирка','крестики':'крестики','шпатель':'шпатель','резиновый шпатель':'резиновый шпатель','подложку':'подложка','плинтус':'плинтус','плёнку':'плёнка','порог':'порог'};
  function and2(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' и '+a[a.length-1]}
- function kitLines(E,kd,prod){try{var KIT=window.roKit.KIT,sk=KIT[kd].filter(function(x){return x[1]!=='opt'}).map(function(x){return x[0]});
-   var L=estCalc(S).lines.filter(function(l){return l.kit&&sk.indexOf(l.id)>=0});var own=L.filter(function(l){return l.owner===prod});return own.length?own:L}catch(e){return []}}
- function fixKit(E){if(!E||!E.chat)return;var m=E.chat[E.chat.length-1];if(!m||!m.o||!m.o.some(function(x){return /^kitadd:/.test(x[1])}))return;if(m.__w6k)return;m.__w6k=1;
-  var kd=m.o.filter(function(x){return /^kitadd:/.test(x[1])})[0][1].split(':')[1],prod=null;
-  for(var i=E.chat.length-2;i>=0;i--){var p=E.chat[i];if(p.w==='a'&&p.c&&p.c.prod){prod=p.c.prod;break}}
-  var L=kitLines(E,kd,prod);if(!L.length)return;
-  var need=L.filter(function(l){return l.role==='need'}),rec=L.filter(function(l){return l.role!=='need'});
-  var nm=function(a){return and2(a.map(function(l){return NOUNW[l.eff]||String(l.name).toLowerCase()}).filter(function(x,j,a){return a.indexOf(x)===j}))};
-  var nOn=need.filter(function(l){return l.on}),nOff=need.filter(function(l){return !l.on}),rOff=rec.filter(function(l){return !l.on});
-  var nmI=function(a){return and2(a.map(function(l){var w=NOUNW[l.eff];return w?NOUNI[w]:String(l.name).toLowerCase()}).filter(function(x,j,a){return a.indexOf(x)===j}))};
-  var t=(nOn.length?'Нужно для '+KWD[kd]+': '+nmI(nOn)+' – уже отмечено в смете.':'')+(nOff.length?' Нужно для '+KWD[kd]+': '+nmI(nOff)+' – сейчас без отметки, в корзину не попадёт.':'')+
-   (rOff.length?' Рекомендуем: '+nmI(rOff)+' – пока без отметки.':'');
-  t=t.trim();m.o=null;if(m.c){m.c.o=null;m.c.k='info';m.c.title=t;m.c.w6k={kd:kd,ids:L.map(function(l){return l.id}),prod:prod}}m.t=t}
- function kitHTML(m,last){var w=m.c.w6k,E=S.E;var L=kitLines(E,w.kd,w.prod).filter(function(l){return w.ids.indexOf(l.id)>=0});if(!L.length)return '';
-  var off=L.filter(function(l){return !l.on});
-  var h='<div class="ro-w6-list">'+L.map(function(l,j){var tg=l.role==='need'?'Нужно':'Рекомендуем';
-   return '<div class="ro-w6-r" role="button" tabindex="'+(last?0:-1)+'"'+(last?' data-act="w6k-det" data-id="'+l.id+'"':' aria-disabled="true"')+'>'+
-    '<span class="ro-w6-th" aria-hidden="true">'+(MAT[l.eff]||PHOTO[l.eff]?pthumb(l.eff,'w6k'+m.__i+'_'+j,56):'')+'</span><span class="ro-w6-t"><span class="ro-w6-nm">'+esc(l.name)+'</span>'+
-    '<span class="ro-w6-l2"><span class="ro-w6-q"><span class="ro-w6-tag'+(l.on?'':' ro-w6-off')+'">'+(l.role==='need'?(l.on?'Нужно · в смете':'Нужно · без отметки'):(l.on?'В смете':'Рекомендуем'))+'</span></span><b class="ro-w6-p">'+(l.sum!=null?rub(l.sum):'')+'</b></span></span></div>'}).join('')+'</div>';
-  if(last)h+='<div class="ro-w6-ao">'+(off.length?'<button type="button" class="btn s48 pri" data-act="w6k-rec">'+(off.every(function(l){return l.role!=='need'})?'Отметить рекомендуемое':'Отметить всё')+' +'+rub(off.reduce(function(a,l){return a+(l.sum||0)},0))+'</button>':'')+
-   (E.stage==='est'?'':'<button type="button" class="btn s48" data-act="w6k-est">Открыть в смете</button>')+'</div>';
-  return h}
- function lastKitW(E){for(var i=E.chat.length-1;i>=0;i--){var m=E.chat[i];if(m.w==='a')return m.c&&m.c.w6k?m:null}return null}
- function kitAct(a,d){var E=S.E,m=lastKitW(E);
-  if(a==='w6k-det'){var T=E.est;setEditorStage('est');E.sheet=null;T.mode='kdet';T.kdet=d.id;render();return}
-  if(a==='w6k-est'){setEditorStage('est');E.rtab='ai';render();return}
-  if(a==='w6k-rec'&&m){var w=m.c.w6k,L=kitLines(E,w.kd,w.prod).filter(function(l){return w.ids.indexOf(l.id)>=0&&!l.on});if(!L.length)return;var T=E.est;if(!T.kon)T.kon={};
-   commit(E,'отмечены сопутствующие');L.forEach(function(l){T.kon[l.id]=1});T.cartMsg='';E.saved='';
-   var sum=L.reduce(function(x,l){return x+(l.sum||0)},0),ns=L.map(function(l){return NOUNI[NOUNW[l.eff]]||String(l.name).toLowerCase()}).filter(function(x,j,a){return a.indexOf(x)===j});
-   aUser(E,L.every(function(l){return l.role!=='need'})?'Отметить рекомендуемое':'Отметить всё');aSay(E,'ok','Отметил в смете: '+and2(ns)+', +'+rub(sum)+'. Попадёт в корзину вместе с остальным.');render();chatEnd();return}}
  /* ответ после выбора: подпись нажатой кнопки в пузыре человека, текст без «их/они» для одного товара */
- function kitPre(s,key){var k=String(key||'');if(!/^kit(add|no):/.test(k)||!s||!s.E)return '';var m=s.E.chat[s.E.chat.length-1],o=m&&m.o&&m.o.filter(function(x){return x[1]===k})[0];if(o)window.__aLab=o[0];return k.slice(3,5)}
- function kitPost(E,n0,kind){for(var i=n0;i<E.chat.length;i++){var m=E.chat[i];if(m.w!=='a')continue;var t=String((m.c&&m.c.title)||m.t||'');
-   var mt=(lastKit(E)||{}).__mto||'Материалы к покрытию';
-   t=t.replace(/\. Их видно в смете под отделкой, в списке «Понадобится»\./,'. Смотрите в смете, раздел «'+mt+'».').replace(/^Хорошо\. Если понадобятся, они есть в смете под отделкой, в списке «Понадобится»\./,'Хорошо, не добавляю. Если понадобится, всё есть в смете, раздел «'+mt+'».');
-   if(m.c)m.c.title=t;m.t=t}}
  /* «Положил краска «Базис», белая на стену 3» → «Положил краску «Базис» (белая) на стену 3» */
  var ACC={'краска':'краску','плитка':'плитку','полотно':'полотно'};
  function gram(E,n0){if(!E||!E.chat)return;for(var i=Math.max(0,n0-1);i<E.chat.length;i++){var m=E.chat[i];if(m.w!=='a')continue;var t=String((m.c&&m.c.title)||m.t||''),t0=t;
-   t=t.replace(/(Положил|Поставил|Заменил на|Убрал) (краска|плитка) /g,function(a,v,w){return v+' '+ACC[w]+' '}).replace(/(«[^»]+»), ([а-яё][а-яё ]*?) (на |вместо |к |со |с )/g,'$1 ($2) $3').replace(/^Отменил: ([^:.]+): /,'Отменил $1: ');
+   t=t.replace(/(Положил|Поставил|Заменил на|Убрал) (краска|плитка) /g,function(a,v,w){return v+' '+ACC[w]+' '}).replace(/(«[^»]+»), ([а-яё][а-яё ]*?) (на |вместо |к |со |с )/g,'$1 ($2) $3').replace(/^(Отменил|Вернул): ([^:.]+): /,'$1: $2, ');
    if(t!==t0){if(m.c)m.c.title=t;m.t=t}}}
  /* ответ на кнопку отказа – по её смыслу, а не общее «Хорошо, оставил как есть» */
  function noPick(E){var m=E&&E.chat[E.chat.length-1],o=m&&m.o&&m.o.filter(function(x){return x[1]==='no'})[0];return o?o[0]:''}
@@ -27550,11 +27515,8 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) #chat-in::placeholder{white-space:n
  function noReply(E,n0,lab){var rep=NOR[lab]||(/^Остаться /.test(lab)?'Хорошо, остаёмся '+lab.replace(/^Остаться /,'')+'.':'');if(!rep)return;
   for(var i=n0;i<E.chat.length;i++){var m=E.chat[i];if(m.w!=='a')continue;var t=String((m.c&&m.c.title)||m.t||'');var t2=t.replace(/^Хорошо, оставил как есть\./,rep).replace(/^Хорошо, оставляю как есть\./,rep);if(t2!==t){if(m.c)m.c.title=t2;m.t=t2}}}
  /* у блоков W6 свой вопрос не нужен: кнопки и строки уже говорят, что делать (раньше в конце дописывалось «Подобрать что-то ещё?») */
- function noQ(E,n0){if(!E||!E.chat)return;var L=E.chat.slice(Math.max(0,n0)),any=L.some(function(m){return m.c&&(m.c.w6||m.c.w6k||m.c.w6s)});if(any)L.forEach(function(m){if(m.w==='a')m.q=''})}
- function wrapF(name){var f=window[name];if(typeof f!=='function'||f.__w6)return;var g=function(s,key){var E=s&&s.E,n0=E&&E.chat?E.chat.length:0,kd=name==='aiOpt'?kitPre(s,key):'';var nl=name==='aiOpt'&&key==='no'?noPick(E):'';var r=f.apply(this,arguments);try{if(kd)kitPost(E,n0,kd);fixKit(s&&s.E);gram(E,n0);relabel(E,n0);if(name==='aiOpt')undoLab(E,key,n0);fixCart(E,n0);batchGo(s,n0);noQ(E,n0);if(nl)noReply(E,n0,nl)}catch(x){}window.__aLab=null;return r};g.__w6=1;window[name]=g}
-
  /* Отделка: просят товар не для выбранной поверхности («покажи все обои», выбран пол) – не «Не выполнено», а уточнение: для какой стены */
- function wrapFin(){try{if(finX.__w6)return;var f=finX;finX=function(s,raw,t){t=normRepl(t);arguments[2]=t;try{var E=s.E,F=E.fin,sf=aSurf(E,t),cat=(ACAT.find(function(x){return t.indexOf(x[0])>=0})||[])[1];
+ function wrapFin(){try{if(finX.__w6)return;var f=finX;finX=function(s,raw,t){t=normRepl(t);arguments[2]=t;try{if(/дешев|эконом/.test(t)&&!/сколько|посчитай/.test(t)&&finCheap(s,raw,t))return true}catch(x){}try{var E=s.E,F=E.fin,sf=aSurf(E,t),cat=(ACAT.find(function(x){return t.indexOf(x[0])>=0})||[])[1];
    var fits=function(k){return Object.values(MAT).some(function(M){return M.cat===cat&&M.ks.indexOf(k)>=0})};
    /* W6-8: «сколько краски / посчитай обои на все стены» – считаем по всем стенам, где это лежит (раньше «Для какой стены?» или «В смете нет краски») */
    if(/сколько|посчитай|посчитать|расход|хватит/.test(t)&&!/дешев/.test(t)&&(/все стен|стены|всех стен/.test(t)||(cat&&!sf&&!(F.surf&&F.surf[0]==='w'&&/стен/.test(t))&&fits('wall')&&!fits('floor')&&!(F.surf&&F.surf[0]==='w')))){
@@ -27575,7 +27537,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) #chat-in::placeholder{white-space:n
     aSay(E,'ask',cat+' – для стен. Для какой стены подобрать?',{o:E.pts.map(function(p,i){return ['Стена '+(i+1),'fgo:w'+i+':'+raw,sm(E,'w'+i).base?MAT[sm(E,'w'+i).base].name:'Без покрытия']})});return true}}catch(x){}
    return f.apply(this,arguments)};finX.__w6=1}catch(e){}}
  /* Смета: просьба подобрать покрытие («тёмный ламинат на пол», «обои на стену 2») – как на других этапах: перейти в «Отделку» */
- function wrapEst(){try{if(estX.__w6)return;var f=estX;estX=function(s,raw,t){try{var E=s.E,cat=(ACAT.find(function(x){return t.indexOf(x[0])>=0})||[])[1],surf=aSurf(E,t)||(/(^| )(стен[а-я]*|потол[а-я]*)( |$)/.test(t)?'x':'');
+ function wrapEst(){try{if(estX.__w6)return;var f=estX;estX=function(s,raw,t){try{if(/убер|удали|сними/.test(t)&&/стен[а-яё]*\s*\d|(^| )пол( |$)|потол/.test(t)&&estRemove(s,raw,t))return true;if(/дешев|эконом/.test(t)&&!aEstLine(estCalc(s),t.replace(/найди|подбери|покажи|дешевле|аналог[а-я]*|подешевле|эконом[а-я]*/g,' ')).length)return estCheap(s,raw)}catch(x){}try{var E=s.E,cat=(ACAT.find(function(x){return t.indexOf(x[0])>=0})||[])[1],surf=aSurf(E,t)||(/(^| )(стен[а-я]*|потол[а-я]*)( |$)/.test(t)?'x':'');
    if((cat||surf)&&(cat?/подбер|покаж|хочу|нужн|постав|полож|поклей|покрас|сделай|на пол|на стен|на потол|светл|темн|т[её]мн|бел/.test(t)||surf:/подбер|покаж|хочу|постав|полож|поклей|покрас|сделай|светл|темн|т[её]мн|бел/.test(t))&&!/дешев|дорож|аналог|замен|стои|сумм|итог|корзин|сколько|смет|расч|убер|удали|верни/.test(t)){aUser(E,raw);
     return goFin(s,raw)}}catch(x){}
    return f.apply(this,arguments)};estX.__w6=1}catch(e){}}
@@ -27595,60 +27557,13 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) #chat-in::placeholder{white-space:n
     Список строк товара (фото 56, название в 1–2 строки, ниже количество или метка слева и сумма справа). Первая строка – то, что лежит сейчас
     («Сейчас на полу» / «Сейчас в смете»), она выбрана. Ничего не меняется само: тап по строке – проба на плане, «Применить» доступна,
     когда выбрано другое. До 5 строк; остальное – строка «Ещё N в каталоге». Кнопки – на всю ширину, одна под другой. Ссылок «Не менять» нет. */
- function wrapOffer(){try{if(finOffer.__w6)return;finOffer=function(E,ids,say,k){var F=E.fin,cur=sm(E,k).base||null;ids=ids.filter(function(id){return id!==cur});
-   var all=ids.length,L=ids.slice(0,cur?4:5),cat=MAT[L[0]]&&MAT[L[0]].cat;F.target='base';
-   if(F.surf!==k){F.surf=k;F.zform=null}if(F.mode==='try')rejectTry(E);if(F.mode!=='view'&&F.mode!=='catalog')F.mode='view';
-   var b0=String(say).replace(/\s*Показываю \d+ из \d+[^.]*\./,'').replace(/\s*(Какой|Какое) (ещё )?примерить\?\s*$/,'').replace(/\s*Примерить\?\s*$/,'').trim();if(b0&&!/[.!?]$/.test(b0))b0+='.';
-   aSay(E,'ask',(b0?b0+' ':'')+(L.length>1?'Нажмите на вариант – покажу его на плане.':'Нажмите на него – покажу на плане.'),{w6:{mode:'fin',k:k,ids:L,all:all>L.length?all-L.length:0,cat:cat,cur:cur,sel:cur}});
-   E.rtab='ai';if(E.view==='3d'&&k[0]==='w'&&typeof faceWall==='function')faceWall(E,+k.slice(1))};finOffer.__w6=1}catch(e){}}
  /* смета: «найди дешевле» – тот же блок; на плане не примеряем, кнопка «Заменить в смете» */
- function wrapEstAlts(){try{if(estAlts.__w6)return;estAlts=function(E,l,cheap){var A=alts(l),all=A.filter(function(a){return a.id!==l.eff}),ch=all.filter(function(a){return a.sum<l.sum});
-   if(!all.length){aText(E,'Для '+aMNg(l.eff)+' в каталоге нет похожих товаров, которые подходят по расчёту.');return}
-   var show=(cheap&&ch.length?ch:all).slice(0,4),nm=String(MAT[l.eff].cat||'').toLowerCase();
-   var txt=cheap?(ch.length?'Вот что выйдет дешевле на весь объём. Нажмите на вариант и «Заменить в смете».':'Дешевле '+aMNg(l.eff)+' ничего нет. Вот другой '+(AGEN2[nm]||nm)+' – он дороже.'):'Сейчас в смете '+aMN(l.eff)+'. На что заменить?';
-   var Q={};A.forEach(function(a){Q[a.id]={buy:a.buy,sum:a.sum}});Q[l.eff]={buy:l.buy,sum:l.sum};
-   aSay(E,'ask',txt,{w6:{mode:'est',line:l.id,ids:show.map(function(a){return a.id}),cur:l.eff,sel:l.eff,base:l.sum,q:Q}})};estAlts.__w6=1}catch(e){}}
  var AGEN2={'ламинат':'ламинат','обои':'вариант обоев','краска':'вариант краски','плитка':'вариант плитки','линолеум':'линолеум','керамогранит':'керамогранит'};
- function qOf(E,w,id){if(w.mode==='est')return w.q[id]||{buy:'',sum:0};var c=cost(E,id,w.k,'base');return {buy:c.qty,sum:c.sum}}
- function selOf(E,m){var F=E.fin,w=m.c.w6;if(w.mode==='fin'&&F.mode==='try'&&F.surf===w.k&&w.ids.indexOf(F.tryMat)>=0)return F.tryMat;return w.sel}
- function rowHTML(E,m,w,id,on,live,j){var cur=id===w.cur,q=qOf(E,w,id),b=w.cur?qOf(E,w,w.cur).sum:0,d=q.sum-b;
-  var tag=cur?(w.mode==='est'?'Сейчас в смете':'Сейчас '+KON[surfKind(w.k)]):'';
-  var left=tag?'<span class="ro-w6-tag">'+tag+'</span>':(w.cur&&d<0?'дешевле на '+rub(-d):w.cur&&d>0&&w.mode==='est'?'дороже на '+rub(d):esc(q.buy));
-  var th=MAT[id]||PHOTO[id]?pthumb(id,'w6'+m.__i+'_'+j,56):'';
-  return '<div class="ro-w6-r" role="button" tabindex="'+(live?0:-1)+'"'+(live?' data-act="w6-try" data-id="'+id+'"':' aria-disabled="true"')+' aria-pressed="'+on+'"'+(cur?' data-cur="1"':'')+'>'+
-   '<span class="ro-w6-th" aria-hidden="true">'+th+'</span><span class="ro-w6-t"><span class="ro-w6-nm">'+esc(MAT[id].name)+'</span>'+
-   '<span class="ro-w6-l2"><span class="ro-w6-q">'+left+'</span><b class="ro-w6-p">'+rub(q.sum)+'</b></span></span></div>'}
- function rowsHTML(m,last){var w=m.c.w6,E=S.E,on=selOf(E,m),list=(w.cur?[w.cur]:[]).concat(w.ids);
-  if(!last){var keep=w.done||on;if(!keep)return '';return '<div class="ro-w6-list">'+rowHTML(E,m,w,keep,true,false,0)+'</div>'}
-  var h='<div class="ro-w6-list" role="group" aria-label="Варианты">'+list.map(function(id,j){return rowHTML(E,m,w,id,on===id,true,j)}).join('')+
-   (w.all?'<button type="button" class="ro-w6-r ro-w6-more" data-act="w6-cat"><span>Ещё '+w.all+' в каталоге</span>'+I('chev')+'</button>':'')+'</div>';
-  var ok=on&&on!==w.cur,kind=w.mode==='fin'?surfKind(w.k):'';
-  h+='<div class="ro-w6-ao">'+(w.mode==='est'?'<button type="button" class="btn s48 pri" data-act="w6-ap"'+(ok?'':' disabled')+'>Заменить в смете</button>':
-   '<button type="button" class="btn s48 pri" data-act="w6-ap"'+(ok?'':' disabled')+'>Применить</button>'+(kind!=='ceil'?'<button type="button" class="btn s48" data-act="w6-cp"'+(ok?'':' disabled')+'>'+(kind==='wall'?'Применить на другие стены':'Применить в других комнатах')+'</button>':''))+'</div>';
-  return h}
- function apply(E,m,lab){var w=m.c.w6,id=selOf(E,m),n0=E.chat.length;if(!id||id===w.cur)return false;w.done=id;
-  if(w.mode==='est'){aiOpt(S,'eswap:'+w.line+':'+id)}else{tryW6(E,w.k,id);aiOpt(S,'ftry:'+id)}
-  var u=E.chat[n0];if(u&&u.w==='u')u.t=lab;E.rtab='ai';return true}
- function wrapAct(){try{if(act.__w6)return;var _a=act;act=function(a,el,ev){var E=S.E,d=el&&el.dataset||{},m=E&&lastW6(E);
-   if(/^w6-/.test(a)&&E&&m){var w=m.c.w6,F=E.fin,kind=w.mode==='fin'?surfKind(w.k):'';
-    if(a==='w6-try'&&MAT[d.id]){var ch=document.querySelector('#ui .chat'),st=ch?ch.scrollTop:0;w.sel=d.id;
-     if(w.mode==='fin'){if(d.id===w.cur){if(F.mode==='try')rejectTry(E)}else{tryW6(E,w.k,d.id);w6Half(E,1)}}
-     E.rtab='ai';render();var ch2=document.querySelector('#ui .chat');if(ch2)ch2.scrollTop=st;var b=document.querySelector('#ui .ro-w6-r[data-id="'+d.id+'"]');if(b)b.focus({preventScroll:true});return}
-    if(a==='w6-ap'){if(apply(E,m,w.mode==='est'?'Заменить в смете':'Применить')){render();chatEnd()}return}
-    if(a==='w6-cp'){if(apply(E,m,kind==='wall'?'Применить на другие стены':'Применить в других комнатах')){E.cp={sel:{},open:{}};F.copied=null;render()}return}
-    if(a==='w6-cat'){if(F.surf!==w.k)F.surf=w.k;F.target='base';if(F.mode==='try'&&typeof rejectTry==='function')rejectTry(E);if(typeof openCat==='function')openCat(E,'base');F.cat=w.cat;F.mode='catalog';E.rtab='params';if(S.dev==='m')E.sheet='params';render();return}
-   }
-   if(/^w6k-/.test(a)&&E)return kitAct(a,d);
-   if(a==='w6-half'&&E){w6Half(E,E.w6half?0:1,1);render();return}
-   return _a.apply(this,arguments)};act.__w6=1}catch(e){}}
  function chatEnd(){setTimeout(function(){document.querySelectorAll('#ui .chat').forEach(function(c){c.scrollTop=c.scrollHeight})},30)}
  /* строка – по Enter и пробелу, как кнопка */
  document.addEventListener('keydown',function(e){var r=e.target&&e.target.classList&&e.target.classList.contains('ro-w6-r')&&e.target.tagName==='DIV'?e.target:null;if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
 
  /* материалы к покрытию – словами сметы: «Материалы к ламинату», «Нужно для укладки», «Рекомендуем» */
- var MTO={'К обоям':['Материалы к обоям','поклейки'],'К краске':['Материалы к краске','покраски'],'К плитке':['Материалы к плитке','укладки'],'К керамограниту':['Материалы к керамограниту','укладки'],'К ламинату':['Материалы к ламинату','укладки'],'К линолеуму':['Материалы к линолеуму','укладки']};
- function lastKit(E){for(var i=E.chat.length-1;i>=0;i--){var m=E.chat[i];if(m.w==='a'&&m.o&&m.o.some(function(x){return /^kitadd:/.test(x[1])}))return m}return null}
-
  /* ===== W6-5 (27.11, Алина 16:45): понятные кнопки и этапы =====
     «Оставить как есть» путает (кажется, что откатится всё) – кнопка отказа называет, от чего отказываемся: «Не добавлять», «Не удалять»…
     «Отменить» после «Готово» – «Вернуть как было»; после отмены «Вернуть» – «Сделать снова». */
@@ -27661,7 +27576,6 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) #chat-in::placeholder{white-space:n
    var t=String((m.c&&m.c.title)||m.t||'');
    if(/^Покрытия выбираются на этапе «Отделка»\. Перейти туда и подобрать покрытие\?$/.test(t)){t='Сейчас этап «'+(STNM[E.stage]||'')+'». Покрытия подбираются в «Отделке». Перейти туда?';if(m.c)m.c.title=t;m.t=t}}}
  /* user-пузырь для отмены/повтора – тем же словом, что на кнопке */
- function undoLab(E,key,n0){var u=E.chat[n0];if(!u||u.w!=='u')return;if(/^undo/.test(key))u.t='Вернуть как было';else if(/^redo/.test(key))u.t='Сделать снова'}
  /* Планировка и обстановка: просьба про покрытие («светлые стены», «покрась стены») – сказать, что сейчас этап планировки, и предложить перейти */
  var FINRX=/(обо[ий]|краск|покрас|поклей|ламинат|плитк|керамогранит|линолеум|паркет|покрыти|отделк|светл[а-я]* (стен|пол|потол)|т[её]мн[а-я]* (стен|пол|потол)|бел[а-я]* (стен|потол)|(стен|пол|потол)[а-я]* (светл|т[её]мн|бел))/;
  function goFin(s,raw){var E=s.E;aUser(E,raw);aSay(E,'conf','Сейчас этап «'+(STNM[E.stage]||'')+'». Покрытия подбираются в «Отделке». Перейти туда?',{o:[['Перейти в «Отделку»','go:fin:'+raw],['Остаться '+(STLOC[E.stage]||'здесь'),'no']]});return true}
@@ -27679,25 +27593,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) #chat-in::placeholder{white-space:n
  function wrapSplit(){try{if(aSplit.__w6)return;var f=aSplit;aSplit=function(raw){var P=f.apply(this,arguments),v='';
    return P.map(function(p){var n=aiNorm(p),m=n.match(/(?:^| )(добав[а-яё]*|постав[а-яё]*|сделай|положи|поклей|покрась|убери|удали)(?= )/);
     if(m){v=m[1];return p}if(v&&/(окн|двер|ниш|диван|шкаф|кресл|стол|кроват|комод|стул|тумб|полк)/.test(n))return v+' '+p.replace(/^(и|а|ещё|еще)\s+/i,'');return p})};aSplit.__w6=1}catch(e){}}
- function wrapBatch(){try{if(aBatchRun.__w6)return;var f=aBatchRun;aBatchRun=function(s){var E=s.E,list=(E.aiBatch||[]).slice(),n0=E.chat.length;var r=f.apply(this,arguments);
-   try{var ord={plan:0,fin:1,fur:2},srt=list.map(function(p){return [p,aStageOf(E,aiNorm(p))||'plan']}).sort(function(a,b){return ord[a[1]]-ord[b[1]]}).map(function(x){return x[0]});
-    var sm2=null;for(var i=E.chat.length-1;i>=n0;i--){var m=E.chat[i];if(m.w==='a'&&m.c&&m.c.list){sm2=m;break}}
-    if(sm2&&/^Сделал 0 из \d+\. По одному пункту нужен ваш ответ, он ниже\.$/.test(String(sm2.c.title||''))){sm2.c.title=sm2.t='Сначала нужен ваш ответ – вопрос ниже.';sm2.c.k='ask'}
-    if(sm2){var idx=[];sm2.c.list.forEach(function(x,j){if(x[1]==='ждёт ответа')idx.push(j)});E.w6rest=idx.map(function(j){return srt[j]}).filter(Boolean);if(!E.w6rest.length)E.w6rest=null;else{E.w6fresh=1;E.w6askI=E.chat.length-1;var la=E.chat[E.chat.length-1];if(la&&la.w==='a'&&!(la.o&&la.o.length)&&la.c&&la.c.k!=='ask'){E.w6fresh=0;E.w6askI=-2;if(/^Сначала нужен ваш ответ/.test(String(sm2.c.title||'')))sm2.c.title=sm2.t='Одно дело не получилось – почему, ниже.'}}}}catch(x){}
-   try{if(E.w6rest&&E.w6askI===-2){var rest=E.w6rest;E.w6rest=null;E.aiBatch=rest;aText(E,'Остальное делаю: '+rest.length+' '+pl(rest.length,['дело','дела','дел'])+'.');f.call(this,s)}}catch(x){}
-   return r};aBatchRun.__w6=1}catch(e){}}
- function batchGo(s,n0){var E=s&&s.E;if(!E||!E.w6rest)return;if(E.w6fresh){E.w6fresh=0;return}if(E.w6askI!==-2&&n0-1!==E.w6askI){E.w6rest=null;return}var m=E.chat[E.chat.length-1];if(!m||m.w!=='a'||!m.c)return;if(m.c.k==='ask'||m.c.k==='conf'||m.c.w6||(m.o&&m.o.length))return;
-  var rest=E.w6rest;E.w6rest=null;E.aiBatch=rest;aText(E,'Делаю остальное из вашего сообщения: '+rest.length+' '+pl(rest.length,['дело','дела','дел'])+'.');aBatchRun(s)}
-
  /* ===== W6-8: «добавь всё в корзину» – короткий итог (§6: до 4 строк + итог), а не абзац текста ===== */
- function fixCart(E,n0){for(var i=Math.max(0,n0);i<E.chat.length;i++){var m=E.chat[i];if(m.w!=='a'||!m.o||m.__w6c)continue;var o=m.o.filter(function(x){return x[1]==='ecart'})[0];if(!o)continue;m.__w6c=1;
-   var t='Добавить в корзину всё, что отмечено в смете?';m.o=[[o[0],'ecart']];if(m.c){m.c.o=m.o;m.c.title=t;m.c.w6s=1}m.t=t}}
- function sumHTML(m,last){try{var C=estCalc(S),on=C.lines.filter(function(l){return l.on}),g={};
-   on.forEach(function(l){var k=l.kit?'Материалы для работ':MAT[l.id]?'Покрытия':'Другое';(g[k]=g[k]||{n:0,s:0});g[k].n++;g[k].s+=l.sum||0});
-   var r=Object.keys(g).sort().map(function(k){return '<div class="ro-w6-sr"><span>'+k+' ('+g[k].n+')</span><b>'+rub(g[k].s)+'</b></div>'}).join('');
-   if(C.miss&&C.miss.length)r+='<div class="ro-w6-sr ro-w6-sn"><span>'+C.miss.length+' '+pl(C.miss.length,['поверхность','поверхности','поверхностей'])+' без покрытия – не в смете</span></div>';
-   return '<div class="ro-w6-sum">'+r+'<div class="ro-w6-st"><span>Итого, '+C.on+' '+pl(C.on,['товар','товара','товаров'])+'</span><b>'+rub(C.total)+'</b></div></div>'}catch(e){return ''}}
-
  /* ===== W6-8: ошибки (§8). Микрофон – красная строка под полем, не плашка. Нет связи – под сообщением: «Не отправлено» и «Повторить» ===== */
  function wrapNote(){try{if(cNote.__w6)return;var f=cNote;cNote=function(E){if(E.netErr)return '';return f.apply(this,arguments)};cNote.__w6=1}catch(e){}}
  function errDom(){try{var E=S.E;if(!E)return;document.querySelectorAll('#ui .chat').forEach(function(ch){
@@ -27715,18 +27611,191 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) #chat-in::placeholder{white-space:n
    var y0=null;b.addEventListener('pointerdown',function(e){y0=e.clientY});b.addEventListener('pointerup',function(e){if(y0==null)return;var dy=e.clientY-y0;y0=null;if(Math.abs(dy)>24){e.preventDefault();e.stopPropagation();b.__drag=1;w6Half(S.E,dy>0,1);render()}});
    b.addEventListener('click',function(e){if(b.__drag){b.__drag=0;e.preventDefault();e.stopPropagation()}},true)}catch(e){}}
  /* обёртки ставим после всех блоков страницы (ro-kit и другие подключаются по DOMContentLoaded) – наши снаружи */
- function setup(){wrapSplit();wrapBatch();wrapNote();wrapEstAlts();wrapF('ai');wrapF('aiOpt');wrapCard();wrapRender();wrapFin();wrapEst();wrapStage('planX');wrapStage('furX');wrapOffer();wrapAct();hook()}
+ function setup(){wrapSplit();wrapBatchPlan();wrapBatch();wrapNote();wrapEstAlts();wrapF('ai');wrapF('aiOpt');wrapCard();wrapRender();wrapFin();wrapEst();wrapStage('planX');wrapStage('furX');wrapOffer();wrapAct();hook()}
 
  /* разметка карточки: «Примерить» – бирюзовая S 40; в подтверждении главная кнопка – бирюзовая */
- function wrapCard(){try{if(cardHTML.__w6)return;var _c=cardHTML;cardHTML=function(m,idx,last){var h=_c.apply(this,arguments);try{
-  if(m&&m.c&&m.c.w6s){var e3=h.lastIndexOf('<div class="ao');if(e3>0)h=h.slice(0,e3)+sumHTML(m,last)+h.slice(e3);h=h.replace(/(<div class="ao[^"]*">\s*<button type="button" class="btn s48)(?! pri)/,'$1 pri')}
-  if(m&&m.c&&m.c.w6k){m.__i=idx;var e2=h.lastIndexOf('</div>');if(e2>0)h=h.slice(0,e2)+kitHTML(m,last)+h.slice(e2)}
-  if(m&&m.c&&m.c.w6){m.__i=idx;var live=last&&!m.c.w6.done;var e=h.lastIndexOf('</div>');if(e>0)h=h.slice(0,e)+rowsHTML(m,live)+h.slice(e)}
-  h=h.replace(/class="btn ro-b8btn"/g,'class="btn pri ro-w6-try"');
-  h=h.replace(/(data-act="ai-opt"[^>]*data-k="undo[^"]*"[^>]*>)\s*(Отменить всё|Отменить)\s*</g,'$1Вернуть как было<').replace(/(data-act="ai-opt"[^>]*data-k="redo[^"]*"[^>]*>)\s*Вернуть\s*</g,'$1Сделать снова<');
-  if(h.indexOf('ro-w6-try')>=0){var d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('.apc.ro-b8').forEach(function(c){var b=c.querySelector('.b8-row>.ro-w6-try');if(b)c.appendChild(b)});h=d.innerHTML}
-  if(m&&m.c&&(m.c.k==='conf'||m.c.k==='ask')&&last&&m.o&&m.o.length===2&&!m.o.some(function(x){return x[3]})&&/^(no|kitno:)/.test(m.o[1][1]))
-   h=h.replace(/(<div class="ao">\s*<button type="button" class="btn s48)(?! pri)/,'$1 pri');
+ /* ===== W6-9 (29.11 19:01, Алина + аудит): помощник как продавец-консультант, а не форма =====
+    Одно действие – одно сообщение. «Готово» – одной фразой: что, где, сколько; без карточки товара; «Отменить» живёт на этом сообщении.
+    Материалы – в том же сообщении: «Для поклейки понадобится клей. Также рекомендуем грунтовку и шпаклёвку» + 4 кнопки (Алина 29.11):
+    «Добавить нужное, X ₽» / «Нужное и рекомендуемое, Y ₽» / «Ничего не добавлять» / «Посмотреть в смете». Нужное само не отмечается.
+    Подбор: тонкий список (фото 40, строки без своих рамок), текущий товар – словами в тексте. Один вариант – сразу на плане, без списка.
+    Слова: «Отменить» (ТЗ §5), без «дела», без хвостов «Подобрать что-то ещё?». */
+ var KIND=function(id){try{return window.roKit.kindOf(id)}catch(e){return null}};
+ var PURP={paper:'для подготовки стен',paint:'для подготовки стен',tile:'',gres:'',lam:'',lino:''};
+ function nomL(L){return and2(L.map(function(l){var w=NOUNW[l.eff];return w?NOUNI[w]:String(l.name).toLowerCase()}).filter(function(x,j,a){return a.indexOf(x)===j}))}
+ function accL(L){return and2(L.map(function(l){return NOUNW[l.eff]||String(l.name).toLowerCase()}).filter(function(x,j,a){return a.indexOf(x)===j}))}
+ function ownKit(E,id){var kd=KIND(id);if(!kd)return null;try{var KIT=window.roKit.KIT,sk=KIT[kd].filter(function(x){return x[1]!=='opt'}).map(function(x){return x[0]});
+   var L=estCalc(S).lines.filter(function(l){return l.kit&&sk.indexOf(l.id)>=0&&(l.owner===id||(l.kkinds||[]).indexOf(kd)>=0)});return {kd:kd,L:L}}catch(e){return null}}
+ var sumL=function(L){return L.reduce(function(a,l){return a+(l.sum||0)},0)};
+ /* после «Применить» из чата: текст «Готово», нужное не отмечаем само (решение Алины 29.11), материалы и «другие стены» – в это же сообщение */
+ function afterTry(E,n0,id,k,was,seen){var ok=null;for(var i=E.chat.length-1;i>=n0;i--){var m=E.chat[i];if(m.w==='a'&&m.c&&m.c.k==='ok'&&m.c.prod===id){ok=m;break}}if(!ok)return;
+  /* убрать отдельное сообщение базы «К обоям понадобятся … Добавить?» */
+  for(var q=E.chat.length-1;q>=n0;q--){var mq=E.chat[q];if(mq!==ok&&mq.w==='a'&&mq.o&&mq.o.some(function(x){return /^kitadd:/.test(x[1])}))E.chat.splice(q,1)}
+  var c=cost(E,id,k,'base'),d=was&&MAT[was]?c.sum-cost(E,was,k,'base').sum:0;
+  var t=aCap(surfName(k))+' – '+aMN(id)+': '+c.qty+', '+rub(c.sum)+(d>0?', дороже на '+rub(d):d<0?', дешевле на '+rub(-d):'')+'.';
+  ok.c.title=ok.t=t;ok.c.prod=null;ok.q='';
+  var T=E.est||(E.est={});T.kon=T.kon||{};var K=ownKit(E,id);
+  if(K&&K.L.length){K.L.forEach(function(l){if(l.role==='need'&&!(seen&&seen[l.id]))delete T.kon[l.id]});K=ownKit(E,id);
+   var need=K.L.filter(function(l){return l.role==='need'&&!l.on}),rec=K.L.filter(function(l){return l.role!=='need'&&!l.on});
+   var non=K.L.filter(function(l){return l.role==='need'&&l.on});
+   if(need.length||rec.length)ok.c.w6k={kd:K.kd,id:id,need:need.map(function(l){return l.id}),rec:rec.map(function(l){return l.id}),non:non.map(function(l){return l.id})}}
+  if(k[0]==='w'){var ws=E.pts.map(function(p,i){return 'w'+i}).filter(function(x){return x!==k&&sm(E,x).base!==id});if(ws.length)ok.c.w6w={k:k,id:id,ws:ws}}}
+ var PREP={'GR-010':1,'SH-D02':1};
+ function recPh(rec,kd){var pr=rec.filter(function(l){return PREP[l.eff]}),ot=rec.filter(function(l){return !PREP[l.eff]});
+  if(!PURP[kd]||!pr.length)return accL(rec);if(!ot.length)return accL(pr)+' '+PURP[kd];return accL(ot)+', а '+PURP[kd]+' – '+accL(pr)}
+ function kitText(w){var E=S.E,K=ownKit(E,w.id);if(!K)return null;var need=K.L.filter(function(l){return w.need.indexOf(l.id)>=0}),rec=K.L.filter(function(l){return w.rec.indexOf(l.id)>=0}),non=K.L.filter(function(l){return (w.non||[]).indexOf(l.id)>=0});
+  var t='';
+  if(need.length)t='Для '+KWD[w.kd]+' '+(need.length>1?'понадобятся ':'понадобится ')+nomL(need)+'.';
+  else if(non.length)t=aCap(nomL(non))+' для '+KWD[w.kd]+' уже в смете.';
+  if(rec.length)t+=(t?' Также рекомендуем ':'Для '+KWD[w.kd]+' рекомендуем ')+recPh(rec,w.kd)+'.';
+  return {t:t.trim(),need:need,rec:rec}}
+ function kitHTML(m,last){var w=m.c.w6k;if(!w||w.done)return '';var x=kitText(w);if(!x||!x.t)return '';var E=S.E;
+  var h='<p class="at ro-w6-kt">'+esc(x.t)+'</p>';if(!last)return h;
+  var b=[];if(x.need.length&&x.rec.length){b.push(['w6k-need','Добавить нужное, '+rub(sumL(x.need)),1]);b.push(['w6k-all','Нужное и рекомендуемое, '+rub(sumL(x.need)+sumL(x.rec))]);b.push(['w6k-none','Ничего не добавлять'])}
+  else{var L=x.need.length?x.need:x.rec;b.push(['w6k-all','Добавить, '+rub(sumL(L)),1]);b.push(['w6k-none','Не добавлять'])}
+  if(E.stage!=='est')b.push(['w6k-est','Посмотреть в смете']);
+  return h+'<div class="ro-w6-ao">'+b.map(function(y){return '<button type="button" class="btn s48'+(y[2]?' pri':'')+'" data-act="'+y[0]+'">'+esc(y[1])+'</button>'}).join('')+'</div>'}
+ function wallsHTML(m,last){var w=m.c.w6w;if(!w||w.done||!last)return '';var M=MAT[w.id],E=S.E,ws=w.ws.filter(function(x){return sm(E,x).base!==w.id});if(!ws.length)return '';
+  var v=M.calc==='paint'?'Покрасить так же и ':M.calc==='paper'?'Поклеить такие же и на ':'Сделать так же и ',nm=(ws.length>1?'стены ':'стену ')+and2(ws.map(function(x){return String(+x.slice(1)+1)}));
+  var s=ws.reduce(function(a,x){return a+cost(E,w.id,x,'base').sum},0);
+  return '<p class="at ro-w6-kt">'+esc(v+nm+'?')+'</p><div class="ro-w6-ao"><button type="button" class="btn s48" data-act="w6-walls">'+(ws.length>1?'На все стены':'На стену '+(+ws[0].slice(1)+1))+', +'+rub(s)+'</button></div>'}
+ function lastA(E){for(var i=E.chat.length-1;i>=0;i--)if(E.chat[i].w==='a')return E.chat[i];return null}
+ function kitAct(a,d){var E=S.E,m=lastA(E),w=m&&m.c&&m.c.w6k;
+  if(a==='w6k-est'){setEditorStage('est');E.rtab='ai';render();return}
+  if(!w)return;var x=kitText(w);if(!x)return;var T=E.est;T.kon=T.kon||{};var L=a==='w6k-need'?x.need:a==='w6k-all'?x.need.concat(x.rec):[];
+  var lab=(document.querySelector('#ui [data-act="'+a+'"]')||{}).textContent||'';lab=lab.replace(/, [\d\s ]+₽$/,'');w.done=1;
+  if(L.length){commit(E,'добавлены материалы к покрытию');L.forEach(function(l){T.kon[l.id]=1});T.cartMsg='';E.saved='';aUser(E,lab);
+   aSay(E,'ok','Добавил в смету: '+nomL(L)+', '+rub(sumL(L))+'.');var lm=E.chat[E.chat.length-1];lm.u=E.hist.length}
+  else{aUser(E,lab);var mt={paper:'Материалы к обоям',paint:'Материалы к краске',tile:'Материалы к плитке',gres:'Материалы к керамограниту',lam:'Материалы к ламинату',lino:'Материалы к линолеуму'}[w.kd];
+   aText(E,'Хорошо, не добавляю. Если понадобятся – они в смете, раздел «'+mt+'».')}
+  render();chatEnd()}
+ function wallsAct(){var E=S.E,m=lastA(E),w=m&&m.c&&m.c.w6w;if(!w)return;var ws=w.ws.filter(function(x){return sm(E,x).base!==w.id});if(!ws.length)return;w.done=1;
+  var lab=(document.querySelector('#ui [data-act="w6-walls"]')||{}).textContent||'';lab=lab.replace(/, \+[\d\s ]+₽$/,'');
+  commit(E,'покрытие на другие стены');var s=0;ws.forEach(function(x){sm(E,x).base=w.id;s+=cost(E,w.id,x,'base').sum});E.saved='';aUser(E,lab);
+  aSay(E,'ok',(ws.length>1?'Стены ':'Стена ')+and2(ws.map(function(x){return String(+x.slice(1)+1)}))+' – тоже '+aMN(w.id)+', +'+rub(s)+'.');var lm=E.chat[E.chat.length-1];lm.u=E.hist.length;render();chatEnd()}
+
+ /* подбор: тонкий список. Один вариант – сразу на плане и вопрос «Применить?» без списка */
+ var HINT=0;
+ function wrapOffer(){try{if(finOffer.__w6)return;finOffer=function(E,ids,say,k){var F=E.fin,cur=sm(E,k).base||null;ids=ids.filter(function(id){return id!==cur});F.target='base';
+   if(F.surf!==k){F.surf=k;F.zform=null}if(F.mode==='try')rejectTry(E);if(F.mode!=='view'&&F.mode!=='catalog')F.mode='view';E.rtab='ai';
+   var c0=cur?cost(E,cur,k,'base').sum:0,now=cur?' Сейчас – '+aMN(cur)+', '+rub(c0)+'.':'';
+   if(!ids.length){aText(E,cur?'Другого варианта нет: '+aMN(cur)+' уже '+KON[surfKind(k)]+'.':'Подходящих вариантов в каталоге нет.');return}
+   var b0=String(say).replace(/\s*Показываю \d+ из \d+[^.]*\./,'').replace(/\s*(Какой|Какое) (ещё )?примерить\?\s*$/,'').replace(/\s*Примерить\?\s*$/,'').trim();if(b0&&!/[.!?:]$/.test(b0))b0+='.';
+   if(ids.length===1){var id=ids[0],c=cost(E,id,k,'base'),d=c.sum-c0;
+    aSay(E,'info',(/:$/.test(b0)?b0.replace(/:$/,' –')+' ':'Подходит один вариант – ')+aMN(id)+': '+c.qty+', '+rub(c.sum)+(cur?(d>0?', дороже на '+rub(d):d<0?', дешевле на '+rub(-d):''):'')+'. Показал на плане, пока не применено.',{w6:{mode:'fin',k:k,ids:[id],cur:cur,sel:id,one:1}});
+    tryW6(E,k,id);if(E.view==='3d'&&k[0]==='w'&&typeof faceWall==='function')faceWall(E,+k.slice(1));return}
+   var L=ids.slice(0,4),more=ids.length-L.length;
+   aSay(E,'info',(/:$/.test(b0)?b0:(b0||'Вот что подходит.')+now)+(HINT++<1?' Нажмите на вариант – покажу на плане.':''),{w6:{mode:'fin',k:k,ids:L,all:more,cat:MAT[L[0]].cat,cur:cur,sel:null}});
+   if(E.view==='3d'&&k[0]==='w'&&typeof faceWall==='function')faceWall(E,+k.slice(1))};finOffer.__w6=1}catch(e){}}
+ function wrapEstAlts(){try{if(estAlts.__w6)return;estAlts=function(E,l,cheap){var A=alts(l),all=A.filter(function(a){return a.id!==l.eff}),ch=all.filter(function(a){return a.sum<l.sum});
+   if(cheap&&!ch.length){aText(E,'Дешевле '+aMNg(l.eff)+' в каталоге нет – это самый доступный вариант для этого расчёта.');return}
+   var show=(cheap?ch:all).slice(0,4);if(!show.length){aText(E,'Для '+aMNg(l.eff)+' в каталоге нет похожих товаров, которые подходят по расчёту.');return}
+   var Q={};A.forEach(function(a){Q[a.id]={buy:a.buy,sum:a.sum}});
+   aSay(E,'info',(cheap?'Дешевле '+aMNg(l.eff)+' ('+rub(l.sum)+'):':'Сейчас в смете '+aMN(l.eff)+', '+rub(l.sum)+'. Чем заменить:'),{w6:{mode:'est',line:l.id,ids:show.map(function(a){return a.id}),cur:l.eff,base:l.sum,q:Q,sel:null}})};estAlts.__w6=1}catch(e){}}
+ /* смета: «найди дешевле» без товара – сразу где можно сэкономить (раньше вопрос «Какой товар?» и 6 одинаковых кнопок) */
+ function estCheap(s,raw){var E=s.E,C=estCalc(s),R=[];C.lines.forEach(function(l){if(l.kit||!MAT[l.id]||!l.on||l.sum==null)return;var a=alts(l).filter(function(x){return x.id!==l.eff&&x.sum<l.sum}).sort(function(x,y){return x.sum-y.sum})[0];if(a)R.push({line:l.id,from:l.eff,to:a.id,buy:a.buy,sum:a.sum,save:l.sum-a.sum,pl:(l.places||[]).map(function(p){return p.label}).slice(0,2).join('; ')})});
+  aUser(E,raw);if(!R.length){aText(E,'Дешевле заменить нечего: в смете уже самые доступные варианты.');return true}
+  R.sort(function(x,y){return y.save-x.save});var L=R.slice(0,4),tot=R.reduce(function(a,x){return a+x.save},0);
+  aSay(E,'info','Сэкономить можно на '+R.length+' '+pl(R.length,['позиции','позициях','позициях'])+', до '+rub(tot)+'. Выберите замену:',{w6:{mode:'estall',items:L,ids:L.map(function(x){return x.to}),sel:null}});return true}
+ function qOf(E,w,id){if(w.mode==='est')return w.q[id]||{buy:'',sum:0};var c=cost(E,id,w.k,'base');return {buy:c.qty,sum:c.sum}}
+ function selOf(E,m){var F=E.fin,w=m.c.w6;if(w.mode==='fin'&&F.mode==='try'&&F.surf===w.k&&w.ids.indexOf(F.tryMat)>=0)return F.tryMat;return w.mode==='fin'?null:w.sel}
+ function rowHTML(m,w,i,on,live){var E=S.E,id,sub,pr;
+  if(w.mode==='estall'){var it=w.items[i];id=it.to;sub=it.pl?it.pl+', вместо '+short(MAT[it.from].name):'вместо '+short(MAT[it.from].name);pr='−'+rub(it.save)}
+  else{id=w.ids[i];var q=qOf(E,w,id),b=w.cur?(w.mode==='est'?w.base:cost(E,w.cur,w.k,'base').sum):0,d=q.sum-b;sub=q.buy+(w.cur?(d>0?', дороже на '+rub(d):d<0?', дешевле на '+rub(-d):''):'');pr=rub(q.sum)}
+  return '<div class="ro-w6-r" role="button" tabindex="'+(live?0:-1)+'"'+(live?' data-act="w6-try" data-i="'+i+'" data-id="'+id+'"':' aria-disabled="true"')+' aria-pressed="'+on+'">'+
+   '<span class="ro-w6-th" aria-hidden="true">'+(MAT[id]||PHOTO[id]?pthumb(id,'w6'+m.__i+'_'+i,40):'')+'</span><span class="ro-w6-t"><span class="ro-w6-nm">'+esc(MAT[id].name)+'</span><span class="ro-w6-q">'+esc(sub)+'</span></span><b class="ro-w6-p">'+pr+'</b></div>'}
+ function rowsHTML(m,last){var w=m.c.w6,E=S.E,on=w.mode==='fin'?selOf(E,m):w.sel;if(w.done)return '';if(!last)return '';
+  var keep=w.mode==='fin'&&w.cur?'Оставить '+short(MAT[w.cur].name):w.mode==='fin'?'Не нужно':'';
+  if(w.one){return '<div class="ro-w6-ao"><button type="button" class="btn s48 pri" data-act="w6-ap">Применить</button><button type="button" class="btn s48" data-act="w6-keep">'+esc(keep)+'</button></div>'}
+  var h='<div class="ro-w6-list" role="group" aria-label="Варианты">'+w.ids.map(function(id,i){var sel=w.mode==='estall'?w.sel===i:on===id;return rowHTML(m,w,i,sel,true)}).join('')+
+   (w.all?'<button type="button" class="ro-w6-r ro-w6-more" data-act="w6-cat"><span>Ещё '+w.all+' в каталоге</span>'+I('chev')+'</button>':'')+'</div>';
+  var has=w.mode==='estall'?w.sel!=null:!!on;
+  if(has)h+=(w.mode==='fin'?'<p class="ro-w6-note">Показано на плане, пока не применено.</p>':'')+'<div class="ro-w6-ao"><button type="button" class="btn s48 pri" data-act="w6-ap">'+(w.mode==='fin'?'Применить':'Заменить в смете')+'</button>'+(w.mode==='fin'&&w.cur?'<button type="button" class="btn s48" data-act="w6-keep">'+esc(keep)+'</button>':'')+'</div>';
+  return h}
+ function apply(E,m,lab){var w=m.c.w6,n0=E.chat.length;
+  if(w.mode==='estall'){if(w.sel==null)return false;var it=w.items[w.sel];w.done=1;aiOpt(S,'eswap:'+it.line+':'+it.to)}
+  else if(w.mode==='est'){if(!w.sel)return false;w.done=1;aiOpt(S,'eswap:'+w.line+':'+w.sel)}
+  else{var id=selOf(E,m);if(!id)return false;w.done=1;tryW6(E,w.k,id);aiOpt(S,'ftry:'+id)}
+  var u=E.chat[n0];if(u&&u.w==='u')u.t=lab;E.rtab='ai';return true}
+ function wrapAct(){try{if(act.__w6)return;var _a=act;act=function(a,el,ev){var E=S.E,d=el&&el.dataset||{},m=E&&lastW6(E);
+   if(/^w6-/.test(a)&&a!=='w6-half'&&a!=='w6-walls'&&E&&m){var w=m.c.w6,F=E.fin;
+    if(a==='w6-try'){var ch=document.querySelector('#ui .chat'),st=ch?ch.scrollTop:0,i=+d.i;
+     if(w.mode==='fin'&&MAT[d.id]){if(selOf(E,m)===d.id){rejectTry(E)}else{tryW6(E,w.k,d.id);w6Half(E,1)}}else{w.sel=w.mode==='estall'?(w.sel===i?null:i):(w.sel===d.id?null:d.id)}
+     E.rtab='ai';render();var ch2=document.querySelector('#ui .chat');if(ch2){ch2.scrollTop=st;if(S.dev==='m')ch2.scrollTop=ch2.scrollHeight}return}
+    if(a==='w6-ap'){if(apply(E,m,w.mode==='fin'?'Применить':'Заменить в смете')){render();chatEnd()}return}
+    if(a==='w6-keep'){if(F.mode==='try')rejectTry(E);w.done=1;aUser(E,w.cur?'Оставить '+short(MAT[w.cur].name):'Не нужно');aText(E,w.cur?'Хорошо, '+KON[surfKind(w.k)]+' остаётся '+aMN(w.cur)+'.':'Хорошо, ничего не меняю.');render();chatEnd();return}
+    if(a==='w6-cat'){if(F.surf!==w.k)F.surf=w.k;F.target='base';if(F.mode==='try')rejectTry(E);if(typeof openCat==='function')openCat(E,'base');F.cat=w.cat;F.mode='catalog';E.rtab='params';if(S.dev==='m')E.sheet='params';render();return}
+   }
+   if(/^w6k-/.test(a)&&E)return kitAct(a,d);
+   if(a==='w6-walls'&&E)return wallsAct();
+   if(a==='w6-half'&&E){w6Half(E,E.w6half?0:1,1);render();return}
+   return _a.apply(this,arguments)};act.__w6=1}catch(e){}}
+
+ /* «найди дешевле» на поверхности: только та же категория (ламинат – ламинат), дешевле текущего; иначе честно «дешевле нет» */
+ function finCheap(s,raw,t){var E=s.E,F=E.fin,sf=aSurf(E,t),k=sf&&sf!=='bad'?sf:F.surf;if(!k)return false;var cat=(ACAT.find(function(x){return t.indexOf(x[0])>=0})||[])[1],kd=surfKind(k),cur=sm(E,k).base,cc=cat||(cur&&MAT[cur].cat);if(!cc)return false;
+  var c0=cur?cost(E,cur,k,'base').sum:0,ids=Object.keys(MAT).filter(function(id){var M=MAT[id];return M.cat===cc&&M.ks.indexOf(kd)>=0&&M.st&&id!==cur}).sort(function(a,b){return cost(E,a,k,'base').sum-cost(E,b,k,'base').sum});
+  aUser(E,raw);if(sf&&sf!==F.surf){F.surf=sf;F.mode='view';F.zform=null}
+  var gen=(AGEN[cc.toLowerCase()]||cc.toLowerCase());
+  if(!cur){finOffer(E,ids,aCap(cc.toLowerCase())+' для '+surfGen(k)+', от дешёвых:',k);return true}
+  var ch=ids.filter(function(id){return cost(E,id,k,'base').sum<c0});
+  if(ch.length){finOffer(E,ch,'Дешевле для '+surfGen(k)+':',k);return true}
+  if(cc!==MAT[cur].cat&&ids.length){var c1=cost(E,ids[0],k,'base').sum;aText(E,aCap(gen)+' дешевле, чем '+aMN(cur)+' ('+rub(c0)+'), нет. Самые доступные – '+aMN(ids[0])+', '+rub(c1)+', дороже на '+rub(c1-c0)+'.');return true}
+  aText(E,'Дешевле '+aMNg(cur)+' для '+surfGen(k)+' в каталоге нет – это самый доступный вариант.');return true}
+
+ /* хвосты-вопросы базы («Подобрать что-то ещё?», «Что ещё поставить?») – убираем: вопрос только когда нужен ответ */
+ function noQ(E,n0){if(!E||!E.chat)return;for(var i=Math.max(0,n0);i<E.chat.length;i++){var m=E.chat[i];if(m.w==='a'&&m.q&&!/^(Что сделать\?|С чего начнём\?)$/.test(m.q))m.q=''}}
+ function undoLab(){}
+
+ /* «добавь всё в корзину» – подтверждение с итогом словами сметы, после – «Перейти в корзину» */
+ function fixCart(E,n0){for(var i=Math.max(0,n0);i<E.chat.length;i++){var m=E.chat[i];if(m.w!=='a'||m.__w6c)continue;
+   var o=m.o&&m.o.filter(function(x){return x[1]==='ecart'})[0];
+   if(o){m.__w6c=1;var C=estCalc(S),on=C.lines.filter(function(l){return l.on});var t='Добавить в корзину '+on.length+' '+pl(on.length,['товар','товара','товаров'])+' на '+rub(C.total)+'?';m.o=[['Добавить в корзину','ecart'],['Не добавлять','no']];if(m.c){m.c.o=m.o;m.c.title=t;m.c.w6s=1}m.t=t;continue}
+   var tt=String((m.c&&m.c.title)||'');if(m.c&&m.c.k==='ok'&&/^Добавил в корзину \d+/.test(tt)){m.__w6c=1;m.c.title=m.t=tt.replace(/ Оформить заказ можно в корзине\.$/,'');m.c.w6go=1}}}
+ function sumHTML(m,last){try{var C=estCalc(S),on=C.lines.filter(function(l){return l.on}),g={};
+   on.forEach(function(l){var k=l.kit?'Материалы к покрытиям':MAT[l.id]?'Покрытия':'Другое';(g[k]=g[k]||{n:0,s:0});g[k].n++;g[k].s+=l.sum||0});
+   var r=['Покрытия','Материалы к покрытиям','Другое'].filter(function(k){return g[k]}).map(function(k){return '<div class="ro-w6-sr"><span>'+k+' ('+g[k].n+')</span><b>'+rub(g[k].s)+'</b></div>'}).join('');
+   if(C.miss&&C.miss.length)r+='<div class="ro-w6-sr"><span>Без покрытия: '+C.miss.length+' '+pl(C.miss.length,['поверхность','поверхности','поверхностей'])+'</span><b>–</b></div>';
+   return '<div class="ro-w6-sum">'+r+'</div>'}catch(e){return ''}}
+
+ /* несколько просьб в одном сообщении: без вопроса «Выполнить по порядку?» – обратимое делаем сразу, отменяется одной кнопкой «Отменить всё» */
+ function wrapBatchPlan(){try{if(aBatchPlan.__w6)return;var f=aBatchPlan;aBatchPlan=function(s,raw){var r=f.apply(this,arguments);try{if(r&&s.E.aiBatch){var E=s.E,m=E.chat[E.chat.length-1];if(m&&m.o&&m.o.some(function(x){return x[1]==='batch'}))E.chat.pop();aBatchRun(s)}}catch(x){}return r};aBatchPlan.__w6=1}catch(e){}}
+ function batchTitles(E,n0){for(var i=Math.max(0,n0);i<E.chat.length;i++){var m=E.chat[i];if(m.w!=='a'||!m.c||!m.c.list)continue;var t=String(m.c.title||'');
+   t=t.replace(/^Сделал всё, \d+ из \d+\.$/,'Сделал:').replace(/^Сделал 0 из \d+\. По одному пункту нужен ваш ответ, он ниже\.$/,'Сначала уточню одно.').replace(/^Сделал (\d+) из (\d+)\. По одному пункту нужен ваш ответ, он ниже\.$/,'Сделал $1 из $2, по одному нужен ваш ответ.');
+   if(m.c.k!=='ok'&&/^Сначала уточню/.test(t))m.c.k='ask';m.c.title=m.t=t;
+   var PAST={'добавь':'добавил','поставь':'поставил','сделай':'сделал','убери':'убрал','удали':'удалил','положи':'положил','поклей':'поклеил','покрась':'покрасил','передвинь':'передвинул','поверни':'повернул','замени':'заменил'};
+   m.c.list=m.c.list.map(function(x){var it=x[0],dn=x[1]==='сделано'||!x[1];if(dn)it=it.replace(/^([А-ЯЁа-яё]+)/,function(v){var p=PAST[v.toLowerCase()];return p?aCap(p):v});return [it,x[1]==='ждёт ответа'?'после ответа':dn?'':x[1]]})}}
+ function wrapBatch(){try{if(aBatchRun.__w6)return;var f=aBatchRun;aBatchRun=function(s){var E=s.E,list=(E.aiBatch||[]).slice(),n0=E.chat.length;var r=f.apply(this,arguments);
+   try{var ord={plan:0,fin:1,fur:2},srt=list.map(function(p){return [p,aStageOf(E,aiNorm(p))||'plan']}).sort(function(a,b){return ord[a[1]]-ord[b[1]]}).map(function(x){return x[0]});
+    var sm2=null;for(var i=E.chat.length-1;i>=n0;i--){var m=E.chat[i];if(m.w==='a'&&m.c&&m.c.list){sm2=m;break}}
+    if(sm2){var idx=[];sm2.c.list.forEach(function(x,j){if(x[1]==='ждёт ответа')idx.push(j)});E.w6rest=idx.map(function(j){return srt[j]}).filter(Boolean);
+     if(!E.w6rest.length)E.w6rest=null;else{E.w6fresh=1;E.w6askI=E.chat.length-1;var la=E.chat[E.chat.length-1];if(la&&la.w==='a'&&!(la.o&&la.o.length)&&la.c&&la.c.k!=='ask'){var rest=E.w6rest;E.w6rest=null;E.w6fresh=0;E.aiBatch=rest;f.call(this,s)}}}
+    batchTitles(E,n0);
+    for(var q=E.chat.length-1;q>=n0;q--){var mq=E.chat[q];if(mq.w!=='a'||!mq.c||!mq.c.list||mq.c.list.length!==1)continue;
+     if(/^Сначала уточню/.test(String(mq.c.title)))E.chat.splice(q,1);else if(mq.c.title==='Сделал:'&&!mq.c.list[0][1]){mq.c.title=mq.t='Сделал: '+mq.c.list[0][0].replace(/^./,function(c){return c.toLowerCase()})+'.';mq.c.list=null}}}catch(x){}
+   return r};aBatchRun.__w6=1}catch(e){}}
+ function batchGo(s,n0){var E=s&&s.E;if(!E||!E.w6rest)return;if(E.w6fresh){E.w6fresh=0;return}if(n0-1!==E.w6askI){E.w6rest=null;return}var m=E.chat[E.chat.length-1];if(!m||m.w!=='a'||!m.c)return;if(m.c.k==='ask'||m.c.k==='conf'||m.c.w6||(m.o&&m.o.length))return;
+  var rest=E.w6rest;E.w6rest=null;E.aiBatch=rest;aBatchRun(s)}
+
+ /* смета: «убери покрытие со стены 1» – убираем покрытие этой поверхности (раньше «Какой товар убрать?» со списком из 12) */
+ function estRemove(s,raw,t){var E=s.E,mm=t.match(/стен[а-яё]*\s*(\d+)/),k=mm?'w'+(+mm[1]-1):/(^| )пол([а-я]*)?( |$)/.test(t)&&!/полов/.test(t)?'floor':/потол/.test(t)?'ceil':'';if(!k)return false;
+  if(k[0]==='w'&&!E.pts[+k.slice(1)])return false;aUser(E,raw);var b=sm(E,k).base;if(!b){aText(E,'На '+surfLoc(k)+' покрытия нет.');return true}
+  var t0=estCalc(s).total;commit(E,'удаление покрытия, '+surfName(k).toLowerCase());sm(E,k).base=null;E.saved='';var t1=estCalc(s).total;
+  aSay(E,'ok','Убрал '+aMN(b)+' '+surfFrom(k)+'. Смета '+rub(t1)+' вместо '+rub(t0)+'.');return true}
+
+ /* обёртки ai / aiOpt: всё, что меняет готовые ответы базы */
+ function wrapF(name){var f=window[name];if(typeof f!=='function'||f.__w6)return;var g=function(s,key){var E=s&&s.E,n0=E&&E.chat?E.chat.length:0,nl=name==='aiOpt'&&key==='no'?noPick(E):'';
+   var ft=name==='aiOpt'&&/^ftry:/.test(String(key))?String(key).slice(5):null,fk=ft?E.fin.surf:null,was=ft?sm(E,fk).base:null,seen=null;if(ft){try{estCalc(S)}catch(x){}seen=Object.assign({},(E.est&&E.est.kseen)||{})}
+   var r=f.apply(this,arguments);
+   try{if(ft)afterTry(E,n0,ft,fk,was,seen);gram(E,n0);relabel(E,n0);fixCart(E,n0);batchGo(s,n0);noQ(E,n0);if(nl)noReply(E,n0,nl);
+    for(var i=n0;i<E.chat.length;i++){var m=E.chat[i];if(m.w==='a'&&m.c&&m.c.k==='ok'&&m.c.prod&&!ft)m.c.prod=null}}catch(x){}
+   window.__aLab=null;return r};g.__w6=1;window[name]=g}
+ /* разметка ответа: блоки W6 – перед кнопками ответа («Отменить» остаётся последней) */
+ function wrapCard(){try{if(cardHTML.__w6)return;var _c=cardHTML;cardHTML=function(m,idx,last){var h=_c.apply(this,arguments);try{if(!m||!m.c)return h;m.__i=idx;
+  var add='';if(m.c.w6s)add+=sumHTML(m,last);if(m.c.w6w)add+=wallsHTML(m,last);if(m.c.w6k)add+=kitHTML(m,last);if(m.c.w6)add+=rowsHTML(m,last&&!m.c.w6.done);
+  if(m.c.w6go&&last)h=h.replace(/<\/div>$/,'<div class="ro-w6-ao"><button type="button" class="btn s48" data-act="e-cartgo">Перейти в корзину</button></div></div>');
+  if(add){var e=h.indexOf('<div class="ao');if(e<0)e=h.lastIndexOf('</div>');h=h.slice(0,e)+add+h.slice(e)}
+  if(m.c.w6s)h=h.replace(/(<div class="ao[^"]*">\s*<button type="button" class="btn s48)(?! pri)/,'$1 pri');
+  if((m.c.k==='conf'||m.c.k==='ask')&&last&&m.o&&m.o.length===2&&!m.o.some(function(x){return x[3]})&&/^(no|kitno:)/.test(m.o[1][1]))h=h.replace(/(<div class="ao">\s*<button type="button" class="btn s48)(?! pri)/,'$1 pri');
   }catch(x){}return h};cardHTML.__w6=1}catch(e){}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setup();try{if(S.page==='editor')render()}catch(x){}});else setup();
 })();

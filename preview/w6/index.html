@@ -72,33 +72,34 @@ async function openRoom(){location.hash='';fr.contentWindow.location.hash='#/obj
  var e=[].slice.call(w.document.querySelectorAll('button,a,[role=button]')).filter(function(b){return /Открыть комнату/.test(String(b.innerText||''))&&b.offsetParent})[0];if(!e){note('Нет кнопки «Открыть комнату»');return}e.click();await sleep(1800);await stage('Планировка')}
 async function sw(n){var w=cw(),L=w.document.querySelectorAll('#ui .ro-w6-r[data-act="w6-try"]');if(L[n]){L[n].scrollIntoView({block:'nearest'});L[n].click();await sleep(1300)}else note('Нет строки товара '+(n+1))}
 async function half(){var w=cw(),h=w.document.querySelector('#ui .ro-w6-hdl');if(h){h.click();await sleep(1200)}}
+async function act(a){var w=cw(),b=[].slice.call(w.document.querySelectorAll('#ui [data-act="'+a+'"]')).pop();if(b){b.scrollIntoView({block:'nearest'});b.click();await sleep(1300)}else note('Нет кнопки '+a)}
 var STEPS=[
- ['Открыть комнату «Гостиная»','приветствие и подсказки',async function(){await openRoom()}],
- ['Планировка: «светлые стены»','Подтверждение: перейти в «Отделку» / остаться',async function(){await stage('Планировка');await say('светлые стены')}],
- ['«Перейти в «Отделку»»','Уточнение: выбор стены строками',async function(){await click('Перейти в «Отделку»',true)}],
- ['«Стена 3»','строки товаров; на плане пока ничего не меняется, «Применить» неактивна',async function(){await click('Стена 3',true)}],
- ['Тап по второй строке','вариант на плане, строка выделена, «Применить» активна',async function(){await sw(1)}],
- ['«Применить»','Готово + материалы: «Нужно» в смете, «Рекомендуем» без отметки',async function(){await click('Применить',true)}],
- ['«Отметить …»','отмечено в смете, сумма',async function(){var w=cw(),b=[].slice.call(w.document.querySelectorAll('#ui [data-act="w6k-rec"]')).pop();if(b){b.click();await sleep(1300)}else note('Отмечать нечего')}],
- ['«тёмный ламинат на пол»','первая строка – «Сейчас на полу», выбрана',async function(){await say('тёмный ламинат на пол')}],
- ['Тап по «Дымчатому», потом обратно по первой','проба на плане и возврат как было',async function(){await sw(1);await sw(0)}],
- ['Снова «Дымчатый» → «Применить»','Готово + материалы к ламинату',async function(){await sw(1);await click('Применить',true)}],
- ['«замени ламинат на керамогранит»','сейчас на полу + один вариант',async function(){await say('замени ламинат на керамогранит')}],
+ ['Открыть комнату «Гостиная»','приветствие',async function(){await openRoom()}],
+ ['Планировка: «светлые стены»','перейти в «Отделку» или остаться',async function(){await stage('Планировка');await say('светлые стены')}],
+ ['«Перейти в «Отделку»»','какую стену – списком',async function(){await click('Перейти в «Отделку»',true)}],
+ ['«Стена 3»','варианты списком, на плане ничего не меняется',async function(){await click('Стена 3',true)}],
+ ['Тап по второму варианту','на плане, «Применить»',async function(){await sw(1)}],
+ ['«Применить»','Готово одной фразой, «на другие стены», материалы, «Отменить»',async function(){await click('Применить',true)}],
+ ['Материалы: добавить','«Добавил в смету …»',async function(){await act('w6k-all')}],
+ ['«тёмный ламинат на пол»','один вариант – сразу на плане, «Применить» / «Оставить …»',async function(){await say('тёмный ламинат на пол')}],
+ ['«Оставить «Дуб Натур»»','пол как был',async function(){await act('w6-keep')}],
+ ['Снова «тёмный ламинат на пол» → «Применить»','Готово + материалы к ламинату',async function(){await say('тёмный ламинат на пол');await click('Применить',true)}],
+ ['«найди дешевле»','только ламинат, честно: дешевле есть или нет',async function(){await say('найди дешевле')}],
+ ['«замени ламинат на керамогранит»','один вариант на плане',async function(){await say('замени ламинат на керамогранит');await act('w6-keep')}],
  ['«сколько нужно краски на все стены»','расчёт по стенам',async function(){await say('сколько нужно краски на все стены')}],
- ['«убери покрытие со стены 1» → «Вернуть как было» → «Сделать снова»','Готово, отмена, повтор',async function(){await say('убери покрытие со стены 1');await click('Вернуть как было',true);await click('Сделать снова',true)}],
- ['Планировка: «добавь окно 120 см на стену 1 и дверь на стену 3»','2 дела → «Выполнить» → окно не влезает, вопрос',async function(){await stage('Планировка');await say('добавь окно 120 см на стену 1 и дверь на стену 3');await click('Выполнить 2 дела',true)}],
- ['«Поставить на стену 2»','окно поставлено, дверь – сама следом, итог по шагам',async function(){await click('Поставить на стену 2',true)}],
- ['«удали все окна» → «Не удалять»','Подтверждение, отказ',async function(){await say('удали все окна');await click('Не удалять',true)}],
- ['Обстановка: «поставь диван и шкаф» → «Выполнить» → «В угол»','вопрос про диван, после ответа – сам продолжает со шкафом',async function(){await stage('Обстановка');await say('поставь диван и шкаф');await click('Выполнить 2 дела',true);await click('В угол',true)}],
- ['«что не помещается?»','обычный ответ без метки',async function(){await say('что не помещается?')}],
- ['Смета: «сколько всего стоит?»','расчёт: строки и суммы',async function(){await stage('Смета');await say('сколько всего стоит?')}],
- ['«найди ламинат дешевле» → строка → «Заменить в смете»','тот же блок строк, «Сейчас в смете», разница в цене',async function(){await say('найди ламинат дешевле');await sw(1);await click('Заменить в смете',true)}],
- ['«добавь всё в корзину»','итог по группам и сумма, одна кнопка',async function(){await say('добавь всё в корзину')}],
- ['«распечатай смету»','отказ: чего помощник не умеет',async function(){await say('распечатай смету')}],
- ['Голос','запись: полоски, «Слушаю вас…», стоп',async function(){await aiOpen();var w=cw(),m=w.document.querySelector('#ui .cmp .micb');if(m){m.click();await sleep(3000);var s=w.document.querySelector('#ui .cmp .stopb');if(s)s.click();await sleep(1200)}}],
+ ['«убери покрытие со стены 1» → «Отменить» → «Вернуть»','Готово, отмена, повтор',async function(){await say('убери покрытие со стены 1');await click('Отменить',true);await click('Вернуть',true)}],
+ ['Планировка: «добавь окно 120 см на стену 1 и дверь на стену 3»','без «Выполнить?»: окно не влезает – вопрос',async function(){await stage('Планировка');await say('добавь окно 120 см на стену 1 и дверь на стену 3')}],
+ ['«Поставить на стену 2»','окно поставлено, дверь – сама следом',async function(){await click('Поставить на стену 2',true)}],
+ ['«удали все окна» → «Не удалять»','подтверждение, отказ',async function(){await say('удали все окна');await click('Не удалять',true)}],
+ ['Обстановка: «поставь диван и шкаф» → «В угол»','вопрос про диван, потом сам про шкаф',async function(){await stage('Обстановка');await say('поставь диван и шкаф');await click('В угол',true)}],
+ ['Смета: «найди дешевле»','где сэкономить, списком',async function(){await stage('Смета');await say('найди дешевле')}],
+ ['Первая строка → «Заменить в смете»','Готово, смета дешевле',async function(){await sw(0);await click('Заменить в смете',true)}],
+ ['«убери покрытие со стены 3»','убрал, смета до и после',async function(){await say('убери покрытие со стены 3')}],
+ ['«добавь всё в корзину» → «Не добавлять»','итог и подтверждение',async function(){await say('добавь всё в корзину');await sleep(1500);await click('Не добавлять',true)}],
+ ['Голос','запись и стоп',async function(){await aiOpen();var w=cw(),m=w.document.querySelector('#ui .cmp .micb');if(m){m.click();await sleep(3000);var s=w.document.querySelector('#ui .cmp .stopb');if(s)s.click();await sleep(1200)}}],
  ['Ошибка микрофона','красная строка под полем',async function(){await ev("micStop&&micStop(1);S.E.mic=false;S.E.micErr=MICERR['not-allowed'];render()",2200);await ev("S.E.micErr='';render()",300)}],
  ['Нет связи','«Не отправлено» и «Повторить» под сообщением',async function(){await ev("S.E.netErr='Не получилось отправить: нет связи.';render()",2400);await ev("S.E.netErr='';render()",600)}],
- ['Телефон: ручка сверху','полэкрана ↔ весь экран (только в режиме «Телефон»)',async function(){if(!mob()){note('Включите «Телефон» сверху');return}await half();await sleep(800);await half()}]
+ ['Телефон: ручка сверху','полэкрана ↔ весь экран (в режиме «Телефон»)',async function(){if(!mob()){note('Включите «Телефон» сверху');return}await half();await sleep(800);await half()}]
 ];
 var ol=document.getElementById('dpl'),dps=document.getElementById('dps'),dp=document.getElementById('dp');
 function note(t){dps.textContent=t;(window.__dlog=window.__dlog||[]).push(t)}
