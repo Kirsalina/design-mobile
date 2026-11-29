@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W9 Контент интерьеров – тренды 2026</title>
+<style>
+@font-face{font-family:Manrope;src:url("../../assets/4b4ec43c70e7.woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#152A4B;font:400 16px/24px Manrope,system-ui,sans-serif}
+a{color:#006B79;text-decoration:none}a:hover{color:#19CBD8}
+.wrap{max-width:1360px;margin:0 auto;padding:32px 24px 64px}
+h1{font:800 32px/40px Manrope,system-ui,sans-serif;margin:0 0 8px}
+.lead{margin:0 0 24px;color:#4A5B70;max-width:820px}
+.how{background:#EEF5F6;border:1px solid #BCDDE2;border-radius:16px;padding:16px 20px;margin:0 0 40px;display:flex;gap:24px;flex-wrap:wrap}
+.how div{flex:1 1 260px}.how b{display:block;font-weight:700;margin-bottom:4px}
+h2{font:700 24px/32px Manrope,system-ui,sans-serif;margin:40px 0 16px;display:flex;align-items:baseline;gap:12px}
+h2 small{font:400 14px/20px Manrope,system-ui,sans-serif;color:#4A5B70}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:#fff;border:1px solid #BCDDE2;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(21,42,75,.04),0 10px 26px -18px rgba(21,42,75,.25);display:flex;flex-direction:column}
+.pic{display:block;width:100%;aspect-ratio:4/3;background:#EEF5F6}
+.body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.code{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid #BCDDE2;border-radius:8px;font:700 13px/20px Manrope,system-ui,sans-serif;color:#006B79}
+.tag{font:400 13px/20px Manrope,system-ui,sans-serif;color:#4A5B70}
+h3{font:700 20px/28px Manrope,system-ui,sans-serif;margin:0}
+.why{margin:0;color:#4A5B70;font-size:14px;line-height:20px}
+.pal{display:flex;gap:6px}
+.sw{flex:1;min-width:0}
+.sw i{display:block;height:36px;border-radius:8px;border:1px solid rgba(21,42,75,.08)}
+.sw span{display:block;font-size:12px;line-height:16px;color:#4A5B70;margin-top:4px;overflow-wrap:anywhere}
+dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:6px 12px;font-size:14px;line-height:20px}
+dt{color:#4A5B70}dd{margin:0}
+.refs{margin-top:auto;padding-top:12px;border-top:1px solid #E3EEF0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;line-height:20px}
+.src{margin-top:48px;font-size:14px;line-height:20px;color:#4A5B70}
+.src a{display:inline-block;margin-right:16px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.wrap{padding:20px 16px 48px}h1{font-size:24px;line-height:32px}h2{font-size:20px;line-height:28px;flex-direction:column;gap:0}.grid{grid-template-columns:1fr;gap:16px}dl{grid-template-columns:76px 1fr}}
+</style></head><body>
+<div class="wrap">
+<h1>Готовые интерьеры: тренды 2026</h1>
+<p class="lead">12 решений для типовых квартир: по 3 на гостиную, кухню, спальню и ванную. Только то, что собирается из обычных материалов магазина: краска, обои, ламинат, плитка, керамогранит, натяжной потолок.</p>
+<div class="how">
+<div><b>Что общего у трендов 2026</b>Тёплые природные цвета вместо белого и холодного серого, дерево, камень, фактура. Цвет переходит на потолок, плитка в ванной – до потолка.</div>
+<div><b>Что выбрать</b>По одному варианту на комнату, например «Г1, К2, С3, В1». Из выбранных соберу состав материалов, данные для раздела и задания на фото.</div>
+</div>
+<div id="app"></div>
+<div class="src"><b>Источники</b><br><span id="src"></span></div>
+</div>
+<script>
+var REF={
+ hgTr:['Тренды 2026, Homes & Gardens','https://www.homesandgardens.com/interior-design/interior-design-trends-2026'],
+ hgLiv:['Гостиные 2026, Homes & Gardens','https://www.homesandgardens.com/interior-design/living-rooms/living-room-trends-2026'],
+ cap:['Цвет на потолок, Livingetc','https://www.livingetc.com/whats-news/the-biggest-interior-trends-195539'],
+ coy:['Цвета года 2026','https://www.younghouselove.com/2026-color-of-the-year/'],
+ rtvi:['Тренды 2026, RTVI','https://rtvi.com/lifestyle/interernye-trendy-2026-goda-chto-uhodit-i-chto-prihodit/'],
+ houzz:['Кухни 2026, Houzz','https://pro.houzz.com/pro-learn/blog/2026-houzz-kitchen-trends-article'],
+ houzz10:['10 трендов кухни, Houzz','https://www.houzz.com/magazine/10-kitchen-remodeling-trends-to-know-for-2026-stsetivw-vs~184007085'],
+ btile:['Плитка в ванной 2026, H&G','https://homesandgardens.com/bathrooms/bathroom-tile-trends-2026'],
+ btile2:['Плитка 2026, Livingetc','https://www.livingetc.com/us/ideas/bathroom-tile-trends-2026'],
+ bcol:['Цвета ванной 2026, H&G','https://www.homesandgardens.com/bathrooms/bathroom-color-trends-2026'],
+ fixr:['Опрос дизайнеров, Fixr','https://www.fixr.com/resources/bathroom-color-trends'],
+ bedc:['Цвета спальни 2026, H&G','https://www.homesandgardens.com/interior-design/bedrooms/bedroom-color-trends-2026'],
+ bedout:['Что уходит в спальне, H&G','https://www.homesandgardens.com/interior-design/bedroom-colors-going-out-of-style-in-2026'],
+ bedl:['Спальни 2026, Livingetc','https://www.livingetc.com/us/ideas/bedroom-trends-2026'],
+ dgl:['Тренды 2026, DGL','https://www.dgl.ru/entertainment/culture/trendy-interera-2026.html']
+};
+function pin(q){return['Фото на Pinterest','https://www.pinterest.com/search/pins/?q='+encodeURIComponent(q)]}
+
+/* f: тип мебели; fl: пол {t:planks|herr|tile|check|slab, c, c2}; w: стена; side: боковые; ce: потолок; ac: акцент; bt: плитка на задней стене */
+var V=[
+{room:'Гостиная',items:[
+ {id:'Г1',name:'Гостиная «Мокко»',tag:'Тёплый модерн',why:'Цвета года у красок – тёплые «съедобные» коричневые вместо серого. Шоколадная стена за диваном и светлый беж вокруг – глубина без мрачности.',
+  pal:[['#C9B49B','Мокко-беж'],['#6B4E3D','Шоколад'],['#B88B5E','Дуб медовый'],['#F4EFE8','Молочный']],
+  m:[['Стены','Краска матовая, тёплый беж'],['Акцент','Стена за диваном, краска шоколад'],['Пол','Ламинат дуб медовый, ёлочка'],['Потолок','Натяжной матовый, молочный']],
+  refs:['coy','hgTr',pin('mocha brown living room 2026')],
+  w:'#C9B49B',ac:{x:110,w:180,c:'#6B4E3D'},ce:'#F4EFE8',fl:{t:'herr',c:'#B88B5E',c2:'#A77A4F'},f:'sofa',fc:'#E9DFD2',fc2:'#8C6A52'},
+ {id:'Г2',name:'Гостиная «Олива»',tag:'Природная палитра',why:'Тёплый оливковый и эвкалиптовый – цвета 2026 у красок. С дубом и льном комната выглядит как загородный дом. Близко к уже готовой «Оливковой гостиной».',
+  pal:[['#8C8F6A','Олива'],['#C6C2A4','Шалфей светлый'],['#C9A57A','Дуб натуральный'],['#F2EEE4','Слоновая кость']],
+  m:[['Стены','Краска матовая, олива; одна стена светлее'],['Пол','Ламинат дуб натуральный, широкая доска'],['Потолок','Натяжной матовый, слоновая кость'],['Плинтус','Высокий, в цвет стен']],
+  refs:['coy','rtvi',pin('olive green living room oak floor')],
+  w:'#8C8F6A',side:'#7E8160',ac:{x:240,w:100,c:'#C6C2A4'},ce:'#F2EEE4',fl:{t:'planks',c:'#C9A57A',c2:'#B8936A'},f:'sofa',fc:'#EDE6D6',fc2:'#9B7A58'},
+ {id:'Г3',name:'Гостиная «Облако»',tag:'Неоминимализм, джапанди',why:'Цвет года Pantone – тёплый белый Cloud Dancer. Белое, но не стерильное: фактурные обои под штукатурку, рейки у телевизора и светлое дерево.',
+  pal:[['#F0EDE6','Тёплый белый'],['#DCD3C4','Лён'],['#D8C4A6','Дуб белёный'],['#7A6A58','Орех']],
+  m:[['Стены','Обои под декоративную штукатурку, тёплый белый'],['Акцент','Рейки за ТВ, орех'],['Пол','Ламинат дуб белёный, широкая доска'],['Потолок','Натяжной матовый, белый']],
+  refs:['coy','hgLiv',pin('japandi living room warm white oak slats')],
+  w:'#F0EDE6',side:'#E6E1D8',ac:{x:220,w:110,c:'#7A6A58',slats:1},ce:'#FBFAF7',fl:{t:'planks',c:'#D8C4A6',c2:'#CBB592'},f:'sofa',fc:'#DCD3C4',fc2:'#A08A70'}
+]},
+{room:'Кухня',items:[
+ {id:'К1',name:'Кухня «Дерево и белый»',tag:'Тёплая классика',why:'По Houzz дерево обогнало белое в фасадах (29% против 28%). Белая глянцевая плитка ручной работы и светлый камень на полу – чистый и тёплый фон для деревянной кухни.',
+  pal:[['#F3F0EA','Белый тёплый'],['#FFFFFF','Плитка белая'],['#B98A5E','Дуб фасадов'],['#D9D3C7','Известняк']],
+  m:[['Стены','Краска моющаяся, тёплый белый'],['Фартук','Плитка глянцевая 7,5 × 30, белая, вертикально'],['Пол','Керамогранит 60 × 60, под светлый известняк'],['Потолок','Натяжной матовый, белый']],
+  refs:['houzz','houzz10',pin('wood kitchen cabinets white zellige backsplash')],
+  w:'#F3F0EA',side:'#E9E5DD',ce:'#FFFFFF',bt:{y1:95,y2:146,t:'vsub',c:'#FFFFFF',g:'#E4E0D8'},fl:{t:'tile',c:'#D9D3C7',g:'#C9C2B5',s:40},f:'kitchen',fc:'#B98A5E',fc2:'#E9E4DA'},
+ {id:'К2',name:'Кухня «Шалфей и травертин»',tag:'Спокойный зелёный',why:'Мягкий зелёный с камнем – главный спокойный дуэт года. Фартук цвета шалфея, светлые стены и пол под травертин. Близко к готовой кухне «Шалфей».',
+  pal:[['#A8B5A0','Шалфей'],['#E8E3D8','Грейж светлый'],['#D6C7AE','Травертин'],['#4F5A4B','Тёмная зелень']],
+  m:[['Стены','Краска моющаяся, светлый грейж'],['Фартук','Плитка 7,5 × 30, шалфей, кладка «ёлочкой»'],['Пол','Керамогранит 60 × 120, под травертин'],['Потолок','Натяжной матовый, молочный']],
+  refs:['bcol','hgTr',pin('sage green kitchen herringbone backsplash travertine')],
+  w:'#E8E3D8',side:'#DDD7CA',ce:'#F6F3EC',bt:{y1:95,y2:146,t:'herr',c:'#A8B5A0',g:'#8E9C86'},fl:{t:'slab',c:'#D6C7AE',g:'#C8B898'},f:'kitchen',fc:'#F1EEE6',fc2:'#4F5A4B'},
+ {id:'К3',name:'Кухня «Терракота»',tag:'Средиземноморье',why:'Терракотовая плитка возвращается, а шахматный пол – один из самых заметных приёмов сезона. Тёплая, живая кухня, где хочется собираться.',
+  pal:[['#C0704F','Терракота'],['#F1E9DD','Молочный'],['#E6D9C6','Пол светлый'],['#8A5A3F','Карамель']],
+  m:[['Стены','Краска моющаяся, молочный'],['Фартук','Плитка 10 × 10, терракота, глянец'],['Пол','Керамогранит 30 × 30, шахматка молочный и песочный'],['Потолок','Натяжной матовый, белый']],
+  refs:['hgTr','btile',pin('terracotta tile kitchen checkerboard floor')],
+  w:'#F1E9DD',side:'#E8DFD1',ce:'#FFFFFF',bt:{y1:95,y2:146,t:'sq',c:'#C0704F',g:'#E9D9C8'},fl:{t:'check',c:'#E6D9C6',c2:'#CDB89B'},f:'kitchen',fc:'#F3EEE6',fc2:'#8A5A3F'}
+]},
+{room:'Спальня',items:[
+ {id:'С1',name:'Спальня «Кокон»',tag:'Мягкий тёплый беж',why:'Спальня-кокон: один тёплый оттенок на стенах и потолке (цвет переходит наверх), мягкое изголовье, ковёр. Хиты 2026 без смелых цветов.',
+  pal:[['#D8C6B2','Тёплый тауп'],['#C4AE97','Тауп темнее'],['#A98563','Дуб тёплый'],['#EFE6DA','Лён светлый']],
+  m:[['Стены','Обои под лён, тёплый тауп'],['Потолок','Натяжной матовый, в тон стен'],['Пол','Ламинат дуб тёплый, широкая доска'],['Изголовье','Мягкая панель на стену (мебель)']],
+  refs:['bedl','cap',pin('cocoon bedroom taupe upholstered headboard')],
+  w:'#D8C6B2',side:'#CDB9A3',ce:'#D2BFA9',fl:{t:'planks',c:'#A98563',c2:'#987456'},f:'bed',fc:'#C4AE97',fc2:'#EFE6DA'},
+ {id:'С2',name:'Спальня «Серо-зелёная»',tag:'Тихая природа',why:'Бледные серо-зелёные – главный «успокаивающий» цвет спален 2026. Холодный серый уходит, его заменяет зелень с серым подтоном и светлый дуб.',
+  pal:[['#B9C2B1','Серо-зелёный'],['#E9EBE3','Туманный'],['#CBB08C','Дуб натуральный'],['#5E6B5C','Мох']],
+  m:[['Стены','Обои однотонные, серо-зелёные'],['Акцент','Стена за кроватью, краска мох'],['Пол','Ламинат дуб натуральный'],['Потолок','Натяжной матовый, белый']],
+  refs:['bedc','bedout',pin('grey green bedroom oak floor 2026')],
+  w:'#B9C2B1',side:'#AEB7A6',ac:{x:110,w:180,c:'#5E6B5C'},ce:'#FBFBF8',fl:{t:'planks',c:'#CBB08C',c2:'#BCA07C'},f:'bed',fc:'#E9EBE3',fc2:'#F6F4EE'},
+ {id:'С3',name:'Спальня «Глина»',tag:'Новые нейтральные',why:'Беж и серый уступают «новым нейтральным» с розовым и красным подтоном. Цвет розовой глины тёплый и уютный, с медовым дубом смотрится дорого.',
+  pal:[['#C99A86','Розовая глина'],['#E8D3C7','Пудра'],['#B07F55','Дуб медовый'],['#7C3F35','Вишня']],
+  m:[['Стены','Краска матовая, розовая глина'],['Потолок','Натяжной матовый, пудра'],['Пол','Ламинат дуб медовый, ёлочка'],['Текстиль','Акцент вишня (декор)']],
+  refs:['bedout','bedc',pin('clay pink bedroom terracotta walls')],
+  w:'#C99A86',side:'#BD8D79',ce:'#E8D3C7',fl:{t:'herr',c:'#B07F55',c2:'#9E6F48'},f:'bed',fc:'#E8D3C7',fc2:'#7C3F35'}
+]},
+{room:'Ванная',items:[
+ {id:'В1',name:'Ванная «Тёплый известняк»',tag:'Спа-минимализм',why:'Природные тёплые тона назвали 75% опрошенных дизайнеров. Один крупный керамогранит под известняк на стенах и полу до потолка – ванная кажется больше.',
+  pal:[['#DCD2C3','Известняк'],['#CFC3B1','Известняк темнее'],['#A47A55','Дуб тумбы'],['#FFFFFF','Белый']],
+  m:[['Стены','Керамогранит 60 × 120, под известняк, до потолка'],['Пол','Тот же керамогранит 60 × 120'],['Потолок','Натяжной матовый, белый'],['Тумба','Дуб (мебель)']],
+  refs:['fixr','bcol',pin('limestone bathroom large format tile warm')],
+  w:'#DCD2C3',side:'#D2C7B6',ce:'#FFFFFF',bt:{y1:40,y2:200,t:'slab',c:'#DCD2C3',g:'#CBBFAD'},fl:{t:'slab',c:'#CFC3B1',g:'#BFB29E'},f:'bath',fc:'#A47A55',fc2:'#FFFFFF'},
+ {id:'В2',name:'Ванная «Зелёный зеллиж»',tag:'Ручная плитка',why:'Глянцевая плитка «ручной работы» с неровным блеском вернулась вместо матовой. Зелёная стена за ванной, остальное светлое и спокойное.',
+  pal:[['#6F9A8A','Зеллиж зелёный'],['#EFEBE3','Светлый'],['#D9D2C4','Терраццо'],['#B8936A','Дуб']],
+  m:[['Акцент','Стена у ванной, плитка 7,5 × 15, зелёный глянец'],['Стены','Керамогранит 30 × 60, светлый'],['Пол','Керамогранит 60 × 60, под терраццо'],['Потолок','Натяжной матовый, белый']],
+  refs:['btile2','btile',pin('green zellige bathroom tile terrazzo')],
+  w:'#EFEBE3',side:'#E6E1D7',ce:'#FFFFFF',bt:{y1:40,y2:200,x1:60,x2:230,t:'zel',c:'#6F9A8A',c2:'#7FA898',g:'#E7EFEA'},fl:{t:'terr',c:'#D9D2C4'},f:'bath',fc:'#B8936A',fc2:'#FFFFFF'},
+ {id:'В3',name:'Ванная «Шоколад и ёлочка»',tag:'Смелый акцент',why:'Тёмная плитка в зоне ванной и укладка «ёлочкой» – два заметных тренда плитки 2026. Остальные стены светлые, поэтому маленькая ванная не тяжелеет.',
+  pal:[['#5A4034','Шоколад'],['#F0EBE3','Молочный'],['#CDBFA9','Пол песочный'],['#B08A4E','Латунь']],
+  m:[['Акцент','Зона ванной, плитка 7,5 × 30 шоколад, «ёлочкой»'],['Стены','Плитка 30 × 60, молочная'],['Пол','Керамогранит 60 × 60, песочный'],['Потолок','Натяжной матовый, белый']],
+  refs:['btile','hgTr',pin('dark brown herringbone tile bathroom')],
+  w:'#F0EBE3',side:'#E6E0D6',ce:'#FFFFFF',bt:{y1:40,y2:200,x1:60,x2:230,t:'herr',c:'#5A4034',g:'#6E5245'},fl:{t:'tile',c:'#CDBFA9',g:'#BCAD95',s:40},f:'bath',fc:'#F0EBE3',fc2:'#FFFFFF'}
+]}
+];
+
+function shade(h,k){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;function f(x){return Math.max(0,Math.min(255,Math.round(x*k)))}return'#'+((1<<24)|(f(r)<<16)|(f(g)<<8)|f(b)).toString(16).slice(1)}
+
+function pat(id,o){/* узор плитки / пола в плоскости */
+ var t=o.t,c=o.c,g=o.g||shade(c,.9),c2=o.c2||shade(c,.92);
+ if(t==='planks')return'<pattern id="'+id+'" width="96" height="12" patternUnits="userSpaceOnUse"><rect width="96" height="12" fill="'+c+'"/><rect x="0" y="0" width="48" height="6" fill="'+c2+'" opacity=".5"/><rect x="48" y="6" width="48" height="6" fill="'+c2+'" opacity=".5"/><path d="M0 6H96M0 12H96M48 0V6M0 6V12" stroke="'+shade(c,.8)+'" stroke-width=".7"/></pattern>';
+ if(t==='herr')return'<pattern id="'+id+'" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="'+c+'"/><path d="M0 10L10 0M10 20L20 10M0 10L10 20M10 0L20 10" stroke="'+g+'" stroke-width="1.2"/><path d="M5 5L15 15" stroke="'+(o.c2||shade(c,.93))+'" stroke-width="5" opacity=".35"/></pattern>';
+ if(t==='tile')return'<pattern id="'+id+'" width="'+(o.s||30)+'" height="'+(o.s||30)+'" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="'+c+'"/><path d="M0 0H40M0 0V40" stroke="'+g+'" stroke-width="1.4"/></pattern>';
+ if(t==='slab')return'<pattern id="'+id+'" width="44" height="88" patternUnits="userSpaceOnUse"><rect width="44" height="88" fill="'+c+'"/><rect x="0" y="0" width="44" height="88" fill="url(#n)" opacity=".2"/><path d="M0 0H44M0 0V88" stroke="'+g+'" stroke-width="1"/></pattern>';
+ if(t==='check')return'<pattern id="'+id+'" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="'+c+'"/><rect width="20" height="20" fill="'+c2+'"/><rect x="20" y="20" width="20" height="20" fill="'+c2+'"/></pattern>';
+ if(t==='terr')return'<pattern id="'+id+'" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="'+c+'"/><circle cx="6" cy="8" r="1.6" fill="#B9A991"/><circle cx="22" cy="5" r="1" fill="#8F9C90"/><circle cx="31" cy="18" r="1.8" fill="#C7B8A3"/><circle cx="12" cy="26" r="1.1" fill="#9AA69A"/><circle cx="27" cy="33" r="1.4" fill="#B9A991"/><path d="M0 0H40M0 0V40" stroke="#C7BFB0" stroke-width=".8"/></pattern>';
+ if(t==='vsub')return'<pattern id="'+id+'" width="8" height="30" patternUnits="userSpaceOnUse"><rect width="8" height="30" fill="'+c+'"/><path d="M0 0H8M0 0V30" stroke="'+g+'" stroke-width="1"/></pattern>';
+ if(t==='sq')return'<pattern id="'+id+'" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="'+c+'"/><path d="M0 0H10M0 0V10" stroke="'+g+'" stroke-width="1"/></pattern>';
+ if(t==='zel')return'<pattern id="'+id+'" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="8" fill="'+c+'"/><rect x="0" y="8" width="8" height="8" fill="'+c2+'"/><rect x="8" y="8" width="8" height="8" fill="'+c+'"/><rect x="8" y="0" width="8" height="8" fill="'+c2+'"/><path d="M0 0H16M0 8H16M0 0V16M8 0V16" stroke="'+g+'" stroke-width="1"/></pattern>';
+ return'';
+}
+
+function furn(v){var a=v.fc,b=v.fc2,s='';
+ if(v.f==='sofa'){s+='<rect x="140" y="80" width="56" height="40" rx="2" fill="#fff" stroke="'+shade(v.w,.75)+'" stroke-width="2"/><rect x="146" y="86" width="44" height="28" fill="'+shade(v.w,.85)+'" opacity=".6"/>';
+  s+='<rect x="104" y="142" width="192" height="30" rx="10" fill="'+a+'"/><rect x="98" y="160" width="204" height="30" rx="9" fill="'+shade(a,.94)+'"/><rect x="110" y="190" width="6" height="8" fill="'+b+'"/><rect x="284" y="190" width="6" height="8" fill="'+b+'"/><rect x="128" y="148" width="34" height="18" rx="6" fill="'+b+'" opacity=".55"/>';
+  s+='<line x1="318" y1="120" x2="318" y2="198" stroke="'+b+'" stroke-width="2"/><path d="M306 120h24l-5-18h-14z" fill="#FBF7EF" stroke="'+shade(v.w,.8)+'"/>';
+  s+='<ellipse cx="200" cy="246" rx="120" ry="20" fill="'+shade(a,.98)+'" opacity=".7"/>'}
+ if(v.f==='kitchen'){s+='<rect x="60" y="50" width="180" height="45" fill="'+b+'"/><path d="M120 50V95M180 50V95" stroke="'+shade(b,.85)+'"/>';
+  s+='<rect x="60" y="146" width="240" height="6" fill="#EDEAE4"/><rect x="60" y="152" width="240" height="48" fill="'+a+'"/><path d="M120 152V200M180 152V200M240 152V200" stroke="'+shade(a,.8)+'"/><path d="M84 160h12M144 160h12M204 160h12M264 160h12" stroke="'+shade(a,.65)+'" stroke-width="2"/>';
+  s+='<rect x="300" y="60" width="40" height="140" fill="'+a+'"/><path d="M308 120v18" stroke="'+shade(a,.65)+'" stroke-width="2"/><rect x="250" y="120" width="34" height="26" rx="2" fill="#2E3A44" opacity=".85"/>'}
+ if(v.f==='bed'){s+='<rect x="128" y="112" width="144" height="56" rx="12" fill="'+a+'"/><path d="M152 112v56M176 112v56M200 112v56M224 112v56M248 112v56" stroke="'+shade(a,.9)+'"/>';
+  s+='<rect x="112" y="160" width="176" height="36" rx="6" fill="'+b+'"/><rect x="134" y="148" width="54" height="20" rx="8" fill="#FBF8F3"/><rect x="212" y="148" width="54" height="20" rx="8" fill="#FBF8F3"/><rect x="112" y="172" width="176" height="24" rx="5" fill="'+shade(b,.93)+'"/>';
+  s+='<rect x="76" y="166" width="30" height="30" rx="3" fill="'+shade(a,.8)+'"/><rect x="294" y="166" width="30" height="30" rx="3" fill="'+shade(a,.8)+'"/><circle cx="91" cy="152" r="9" fill="#FBF3E2"/><circle cx="309" cy="152" r="9" fill="#FBF3E2"/>';
+  s+='<ellipse cx="200" cy="248" rx="130" ry="22" fill="'+shade(v.w,1.06)+'" opacity=".55"/>'}
+ if(v.f==='bath'){s+='<rect x="72" y="150" width="150" height="48" rx="10" fill="#FFFFFF" stroke="#E3DED5" stroke-width="2"/><path d="M196 132v18M190 132h12" stroke="#B08A4E" stroke-width="3" fill="none"/>';
+  s+='<rect x="252" y="140" width="76" height="40" rx="3" fill="'+a+'"/><rect x="262" y="134" width="56" height="8" rx="4" fill="#FFFFFF"/><circle cx="290" cy="96" r="24" fill="#E9F1F3" stroke="#B08A4E" stroke-width="2"/>'}
+ return s}
+
+function svg(v){var id='p'+encodeURIComponent(v.id).replace(/%/g,'');
+ var d='<defs>'+pat(id+'f',v.fl)+(v.bt?pat(id+'t',v.bt):'')+'</defs>';
+ var side=v.side||shade(v.w,.93),s='<svg class="pic" viewBox="0 0 400 300" role="img" aria-label="'+v.name+'" preserveAspectRatio="xMidYMid slice">'+d;
+ s+='<polygon points="0,0 400,0 340,40 60,40" fill="'+v.ce+'"/><polygon points="0,0 400,0 340,40 60,40" fill="#000" opacity=".03"/>';
+ s+='<polygon points="0,0 60,40 60,200 0,300" fill="'+side+'"/><polygon points="400,0 340,40 340,200 400,300" fill="'+shade(side,.97)+'"/>';
+ s+='<rect x="60" y="40" width="280" height="160" fill="'+v.w+'"/>';
+ if(v.ac){s+='<rect x="'+v.ac.x+'" y="40" width="'+v.ac.w+'" height="160" fill="'+v.ac.c+'"/>';if(v.ac.slats){for(var x=v.ac.x+6;x<v.ac.x+v.ac.w;x+=9)s+='<rect x="'+x+'" y="40" width="5" height="160" fill="'+shade(v.ac.c,1.15)+'"/>'}}
+ if(v.bt){var x1=v.bt.x1||60,x2=v.bt.x2||340;s+='<rect x="'+x1+'" y="'+v.bt.y1+'" width="'+(x2-x1)+'" height="'+(v.bt.y2-v.bt.y1)+'" fill="url(#'+id+'t)"/>';
+  if(v.bt.y1===40&&x1===60&&x2===340){s+='<polygon points="0,0 60,40 60,200 0,300" fill="url(#'+id+'t)" opacity=".85"/><polygon points="400,0 340,40 340,200 400,300" fill="url(#'+id+'t)" opacity=".8"/>'}}
+ s+='<polygon points="60,200 340,200 400,300 0,300" fill="url(#'+id+'f)"/><polygon points="60,200 340,200 400,300 0,300" fill="url(#g)" />';
+ s+='<line x1="60" y1="200" x2="340" y2="200" stroke="#000" stroke-opacity=".12"/>';
+ if(v.f!=='bath'&&v.f!=='kitchen')s+='<rect x="60" y="194" width="280" height="6" fill="'+(v.id==='Г2'?v.w:'#FFFFFF')+'" opacity=".9"/>';
+ s+=furn(v);
+ s+='<rect width="400" height="300" fill="url(#lt)"/></svg>';return s}
+
+var defs='<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="lt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF6E5" stop-opacity=".22"/><stop offset=".5" stop-color="#FFF6E5" stop-opacity="0"/></linearGradient><filter id="nf"><feTurbulence baseFrequency=".9" numOctaves="2"/></filter><pattern id="n" width="44" height="88" patternUnits="userSpaceOnUse"><rect width="44" height="88" filter="url(#nf)"/></pattern></defs></svg>';
+var html=defs;
+V.forEach(function(r){html+='<h2>'+r.room+'<small>выберите один из трёх</small></h2><div class="grid">';
+ r.items.forEach(function(v){
+  html+='<article class="card">'+svg(v)+'<div class="body"><div class="top"><span class="code">'+v.id+'</span><span class="tag">'+v.tag+'</span></div><h3>'+v.name+'</h3><p class="why">'+v.why+'</p>';
+  html+='<div class="pal">'+v.pal.map(function(p){return'<div class="sw"><i style="background:'+p[0]+'"></i><span>'+p[1]+'</span></div>'}).join('')+'</div>';
+  html+='<dl>'+v.m.map(function(m){return'<dt>'+m[0]+'</dt><dd>'+m[1]+'</dd>'}).join('')+'</dl>';
+  html+='<div class="refs">'+v.refs.map(function(k){var x=typeof k==='string'?REF[k]:k;return'<a href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+'</a>'}).join('')+'</div></div></article>'});
+ html+='</div>'});
+document.getElementById('app').innerHTML=html;
+document.getElementById('src').innerHTML=Object.keys(REF).map(function(k){return'<a href="'+REF[k][1]+'" target="_blank" rel="noopener">'+REF[k][0]+'</a>'}).join('');
+</script>
+</body></html>
