@@ -18336,21 +18336,18 @@ html body #ro-w2-dlg .ro-w2-ddt.field[aria-expanded=true]{border-color:#19CBD8!i
 @media (max-width:700px){#ro-w2 .ro-w2-fslides .ro-w2-fimg2{aspect-ratio:4/3}#ro-w2 .ro-w2-feat>.ro-w2-fbody{padding:20px 16px;min-height:236px}}
 @media (prefers-reduced-motion:reduce){#ro-w2 .ro-w2-fslides>.ro-w2-fimg2{transition:none}}
 /* окно компактнее: строки-варианты ниже, название и площадь в одну строку, список прокручивается внутри окна */
-#ro-w2-dlg .ro-w2-s2 .pay-option{min-height:48px!important;padding:10px 14px!important}
-#ro-w2-dlg .ro-w2-s2 .pay-option>span{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-#ro-w2-dlg .ro-w2-s2 .pay-option .meta{flex:none;margin:0!important}
 #ro-w2-dlg .ro-w2-s2 .ro-w2-rooms{gap:6px!important}
 #ro-w2-dlg .ro-w2-roomsbox{max-height:min(46vh,420px);overflow:auto;padding:2px}
 #ro-w2-dlg .ro-w2-or{margin:2px 0}
 /* предупреждение – спокойный блок-сообщение сайта (#EEF5F6, значок #006B79), не жёлтый */
 html body #ro-w2-dlg .ro-w2-warn{background:#EEF5F6!important;color:#152A4B;padding:10px 12px;margin-top:12px;border-radius:10px}
 html body #ro-w2-dlg .ro-w2-warn svg{color:#006B79!important}
-html body .shop #ro-w2-dlg .ro-w2-s2 .pay-option{min-height:48px!important;padding:10px 40px 10px 14px!important;align-items:center!important}
-html body .shop #ro-w2-dlg .ro-w2-s2 .pay-option>span{display:flex!important;flex-direction:row!important;align-items:baseline!important;justify-content:space-between!important;gap:12px!important;width:100%}
-html body .shop #ro-w2-dlg .ro-w2-s2 .pay-option .meta{margin:0!important;flex:none;white-space:nowrap}
-html body .shop #ro-w2-dlg .ro-w2-s2 .pay-option b{flex:1;min-width:0}
-html body .shop #ro-w2-dlg .ro-w2-s2 .pay-option:has(input:checked){padding-right:44px!important;padding-left:14px!important}html body .shop #ro-w2-dlg .ro-w2-s2 .pay-option{padding-right:44px!important}
-html body .shop #ro-w2-dlg .ro-w2-s2 .pay-option>span{padding-right:28px!important;box-sizing:border-box}
+
+/* 29.11 15:30: цена в карточке – внизу у кнопки, как в каталоге; предупреждение – значок по центру строки */
+.ro-w2-card .card-bottom{justify-content:flex-end}
+.ro-w2-card .offer-price{margin-top:auto!important}
+.ro-w2-card .product-card-actions{margin-top:12px!important;padding-top:0!important}
+html body #ro-w2-dlg .ro-w2-warn{align-items:center!important}
 </style>
 <script id="ro-w2-img">window.RO_W2_IMG={"bath1": "../../assets/972574c2df2c.webp", "bath2": "../../assets/46f053a07089.webp", "bath3": "../../assets/4b0e4f082cf3.webp", "bed1": "../../assets/753c61eaf0e1.webp", "bed2": "../../assets/0c0ab3d38df6.webp", "ent1": "../../assets/b83c41478fb7.webp", "ent2": "../../assets/c119c242477c.webp", "ent3": "../../assets/34a8f50df3d1.webp", "kid1": "../../assets/6b1510b9ff0a.webp", "kid2": "../../assets/c706497259ec.webp", "kit1": "../../assets/2f6be14c1a94.webp", "kit2": "../../assets/b13cfe991feb.webp", "kit3": "../../assets/0b64cb4693cf.webp", "liv1": "../../assets/75fbbb6487de.webp", "liv2": "../../assets/97637cf44d3d.webp", "liv3": "../../assets/c8f12a628526.webp", "liv4": "../../assets/0991e2e588f1.webp"};<%/script>
 <script id="ro-w2">
@@ -18500,7 +18497,7 @@ html body .shop #ro-w2-dlg .ro-w2-s2 .pay-option>span{padding-right:28px!importa
     (d.img.length>1?'<div class="gallery-thumbs" role="group" aria-label="Выбор фотографии">'+d.img.map(function(k,i){return '<button type="button" class="gallery-thumb" data-w2-slide="'+i+'" aria-current="'+(i===0)+'" aria-label="Фото '+(i+1)+' из '+d.img.length+'"><img src="'+img(k)+'" alt="" draggable="false"></button>'}).join('')+'</div>':'')+'</div>'+
    '<div class="detail-copy">'+(DESC[d.id]?'<p class="ro-w2-story">'+esc(DESC[d.id])+'</p>':'')+'<div class="ro-w2-sum"><p class="ro-w2-buyl">Все материалы для комнаты '+nb(num(d.area)+' м²')+'</p><p class="offer-price"><strong class="price">'+rub(t)+'</strong></p>'+
     '<dl class="ro-w2-split"><div><dt>Отделка</dt><dd>'+rub(f)+'</dd></div><div><dt>Для монтажа</dt><dd>'+rub(A.need)+'</dd></div>'+''+'</dl>'+
-    '<button type="button" class="button ro-w2-open" data-w2-open="'+d.id+'">Примерить у себя</button><ol class="ro-w2-how2"><li>Примерьте на свою планировку</li><li>Посмотрите интерьер у себя</li><li>Получите смету и закажите</li></ol></div>'+
+    '<button type="button" class="button ro-w2-open" data-w2-open="'+d.id+'">Примерить у себя</button><ol class="ro-w2-how2"><li>Выберите свою планировку</li><li>Посмотрите интерьер у себя</li><li>Получите смету и закажите</li></ol></div>'+
     ''+
     '<section class="detail-info ro-w2-mat" aria-labelledby="ro-w2-mt"><h2 id="ro-w2-mt">Материалы</h2><p class="ro-w2-msub">Количество посчитано на комнату '+nb(num(d.area)+' м²')+'. Для вашей комнаты пересчитаем в конструкторе.</p>'+
     d.groups.map(function(g){return '<div class="ro-w2-grp"><h3>'+esc(g[0])+'<span class="meta">'+nb(num(g[1])+' м²')+'</span></h3><div class="ro-w2-rows">'+g[2].map(function(x){var p=P(x[0]);return p?rowHTML(p,x[1],Math.round(p.price*x[1])):''}).join('')+'</div></div>'}).join('')+
