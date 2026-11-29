@@ -27428,6 +27428,11 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.chips{gap:8px!important}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.chips>.btn{min-height:40px!important;height:40px!important;padding:0 12px!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;border-color:#BCDDE2!important}
 /* окно помощника не сворачивается в строку (нет сводки) – пустая зона ручки сверху (32 px) не нужна; закрытие – крестиком */
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .sheet[aria-label="ИИ-помощник"]>.ro-grab{display:none!important}
+/* W6-7: ПК 1200–1290 px – правая панель уже 360: «Параметры / ИИ-помощник» не помещались (вкладка уходила за край), подсказка поля переносилась на 2 строки.
+   Если вкладки не помещаются – без значков (класс ставит ro-w6-ai), подсказка поля в одну строку. */
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .tabs.ro-w6-tight>button svg{display:none!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .tabs.ro-w6-tight>button{gap:0!important;padding:0 12px!important;min-width:0!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) #chat-in::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <script id="ro-w6-ai">
 /* W6-1/W6-2 (26.11): ИИ-помощник.
@@ -27456,7 +27461,11 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .sheet[aria-label="ИИ-помощ�
    var a=cv.getBoundingClientRect(),o=op.getBoundingClientRect();if(a.height<200)return;
    sh.style.setProperty('top',Math.max(8,Math.round(a.top-o.top+8))+'px','important');sh.style.setProperty('bottom',Math.max(8,Math.round(o.bottom-a.bottom+8))+'px','important')}catch(e){}}
  window.addEventListener('resize',function(){fitTab()});
- function hook(){var t=document.querySelector('#ui #chat-in');phoneFit();fitTab();if(!t)return;grow(t);
+ /* вкладки «Параметры / ИИ-помощник»: если не помещаются в панель – без значков (узкое окно ПК 1200–1290) */
+ function fitTabs(){try{var tb=[].slice.call(document.querySelectorAll('#ui .tabs')).filter(function(t){return /ИИ-помощник/.test(t.textContent)});
+   tb.forEach(function(t){t.classList.remove('ro-w6-tight');if(t.scrollWidth>t.clientWidth+1)t.classList.add('ro-w6-tight')})}catch(e){}}
+ window.addEventListener('resize',function(){fitTabs()});
+ function hook(){var t=document.querySelector('#ui #chat-in');phoneFit();fitTab();fitTabs();if(!t)return;grow(t);
   if(window.ResizeObserver&&seen!==t){seen=t;if(RO)RO.disconnect();var w0=-1;RO=new ResizeObserver(function(){var w=t.clientWidth;if(w===w0)return;w0=w;grow(t)});RO.observe(t)}}
  document.addEventListener('input',function(e){if(e.target&&e.target.id==='chat-in')grow(e.target)});
  function wrapRender(){try{if(render.__w6)return;var _r=render;render=function(){var r=_r.apply(this,arguments);try{hook()}catch(x){}return r};render.__w6=1}catch(e){}}
