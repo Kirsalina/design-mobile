@@ -66,35 +66,39 @@ async function stage(n){var w=cw();if(w.eval('S').E.stage===({'Планиров�
 async function say(t){await aiOpen();var w=cw(),i=w.document.querySelector('#ui #chat-in');if(!i){note('Нет поля ввода');return}i.focus();i.value='';
  for(var k=1;k<=t.length;k++){if(stop)return;i.value=t.slice(0,k);i.dispatchEvent(new w.Event('input',{bubbles:true}));await sleep(28)}
  await sleep(250);var g=w.document.querySelector('#ui .cmp .go');if(g)g.click();await sleep(1900)}
-async function sw(n){var w=cw(),L=w.document.querySelectorAll('#ui .ro-w6-s:not([disabled])');if(L[n]){L[n].click();await sleep(1200)}}
 async function ev(code,ms){var w=cw();try{w.eval(code)}catch(e){note('Ошибка шага: '+e.message)}await sleep(ms||1200)}
 async function openRoom(){location.hash='';fr.contentWindow.location.hash='#/objects';await sleep(2500);allText('Принять');var w=await waitCw(8000);if(!w)return note('Конструктор не открылся');
  var pr=[].slice.call(w.document.querySelectorAll('button')).filter(function(b){return String(b.innerText||'').trim()==='Принять'&&b.offsetParent})[0];if(pr){pr.click();await sleep(400)}
  var e=[].slice.call(w.document.querySelectorAll('button,a,[role=button]')).filter(function(b){return /Открыть комнату/.test(String(b.innerText||''))&&b.offsetParent})[0];if(!e){note('Нет кнопки «Открыть комнату»');return}e.click();await sleep(1800);await stage('Планировка')}
+async function sw(n){var w=cw(),L=w.document.querySelectorAll('#ui .ro-w6-r[data-act="w6-try"]');if(L[n]){L[n].scrollIntoView({block:'nearest'});L[n].click();await sleep(1300)}else note('Нет строки товара '+(n+1))}
+async function half(){var w=cw(),h=w.document.querySelector('#ui .ro-w6-hdl');if(h){h.click();await sleep(1200)}}
 var STEPS=[
  ['Открыть комнату «Гостиная»','приветствие и подсказки',async function(){await openRoom()}],
  ['Планировка: «светлые стены»','Подтверждение: перейти в «Отделку» / остаться',async function(){await stage('Планировка');await say('светлые стены')}],
  ['«Перейти в «Отделку»»','Уточнение: выбор стены строками',async function(){await click('Перейти в «Отделку»',true)}],
- ['«Стена 3»','примерка: ряд образцов, первый на плане',async function(){await click('Стена 3',true)}],
- ['Третий образец','на плане обои, выбранный обведён',async function(){await sw(2)}],
- ['«Применить»','Готово с карточкой товара + «Нужно для поклейки»',async function(){await click('Применить',true)}],
- ['«Добавить в смету»','Готово строкой',async function(){await click('Добавить в смету',true)}],
- ['«тёмный ламинат на пол» → «В другие комнаты»','окно выбора комнат (закроется само)',async function(){await say('тёмный ламинат на пол');await click('В другие комнаты',true);await sleep(1500);var w=cw(),x=w.document.querySelector('#ui .dlg [aria-label="Закрыть"],#ui .dlg .x');var c=byText(w,'Отмена',true);if(c)c.click();else if(x)x.click();await sleep(800);await click('Не добавлять',true)}],
- ['«обои на стену 5»','Уточнение: такой стены нет',async function(){await say('обои на стену 5')}],
- ['«Стена 4» → «Не менять»','отказ от примерки',async function(){await click('Стена 4',true);await click('Не менять',true)}],
+ ['«Стена 3»','строки товаров; на плане пока ничего не меняется, «Применить» неактивна',async function(){await click('Стена 3',true)}],
+ ['Тап по второй строке','вариант на плане, строка выделена, «Применить» активна',async function(){await sw(1)}],
+ ['«Применить»','Готово + материалы: «Нужно» в смете, «Рекомендуем» без отметки',async function(){await click('Применить',true)}],
+ ['«Отметить …»','отмечено в смете, сумма',async function(){var w=cw(),b=[].slice.call(w.document.querySelectorAll('#ui [data-act="w6k-rec"]')).pop();if(b){b.click();await sleep(1300)}else note('Отмечать нечего')}],
+ ['«тёмный ламинат на пол»','первая строка – «Сейчас на полу», выбрана',async function(){await say('тёмный ламинат на пол')}],
+ ['Тап по «Дымчатому», потом обратно по первой','проба на плане и возврат как было',async function(){await sw(1);await sw(0)}],
+ ['Снова «Дымчатый» → «Применить»','Готово + материалы к ламинату',async function(){await sw(1);await click('Применить',true)}],
+ ['«замени ламинат на керамогранит»','сейчас на полу + один вариант',async function(){await say('замени ламинат на керамогранит')}],
+ ['«сколько нужно краски на все стены»','расчёт по стенам',async function(){await say('сколько нужно краски на все стены')}],
  ['«убери покрытие со стены 1» → «Вернуть как было» → «Сделать снова»','Готово, отмена, повтор',async function(){await say('убери покрытие со стены 1');await click('Вернуть как было',true);await click('Сделать снова',true)}],
- ['Планировка: окно и дверь одним сообщением','Не выполнено с вариантами',async function(){await stage('Планировка');await say('добавь окно 120 см на стену 1 и дверь на стену 3')}],
+ ['Планировка: «добавь окно 120 см на стену 1 и дверь на стену 3»','2 дела → «Выполнить» → окно не влезает, вопрос',async function(){await stage('Планировка');await say('добавь окно 120 см на стену 1 и дверь на стену 3');await click('Выполнить 2 дела',true)}],
+ ['«Поставить на стену 2»','окно поставлено, дверь – сама следом, итог по шагам',async function(){await click('Поставить на стену 2',true)}],
  ['«удали все окна» → «Не удалять»','Подтверждение, отказ',async function(){await say('удали все окна');await click('Не удалять',true)}],
- ['«сделай комнату 5 на 4»','Подтверждение размера',async function(){await say('сделай комнату 5 на 4');await click('Не менять',true)}],
- ['Обстановка: «поставь диван к стене 1», «поверни диван»','Готово и Не выполнено',async function(){await stage('Обстановка');await say('поставь диван к стене 1');await say('поверни диван')}],
+ ['Обстановка: «поставь диван и шкаф» → «Выполнить» → «В угол»','вопрос про диван, после ответа – сам продолжает со шкафом',async function(){await stage('Обстановка');await say('поставь диван и шкаф');await click('Выполнить 2 дела',true);await click('В угол',true)}],
  ['«что не помещается?»','обычный ответ без метки',async function(){await say('что не помещается?')}],
  ['Смета: «сколько всего стоит?»','расчёт: строки и суммы',async function(){await stage('Смета');await say('сколько всего стоит?')}],
- ['«найди аналог дешевле»','выбор товара с ценами',async function(){await say('найди аналог дешевле')}],
- ['«добавь всё в корзину» → «Не добавлять»','Подтверждение с суммой',async function(){await say('добавь всё в корзину');await click('Не добавлять',true)}],
+ ['«найди ламинат дешевле» → строка → «Заменить в смете»','тот же блок строк, «Сейчас в смете», разница в цене',async function(){await say('найди ламинат дешевле');await sw(1);await click('Заменить в смете',true)}],
+ ['«добавь всё в корзину»','итог по группам и сумма, одна кнопка',async function(){await say('добавь всё в корзину')}],
  ['«распечатай смету»','отказ: чего помощник не умеет',async function(){await say('распечатай смету')}],
  ['Голос','запись: полоски, «Слушаю вас…», стоп',async function(){await aiOpen();var w=cw(),m=w.document.querySelector('#ui .cmp .micb');if(m){m.click();await sleep(3000);var s=w.document.querySelector('#ui .cmp .stopb');if(s)s.click();await sleep(1200)}}],
- ['Ошибка микрофона','плашка над полем',async function(){await ev("micStop&&micStop(1);S.E.mic=false;S.E.micErr=MICERR['not-allowed'];render()",2200)}],
- ['Нет связи → «Повторить»','плашка с «Повторить»',async function(){await ev("S.E.micErr='';S.E.netErr='Не получилось отправить: нет связи.';render()",2200);await ev("S.E.netErr='';render()",600)}]
+ ['Ошибка микрофона','красная строка под полем',async function(){await ev("micStop&&micStop(1);S.E.mic=false;S.E.micErr=MICERR['not-allowed'];render()",2200);await ev("S.E.micErr='';render()",300)}],
+ ['Нет связи','«Не отправлено» и «Повторить» под сообщением',async function(){await ev("S.E.netErr='Не получилось отправить: нет связи.';render()",2400);await ev("S.E.netErr='';render()",600)}],
+ ['Телефон: ручка сверху','полэкрана ↔ весь экран (только в режиме «Телефон»)',async function(){if(!mob()){note('Включите «Телефон» сверху');return}await half();await sleep(800);await half()}]
 ];
 var ol=document.getElementById('dpl'),dps=document.getElementById('dps'),dp=document.getElementById('dp');
 function note(t){dps.textContent=t;(window.__dlog=window.__dlog||[]).push(t)}
