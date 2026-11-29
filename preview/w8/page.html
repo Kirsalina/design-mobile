@@ -362,10 +362,49 @@ a.card.add3{display:flex}
 @media(max-width:599px){a.card.add3{min-height:64px}}
 .alt3{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:1023px){.alt3{grid-template-columns:minmax(0,1fr)}}
+
+/* v4: как страницы сайта (главная, «Мои объекты») */
+.bn{background:#EEF5F6;border-radius:16px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.bn h1,.bn h2.t{font:600 40px/48px Manrope;margin:4px 0 16px}
+.bn p.d{color:#566273;max-width:520px;margin-bottom:24px}
+.bn .ph{border-radius:12px;overflow:hidden;aspect-ratio:16/10}
+.bn .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.bn .pv{border-radius:12px;background:#fff;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.bn .pv svg.plan{height:78%;width:auto}
+.bn .steps{max-width:480px;margin-bottom:24px}
+.bn .btn svg.i{width:20px;height:20px}
+.ip{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:12px}
+.ip li{display:flex;gap:12px;align-items:center}
+.ip li svg.i{color:#006B79}
+@media(max-width:1023px){.bn{grid-template-columns:1fr;gap:24px}.bn .ph,.bn .pv{order:-1;aspect-ratio:16/9}}
+@media(max-width:767px){.bn .btn{width:100%}.bn{padding:24px}.bn h1,.bn h2.t{font:600 28px/36px Manrope}}
+.s4{margin-top:64px}
+@media(max-width:767px){.s4{margin-top:48px}}
+.s4>.h2{margin-bottom:24px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.cols div{border-top:1px solid #E3E6EA;padding-top:20px}
+.cols b{display:flex;align-items:center;gap:10px;font:600 20px/28px Manrope;margin-bottom:8px}
+.cols b svg.i{color:#006B79}
+.cols p{color:#566273}
+@media(max-width:1023px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 24px}}
+@media(max-width:599px){.cols{grid-template-columns:minmax(0,1fr);gap:20px}.cols div{padding-top:16px}}
+/* «Мои объекты» – как на сайте */
+.mo-l{font:600 14px/21px Manrope;margin:0 0 4px}
+.mo-sel{height:52px;border:1px solid #BCDDE2;border-radius:10px;display:flex;align-items:center;padding:0 16px;gap:8px;background:#fff;box-shadow:inset 0 1px 2px rgba(21,42,75,.05)}
+.mo-sel span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-sel svg.i{color:#566273}
+.mo-b{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 24px}
+.mo-b .del{color:#A32637}
+.mo-r{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.mo-r span{color:#566273}
+.mo-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1023px){.mo-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){.mo-g{grid-template-columns:minmax(0,1fr)}.mo-b .btn{flex:1 1 100%}}
+.mo-g .room{padding:20px}
 </style></head><body>
 <div id="app"></div>
 <script>
-var Q=new URLSearchParams(location.search),V=Q.get('v')||'3',S=Q.get('s')||'0',U=Q.get('u')||'0';
+var Q=new URLSearchParams(location.search),V=Q.get('v')||'4',S=Q.get('s')||'0',U=Q.get('u')||'0';
 var A='../../assets/',LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=';
 function ic(n){var P={
 plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
@@ -434,6 +473,29 @@ function altBlock(){return '<section class="sec"><div class="sec-h"><h2 class="h
  '<a class="card" href="#"><div class="ph"><img src="'+A+'c8f12a628526.webp" alt=""></div><div><h3 class="h3">Готовые интерьеры</h3><p class="muted sm">Выберите дизайн и примерьте его на размеры своей комнаты.</p><span class="lnk sm">Смотреть интерьеры'+ic('arrow')+'</span></div></a></div></section>'}
 
 
+
+
+/* ---------- v4 ---------- */
+function v4Empty(){
+ return '<section class="bn"><div><h1>Создать свой интерьер</h1><p class="d">Соберите комнату по своим размерам, примерьте обои, краску и пол из каталога и сразу получите смету. ИИ-помощник подскажет на каждом шаге.</p>'+
+ '<div class="btns"><a class="btn p" href="#">Создать комнату'+ic('arrow')+'</a><a class="btn w" href="#">Начать с помощником</a></div></div><div class="ph"><img src="w8-room3d.webp" alt=""></div></section>'+
+ '<section class="s4"><h2 class="h2">Как это работает</h2><div class="cols">'+
+ [['ruler','Планировка','Задайте размеры комнаты или выберите планировку своего дома. Окна и двери встанут на свои места.'],
+  ['roller','Отделка','Примерьте обои, краску, плитку и пол из каталога на каждую стену, пол и потолок.'],
+  ['sofa','Обстановка','При желании расставьте мебель и посмотрите на комнату целиком в 3D.'],
+  ['list','Смета','Все материалы с количеством и ценой. В корзину одной кнопкой.']].map(function(x){return '<div><b>'+ic(x[0])+x[1]+'</b><p>'+x[2]+'</p></div>'}).join('')+'</div></section>'+
+ '<section class="s4"><div class="bn"><div><p class="ov">ИИ-помощник</p><h2 class="t">Опишите комнату, остальное сделает помощник</h2><p class="d">Словами или голосом. Помощник работает прямо в конструкторе: всё, что он сделал, сразу видно на плане.</p>'+
+ '<ul class="ip"><li>'+ic('ruler')+'Построит комнату по вашим размерам</li><li>'+ic('roller')+'Подберёт отделку под ваш стиль</li><li>'+ic('list')+'Посчитает материалы и соберёт смету</li></ul>'+
+ '<a class="btn p" href="#">Начать с помощником'+ic('arrow')+'</a></div><div class="ph"><img src="'+A+'1c223a1e2980.webp" alt="" style="object-position:50% 40%"></div></div></section>'+
+ '<section class="s4"><div class="bn"><div><p class="ov">Готовые интерьеры</p><h2 class="t">Нет идей? Начните с готового</h2><p class="d">Выберите интерьер, который нравится, и примерьте его на свою комнату. Материалы и смета посчитаются под ваши размеры.</p>'+
+ '<a class="btn p" href="#">Смотреть интерьеры'+ic('arrow')+'</a></div><div class="ph"><img src="'+A+'75fbbb6487de.webp" alt=""></div></div></section>'}
+function v4Full(){var o=OBJ[0],r=o.rooms[1];
+ var rooms=o.rooms.map(function(x){var y=Object.assign({},x);if(y.k==='kit')y.b='Выбрать покрытия';return y});
+ return '<section class="bn"><div><p class="ov">Продолжить работу</p><h1>'+r.n+'</h1><p class="d">'+o.name+', '+r.a+'</p>'+steps(r.st)+
+ '<div class="btns"><a class="btn p" href="#">Выбрать покрытия'+ic('arrow')+'</a><a class="btn w" href="#">Общая смета объекта</a></div></div><div class="pv">'+plan('kit','<text x="100" y="10">3,0 м</text><text x="166" y="79">3,1 м</text>')+'</div></section>'+
+ '<section class="s4"><h2 class="h2">Мои объекты</h2><p class="mo-l">Текущий объект</p><div class="mo-sel"><span>'+o.name+'</span>'+ic('down')+'</div>'+
+ '<div class="mo-b"><a class="btn w m del" href="#">'+ic('trash')+'Удалить объект</a><a class="btn w m" href="#">'+ic('plus')+'Новый объект</a><a class="btn p m" href="#">'+ic('plus')+'Добавить комнату</a></div>'+
+ '<div class="mo-r"><span>3 комнаты</span><a class="btn w s" href="#">Общая смета объекта'+ic('arrow')+'</a></div><div class="mo-g">'+rooms.map(roomCard).join('')+'</div></section>'}
 
 /* ---------- v3 ---------- */
 var INT3=[{n:'Светлая прихожая',m:'Прихожая, 6,8 м²',img:'b83c41478fb7.webp'},{n:'Ванная в светлом камне',m:'Ванная, 4,2 м²',img:'972574c2df2c.webp'},{n:'Оливковая гостиная',m:'Гостиная, 18,4 м²',img:'75fbbb6487de.webp'}];
@@ -521,7 +583,7 @@ function bFull(){var o=OBJ[0],r=o.rooms[1];
  '<aside class="card summ"><div class="tot"><h3 class="h3" style="margin-bottom:8px">Смета объекта</h3><span>3 комнаты, 27 м²</span><b>'+o.sum+'</b></div><ul>'+
  o.rooms.map(function(x){return '<li><span>'+x.n+'</span>'+(x.sum?'<b>'+x.sum+'</b>':'<b class="n">Без отделки</b>')+'</li>'}).join('')+'</ul><a class="btn w m" href="#">Открыть смету</a></aside></div></section>'+altBlock();return h}
 
-var body=V==='3'?(S==='1'?v3Full():v3Empty()):V==='2'?(S==='1'?v2Full():v2Empty()):V==='a'?(S==='1'?aFull():aEmpty()):(S==='1'?bFull():bEmpty());
+var body=V==='4'?(S==='1'?v4Full():v4Empty()):V==='3'?(S==='1'?v3Full():v3Empty()):V==='2'?(S==='1'?v2Full():v2Empty()):V==='a'?(S==='1'?aFull():aEmpty()):(S==='1'?bFull():bEmpty());
 document.getElementById('app').innerHTML=header()+'<main><div class="wrap">'+body+'</div></main>'+footer();
 document.addEventListener('click',function(e){var a=e.target.closest('a[href="#"]');if(a)e.preventDefault();
  var dd=document.getElementById('dd'),mn=document.getElementById('mn');if(!dd)return;
