@@ -20495,14 +20495,11 @@ document.addEventListener('DOMContentLoaded',function(){
  function minbar(){var E=S.E,F=E&&E.fin;if(!F||!F.surf)return '';var k=F.surf;
   if(F.mode==='try'&&MAT[F.tryMat]){var c=cost(E,F.tryMat,k,F.target);return '<div class="ro-minbar"><span class="ro-mt"><b>'+esc(MAT[F.tryMat].name)+'</b><span>'+esc(surfName(k))+', '+rub(c.sum)+'</span></span><button type="button" class="btn pri" data-act="f-apply">Применить</button></div>'}
   var id=curOf(E),M=id&&MAT[id];return '<div class="ro-minbar"><span class="ro-mt"><b>'+esc(surfName(k))+'</b><span>'+(M?esc(M.name):'Покрытие не выбрано')+'</span></span><button type="button" class="btn" data-act="f-cat-open" data-t="base">'+(M?'Заменить':'Выбрать')+'</button></div>'}
- function fit(){var ui=document.getElementById('ui');if(!ui)return;var pl=ui.querySelector('.ctr .plan'),sv=pl&&pl.querySelector(':scope>svg, svg');if(!sv)return;sv.style.transform='';sv.style.transformOrigin='';
-  /* W1-12: не сжимаем картинку (были белые полосы) – меняем видимую область плана: сетка на всё поле, комната над шторкой */
-  if(sv.dataset.vb0){sv.setAttribute('viewBox',sv.dataset.vb0)}else{var vb00=sv.getAttribute('viewBox');if(vb00)sv.dataset.vb0=vb00}
+ function fit(){var ui=document.getElementById('ui');if(!ui)return;var pl=ui.querySelector('.ctr .plan'),sv=pl&&pl.querySelector(':scope>svg, svg');if(!sv)return;sv.style.transform='';sv.style.transformOrigin='';sv.style.overflow='';
   var sh=ui.querySelector('.sheet');if(!mob()||!sh)return;var r=sv.getBoundingClientRect(),top=sh.getBoundingClientRect().top-8,pt=pl.getBoundingClientRect().top+4;if(r.bottom<=top)return;
-  var vb=(sv.dataset.vb0||'').split(/[ ,]+/).map(Number);if(vb.length!==4||!(vb[2]>0))return;
-  var sr=sh.getBoundingClientRect(),prr=pl.getBoundingClientRect();if(sr.width<prr.width*.9||top-r.top<120)return; /* планшет: шторка сбоку – план не трогаем */
-  var Ws=r.width,Hs=r.height,hv=Math.max(80,top-r.top),u=Math.max(vb[2]/Ws,vb[3]/hv)*1.04,cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2,nw=Ws*u,nh=Hs*u;
-  sv.setAttribute('viewBox',[cx-nw/2,cy-hv*u/2,nw,nh].map(function(v){return +v.toFixed(2)}).join(' '))}
+  var k=Math.max(.35,Math.min(1,(top-pt)/r.height)),dy=pt-r.top;sv.style.transformOrigin='50% 0';sv.style.transform='translateY('+Math.round(dy)+'px) scale('+k.toFixed(3)+')';
+  /* W1-12: сетка плана рисуется и за краем уменьшенного плана – без белых полос (масштаб и жесты не трогаем) */
+  sv.style.overflow='visible'}
  var _r=render;render=function(){var x=_r.apply(this,arguments);try{var E=S.E,sh=document.querySelector('#ui .sheet');
   if(sh&&mob()&&S.page==='editor'){/* W1-12: «Параметры» и «Инструменты» без ручки «свернуть» – шторка просто открыта (Алина 29.11) */
    var g0=sh.querySelector(':scope>.ro-grab');if(g0)g0.remove();var old=sh.querySelector(':scope>.ro-minbar');if(old)old.remove();E.shMin=false;sh.classList.remove('ro-min')}
@@ -22242,7 +22239,7 @@ function catalogHTML(){
   <div class="cov-h"><h3 class="pcd-n"><button type="button" data-act="f-more" data-id="${id}" title="${esc(M.bn||M.name)}">${M.bn||M.name}</button></h3><div><p class="pcd-d">${M.v||M.d}</p><p class="pcd-d">${pPack(M.pack).replace(/(\d)\s(м²|м|л|кг|мм|см|шт)(?=[\s,.]|$)/g,"$1\u00a0$2")}, <span class="nw">${id}</span></p></div></div>
   <div class="cov-p"><p class="pcd-pr">${rub(M.price)}</p><p class="pcd-d cov-u">${String(unitNote(M)).replace(/(\d[\d\s]*)\s₽\sза\s(\S+)$/,(m,a,b)=>a.replace(/\s/g,"\u00a0")+"\u00a0₽\u00a0за\u00a0"+b)}</p><p class="pcd-need">${surfInto(E,F.target)}: ${c.qty}, <b>${rub(c.sum)}</b></p></div>
   <div class="cov-a">${id===curMat(E)?`<span class="cov-cur">${I('check')}Выбрано</span>`:M.st?`<button type="button" class="btn pri" data-act="f-try" data-id="${id}" aria-label="Примерить: ${esc(M.name)}">Примерить</button>`:`<button type="button" class="btn" data-act="f-analog" data-id="${id}" aria-label="Аналоги: ${esc(M.name)}">Аналоги</button>`}</div></article>`}).join('')}</div>`
- :`<div class="empty" style="background:var(--paper)"><h3>Ничего не нашлось</h3><p class="mut">Проверьте запрос или снимите часть фильтров.</p><button type="button" class="btn" data-act="f-reset">Сбросить фильтры</button></div>`}`;
+ :`<div class="empty"><h3>${F.q?'По запросу ничего не найдено':'По фильтрам ничего не найдено'}</h3><p class="mut">${F.q?'Проверьте написание или введите артикул.':'Измените цену или другие фильтры.'}</p><button type="button" class="btn" data-act="f-reset">${F.q?'Очистить поиск':'Сбросить фильтры'}</button></div>`}`;
 }
 /* Товар внутри конструктора: те же сведения, что на странице товара в каталоге, плюс расчёт на выбранную поверхность. Комната и место в списке не теряются. */
 /* 25.11 (Алина): постоянная строка под кнопкой – на скольких ещё стенах / в скольких комнатах объекта лежит это же покрытие.
@@ -22603,7 +22600,7 @@ function furLibHTML(){
  return `<div class="cat-h"><button type="button" class="btn s48" data-act="u-lib-x">${I('back')}Вернуться к комнате</button></div><h2 class="cat-t">Библиотека предметов</h2>
  <div class="srow"><div class="sfield"><span class="sic" aria-hidden="true">${I('search')}</span><input id="u-q" data-m="uq" value="${esc(F.q)}" placeholder="${mob?'Поиск':'Диван, шкаф, стол'}" aria-label="Поиск предмета" autocomplete="off"><button type="button" class="go" data-act="u-search">Найти</button></div>${fbar((F.fw?1:0)+F.fr.length,F.q,'u-reset')}</div>
  ${list.length?`<div class="pgrid">${cards}</div>`
- :`<div class="empty" style="background:var(--paper)"><h3>Ничего не нашлось</h3><p class="mut">Проверьте запрос или снимите часть фильтров.</p><button type="button" class="btn" data-act="u-reset">Сбросить фильтры</button></div>`}`;
+ :`<div class="empty"><h3>${F.q?'По запросу ничего не найдено':'По фильтрам ничего не найдено'}</h3><p class="mut">${F.q?'Проверьте написание или введите артикул.':'Измените цену или другие фильтры.'}</p><button type="button" class="btn" data-act="u-reset">${F.q?'Очистить поиск':'Сбросить фильтры'}</button></div>`}`;
 }
 function furCenter(){
  const E=S.E,F=E.fur;
@@ -27595,7 +27592,7 @@ html body #ui .pdet.ro-pd .pdet-vl>button>span.sw>svg{display:block;width:100%;h
 /* W1-10: варианты – контур «Смеси 2» (тонкий), выбран – как пилюля */
 html body #ui .pdet.ro-pd .pdet-vl>button:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border:1px solid #BCDDE2!important;border-radius:10px!important;box-shadow:0 1px 2px rgba(21,42,75,.06)!important;background:#fff!important}
 @media (hover:hover){html body #ui .pdet.ro-pd .pdet-vl>button:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):hover{border-color:#7FB9C2!important}}
-html body #ui .pdet.ro-pd .pdet-vl>button[aria-pressed=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border-color:#19CBD8!important;background:#E6FAFB!important;box-shadow:none!important}
+html body #ui .pdet.ro-pd .pdet-vl>button[aria-pressed=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border-color:#46A7B3!important;background:#fff!important;box-shadow:0 4px 12px -6px rgba(21,42,75,.30)!important}
 html body #ui .pdet.ro-pd .pdet-vl>button>span.sw:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border-radius:6px!important}
 /* W1-10: поиск в каталоге конструктора и в «Библиотеке предметов» – как поле в шапке */
 html body #ui .sfield:not(#z1):not(#z2){border:1px solid #BCDDE2!important;border-radius:10px!important;box-shadow:inset 0 1px 2px rgba(21,42,75,.05)!important;background:#fff!important}
@@ -27652,7 +27649,7 @@ html body #ui .sfield .go:not(#z1):not(#z2){border-radius:8px!important}
 /* W1-12 п.4: примерка – выбранный вариант тонким контуром «Смеси 2» */
 html body #ui .ro-pc:not(#z1):not(#z2),html body #ui .ro-tr:not(#z1):not(#z2),html body #ui .ro-tk:not(#z1):not(#z2),html body #ui .ro-w1-in:not(#z1):not(#z2){border:1px solid #BCDDE2!important;border-radius:10px!important;box-shadow:0 1px 2px rgba(21,42,75,.06)!important}
 @media (hover:hover) and (pointer:fine){html body #ui .ro-tr:not(#z1):not(#z2):hover,html body #ui .ro-tk:not(#z1):not(#z2):hover{border-color:#7FB9C2!important}}
-html body #ui .ro-pc[aria-pressed="true"]:not(#z1):not(#z2),html body #ui .ro-tr[aria-pressed="true"]:not(#z1):not(#z2){border-color:#19CBD8!important;background:#E6FAFB!important;box-shadow:none!important}
+html body #ui .ro-pc[aria-pressed="true"]:not(#z1):not(#z2),html body #ui .ro-tr[aria-pressed="true"]:not(#z1):not(#z2){border-color:#46A7B3!important;background:#fff!important;box-shadow:0 4px 12px -6px rgba(21,42,75,.30)!important}
 html body #ui .ro-tk[aria-checked="true"]:not(#z1):not(#z2){border-color:#BCDDE2!important;box-shadow:none!important}
 html body #ui .ro-tr:focus-visible:not(#z1):not(#z2),html body #ui .ro-tk:focus-visible:not(#z1):not(#z2){border-color:#006B79!important;box-shadow:none!important}
 /* «Всё для …»: галочка и сумма по центру строки, пояснение под названием */
@@ -27670,10 +27667,6 @@ html body #ui .ro-w1-ok:not(#z1):not(#z2){width:22px;height:22px;border-radius:7
 html body #ui .ro-w1-ok svg{width:14px;height:14px}
 /* п.5: «Весь каталог» в шторке примерки – белая кнопка «Смеси 2» */
 html body #ui .btn.ro-pall:not(#z1):not(#z2):not(#z3){border:1px solid #BCDDE2!important;border-radius:10px!important;box-shadow:0 1px 2px rgba(21,42,75,.06)!important;background:#fff!important}
-/* п.6: «Ничего не нашлось» – блок-сообщение */
-html body #ui .ctr .empty:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7){background:#fff!important;border:1px solid #BCDDE2!important;border-radius:16px!important;box-shadow:none!important;padding:24px!important;text-align:left!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important}
-html body #ui .ctr .empty:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) h3{margin:0!important;font:600 20px/28px Manrope,system-ui,sans-serif!important;color:#152A4B!important}
-html body #ui .ctr .empty:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) .mut{margin:0 0 8px!important;font-size:16px!important;line-height:24px!important;color:#566273!important}
 </style>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
