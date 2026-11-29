@@ -27668,6 +27668,40 @@ html body #ui .ro-w1-ok svg{width:14px;height:14px}
 /* п.5: «Весь каталог» в шторке примерки – белая кнопка «Смеси 2» */
 html body #ui .btn.ro-pall:not(#z1):not(#z2):not(#z3){border:1px solid #BCDDE2!important;border-radius:10px!important;box-shadow:0 1px 2px rgba(21,42,75,.06)!important;background:#fff!important}
 </style>
+<style id="ro-w1-13">
+/* W1-13: одна постоянная кнопка «Весь каталог» */
+html body #ui .ro-try .ro-thead .btn[data-act="f-list"],html body #ui .ro-ph .ro-pall{display:none!important}
+html body #ui .btn.ro-w1-all:not(#z1):not(#z2):not(#z3){display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:12px 0 0;padding:0 16px;border:1px solid #BCDDE2!important;border-radius:10px!important;background:#fff!important;box-shadow:0 1px 2px rgba(21,42,75,.06)!important;color:#152A4B!important;font:600 16px/24px Manrope,system-ui,sans-serif;cursor:pointer}
+@media (hover:hover) and (pointer:fine){html body #ui .btn.ro-w1-all:not(#z1):not(#z2):not(#z3):hover{border-color:#7FB9C2!important;background:#F7FBFC!important}}
+html body #ui .btn.ro-w1-all:not(#z1):not(#z2):not(#z3):active{background:#EEF5F6!important}
+html body #ui .btn.ro-w1-all svg{width:20px;height:20px;flex:none}
+html body #ui .ro-try .btn.ro-w1-all,html body #ui .ro-tryp .btn.ro-w1-all{margin:0}
+html body #ui.dev-m .btn.ro-w1-all:not(#z1):not(#z2):not(#z3){min-height:44px}
+</style>
+<script id="ro-w1-13">
+(function(){
+ var ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';
+ var BTN='<button type="button" class="btn ro-w1-all" data-act="f-list">'+ICO+'Весь каталог</button>';
+ function place(){try{var E=S.E;if(!E||E.stage!=='finish'||!E.fin)return;var F=E.fin;if(F.mode!=='view'&&F.mode!=='try')return;
+   var hosts=[].slice.call(document.querySelectorAll('#ui .pan, #ui section.sheet'));
+   hosts.forEach(function(h){if(!h.offsetParent&&h.tagName!=='SECTION')return;if(h.querySelector('.ro-w1-all'))return;
+    if(h.tagName==='SECTION'&&E.sheet!=='params')return;
+    if(h.classList.contains('pan')&&(E.rtab==='ai'||!h.querySelector('.tabs')))return; /* только правая панель «Параметры» */
+    var tl=h.querySelector('.ro-try .ro-tl, .ro-tryp .ro-pl');
+    if(tl){var kit=h.querySelector('.ro-try .ro-tk, .ro-try .ro-w1-in, .ro-tryp .ro-pk, .ro-tryp .ro-w1-in, .ro-tryp .ro-pf, .ro-try .ro-ttot');
+     if(kit)kit.insertAdjacentHTML('beforebegin',BTN);else tl.insertAdjacentHTML('afterend',BTN);return}
+    if(F.mode!=='view')return;
+    var mb=h.querySelector('.ro-mcard .ro-mbtns');if(mb){mb.insertAdjacentHTML('afterend',BTN);return}
+    var mc=h.querySelector('.ro-mcard');if(mc){mc.insertAdjacentHTML('beforeend',BTN);return}
+    var cv=h.querySelector('.pcard.cv');
+    if(cv){var act=cv.nextElementSibling&&cv.nextElementSibling.matches('.ro-mbtns, .acts, .cv-acts')?cv.nextElementSibling:cv;act.insertAdjacentHTML('afterend',BTN);return}
+    if(!F.surf){var p=h.querySelector('p.mut');if(p)p.insertAdjacentHTML('afterend',BTN)}
+   })}catch(e){}}
+ var _r=render;render=function(){var x=_r.apply(this,arguments);place();return x};
+ var _a=act;act=function(a,el,ev){try{var E=S.E,F=E&&E.fin;if(a==='f-list'&&F&&!F.surf){F.surf='floor';F.target='base';F.zform=null}}catch(e){}return _a.apply(this,arguments)};
+ place();
+})();
+<%/script>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
