@@ -27586,27 +27586,60 @@ html body :is(.stock-label,.availability-badge,.row-badge,.ord-badge):not(#z1):n
 /* W1-10: образец варианта – не переключатель W4-5 */
 html body #ui .pdet.ro-pd .pdet-vl>button>span.sw:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){display:block!important;flex:0 0 28px!important;width:28px!important;height:28px!important;min-height:0!important;max-height:28px!important;align-self:center!important;padding:0!important;gap:0!important;margin:0!important;background:none!important;box-shadow:none!important}
 html body #ui .pdet.ro-pd .pdet-vl>button>span.sw>svg{display:block;width:100%;height:100%}
-/* W1-10: увеличение в большом фото */
+/* W1-10: варианты – контур «Смеси 2» (тонкий), выбран – как пилюля */
+html body #ui .pdet.ro-pd .pdet-vl>button:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border:1px solid #BCDDE2!important;border-radius:10px!important;box-shadow:0 1px 2px rgba(21,42,75,.06)!important;background:#fff!important}
+@media (hover:hover){html body #ui .pdet.ro-pd .pdet-vl>button:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):hover{border-color:#7FB9C2!important}}
+html body #ui .pdet.ro-pd .pdet-vl>button[aria-pressed=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border-color:#19CBD8!important;background:#E6FAFB!important;box-shadow:none!important}
+html body #ui .pdet.ro-pd .pdet-vl>button>span.sw:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border-radius:6px!important}
+/* W1-10: поиск в каталоге конструктора и в «Библиотеке предметов» – как поле в шапке */
+html body #ui .sfield:not(#z1):not(#z2){border:1px solid #BCDDE2!important;border-radius:10px!important;box-shadow:inset 0 1px 2px rgba(21,42,75,.05)!important;background:#fff!important}
+@media (hover:hover){html body #ui .sfield:not(#z1):not(#z2):hover{border-color:#7FB9C2!important}}
+html body #ui .sfield:not(#z1):not(#z2):focus-within{border-color:#006B79!important;outline:none!important}
+html body #ui .sfield .go:not(#z1):not(#z2){border-radius:8px!important}
+/* W1-10: большое фото – увеличение как в магазинах */
 .ro-lb{overflow:hidden}
-.ro-lb>img,.ro-lb>svg{cursor:zoom-in;transition:transform .2s ease,clip-path .2s ease;touch-action:none;user-select:none;-webkit-user-select:none}
-.ro-lb>[data-z="1"]{cursor:zoom-out;transform:scale(2.5)}
-@media (prefers-reduced-motion:reduce){.ro-lb>img,.ro-lb>svg{transition:none}}
+.ro-lbv{position:relative;overflow:hidden;border-radius:16px;background:#fff;touch-action:none;cursor:zoom-in;max-width:min(90vw,900px);max-height:85vh}
+.ro-lbv.z{cursor:zoom-out}
+.ro-lbv>img,.ro-lbv>svg{display:block;width:100%;height:100%;max-width:none!important;max-height:none!important;border-radius:0!important;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+.ro-lbv.an>img,.ro-lbv.an>svg{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.ro-lbh{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.92);color:#152A4B;font:500 13px/18px Manrope,system-ui,sans-serif;pointer-events:none;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.ro-lbv.an>img,.ro-lbv.an>svg{transition:none}}
 </style>
 <script>
-/* W1-10: клик/тап по фото – приблизить в этой точке; ведёшь мышью/пальцем – смотришь другую часть; ещё клик – обратно */
-(function(){function clip(m){if(m.dataset.z!=='1'){m.style.clipPath='';return}var r=m._r,k=2.5,q=1-1/k,ox=m._ox*r.width,oy=m._oy*r.height;
- m.style.clipPath='inset('+(oy*q)+'px '+((r.width-ox)*q)+'px '+((r.height-oy)*q)+'px '+(ox*q)+'px round '+(16/k)+'px)'}
- function org(m,x,y){var r=m._r||m.getBoundingClientRect();m._ox=Math.max(0,Math.min(1,(x-r.left)/r.width));m._oy=Math.max(0,Math.min(1,(y-r.top)/r.height));
- m.style.transformOrigin=(m._ox*100)+'% '+(m._oy*100)+'%';clip(m)}
- var drag=null;
- document.addEventListener('pointerdown',function(e){var m=e.target.closest&&e.target.closest('.ro-lb>img,.ro-lb>svg');if(!m)return;drag={m:m,x:e.clientX,y:e.clientY,moved:false}},true);
- document.addEventListener('pointermove',function(e){var m=e.target.closest&&e.target.closest('.ro-lb>img,.ro-lb>svg');
-  if(drag&&drag.m.dataset.z==='1'){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;if(drag.moved){org(drag.m,e.clientX,e.clientY);e.preventDefault()}return}
-  if(m&&m.dataset.z==='1'&&e.pointerType==='mouse')org(m,e.clientX,e.clientY)},true);
- document.addEventListener('pointerup',function(e){var d=drag;drag=null;if(!d||d.moved)return;var m=d.m;
-  if(m.dataset.z==='1'){m.dataset.z='0';clip(m)}else{m._r=m.getBoundingClientRect();m.dataset.z='1';org(m,e.clientX,e.clientY)}},true);
- document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.ro-lb>img,.ro-lb>svg')){e.stopPropagation()}},true);
- document.addEventListener('keydown',function(e){var m=document.querySelector('.ro-lb>[data-z="1"]');if(m&&(e.key==='-'||e.key==='0')){m.dataset.z='0';clip(m)}});
+/* W1-10: увеличение фото, как в магазинах.
+   Компьютер: клик – приблизить ×2,5 в этой точке, дальше картинка плавно следует за мышью; колесо – ближе/дальше; клик – обратно.
+   Телефон: двойной тап – приблизить/обратно; два пальца – масштаб; один палец – сдвиг. Масштаб 1…4, края не уходят. */
+(function(){var K=2.5,MAX=4;
+ function setup(lb){var m=lb.querySelector(':scope>img,:scope>svg');if(!m||m.closest('.ro-lbv'))return;
+  var v=document.createElement('div');v.className='ro-lbv';v.setAttribute('aria-label','Фото: нажмите, чтобы приблизить');m.parentNode.insertBefore(v,m);v.appendChild(m);
+  var h=document.createElement('div');h.className='ro-lbh';h.textContent=matchMedia('(hover:hover)').matches?'Нажмите, чтобы приблизить':'Дважды коснитесь, чтобы приблизить';v.appendChild(h);
+  function size(){var nw=m.naturalWidth||900,nh=m.naturalHeight||900,mw=Math.min(innerWidth*.9,900),mh=innerHeight*.85,k=Math.min(mw/nw,mh/nh);if(m.tagName!=='IMG'){k=Math.min(mw,mh)/900}v.style.width=Math.round(nw*k)+'px';v.style.height=Math.round(nh*k)+'px'}
+  if(m.tagName==='IMG'&&!m.complete)m.addEventListener('load',size);size();addEventListener('resize',size);
+  var s=1,tx=0,ty=0;
+  function W(){return v.clientWidth}function H(){return v.clientHeight}
+  function clamp(){tx=Math.min(0,Math.max(W()-W()*s,tx));ty=Math.min(0,Math.max(H()-H()*s,ty))}
+  function apply(an){v.classList.toggle('an',!!an);clamp();m.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';v.classList.toggle('z',s>1.01);if(s>1.01&&h)h.remove()}
+  function zoomAt(ns,px,py,an){ns=Math.max(1,Math.min(MAX,ns));var lx=(px-tx)/s,ly=(py-ty)/s;s=ns;tx=px-lx*s;ty=py-ly*s;apply(an)}
+  function local(e){var r=v.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+  function follow(e){if(s<=1.01)return;var p=local(e),fx=Math.max(0,Math.min(1,p[0]/W())),fy=Math.max(0,Math.min(1,p[1]/H()));tx=-(W()*s-W())*fx;ty=-(H()*s-H())*fy;apply(false)}
+  /* мышь */
+  v.addEventListener('click',function(e){if(e.pointerType==='touch'||v._t)return;e.stopPropagation();var p=local(e);if(s>1.01){s=1;tx=0;ty=0;apply(true)}else{zoomAt(K,p[0],p[1],true);setTimeout(function(){v.classList.remove('an')},300)}});
+  v.addEventListener('mousemove',function(e){if(!v.classList.contains('an'))follow(e)});
+  v.addEventListener('wheel',function(e){e.preventDefault();var p=local(e);zoomAt(s*(e.deltaY<0?1.2:1/1.2),p[0],p[1],false)},{passive:false});
+  /* касания */
+  var pts={},last=0,start=null;
+  v.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;v._t=1;v.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];
+   var ids=Object.keys(pts);if(ids.length===2){var a=pts[ids[0]],b=pts[ids[1]];start={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:s}}else{start=null;
+    var now=Date.now();if(now-last<300){var p=local(e);if(s>1.01){s=1;tx=0;ty=0;apply(true)}else zoomAt(K,p[0],p[1],true);last=0}else last=now}});
+  v.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;var o=pts[e.pointerId];pts[e.pointerId]=[e.clientX,e.clientY];var ids=Object.keys(pts);
+   if(ids.length===2&&start){var a=pts[ids[0]],b=pts[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=v.getBoundingClientRect();zoomAt(start.s*d/start.d,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top,false)}
+   else if(ids.length===1&&s>1.01){tx+=e.clientX-o[0];ty+=e.clientY-o[1];apply(false)}});
+  function up(e){delete pts[e.pointerId];if(Object.keys(pts).length<2)start=null;setTimeout(function(){v._t=0},350)}
+  v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+  document.addEventListener('keydown',function k(e){if(!document.body.contains(v)){document.removeEventListener('keydown',k);return}
+   if(e.key==='+'||e.key==='='){zoomAt(s*1.5,W()/2,H()/2,true)}else if(e.key==='-'){zoomAt(s/1.5,W()/2,H()/2,true)}});
+ }
+ new MutationObserver(function(){document.querySelectorAll('.ro-lb').forEach(setup)}).observe(document.body,{childList:true});
 })();
 <%/script>
 </body></html></script>
