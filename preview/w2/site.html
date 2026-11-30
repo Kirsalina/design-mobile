@@ -8847,7 +8847,7 @@ html body :is(.brand,.brand>span,.brand .wordmark):not(#ro-w4-a):not(#ro-w4-b):n
 @media (prefers-reduced-motion:reduce){html body :is(.button,.btn,.v-btn,.icon-button,.cart-stepper):not(#ro-w4-a):not(#ro-w4-b):not(#ro-w4-c){transition:none!important}}
 </style>
 <style id="ro-w2-home-css">
-/* W2 v33 (30.11 17:10): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
+/* W2 v34 (30.11 17:15): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
    сетка 45/55, метка-строка 12 caps, заголовок 32 (тел. 28), описание 16/24, пункты с контурными иконками 24, кнопка 52. Справа – карусель популярных. */
 #design-app .ro-w2-banner{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);column-gap:32px;align-items:start;margin:24px 0 0;padding:48px;border-radius:16px;background:#EEF5F6;color:#152A4B}
 #design-app .ro-w2-hhead{grid-column:1;grid-row:1}
@@ -18491,7 +18491,8 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
  var popI=0;var arrowR='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
  var PICK='liv-mocha'; /* «Популярное» – в админке отметка (D7) */
  function drawHome(){var F=D.filter(function(d){return d.id===PICK})[0]||D[0];
-  var hero=['bed-cocoon','kit-oak-graphite','bath-malachite'].map(function(id){var d=D.filter(function(x){return x.id===id})[0];return d?img(d.img[0]):''});
+  /* 30.11 17:01 (Алина): фото 4 эксклюзивных интерьеров – только у них. Шапка раздела – свои 3 картинки (временно образцы/макет/краска, ждём новые) */
+  var hero=[1,2,3].map(function(i){return '../../assets/interiors-head-'+i+'.webp'});
   page.innerHTML=loc('','')+
    '<div class="ro-w2-hero"><div class="ro-w2-hcopy"><h1 id="ro-w2-t" tabindex="-1">Готовые интерьеры</h1>'+
     '<p class="ro-w2-lead">Лучшие дизайнерские решения для любой комнаты. Примерьте любой интерьер на свою квартиру – смета будет готова за пару минут.</p>'+
