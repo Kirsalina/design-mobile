@@ -15517,6 +15517,29 @@ function roTkDest(o){ try { return JSON.parse(localStorage.getItem('ro-w3-dest')
 function roAddrSugC(v){ var c=roCity(); if(c.name==='Тольятти') return addrSug(v); var q=String(v||'').trim().toLowerCase().replace(/ё/g,'е'); if(!q) return [];
  var w=q.replace(/[.,]/g,' ').split(/\s+/).filter(function(x){return x&&!/^(ул|улица|пр|пр-т|проспект|б-р|бульвар|д|дом|ш|шоссе)$/.test(x)});if(!w.length) return []; return (c.streets||[]).filter(function(st){var s=st.toLowerCase().replace(/ё/g,'е');return w.some(function(x){return !/^\d+$/.test(x)&&x.length>1&&s.split(/\s+/).some(function(y){return y.indexOf(x)===0})})})
   .flatMap(function(st){var n=(q.match(/\d+/)||[''])[0];return (n?[n]:[3,12,25]).map(function(h){return (/шоссе|пр-т|проспект|б-р/.test(st)?st:'ул. '+st)+', д. '+h})}).slice(0,7); }
+/* W3-13: дизайн-проект – позиция корзины без веса и количества; до первой отрисовки корзины */
+var RO_DP={sku:'DP-OBJ',base:2990,free:50000};
+try{assets['w3-dp']="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23EEF5F6'/%3E%3Cpath d='M32 18h26l14 14v50a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z' fill='%23fff' stroke='%23006B79' stroke-width='3'/%3E%3Cpath d='M58 18v14h14' fill='none' stroke='%23006B79' stroke-width='3'/%3E%3Crect x='22' y='52' width='38' height='18' rx='4' fill='%2319CBD8'/%3E%3Ctext x='41' y='65.5' font-family='Arial' font-weight='700' font-size='12' fill='%23fff' text-anchor='middle'%3EPDF%3C/text%3E%3C/svg%3E"}catch(e){}
+function roDpMeta(){try{return JSON.parse(localStorage.getItem('ro-w3-dp')||'null')}catch(e){return null}}
+function roRoomsWord(n){var m=n%10,h=n%100;return n+' '+(m===1&&h!==11?'комната':m>=2&&m<=4&&(h<12||h>14)?'комнаты':'комнат')}
+function roDpItem(){var m=roDpMeta()||{obj:'Квартира, ул. Юбилейная, д. 25',rooms:['Гостиная «Мокко»','Спальня «Кокон»']};
+ var it=window.__roDp||(window.__roDp={sku:RO_DP.sku,type:'Дизайн-проект',saleUnit:'piece',image:'w3-dp',dp:true,price:0});
+ it.obj=m.obj;it.rooms=m.rooms||[];it.full=RO_DP.base*Math.max(1,it.rooms.length);it.name='Дизайн-проект';it.variant=m.obj;it.pack='PDF, '+roRoomsWord(Math.max(1,it.rooms.length));return it}
+function roDpMat(){return [...cart.values()].filter(function(l){return l.selected!==false&&!l.issue&&!(l.item&&l.item.dp)}).reduce(function(a,l){return a+l.item.price*l.quantity},0)}
+function roDpPrice(){var it=roDpItem();it.price=roDpMat()>=RO_DP.free?0:it.full;return it.price}
+function roDpLine(){var l=cart.get(RO_DP.sku);return l&&l.selected!==false?l:null}
+function roDpOnly(){var sel=selectedCartLines();return sel.length>0&&sel.every(function(l){return l.item&&l.item.dp})}
+var roMatOnly=0;
+var _roCT=cartTotals;cartTotals=function(items){var arr=[...(items===undefined?cart.values():items)];if(arr.some(function(l){return l.item&&l.item.dp})){roDpPrice();if(roMatOnly)arr=arr.filter(function(l){return !(l.item&&l.item.dp)})}return _roCT(arr)};
+var _roUK=roUnitKg;roUnitKg=function(item){return item&&item.dp?0:_roUK(item)};
+var _roRC=restoreCart;restoreCart=function(){_roRC();try{var st=JSON.parse(localStorage.getItem(cartStorageKey)||'[]');var e=Array.isArray(st)&&st.find(function(x){return Array.isArray(x)&&x[0]===RO_DP.sku});if(e)shopperCart.set(RO_DP.sku,{item:roDpItem(),quantity:1,selected:e[2]!==false})}catch(x){}};
+var _roFI=fullItem;fullItem=function(item){return item&&item.sku===RO_DP.sku?Object.assign(roDpItem(),{price:item.price}):_roFI(item)};
+var _roCR=renderCartRow;renderCartRow=function(e){if(!(e.item&&e.item.dp))return _roCR(e);var it=e.item;roDpPrice();var free=it.price===0;
+ return '<article class="cart-row ro-w3-dprow" data-cart-row="'+it.sku+'"><label class="cart-check"><input type="checkbox" data-cart-pick="'+it.sku+'" '+(e.selected!==false?'checked':'')+' aria-label="В заказ: дизайн-проект"></label>'+
+  '<span class="cart-row-media" aria-hidden="true">'+productVisual(it)+'</span>'+
+  '<div class="cart-row-name"><strong>Дизайн-проект</strong><span class="meta">'+it.obj+'</span><span class="meta">PDF, '+roRoomsWord(Math.max(1,it.rooms.length))+': 3D-виды, план, развёртки стен, смета</span></div>'+
+  '<div class="cart-row-buy"><span class="ro-w3-dpp">'+(free?'<s>'+rub(it.full)+'</s>':'')+'<strong class="cart-row-total">'+(free?'0\u00A0₽':rub(it.full))+'</strong></span></div>'+
+  '<button type="button" class="cart-remove" data-cart-remove="'+it.sku+'" aria-label="Удалить дизайн-проект">'+icon('trash')+'</button></article>'};
 const addressComplete = value => /\d/.test(value) && /[а-яё]{2}/i.test(value);
 function deliveryQuote(form) {
   const fields = form.elements;
@@ -19065,6 +19088,108 @@ function openPick(k,onOk){var dlg=document.getElementById('ro-w3-ptdlg');if(!dlg
     var h=document.getElementById('ord-status-title');if(h)h.focus()})}});
  try{var cf=document.getElementById('checkout-form');if(cf)syncDelivery(cf)}catch(e){}
  try{if(document.querySelector('#transaction .ord'))tkOrder()}catch(e){}
+})();
+<%/script>
+<style id="ro-w3-13-css">
+/* W3-13: дизайн-проект */
+#transaction .ro-w3-dprow .cart-row-media img{border-radius:12px}
+#transaction .ro-w3-dprow .cart-row-buy{justify-content:flex-end}
+#transaction .ro-w3-dpp{display:flex;flex-direction:column;align-items:flex-end}
+#transaction .ro-w3-dpp s,#transaction .ro-w3-dpr s{color:#8A949F;font-size:14px;line-height:21px;font-weight:400}
+#transaction .ro-w3-dpb{display:grid;gap:8px;padding-top:16px;margin-top:16px;border-top:1px solid #E3EDEF}
+#transaction .ro-w3-dpb .ro-w3-dh b s{margin-right:6px;color:#8A949F;font-weight:400}
+#transaction .ro-w3-dp-row s{margin-right:6px;color:#8A949F;font-weight:400}
+#transaction .ro-w3-dpcard{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 24px;border-radius:16px;background:#EEF5F6;margin:0 0 16px}
+#transaction .ro-w3-dpcard img{width:56px;height:56px;border-radius:12px;display:block}
+#transaction .ro-w3-dpcard b{display:block;font-size:18px;line-height:27px;font-weight:600;color:#152A4B}
+#transaction .ro-w3-dpcard .meta{display:block;font-size:14px;line-height:21px;color:#566273;margin:0}
+#transaction .ro-w3-dpcard .button[aria-disabled=true]{opacity:.5;pointer-events:none}
+#transaction .ro-w3-spin{display:inline-block;width:20px;height:20px;border:3px solid #BCDDE2;border-top-color:#006B79;border-radius:50%;animation:roSpin .8s linear infinite;vertical-align:middle}
+@keyframes roSpin{to{transform:rotate(360deg)}}
+#transaction .ro-w3-dponly .ro-w3-msg b{display:block}
+@media (max-width:760px){
+ #transaction .ro-w3-dpcard{grid-template-columns:48px minmax(0,1fr);padding:16px}
+ #transaction .ro-w3-dpcard img{width:48px;height:48px}
+ #transaction .ro-w3-dpcard .ro-w3-dpact{grid-column:1 / -1}
+ #transaction .ro-w3-dpcard .ro-w3-dpact .button{width:100%}
+}
+</style>
+<script id="ro-w3-13">
+(function(){
+ var PDF_URL=(function(){try{return new URL('dizayn-proekt.pdf',window.top.location.href).href}catch(e){return 'dizayn-proekt.pdf'}})();
+ function dps(){try{var m=(window.top.location.hash||'').match(/[?&]dps=([a-z]+)/);return m?m[1]:''}catch(e){return ''}}
+ function dd(t){var d=new Date(t);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()}
+ function hm(t){var d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+ /* доставка считает только материалы */
+ var _dn=roDeliveryNote;roDeliveryNote=function(sub){if(roDpOnly())return 'Дизайн-проект – файл, доставка не нужна';var l=roDpLine();return _dn(l?sub-l.item.price:sub)};
+ var _dq=deliveryQuote;deliveryQuote=function(form){
+  if(roDpOnly())return {cost:0,ship:0,lift:0,liftPending:false,carry:false,house:false,km:0,kg:0,free:true,zone:'',window:'Сразу после оплаты',where:'Файл',liftLabel:'',destination:'Файл, доставка не нужна',dpOnly:true};
+  roMatOnly=1;try{return _dq(form)}finally{roMatOnly=0}};
+ var _ce=checkoutError;checkoutError=function(field,strict){if(roDpOnly()&&/^(address|unit|entrance|floor|lift|point|home)$/.test(field.name))return '';return _ce(field,strict)};
+ /* корзина: полоса «до бесплатного дизайн-проекта» под доставкой */
+ function dpBlock(){var l=roDpLine();if(!l)return '';var it=l.item,mat=roDpMat(),free=mat>=RO_DP.free,left=RO_DP.free-mat,pct=free?100:Math.max(4,Math.round(mat/RO_DP.free*100));
+  return '<div class="ro-w3-dpb"><p class="ro-w3-dh'+(free?' ro-w3-ok':'')+'"><span>Дизайн-проект</span><b>'+(free?'<s>'+rub(it.full)+'</s>0 ₽':rub(it.full))+'</b></p>'+
+   '<span class="ro-w3-bar'+(free?' ro-w3-full':'')+'" aria-hidden="true"><span style="width:'+pct+'%"></span></span>'+
+   (free?'<p class="ro-w3-sub ro-w3-done">'+icon('check')+'<span>Бесплатно к материалам от '+rub(RO_DP.free)+'</span></p>':'<p class="ro-w3-sub">'+(mat>0?'Добавьте товаров на '+rub(left)+' – дизайн-проект станет бесплатным':'С материалами от '+rub(RO_DP.free)+' дизайн-проект бесплатный')+'</p>')+'</div>'}
+ var _cd=roCartDlv;roCartDlv=function(sel){var lab=document.querySelector('#transaction .cart-summary-total span');if(lab)lab.textContent=roDpLine()?'Итого':'Итого за товары';var mats=sel.filter(function(l){return !(l.item&&l.item.dp)});_cd(mats);
+  var aside=document.querySelector('#transaction .cart-summary'),rows=document.querySelector('#transaction .cart-rows');if(!aside||!rows)return;
+  var h=dpBlock();
+  ['.ro-w3-dlv.ro-w3-d','.ro-w3-dlv.ro-w3-m'].forEach(function(sel_,i){var d=(i?rows.parentNode:aside).querySelector(sel_);if(!d)return;var x=d.parentNode.querySelector(i?'.ro-w3-dpw.ro-w3-m':'.ro-w3-dpw.ro-w3-d');
+   if(!x){x=document.createElement('div');x.className='ro-w3-dpw '+(i?'ro-w3-m ro-w3-dlv':'ro-w3-d ro-w3-dlv');d.after(x)}x.innerHTML=h;x.hidden=!h})};
+ /* оформление: строка дизайн-проекта в «Ваш заказ»; только проект – без адреса и доставки */
+ var _sd=syncDelivery;syncDelivery=function(form){
+  var only=roDpOnly(),blk=form.querySelectorAll(':scope>fieldset');
+  blk.forEach(function(fs){if(fs.classList.contains('ro-w3-dponly'))return;if(only){if(!fs.hidden){fs.hidden=true;fs.dataset.w3dp='1'}}else if(fs.dataset.w3dp==='1'){fs.hidden=false;delete fs.dataset.w3dp}});
+  var dpf=form.querySelector('.ro-w3-dponly');
+  if(only&&!dpf){dpf=document.createElement('fieldset');dpf.className='ro-w3-blk ro-w3-dponly';var u=(phoneAuth.account&&roUser())||{};
+   dpf.innerHTML='<legend>Получение</legend><div class="ro-w3-msg"><b>Дизайн-проект – файл, доставка не нужна</b>Скачаете на странице заказа сразу после оплаты. Ссылку пришлём в SMS'+(u.phone?' на номер из заказа':'')+'.</div>';
+   var first=form.querySelector(':scope>fieldset');if(first)first.before(dpf);else form.appendChild(dpf)}
+  if(dpf)dpf.hidden=!only;
+  _sd(form);
+  if(only)blk.forEach(function(fs){if(!fs.classList.contains('ro-w3-dponly')&&!fs.hidden){fs.hidden=true;fs.dataset.w3dp='1'}});
+  var l=roDpLine(),sub=document.getElementById('summary-subtotal'),row=document.getElementById('ro-w3-dp-row');
+  if(l){var it=l.item;if(sub)sub.textContent=rub(roDpMat());
+   if(!row&&sub){row=document.createElement('p');row.className='summary-row ro-w3-dp-row';row.id='ro-w3-dp-row';sub.closest('.summary-row').after(row)}
+   if(row)row.innerHTML='<span>Дизайн-проект<span class="meta" style="display:block">'+it.pack+'</span></span><span>'+(it.price===0?'<s>'+rub(it.full)+'</s>0 ₽':rub(it.full))+'</span>'}
+  else if(row)row.remove();
+  if(only){var sd=document.getElementById('summary-delivery'),sw=document.getElementById('summary-window');if(sd)sd.textContent='Не нужна';if(sw)sw.textContent=''}
+ };
+ /* заказ: блок «Дизайн-проект» над составом; файл не возвращается */
+ var _rm=orderReturnMarkup;orderReturnMarkup=function(o,sku){if(sku===RO_DP.sku)return '<span class="meta">Файл не возвращается</span>';return _rm(o,sku)};
+ var DK='ro-w3-dpdl';function dl(){try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return {}}}
+ function dpCard(o){var line=o.lines.find(function(l){return l.item&&l.item.sku===RO_DP.sku});if(!line)return '';
+  var it=roDpItem(),pay=o.payment,st=dps(),got=dl()[o.id],ic='<img src="'+assets['w3-dp']+'" alt="">';
+  var title='<b>Дизайн-проект</b>',meta='',act='';
+  if(['waiting','failed'].indexOf(pay)>=0){meta='Откроется после оплаты';act='<a class="button secondary" aria-disabled="true">Скачать</a>'}
+  else if(['cancelled','expired'].indexOf(pay)>=0){meta='Заказ отменён – проект не оплачен'}
+  else if(st==='building'){meta='<span class="ro-w3-spin" aria-hidden="true"></span> Готовим файл, обычно до минуты';act='<a class="button secondary" aria-disabled="true">Скачать</a>'}
+  else if(st==='error'){meta='Не получилось собрать файл. Мы уже знаем и пришлём SMS, когда будет готов';act='<button class="button secondary" type="button" data-dp-retry>Попробовать снова</button>'}
+  else if(got||st==='done'){var t=got||Date.now()-36e5;meta='Скачан '+dd(t)+' в '+hm(t)+'. PDF, '+roRoomsWord(Math.max(1,it.rooms.length))+', 10 листов';act='<a class="button secondary" href="'+PDF_URL+'" target="_blank" rel="noopener" data-dp-get>Скачать ещё раз</a>'}
+  else {meta=it.obj+'. PDF, '+roRoomsWord(Math.max(1,it.rooms.length))+', 10 листов. Ссылку отправили в SMS';act='<a class="button" href="'+PDF_URL+'" target="_blank" rel="noopener" data-dp-get>Скачать</a>'}
+  if(['refunding','refunded'].indexOf(pay)>=0&&line.item.price>0)meta+=(got?'. Скачанный проект не возвращается, его стоимость удержана':'. Проект не скачан – вернём его стоимость');
+  return '<div class="ro-w3-dpcard">'+ic+'<div>'+title+'<span class="meta">'+meta+'</span></div>'+(act?'<div class="ro-w3-dpact">'+act+'</div>':'')+'</div>'}
+ function dpOrder(){var sec=document.querySelector('#transaction .ord');if(!sec)return;var o=listedOrder(new URLSearchParams(activeRoute));if(!o)return;
+  var old=sec.querySelector('.ro-w3-dpcard');if(old)old.remove();var h=dpCard(o);if(!h)return;var g=sec.querySelector('.ord-grid');if(!g)return;
+  g.insertAdjacentHTML('beforebegin',h);
+  var only=o.lines.every(function(l){return l.item&&l.item.sku===RO_DP.sku});
+  var dpl=o.lines.find(function(l){return l.item&&l.item.sku===RO_DP.sku}),sums0=sec.querySelector('.ord-sums');
+  if(sums0&&dpl&&!only){var dts=sums0.querySelectorAll('dt');var tdt=[].find.call(dts,function(x){return x.textContent==='Товары'});if(tdt){tdt.nextElementSibling.textContent=rub(o.subtotal-dpl.item.price*dpl.quantity);
+    var it=roDpItem(),d=document.createElement('div');d.innerHTML='<dt>Дизайн-проект</dt><dd>'+(dpl.item.price===0?'Бесплатно':rub(dpl.item.price))+'</dd>';tdt.parentNode.after(d)}}
+  if(only){var info=sec.querySelector('.ord-info .ord-dl');if(info)info.innerHTML='<div><dt>Получение</dt><dd>Файл, доставка не нужна</dd></div>';
+   var ol=sec.querySelector('.ord-steps');if(ol)ol.hidden=true;var cap=sec.querySelector('.ord-step-cap');if(cap)cap.hidden=true;
+   var sums=sec.querySelector('.ord-sums');if(sums){var dt=[].find.call(sums.querySelectorAll('dt'),function(x){return x.textContent==='Доставка'});if(dt)dt.parentNode.remove()}
+   if(['paid','shipping','delivered'].indexOf(o.payment)>=0){var t=document.getElementById('ord-status-title');if(t)t.textContent='Оплачен';var tx=sec.querySelector('.ord-status-text');if(tx){tx.querySelectorAll('p:not(.payment-note)').forEach(function(x){x.remove()});var np=document.createElement('p');np.textContent='Дизайн-проект можно скачать ниже. Ссылка – в SMS.';tx.insertBefore(np,tx.querySelector('.payment-note'))}
+    var act=sec.querySelector('.ord-actions');if(act)act.hidden=true}
+   if(o.payment==='waiting'){var tx2=sec.querySelector('.ord-status-text');if(tx2){var p0=tx2.querySelector('p:not(.payment-note)');if(p0)p0.textContent='Оплатите, и дизайн-проект сразу можно будет скачать.'}}
+   sec.querySelectorAll('[data-order-window]').forEach(function(b){b.hidden=true})}}
+ var _ro=renderOrder;renderOrder=function(){_ro.apply(this,arguments);try{dpOrder()}catch(e){}};
+ try{window.top.addEventListener('hashchange',function(){try{dpOrder()}catch(e){}})}catch(e){}
+ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-dp-get]');if(g){var o=listedOrder(new URLSearchParams(activeRoute));if(o){var m=dl();if(!m[o.id]){m[o.id]=Date.now();try{localStorage.setItem(DK,JSON.stringify(m))}catch(x){}setTimeout(dpOrder,300)}}return}
+  var r=e.target.closest&&e.target.closest('[data-dp-retry]');if(r){try{var t=window.top.location;t.hash=t.hash.replace(/[?&]dps=[^&]*/,'')}catch(x){}setTimeout(dpOrder,100)}},true);
+ /* первая отрисовка уже прошла – обновить то, что на экране */
+ try{if(document.querySelector('#transaction .cart-summary'))updateCartSummary()}catch(e){}
+ try{var cf=document.getElementById('checkout-form');if(cf)syncDelivery(cf)}catch(e){}
+ try{dpOrder()}catch(e){}
 })();
 <%/script>
 </body>

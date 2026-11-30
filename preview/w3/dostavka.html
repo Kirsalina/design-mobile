@@ -18,15 +18,31 @@ iframe{border:0;background:#fff;display:block;transform-origin:top left;position
 </style></head><body>
 <div class="top" id="top">
  <div class="row" id="dev"><b>Экран</b><button data-w="1440">Компьютер</button><button data-w="768">Планшет</button><button data-w="390">Телефон</button></div>
+ <div class="row" id="sc0"><b>Корзина</b></div>
  <div class="row" id="sc1"><b>Оформление</b></div>
  <div class="row" id="sc2"><b>Заказ</b></div>
+ <div class="row" id="sc3"><b>Дизайн-проект</b></div>
 </div>
 <div class="stage" id="st"><div class="box" id="bx"><iframe id="fr" title="Сайт"></iframe></div></div>
 <script>
 /* Одна ссылка: все состояния доставки и заказа. Каждая кнопка заново готовит данные (корзина, город, заказ) и открывает нужный экран. */
 var USER={phone:'79001234567',name:'Анна',email:'',addresses:[{id:'a1',street:'ул. Юбилейная, д. 25',flat:'14',entrance:'2',floor:'5',liftType:'yes',main:true}]};
 var CART=[['SH-020',6,true],['OB-102',3,true]];
+var DPL={sku:'DP-OBJ',name:'Дизайн-проект',pack:'PDF, 2 комнаты',price:5980,quantity:1};
 var S=[
+ {g:0,n:'Доставка: до бесплатной не хватает',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true]]},
+ {g:0,n:'Доставка бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',16,true]]},
+ {g:0,n:'Проект: до бесплатного не хватает',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true],['DP-OBJ',1,true]]},
+ {g:0,n:'Проект и доставка бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',30,true],['DP-OBJ',1,true]]},
+ {g:0,n:'Только проект',h:'#/cart',cart:[['DP-OBJ',1,true]]},
+ {g:3,n:'Оформление: только проект',h:'#/checkout',cart:[['DP-OBJ',1,true]],scroll:'.ro-w3-dponly'},
+ {g:3,n:'Оформление: проект с материалами',h:'#/checkout',cart:[['SH-020',6,true],['OB-102',30,true],['DP-OBJ',1,true]],last:{how:'door'},scroll:'#ro-w3-dp-row'},
+ {g:3,n:'Ждёт оплаты',h:'#/order/RO-1001',order:'dp',pay:'waiting'},
+ {g:3,n:'Файл собирается',h:'#/order/RO-1001?dps=building',order:'dp'},
+ {g:3,n:'Файл готов',h:'#/order/RO-1001',order:'dp'},
+ {g:3,n:'Файл скачан',h:'#/order/RO-1001?dps=done',order:'dp'},
+ {g:3,n:'Ошибка сборки',h:'#/order/RO-1001?dps=error',order:'dp'},
+ {g:3,n:'Проект вместе с материалами',h:'#/order/RO-1001',order:'dpmat'},
  {g:1,n:'До подъезда',h:'#/checkout',last:{how:'door'}},
  {g:1,n:'Поднять в квартиру',h:'#/checkout',last:{how:'in'}},
  {g:1,n:'Забрать в пункте',h:'#/checkout',last:{how:'pick',ship:'sdek-p',point:{'sdek-p':'s2'}}},
@@ -50,15 +66,18 @@ var S=[
 ];
 var fr=document.getElementById('fr'),st=document.getElementById('st'),bx=document.getElementById('bx'),top_=document.getElementById('top'),W=1440,CUR=0,seq=0;
 try{W=+(localStorage.getItem('ro-pv-w')||1440)||1440;CUR=+(sessionStorage.getItem('ro-pv-s')||0)||0}catch(_){}
-S.forEach(function(s,i){var b=document.createElement('button');b.textContent=s.n;b.dataset.s=i;document.getElementById(s.g===1?'sc1':'sc2').appendChild(b)});
+S.forEach(function(s,i){var b=document.createElement('button');b.textContent=s.n;b.dataset.s=i;document.getElementById('sc'+s.g).appendChild(b)});
 function ls(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(_){}}
 function prep(s){
- ['ro-user','remonline-catalog-demo-cart','ro-w3-last','remonline-catalog-demo-orders-v1','ro-w3-dest','ro-w3-tko','ro-w3-addr'].forEach(function(k){ls(k,null)});
+ ['ro-user','remonline-catalog-demo-cart','ro-w3-last','remonline-catalog-demo-orders-v1','ro-w3-dest','ro-w3-tko','ro-w3-addr','ro-w3-dpdl','ro-w3-dp'].forEach(function(k){ls(k,null)});
  ls('ro-pv-w',String(W));ls('ro-cookies','1');ls('remonline-cookies-ok','1');ls('ro-city',JSON.stringify(s.city||'Тольятти'));ls('ro-city-asked','1');
  if(s.user!=='guest')ls('ro-user',USER);
  ls('remonline-catalog-demo-cart',s.cart||CART);
  if(s.last)ls('ro-w3-last',Object.assign({city:s.city||'Тольятти',point:{}},s.last));
- if(s.order){var now=Date.now(),at=now-864e5,k=s.order,pick=k!=='sdek-c',cost={'sdek-p':380,'sdek-c':770,'pek-p':1040}[k];
+ if(s.order==='dp'||s.order==='dpmat'){var mat=s.order==='dpmat',ln=mat?[{sku:'SH-020',name:'Шпаклёвка «Гладь»',pack:'Коробка 5 кг',price:620,quantity:6},{sku:'OB-102',name:'Обои «Лён Песочный»',pack:'Рулон 1,06 × 10,05 м',price:1690,quantity:30},Object.assign({},DPL,{price:0})]:[DPL];
+  ls('remonline-catalog-demo-orders-v1',[{id:'RO-1001',created:Date.now()-36e5,payment:s.pay||'paid',statusChecks:0,delivery:'Доставка',caseName:'',cost:mat?0:0,window:mat?'Через 1–2 дня':'Сразу после оплаты',lift:0,liftLabel:'',lines:ln,returns:[]}]);
+  if(!mat){var d0={};d0['RO-1001']='Файл, доставка не нужна';ls('ro-w3-dest',d0)}}
+ else if(s.order){var now=Date.now(),at=now-864e5,k=s.order,pick=k!=='sdek-c',cost={'sdek-p':380,'sdek-c':770,'pek-p':1040}[k];
   ls('remonline-catalog-demo-orders-v1',[{id:'RO-1001',created:at,payment:'paid',statusChecks:0,delivery:'Доставка',caseName:'',cost:cost,window:k.indexOf('pek')===0?'Через 4–6 дней':'Через 3–5 дней',lift:0,liftLabel:'',lines:[{sku:'SH-020',name:'Шпаклёвка «Гладь»',pack:'Коробка 5 кг',price:620,quantity:6}],returns:[]}]);
   var name={'sdek-p':'Пункт СДЭК','sdek-c':'Курьер СДЭК','pek-p':'Терминал ПЭК'}[k],pt={'sdek-p':'s2','pek-p':'p1'}[k]||'';
   var d={};d['RO-1001']=pick?name+': Тольятти, '+(k==='pek-p'?'Южное шоссе, 22':'Ленинский пр-т, 12'):name+': Тольятти, ул. Юбилейная, д. 25, кв. 14';ls('ro-w3-dest',d);
@@ -66,8 +85,10 @@ function prep(s){
 }
 function go(i){CUR=i;var s=S[i];try{sessionStorage.setItem('ro-pv-s',String(i))}catch(_){}
  document.querySelectorAll('[data-s]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===i))});
- prep(s);history.replaceState(null,'',s.h);seq++;fr.src='site.html?s='+seq+s.h;
- if(s.h.indexOf('#/checkout')===0&&!s.click){var my0=seq,n0=0,t0=setInterval(function(){n0++;if(my0!==seq||n0>40){clearInterval(t0);return}var el=find(fr.contentWindow,'#ro-w3-how3 label');if(el){clearInterval(t0);setTimeout(function(){var f=el.closest('fieldset');(f||el).scrollIntoView({block:'start'})},500)}},250)}
+ seq++;var my0=seq;fr.src='about:blank';setTimeout(function(){if(my0!==seq)return;prep(s);history.replaceState(null,'',s.h);fr.src='site.html?s='+seq+s.h;after(s)},200)}
+function after(s){
+ if(s.h.indexOf('#/checkout')===0&&!s.click&&!s.scroll&&!(s.cart&&s.cart.length===1&&s.cart[0][0]==='DP-OBJ')){var my0=seq,n0=0,t0=setInterval(function(){n0++;if(my0!==seq||n0>40){clearInterval(t0);return}var el=find(fr.contentWindow,'#ro-w3-how3 label');if(el){clearInterval(t0);setTimeout(function(){var f=el.closest('fieldset');(f||el).scrollIntoView({block:'start'})},500)}},250)}
+ if(s.scroll){var my2=seq,n2=0,t2=setInterval(function(){n2++;if(my2!==seq||n2>40){clearInterval(t2);return}var el=find(fr.contentWindow,s.scroll);if(el&&el.offsetParent!==null){clearInterval(t2);setTimeout(function(){el.scrollIntoView({block:'center'})},500)}},250)}
  if(s.click){var my=seq,n=0,t=setInterval(function(){n++;if(my!==seq||n>40){clearInterval(t);return}var el=find(fr.contentWindow,s.click);if(el){clearInterval(t);setTimeout(function(){el.click()},300)}},250)}}
 function find(w,sel){try{var e=w.document.querySelector(sel);if(e)return e;for(var i=0;i<w.frames.length;i++){var r=find(w.frames[i],sel);if(r)return r}}catch(_){}return null}
 function fit(){document.querySelectorAll('#dev button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.w===W))});
