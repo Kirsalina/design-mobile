@@ -20467,11 +20467,18 @@ html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#
 html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){background:#fff!important;border:1px solid #BCDDE2!important;border-radius:16px!important;padding:14px 16px!important;margin:4px 0 16px!important;cursor:pointer;gap:12px!important}
 html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):hover{border-color:#8CC4CC!important}
 html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)>span:first-of-type{flex:1 1 auto;font:600 16px/24px Manrope,system-ui,sans-serif!important;color:#152A4B}
-html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)>small{display:flex;flex-direction:column;align-items:flex-end;font:700 16px/24px Manrope,system-ui,sans-serif!important;color:#152A4B!important;white-space:nowrap}
+html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)>small{display:block;text-align:right;min-width:96px;font-variant-numeric:tabular-nums;font:700 16px/24px Manrope,system-ui,sans-serif!important;color:#152A4B!important;white-space:nowrap}
 html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)>small.off{font-weight:600!important;color:#5B6B7F!important}
 html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)>small>.mut{font:400 13px/18px Manrope,system-ui,sans-serif!important;color:#5B6B7F!important}
 html body #ui.ro-w5-est .estimate-list>label.ro-w5-prep+*:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin-top:0!important}
 @media (max-width:700px){html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){padding:12px!important;margin:4px 0 12px!important}html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)>span:first-of-type{font-size:15px!important;line-height:22px!important}}
+
+/* W5-26: карточка «Черновые» неподвижна – сетка: галочка | название | сумма, описание во всю ширину под ними */
+html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){display:grid!important;grid-template-columns:24px minmax(0,1fr) auto;column-gap:12px!important;row-gap:2px!important;align-items:center!important}
+html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)>input{grid-column:1;grid-row:1;margin:0!important;align-self:center!important}
+html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)>span:first-of-type{display:contents!important}
+html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)>span:first-of-type>.mut{grid-column:2/4;grid-row:2}
+html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)>small{grid-column:3;grid-row:1}
 </style>
 <script id="ro-w5-smeta">
 /* W5, S1 v5 (25.11, 22:40: фидбэк Алины 19:55 – улучшить в контексте конструктора, не «как корзина»).
@@ -20554,6 +20561,8 @@ document.addEventListener('DOMContentLoaded',function(){
     return grp2(sid(g)+'-m-'+sid(key)+'-n',t,need)+grp2(sid(g)+'-m-'+sid(key)+'-r',need.length?'Рекомендуем':t+' – рекомендуем',rec)}).join('')})}
  function prepBox(g,R){return box(g+':prep','Подготовка – черновые',R,function(){return grp2(sid(g)+'-p','Подготовка основания',R)})}
  function toolBox(R){return box('tools','Инструмент',R,function(){return grp2('tools-a','Один на всю смету',R)})}
+ function prepDesc(R){var nm=[],gs=[];R.forEach(function(l){var w=String(l.name||'').split(/[\s«]/)[0].toLowerCase();if(w&&nm.indexOf(w)<0)nm.push(w);(l._gs||[]).forEach(function(g){if(gs.indexOf(g)<0)gs.push(g)})});
+  gs=GORD.filter(function(g){return gs.indexOf(g)>=0});var t=nm.join(', ');t=t.charAt(0).toUpperCase()+t.slice(1);return t+(gs.length?' для '+andList2(gs.map(function(g){return GW[g]})):'')+'. Список – в «Подготовке» каждой группы'}
  /* S7 (Алина 26.11 09:37): выбор комнаты – в самой смете. Смета одной комнаты = расчёт так, как будто включена только она
     (количество, округление до упаковок и материалы считаются по этой комнате). Корзина и итог справа – по всему объекту. */
  var _ec2=estCalc;estCalc=function(s){var T=s&&s.E&&s.E.est,o=s&&s.objs&&s.objs[s.cur];
@@ -20609,7 +20618,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if(KS.tool.length){var ton=KS.tool.filter(function(l){return l.on}),tsm=ton.reduce(function(x,l){return x+(l.sum||0)},0);
    var tg='<section class="estimate-group ro-w5-tools"><h4 class="eg"><span>Инструмент</span><small>'+R0(tsm)+'</small></h4><div class="ro-w5-k ro-w5-tk"><div id="w5b-tools">'+grp2('tools-a','Один на всю смету',KS.tool)+'</div></div></section>';var li=h.lastIndexOf('</section>');if(li>=0)h=h.slice(0,li+10)+tg+h.slice(li+10)}
   if(KS.prepAll.length){var pon=KS.prepAll.filter(function(l){return l.on}).length,all1=pon===KS.prepAll.length,psm=KS.prepAll.reduce(function(x,l){return x+(l.sum||0)},0);
-   var ptg='<label class="estimate-list-head ro-w5-prep"><input type="checkbox" id="w5prep" data-m="w5ids" data-k="'+KS.prepAll.map(function(l){return l.id}).join(',')+'" data-t="черновые материалы"'+(all1?' checked':'')+' aria-describedby="w5prep-d"><span>Черновые материалы<span class="mut" id="w5prep-d">Подготовка стен и пола: грунт, шпаклёвка, штукатурка, стяжка</span></span><small'+(all1?'':' class="off"')+'>'+(all1?R0(psm)+'<span class="mut">в смете</span>':'+ '+R0(psm))+'</small></label>';
+   var ptg='<label class="estimate-list-head ro-w5-prep"><input type="checkbox" id="w5prep" data-m="w5ids" data-k="'+KS.prepAll.map(function(l){return l.id}).join(',')+'" data-t="черновые материалы"'+(all1?' checked':'')+' aria-describedby="w5prep-d"><span>Черновые материалы<span class="mut" id="w5prep-d">'+esc(prepDesc(KS.prepAll))+'</span></span><small'+(all1?'':' class="off"')+'>'+(all1?'':'+ ')+R0(psm)+'</small></label>';
    h=h.replace(/(<label class="estimate-list-head">[\s\S]*?<\/label>)/,'$1'+ptg)}
   var all=C.lines.length&&C.on===C.lines.length;
   h=h.replace(/(<input type="checkbox" id="eall"[^>]*?)\s?checked(?=[\s>])/,'$1');
