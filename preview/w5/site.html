@@ -20510,6 +20510,19 @@ html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.btn{grid-column:2;grid-row:2;j
 html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.s{grid-column:2;grid-row:1/3}
 html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.btn{grid-column:3;grid-row:1/3}}
 html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.btn:not(#z1):not(#z2):not(#z3){height:40px!important;min-height:40px!important;padding:0 12px!important;font-size:15px!important}
+
+/* W5-34: «Состав сметы» – карточка как у групп: полоса + строки; столбец суммы постоянный */
+html body #ui.ro-w5-est .estimate-list>.ro-w5-comp{background:#fff;border:1px solid #BCDDE2;border-radius:16px;overflow:hidden;margin:0 0 16px}
+html body #ui.ro-w5-est .ro-w5-comph{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#E3F1F3;border-bottom:1px solid #BCDDE2;padding:12px 14px;font:700 18px/26px Manrope,system-ui,sans-serif;color:#152A4B}
+html body #ui.ro-w5-est .ro-w5-comph>small{font:400 14px/20px Manrope,system-ui,sans-serif;color:#5B6B7F;white-space:nowrap}
+html body #ui.ro-w5-est label.ro-w5-cmr{display:grid;grid-template-columns:22px minmax(0,1fr) 120px;column-gap:12px;row-gap:2px;align-items:center;padding:12px 14px;cursor:pointer;margin:0}
+html body #ui.ro-w5-est label.ro-w5-cmr+label.ro-w5-cmr{border-top:1px solid #EEF1F3}
+html body #ui.ro-w5-est label.ro-w5-cmr>input{grid-column:1;grid-row:1/3;margin:0}
+html body #ui.ro-w5-est label.ro-w5-cmr>.t{grid-column:2;grid-row:1;font:600 16px/24px Manrope,system-ui,sans-serif;color:#152A4B}
+html body #ui.ro-w5-est label.ro-w5-cmr>.d{grid-column:2;grid-row:2;font:400 13px/18px Manrope,system-ui,sans-serif;color:#5B6B7F}
+html body #ui.ro-w5-est label.ro-w5-cmr>.s{grid-column:3;grid-row:1/3;text-align:right;font:600 16px/24px Manrope,system-ui,sans-serif;color:#5B6B7F;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body #ui.ro-w5-est label.ro-w5-cmr.on>.s{color:#152A4B;font-weight:700}
+@media (max-width:700px){html body #ui.ro-w5-est .ro-w5-comph{padding:10px 12px;font-size:16px;line-height:24px}html body #ui.ro-w5-est label.ro-w5-cmr{grid-template-columns:22px minmax(0,1fr) 96px;column-gap:10px;padding:12px}html body #ui.ro-w5-est label.ro-w5-cmr>.t,html body #ui.ro-w5-est label.ro-w5-cmr>.s{font-size:15px;line-height:22px}}
 </style>
 <script id="ro-w5-smeta">
 /* W5, S1 v5 (25.11, 22:40: фидбэк Алины 19:55 – улучшить в контексте конструктора, не «как корзина»).
@@ -20675,15 +20688,18 @@ document.addEventListener('DOMContentLoaded',function(){
    return '<label class="estimate-list-head ro-w5-prep'+(cls?' '+cls:'')+'"><input type="checkbox" id="'+id+'" data-m="'+m+'" data-k="'+R.map(function(l){return l.id}).join(',')+'" data-t="'+esc(title.toLowerCase())+'"'+(all?' checked':'')+(part?' data-ind="1"':'')+' aria-describedby="'+id+'-d"><span>'+esc(title)+'<span class="mut" id="'+id+'-d">'+esc(desc)+'</span></span><small'+(on.length?'':' class="off"')+'>'+(on.length?R0(os):'+ '+R0(full))+'</small></label>'}
   var mainV=C.lines.filter(function(l){return !l.kit&&(!T.grp||l.grp===T.grp)}),needV=[];GORD.forEach(function(g){var G=KS.g[g];G.fin.concat(G.mount).forEach(function(l){if(l.role==='need')needV.push(l)})});
   var nn=[];needV.forEach(function(l){var w=String(l.name||'').split(/[\s«]/)[0].toLowerCase();if(w&&nn.indexOf(w)<0)nn.push(w)});
-  /* W5-33 (Алина 30.11 18:06 «всё криво, подумай»): сверху снова обычная строка «Выбрать всё · N из M» (как в любой корзине) –
-     она отмечает покрытия и обязательное для монтажа; черновые – отдельная плашка с кнопкой «Добавить / Убрать» (просьба клиента «кнопка»).
-     Сумма и кнопка – столбцы постоянной ширины: при нажатии ничего не прыгает. */
-  var allR=mainV.concat(needV),aon=mainV.filter(function(l){return l.on}).length,afull=allR.every(function(l){return l.on}),apart=!afull&&allR.some(function(l){return l.on});
-  h=h.replace(/<input type="checkbox" id="eall"[^>]*>/,'<input type="checkbox" id="eall" data-m="w5fin" data-k="'+allR.map(function(l){return l.id}).join(',')+'" data-t="всё"'+(afull?' checked data-chk="1"':'')+(apart?' data-ind="1"':'')+' aria-label="Выбрать всё">');
-  h=h.replace(/(<label class="estimate-list-head">[\s\S]*?<small>)[^<]*(<\/small>)/,'$1'+aon+' из '+mainV.length+'$2');
-  if(KS.prepAll.length){var pon=KS.prepAll.filter(function(l){return l.on}),pall=pon.length===KS.prepAll.length,pfull=KS.prepAll.reduce(function(x,l){return x+(l.sum||0)},0),psum=pon.reduce(function(x,l){return x+(l.sum||0)},0);
-   var pb='<div class="ro-w5-pb'+(pon.length?' on':'')+'"><p class="t">Черновые материалы</p><b class="s">'+(pon.length?R0(psum):'+ '+R0(pfull))+'</b><p class="d">'+esc(prepDesc(KS.prepAll))+'</p><button type="button" class="btn s40" data-act="ro-w5-prep" data-k="'+KS.prepAll.map(function(l){return l.id}).join(',')+'" data-on="'+(pall?1:0)+'">'+(pall?'Убрать':'Добавить')+'</button></div>';
-   h=h.replace(/(<label class="estimate-list-head">[\s\S]*?<\/label>)/,'$1'+pb)}
+  /* W5-34 (Алина 30.11 18:12): вариант A1 – карточка «Состав сметы» с полосой как у групп, справа – к чему относится (все комнаты / комната / группа).
+     Внутри две строки: «Отделка» (то, что выбрано на этапе «Отделка», + всё для монтажа; заменяет «Выбрать всё») и «Черновые материалы».
+     Справа сумма: отмечено – сумма, нет – «+ сумма»; столбец постоянной ширины, высота строк не меняется. */
+  var allR=mainV.concat(needV);
+  function cRow(id,m,title,desc,R){if(!R.length)return '';var on=R.filter(function(l){return l.on}),all=on.length===R.length,part=on.length&&!all,full=R.reduce(function(x,l){return x+(l.sum||0)},0),os=on.reduce(function(x,l){return x+(l.sum||0)},0);
+   return '<label class="ro-w5-cmr'+(on.length?' on':'')+'"><input type="checkbox" id="'+id+'" data-m="'+m+'" data-k="'+R.map(function(l){return l.id}).join(',')+'" data-t="'+esc(title.toLowerCase())+'"'+(all?' checked data-chk="1"':'')+(part?' data-ind="1"':'')+' aria-describedby="'+id+'-d"><span class="t">'+esc(title)+'</span><span class="d" id="'+id+'-d">'+esc(desc)+'</span><b class="s">'+(on.length?R0(os):'+ '+R0(full))+'</b></label>'}
+  var scope=T.grp?({'Стены':'для стен','Пол':'для пола','Потолок':'для потолка'}[T.grp]||''):'';var rn='';try{if(T.w5room!=null){var rr=(C.rooms||[]).filter(function(r){return r.ri===T.w5room})[0];rn=rr?rr.name:''}}catch(e){}
+  var sc=rn?(rn+(scope?', '+scope.replace('для ',''):'')):(scope?scope.charAt(0).toUpperCase()+scope.slice(1):'Для всех комнат');
+  var comp='<div class="ro-w5-comp"><div class="ro-w5-comph"><span>Состав сметы</span><small>'+esc(sc)+'</small></div>'+
+   cRow('eall','w5fin','Отделка','Всё, что вы выбрали в «Отделке», и материалы для монтажа',allR)+
+   cRow('w5prep','w5ids','Черновые материалы',prepDesc(KS.prepAll),KS.prepAll)+'</div>';
+  h=h.replace(/<label class="estimate-list-head">[\s\S]*?<\/label>/,comp);
   /* W5-32: нижняя строка итога (планшет / телефон) – «Итого» вместо «Выбрано 13 из 26» (считало и материалы; PM аудит 27.11, DS §17) */
   h=h.replace(/(<div class="est-foot-s"><p class="sm mut">)Выбрано[\s\u00a0]*\d+[\s\u00a0]*из[\s\u00a0]*\d+(<\/p>)/,'$1Итого$2');
   var all=C.lines.length&&C.on===C.lines.length;
