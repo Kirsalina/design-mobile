@@ -32,6 +32,7 @@ var DPL={sku:'DP-OBJ',name:'Дизайн-проект',pack:'PDF, 2 комнат
 var S=[
  {g:0,n:'Доставка: до бесплатной не хватает',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true]]},
  {g:0,n:'Доставка бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',16,true]]},
+ {g:0,n:'Предложение дизайн-проекта',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true]],scroll:'.ro-w3-dpsug'},
  {g:0,n:'Проект: до бесплатного не хватает',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true],['DP-OBJ',1,true]]},
  {g:0,n:'Проект и доставка бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',30,true],['DP-OBJ',1,true]]},
  {g:0,n:'Только проект',h:'#/cart',cart:[['DP-OBJ',1,true]]},
@@ -51,6 +52,7 @@ var S=[
  {g:1,n:'Тяжёлый заказ',h:'#/checkout',cart:[['SH-020',60,true]],last:{how:'door'}},
  {g:1,n:'Сызрань (только ПЭК)',h:'#/checkout',city:'Сызрань',user:'guest',last:{how:'pick',ship:'pek-p'}},
  {g:1,n:'Самара, нет адресов',h:'#/checkout',city:'Самара',last:{how:'door'}},
+ {g:1,n:'10 адресов',h:'#/checkout',user:'many',last:{how:'door'},scroll:'#address-fields'},
  {g:1,n:'Гость',h:'#/checkout',user:'guest',last:{how:'door'}},
  {g:1,n:'Цены СДЭК и ПЭК не загрузились',h:'#/checkout?tk=fail'},
  {g:1,n:'Нет способа доставки',h:'#/checkout?tk=none'},
@@ -71,7 +73,8 @@ function ls(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.se
 function prep(s){
  ['ro-user','remonline-catalog-demo-cart','ro-w3-last','remonline-catalog-demo-orders-v1','ro-w3-dest','ro-w3-tko','ro-w3-addr','ro-w3-dpdl','ro-w3-dp'].forEach(function(k){ls(k,null)});
  ls('ro-pv-w',String(W));ls('ro-cookies','1');ls('remonline-cookies-ok','1');ls('ro-city',JSON.stringify(s.city||'Тольятти'));ls('ro-city-asked','1');
- if(s.user!=='guest')ls('ro-user',USER);
+ if(s.user==='many'){var st=['ул. Юбилейная, д. 25','ул. Мира, д. 48','Ленинский пр-т, д. 10','ул. Свердлова, д. 22','ул. Революционная, д. 56','б-р Королёва, д. 8','ул. 40 лет Победы, д. 54','ул. Дзержинского, д. 38','Приморский б-р, д. 15','ул. Степана Разина, д. 36'];ls('ro-user',{phone:USER.phone,name:'Анна',email:'',addresses:st.map(function(x,i){return {id:'a'+i,street:x,flat:String(10+i),entrance:'1',floor:String(2+i),liftType:'yes',main:i===0}})})}
+ else if(s.user!=='guest')ls('ro-user',USER);
  ls('remonline-catalog-demo-cart',s.cart||CART);
  if(s.last)ls('ro-w3-last',Object.assign({city:s.city||'Тольятти',point:{}},s.last));
  if(s.order==='dp'||s.order==='dpmat'){var mat=s.order==='dpmat',ln=mat?[{sku:'SH-020',name:'Шпаклёвка «Гладь»',pack:'Коробка 5 кг',price:620,quantity:6},{sku:'OB-102',name:'Обои «Лён Песочный»',pack:'Рулон 1,06 × 10,05 м',price:1690,quantity:30},Object.assign({},DPL,{price:0})]:[DPL];
