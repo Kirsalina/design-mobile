@@ -479,7 +479,7 @@ a.card.add3{display:flex}
 </style></head><body>
 <div id="app"></div>
 <script>
-var Q=new URLSearchParams(location.search),V=Q.get('v')||'8',S=Q.get('s')||'0',U=Q.get('u')||'0';
+var Q=new URLSearchParams(location.search),V=Q.get('v')||'9',S=Q.get('s')||'0',U=Q.get('u')||'0';
 var A='../../assets/',LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=';
 function ic(n){var P={
 plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
@@ -553,6 +553,18 @@ function altBlock(){return '<section class="sec"><div class="sec-h"><h2 class="h
 
 
 
+
+
+/* ---------- v9 ---------- */
+var HERO_IMG='<div class="ph"><img src="w8-hero.webp" alt="" style="object-position:60% 55%"></div>';
+function v9Empty(){var e=v8Empty();var a=e.indexOf('<section class="hb">'),b=e.indexOf('</section>',a)+10;
+ var hero='<section class="hb"><div><h1>Создать свой интерьер</h1><p class="d" style="margin-bottom:16px">Ремонт, который видно ещё до покупки материалов.</p>'+
+ '<ul class="ip"><li>'+ic('ruler')+'Ваши размеры или планировка вашего дома</li><li>'+ic('roller')+'Отделка из нашего каталога прямо на ваших стенах</li><li>'+ic('list')+'Точная смета и заказ в один клик</li></ul>'+
+ '<a class="btn p" href="#">Создать комнату'+ic('arrow')+'</a></div>'+HERO_IMG+'</section>';
+ return hero+e.slice(b)}
+function v9Full(){var f=v5Full();var i=f.indexOf('<section class="s4">');var r=OBJ[0].rooms[1];
+ return '<section class="hb"><div><p class="ov">Продолжить работу</p><h1 style="margin:4px 0 4px">'+r.n+'</h1><p class="d">'+OBJ[0].name+', '+r.a+'</p>'+
+ '<a class="btn p" href="#">Продолжить'+ic('arrow')+'</a></div>'+HERO_IMG+'</section>'+f.slice(i)}
 
 /* ---------- v8 ---------- */
 function v8Full(){var f=v5Full();var i=f.indexOf('<section class="s4">');var r=OBJ[0].rooms[1];
@@ -739,7 +751,7 @@ function bFull(){var o=OBJ[0],r=o.rooms[1];
  '<aside class="card summ"><div class="tot"><h3 class="h3" style="margin-bottom:8px">Смета объекта</h3><span>3 комнаты, 27 м²</span><b>'+o.sum+'</b></div><ul>'+
  o.rooms.map(function(x){return '<li><span>'+x.n+'</span>'+(x.sum?'<b>'+x.sum+'</b>':'<b class="n">Без отделки</b>')+'</li>'}).join('')+'</ul><a class="btn w m" href="#">Открыть смету</a></aside></div></section>'+altBlock();return h}
 
-var body=V==='8'?(S==='1'?v8Full():v8Empty()):V==='7'?(S==='1'?v7Full():v7Empty()):V==='6'?(S==='1'?v6Full():v6Empty()):V==='5'?(S==='1'?v5Full():v5Empty()):V==='4'?(S==='1'?v4Full():v4Empty()):V==='3'?(S==='1'?v3Full():v3Empty()):V==='2'?(S==='1'?v2Full():v2Empty()):V==='a'?(S==='1'?aFull():aEmpty()):(S==='1'?bFull():bEmpty());
+var body=V==='9'?(S==='1'?v9Full():v9Empty()):V==='8'?(S==='1'?v8Full():v8Empty()):V==='7'?(S==='1'?v7Full():v7Empty()):V==='6'?(S==='1'?v6Full():v6Empty()):V==='5'?(S==='1'?v5Full():v5Empty()):V==='4'?(S==='1'?v4Full():v4Empty()):V==='3'?(S==='1'?v3Full():v3Empty()):V==='2'?(S==='1'?v2Full():v2Empty()):V==='a'?(S==='1'?aFull():aEmpty()):(S==='1'?bFull():bEmpty());
 document.getElementById('app').innerHTML=header()+'<main><div class="wrap">'+body+'</div></main>'+footer();
 document.addEventListener('click',function(e){var a=e.target.closest('a[href="#"]');if(a)e.preventDefault();
  var dd=document.getElementById('dd'),mn=document.getElementById('mn');if(!dd)return;
