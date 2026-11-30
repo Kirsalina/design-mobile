@@ -494,10 +494,49 @@ a.card.add3{display:flex}
 @media(hover:hover){.sg a:not([aria-current]):hover{background:rgba(21,42,75,.04)}}
 @media(max-width:767px){.sg{display:grid;grid-template-columns:1fr 1fr;margin:20px 0 24px;gap:4px}.sg a{padding:0 12px;font:600 14px/20px Manrope}}
 .hb .pl2{background-image:linear-gradient(#EEF5F6 1px,transparent 1px),linear-gradient(90deg,#EEF5F6 1px,transparent 1px);background-size:20px 20px;background-position:center}
+
+/* v12: «Продолжить работу» по аудиту */
+.cb{background:#EEF5F6;border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr) 596px;gap:40px;align-items:center;padding:32px 40px;height:344px}
+.cb .l{min-width:0}
+.cb .ov{font:600 14px/20px Manrope;color:#006B79}
+.cb h1{font:600 40px/48px Manrope;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb .ob{font:400 14px/21px Manrope;color:#566273;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk{display:flex;align-items:center;margin-top:24px}
+.trk .t{display:flex;align-items:center;gap:8px;font:400 14px/21px Manrope;color:#566273;white-space:nowrap}
+.trk .t i{width:20px;height:20px;border-radius:50%;border:2px solid #BCDDE2;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.trk .t.done i{border:0;background:linear-gradient(180deg,#22D2DE,#13B4D3)}
+.trk .t.done i svg{width:12px;height:12px;stroke:#152A4B;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.trk .t.cur{color:#152A4B;font-weight:600}
+.trk .t.cur i{border-color:#152A4B}
+.trk .ln{width:24px;height:1px;background:#BCDDE2;margin:0 12px;flex:none}
+.trk .ln.done{background:#19CBD8}
+.cb .act{display:flex;align-items:center;gap:24px;margin-top:32px}
+.cb .trk-m{display:none}
+@media(max-width:767px){.cb .trk{display:none}.cb .trk-m{display:block;order:1;margin-top:16px}}
+.cb .act .sum b{display:block;font:600 20px/28px Manrope;white-space:nowrap}
+.cb .act .sum a{font:600 14px/20px Manrope;color:#006B79;white-space:nowrap}
+.cb .pn{height:280px;background:#fff;border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:16px;align-items:center;padding:24px}
+.cb .pn svg{width:100%;height:232px}
+.cb .pn svg rect[fill^='url']{}
+.lg{display:flex;flex-direction:column;gap:16px}
+.lg div{display:grid;grid-template-columns:40px 1fr;gap:0 12px;align-items:center}
+.lg .sw{grid-row:1/3;width:40px;height:40px;border-radius:8px;overflow:hidden;background:#EEF5F6}
+.lg .sw img{width:100%;height:100%;object-fit:cover;display:block}
+.lg .sw.no{background:#fff;border:1px dashed #BCDDE2;box-sizing:border-box}
+.lg b{font:600 13px/18px Manrope;color:#152A4B}
+.lg span{font:400 14px/21px Manrope;color:#566273;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg .no+b+span,.lg .n span{color:#566273}
+@media(max-width:1199px){.cb{grid-template-columns:minmax(0,1fr) 420px;gap:32px}.cb .pn{grid-template-columns:minmax(0,1fr)}.cb .lg{display:none}}
+@media(max-width:1199px) and (min-width:1024px){.cb{grid-template-columns:minmax(0,1fr) 360px}.cb .pn{padding:16px}}
+@media(max-width:1023px){.cb{display:flex;flex-direction:column;align-items:stretch;text-align:left;height:auto;padding:24px;gap:0}.cb .l{display:contents}.cb .trk{order:1}.cb .pn{order:2;height:auto;margin-top:20px;grid-template-columns:1fr;padding:16px;gap:12px}.cb .act{order:3}.cb .pn svg{height:200px}.cb .lg{display:none!important}
+@media(min-width:600px) and (max-width:1023px){.cb .pn{grid-template-columns:minmax(0,1fr) 224px!important;padding:24px}.cb .lg{display:flex!important;flex-direction:column;gap:16px}.cb .lg div{display:grid!important}.cb .lg .sw{width:40px;height:40px}.cb .lg b,.cb .lg span{display:block!important}}.cb .lg div{display:block}.cb .lg .sw{width:32px;height:32px}.cb .lg b,.cb .lg span{display:none}}
+@media(max-width:1023px) and (min-width:768px){.cb{padding:40px!important}.cb .act{display:flex;flex-direction:row;align-items:center;gap:24px;margin-top:24px}.cb .pn svg{height:220px}}
+@media(max-width:767px){.cb h1{font:600 28px/36px Manrope}.trk{margin-top:16px}.trk .t{font:400 13px/18px Manrope;gap:6px}.trk .t i{width:16px;height:16px}.trk .t.done i svg{width:10px;height:10px}.trk .ln{width:8px;margin:0 4px}
+ .cb .act{flex-direction:column-reverse;align-items:stretch;gap:16px;margin-top:20px}.cb .act .btn{width:100%}.cb .act .sum{display:flex;justify-content:space-between;align-items:baseline}.cb .act .sum b{font:600 16px/24px Manrope}}
 </style></head><body>
 <div id="app"></div>
 <script>
-var Q=new URLSearchParams(location.search),V=Q.get('v')||'11',S=Q.get('s')||'0',U=Q.get('u')||'0';
+var Q=new URLSearchParams(location.search),V=Q.get('v')||'12',S=Q.get('s')||'0',U=Q.get('u')||'0';
 var A='../../assets/',LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=';
 function ic(n){var P={
 plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
@@ -574,6 +613,27 @@ function altBlock(){return '<section class="sec"><div class="sec-h"><h2 class="h
 
 
 
+
+
+/* ---------- v12 ---------- */
+function finPlan(){return '<svg viewBox="0 0 260 232" aria-hidden="true" fill="none" font-family="Manrope">'+
+ '<defs><pattern id="lam" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="#DDBF94"/><rect y="0" width="96" height="12" fill="#E3C79E"/><rect y="12" width="96" height="12" fill="#D6B588"/><rect y="24" width="96" height="12" fill="#E0C399"/><rect y="36" width="96" height="12" fill="#D9BA8E"/><g stroke="#C9A676" stroke-width="1"><path d="M0 12H96M0 24H96M0 36H96M0 48H96"/><path d="M60 0V12M20 12V24M76 24V36M38 36V48"/></g><g stroke="#CDAB7C" stroke-width=".5" opacity=".6"><path d="M4 5H50M66 8H92M10 18H70M30 29H90M4 42H34M46 44H92"/></g></pattern></defs>'+
+ '<rect x="64" y="34" width="150" height="170" fill="url(#lam)"/>'+
+ '<g stroke="#152A4B" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"><path d="M170 204H214V34H64V204H122"/></g>'+
+ '<rect x="112" y="30" width="54" height="8" fill="#fff" stroke="#152A4B" stroke-width="2"/>'+
+ '<path d="M170 204a48 48 0 0 0-48-48V204" stroke="#152A4B" stroke-width="2"/>'+
+ '<g stroke="#7FB9C2" stroke-width="1"><path d="M64 14H214M64 9V19M214 9V19"/><path d="M44 34V204M39 34H49M39 204H49"/></g>'+
+ '<g fill="#566273" font-size="13" font-weight="400" text-anchor="middle"><rect x="118" y="6" width="42" height="16" fill="#fff"/><text x="139" y="19">3,0 м</text><rect x="26" y="111" width="36" height="16" fill="#fff"/><text x="44" y="123">3,1 м</text></g></svg>'}
+function v12Full(){var f=v5Full();var i=f.indexOf('<section class="s4">');var r=OBJ[0].rooms[1];
+ var names=['Планировка','Отделка','Обстановка'],tr='';
+ names.forEach(function(x,k){var c=k<r.st?'done':k===r.st?'cur':'';if(k)tr+='<span class="ln'+(k<=r.st?' done':'')+'"></span>';tr+='<span class="t '+c+'"><i>'+(k<r.st?CHK:'')+'</i>'+x+'</span>'});
+ return '<section class="cb"><div class="l"><p class="ov">Продолжить работу</p><h1>'+r.n+'</h1><p class="ob">'+OBJ[0].name+', '+r.a+'</p>'+
+ '<div class="trk" aria-label="Этап: Отделка">'+tr+'</div><div class="trk-m">'+steps(r.st)+'</div>'+
+ '<div class="act"><a class="btn p m" href="#">Продолжить отделку'+ic('arrow')+'</a><div class="sum"><b>14 300 ₽</b><a href="#" style="display:inline-flex;align-items:center;gap:4px">Смета комнаты'+ic('arrow').replace('class="i"','class="i" style="width:16px;height:16px"')+'</a></div></div></div>'+
+ '<div class="pn">'+finPlan()+'<div class="lg">'+
+ '<div><span class="sw"><img src="'+A+'539c49f0504c.jpg" alt=""></span><b>Пол</b><span>Ламинат «Дуб Натур»</span></div>'+
+ '<div class="n"><span class="sw no"></span><b>Стены</b><span>Не выбрано</span></div>'+
+ '<div class="n"><span class="sw no"></span><b>Потолок</b><span>Не выбрано</span></div></div></div></section>'+f.slice(i)}
 
 /* ---------- v11 ---------- */
 function v11Full(){var f=v5Full();var i=f.indexOf('<section class="s4">');var r=OBJ[0].rooms[1];
@@ -791,7 +851,7 @@ function bFull(){var o=OBJ[0],r=o.rooms[1];
  '<aside class="card summ"><div class="tot"><h3 class="h3" style="margin-bottom:8px">Смета объекта</h3><span>3 комнаты, 27 м²</span><b>'+o.sum+'</b></div><ul>'+
  o.rooms.map(function(x){return '<li><span>'+x.n+'</span>'+(x.sum?'<b>'+x.sum+'</b>':'<b class="n">Без отделки</b>')+'</li>'}).join('')+'</ul><a class="btn w m" href="#">Открыть смету</a></aside></div></section>'+altBlock();return h}
 
-var body=V==='11'?(S==='1'?v11Full():v9Empty()):V==='10'?(S==='1'?v10Full():v9Empty()):V==='9'?(S==='1'?v9Full():v9Empty()):V==='8'?(S==='1'?v8Full():v8Empty()):V==='7'?(S==='1'?v7Full():v7Empty()):V==='6'?(S==='1'?v6Full():v6Empty()):V==='5'?(S==='1'?v5Full():v5Empty()):V==='4'?(S==='1'?v4Full():v4Empty()):V==='3'?(S==='1'?v3Full():v3Empty()):V==='2'?(S==='1'?v2Full():v2Empty()):V==='a'?(S==='1'?aFull():aEmpty()):(S==='1'?bFull():bEmpty());
+var body=V==='12'?(S==='1'?v12Full():v9Empty()):V==='11'?(S==='1'?v11Full():v9Empty()):V==='10'?(S==='1'?v10Full():v9Empty()):V==='9'?(S==='1'?v9Full():v9Empty()):V==='8'?(S==='1'?v8Full():v8Empty()):V==='7'?(S==='1'?v7Full():v7Empty()):V==='6'?(S==='1'?v6Full():v6Empty()):V==='5'?(S==='1'?v5Full():v5Empty()):V==='4'?(S==='1'?v4Full():v4Empty()):V==='3'?(S==='1'?v3Full():v3Empty()):V==='2'?(S==='1'?v2Full():v2Empty()):V==='a'?(S==='1'?aFull():aEmpty()):(S==='1'?bFull():bEmpty());
 document.getElementById('app').innerHTML=header()+'<main><div class="wrap">'+body+'</div></main>'+footer();
 document.addEventListener('click',function(e){var a=e.target.closest('a[href="#"]');if(a)e.preventDefault();
  var dd=document.getElementById('dd'),mn=document.getElementById('mn');if(!dd)return;
