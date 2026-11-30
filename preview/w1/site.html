@@ -22833,11 +22833,11 @@ function furnParts(t,w,d,h){
  case 'kbase':{const r=[B(4,0,0,w-4,d-6,10,-.35),B(0,0,10,w,d-2,h-4,0),B(0,0,h-4,w,d,h,.45)];for(let x=60;x<w-1;x+=60)r.push(B(x-.5,d-2,12,x+.5,d-1.4,h-6,-.35));return r}
  case 'kwall':{const Z=150,r=[B(0,0,Z,w,d,Z+h,0)];for(let x=60;x<w-1;x+=60)r.push(B(x-.5,d-.2,Z+2,x+.5,d+.4,Z+h-2,-.35));return r}
  case 'kcol':return[B(0,0,0,w,d,h,0),B(2,d-.2,h*.42,w-2,d+.5,h*.42+1,-.35),B(2,d-.2,h*.82,w-2,d+.5,h*.82+1,-.35)];
- case 'rtable':return[B(w/2-20,d/2-20,0,w/2+20,d/2+20,3,-.25),B(w/2-4,d/2-4,3,w/2+4,d/2+4,h-4,-.25),B(w*.15,0,h-4,w*.85,d,h,.06),B(0,d*.15,h-4,w,d*.85,h,.06),B(w*.07,d*.07,h-4,w*.93,d*.93,h,.06)];
+ case 'rtable':return[B(w/2-22,d/2-22,0,w/2+22,d/2+22,3,-.25).concat(1),B(w/2-4,d/2-4,3,w/2+4,d/2+4,h-4,-.25).concat(1),B(0,0,h-4,w,d,h,.06).concat(1)];
  case 'nstand':return[...legs(3,8,4),B(0,0,8,w,d,h,0),B(3,d-.2,h*.55,w-3,d+1,h-3,.12)];
  case 'vanity':return[B(0,0,30,w,d,h-8,0),B(3,d-.2,33,w-3,d+1,h-11,.12),B(0,0,h-8,w,d,h,.6),B(7,8,h-.4,w-7,d-6,h,.35),B(w/2-2,2,h,w/2+2,8,h+14,-.45)];
- case 'pend':{const Z=150;return[B(w/2-.6,d/2-.6,Z+h,w/2+.6,d/2+.6,Z+h+70,-.5),B(w*.2,d*.2,Z+h*.6,w*.8,d*.8,Z+h,-.1),B(0,0,Z,w,d,Z+h*.6,0)]}
- case 'rrug':return[B(w*.15,0,0,w*.85,d,h,0),B(0,d*.15,0,w,d*.85,h,0),B(w*.07,d*.07,0,w*.93,d*.93,h,0)];
+ case 'pend':{const Z=150;return[B(w/2-.6,d/2-.6,Z+h,w/2+.6,d/2+.6,Z+h+70,-.5),B(w*.2,d*.2,Z+h*.6,w*.8,d*.8,Z+h,-.1).concat(1),B(0,0,Z,w,d,Z+h*.6,0).concat(1)]}
+ case 'rrug':return[B(0,0,0,w,d,h,0).concat(1)];
  case 'rad':{const Z=15,r=[B(0,0,Z,w,d,Z+h,0)];for(let x=8;x<w-4;x+=8)r.push(B(x-.6,d-.2,Z+3,x+.6,d+.5,Z+h-3,-.12));return r}
  case 'mirror':{const Z=110;return[B(0,0,Z,w,d,Z+h,-.05),B(4,d-.3,Z+4,w-4,d+.3,Z+h-4,.75)]}
  default:return[B(0,0,0,w,d,h,0)]}
@@ -22846,17 +22846,20 @@ function furnParts(t,w,d,h){
 function drawBoxes(boxes,col,pr,v,st){
  const P=a=>a.map(p=>pr(p[0],p[1],p[2]).map(n=>n.toFixed(1)).join(',')).join(' '),dep=(x,y)=>x*v[0]+y*v[1];
  const bb=b=>{const xs=b.cs.map(p=>p[0]),ys=b.cs.map(p=>p[1]);return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};
- const arr=boxes.map(b=>({...b,d:dep((b.cs[0][0]+b.cs[2][0])/2,(b.cs[0][1]+b.cs[2][1])/2),r:bb(b)})).sort((p,q)=>p.d-q.d||p.z0-q.z0);
+ const cen=b=>{let x=0,y=0;b.cs.forEach(p=>{x+=p[0];y+=p[1]});return[x/b.cs.length,y/b.cs.length]};
+ const arr=boxes.map(b=>({...b,d:dep(...cen(b)),r:bb(b)})).sort((p,q)=>p.d-q.d||p.z0-q.z0);
  const ov=(A,B)=>A.r[0]<B.r[2]-.5&&B.r[0]<A.r[2]-.5&&A.r[1]<B.r[3]-.5&&B.r[1]<A.r[3]-.5;
  for(let pass=0,ch=true;ch&&pass<40;pass++){ch=false;for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++){if(arr[i].z0>=arr[j].z1-.5&&ov(arr[i],arr[j])){const A=arr.splice(i,1)[0];arr.splice(j,0,A);ch=true}}}
- return arr.map(b=>{const c0=tone(col,b.k),mx=(b.cs[0][0]+b.cs[2][0])/2,my=(b.cs[0][1]+b.cs[2][1])/2;
-  const sides=b.cs.map((a,i)=>{const e=b.cs[(i+1)%4],ex=(a[0]+e[0])/2-mx,ey=(a[1]+e[1])/2-my;return{a,e,vis:ex*v[0]+ey*v[1]>1e-6,d:dep((a[0]+e[0])/2,(a[1]+e[1])/2),i}}).filter(x=>x.vis).sort((x,y)=>x.d-y.d);
-  return sides.map(x=>`<polygon points="${P([[x.a[0],x.a[1],b.z0],[x.e[0],x.e[1],b.z0],[x.e[0],x.e[1],b.z1],[x.a[0],x.a[1],b.z1]])}" fill="${shade(c0,x.i%2?-.16:-.05)}" ${st}/>`).join('')+`<polygon points="${P(b.cs.map(p=>[p[0],p[1],b.z1]))}" fill="${shade(c0,.1)}" ${st}/>`}).join('');
+ return arr.map(b=>{const c0=tone(col,b.k),[mx,my]=cen(b),n=b.cs.length;
+  const sides=b.cs.map((a,i)=>{const e=b.cs[(i+1)%n],ex=(a[0]+e[0])/2-mx,ey=(a[1]+e[1])/2-my;return{a,e,vis:ex*v[0]+ey*v[1]>1e-6,d:dep((a[0]+e[0])/2,(a[1]+e[1])/2),i,nx:ex*ex/((ex*ex+ey*ey)||1)}}).filter(x=>x.vis).sort((x,y)=>x.d-y.d);
+  return sides.map(x=>`<polygon points="${P([[x.a[0],x.a[1],b.z0],[x.e[0],x.e[1],b.z0],[x.e[0],x.e[1],b.z1],[x.a[0],x.a[1],b.z1]])}" fill="${shade(c0,b.cy?-.05-.11*x.nx:(x.i%2?-.16:-.05))}" ${b.cy?`stroke="${shade(c0,-.05-.11*x.nx)}" stroke-width=".6" stroke-linejoin="round"`:st}/>`).join('')+`<polygon points="${P(b.cs.map(p=>[p[0],p[1],b.z1]))}" fill="${shade(c0,.1)}" ${st}/>`}).join('');
 }
-const localBoxes=(t,w,d,h)=>furnParts(t,w,d,h).map(b=>({cs:[[b[0],b[1]],[b[3],b[1]],[b[3],b[4]],[b[0],b[4]]],z0:b[2],z1:b[5],k:b[6]}));
+/* ro-w1-16: часть с b[7] – круглая (многоугольник по вписанному эллипсу) */
+const ellCs=b=>{const cx=(b[0]+b[3])/2,cy=(b[1]+b[4])/2,rx=(b[3]-b[0])/2,ry=(b[4]-b[1])/2;return Array.from({length:32},(_,i)=>{const a=i*Math.PI/16;return[cx+rx*Math.cos(a),cy+ry*Math.sin(a)]})};
+const localBoxes=(t,w,d,h)=>furnParts(t,w,d,h).map(b=>({cs:b[7]?ellCs(b):[[b[0],b[1]],[b[3],b[1]],[b[3],b[4]],[b[0],b[4]]],z0:b[2],z1:b[5],k:b[6],cy:!!b[7]}));
 function worldBoxes(it){const [fw,fd]=fp(it),cx=it.x+fw/2,cy=it.y+fd/2,r=it.rot*Math.PI/180,c=Math.cos(r),s=Math.sin(r),T=p=>{const u=p[0]-it.w/2,v=p[1]-it.d/2;return[cx+u*c-v*s,cy+u*s+v*c]};return localBoxes(it.t,it.w,it.d,it.h).map(b=>({...b,cs:b.cs.map(T)}))}
 /* Top view for the plan: lower tops first. */
-function planModel(it,x0,y0,kk){/* W1-15: круглый стол – кругом */if(it.t==='rtable'||it.t==='rrug')return `<ellipse cx="${x0+it.w/2}" cy="${y0+it.d/2}" rx="${it.w/2}" ry="${it.d/2}" fill="${shade(tone(it.color,.06),.06)}" stroke="#152A4B" stroke-opacity=".38" stroke-width="${.9*kk}"/>`;return furnParts(it.t,it.w,it.d,it.h).slice().sort((a,b)=>a[5]-b[5]).map(b=>`<rect x="${x0+b[0]}" y="${y0+b[1]}" width="${Math.max(.5,b[3]-b[0])}" height="${Math.max(.5,b[4]-b[1])}" rx="${Math.min(2.5,(b[3]-b[0])/4)}" fill="${shade(tone(it.color,b[6]),.06)}" stroke="#152A4B" stroke-opacity=".38" stroke-width="${.9*kk}"/>`).join('')}
+function planModel(it,x0,y0,kk){return furnParts(it.t,it.w,it.d,it.h).slice().sort((a,b)=>a[5]-b[5]).map(b=>b[7]?`<ellipse cx="${x0+(b[0]+b[3])/2}" cy="${y0+(b[1]+b[4])/2}" rx="${Math.max(.25,(b[3]-b[0])/2)}" ry="${Math.max(.25,(b[4]-b[1])/2)}" fill="${shade(tone(it.color,b[6]),.06)}" stroke="#152A4B" stroke-opacity=".38" stroke-width="${.9*kk}"/>`:`<rect x="${x0+b[0]}" y="${y0+b[1]}" width="${Math.max(.5,b[3]-b[0])}" height="${Math.max(.5,b[4]-b[1])}" rx="${Math.min(2.5,(b[3]-b[0])/4)}" fill="${shade(tone(it.color,b[6]),.06)}" stroke="#152A4B" stroke-opacity=".38" stroke-width="${.9*kk}"/>`).join('')}
 function boxFaces(x0,y0,x1,y1,h,c,pr){const P=a=>a.map(p=>pr(p[0],p[1],p[2]).map(v=>v.toFixed(1)).join(',')).join(' '),s='stroke="#152A4B" stroke-opacity=".35" stroke-linejoin="round"';
  return `<polygon points="${P([[x0,y1,0],[x1,y1,0],[x1,y1,h],[x0,y1,h]])}" fill="${c}" ${s}/><polygon points="${P([[x1,y0,0],[x1,y1,0],[x1,y1,h],[x1,y0,h]])}" fill="${shade(c,-.16)}" ${s}/><polygon points="${P([[x0,y0,h],[x1,y0,h],[x1,y1,h],[x0,y1,h]])}" fill="${shade(c,.14)}" ${s}/>`}
 function boxThumb(m){const pr=(x,y,z)=>[(x-y)*.866,(x+y)*.5-z],bx=localBoxes(m.t,m.w,m.d,m.h),zt=Math.max(...bx.map(b=>b.z1)),p=10,
