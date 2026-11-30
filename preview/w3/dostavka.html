@@ -28,11 +28,11 @@ iframe{border:0;background:#fff;display:block;transform-origin:top left;position
 /* Одна ссылка: все состояния доставки и заказа. Каждая кнопка заново готовит данные (корзина, город, заказ) и открывает нужный экран. */
 var USER={phone:'79001234567',name:'Анна',email:'',addresses:[{id:'a1',street:'ул. Юбилейная, д. 25',flat:'14',entrance:'2',floor:'5',liftType:'yes',main:true}]};
 var CART=[['SH-020',6,true],['OB-102',3,true]];
-var DPL={sku:'DP-OBJ',name:'Дизайн-проект',pack:'PDF, 2 комнаты',price:5980,quantity:1};
+var DPL={sku:'DP-OBJ',name:'Дизайн-проект',pack:'PDF, 1 комната',price:2990,quantity:1};
 var S=[
  {g:0,n:'Доставка: до бесплатной не хватает',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true]]},
  {g:0,n:'Доставка бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',16,true]]},
- {g:0,n:'Предложение дизайн-проекта',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true]],scroll:'.ro-w3-dpsug'},
+ {g:0,n:'Дизайн-проект не добавлен',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true]],scroll:'.ro-w3-dpsug'},
  {g:0,n:'Проект: до бесплатного не хватает',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true],['DP-OBJ',1,true]]},
  {g:0,n:'Проект и доставка бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',30,true],['DP-OBJ',1,true]]},
  {g:0,n:'Только проект',h:'#/cart',cart:[['DP-OBJ',1,true]]},
@@ -51,8 +51,8 @@ var S=[
  {g:1,n:'Окно пунктов',h:'#/checkout',last:{how:'pick',ship:'sdek-p'},click:'#ro-w3-ptrow [data-tk-pick]'},
  {g:1,n:'Тяжёлый заказ',h:'#/checkout',cart:[['SH-020',60,true]],last:{how:'door'}},
  {g:1,n:'Сызрань (только ПЭК)',h:'#/checkout',city:'Сызрань',user:'guest',last:{how:'pick',ship:'pek-p'}},
- {g:1,n:'Самара, нет адресов',h:'#/checkout',city:'Самара',last:{how:'door'}},
- {g:1,n:'10 адресов',h:'#/checkout',user:'many',last:{how:'door'},scroll:'#address-fields'},
+ {g:1,n:'Самара, адресов нет',h:'#/checkout',city:'Самара',last:{how:'door'}},
+ {g:1,n:'Много адресов',h:'#/checkout',user:'many',last:{how:'door'},scroll:'#address-fields'},
  {g:1,n:'Гость',h:'#/checkout',user:'guest',last:{how:'door'}},
  {g:1,n:'Цены СДЭК и ПЭК не загрузились',h:'#/checkout?tk=fail'},
  {g:1,n:'Нет способа доставки',h:'#/checkout?tk=none'},
