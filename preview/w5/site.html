@@ -20495,6 +20495,21 @@ html body #ui.ro-w5-est .estimate-group.ro-w5-tools{position:relative}
 html body #ui.ro-w5-est .estimate-group.ro-w5-tools>.ro-w5-tc{position:absolute;left:15px;top:15px;margin:0!important;z-index:1}
 html body #ui.ro-w5-est .estimate-group.ro-w5-tools>h4.eg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){padding-left:48px!important}
 @media (max-width:700px){html body #ui.ro-w5-est .estimate-group.ro-w5-tools>.ro-w5-tc{left:17px;top:12px}html body #ui.ro-w5-est .estimate-group.ro-w5-tools>h4.eg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){padding-left:47px!important}}
+
+/* W5-33: плашка «Черновые материалы» – белая карточка, 2×2: название | сумма, подпись | кнопка; ширина столбца постоянная */
+html body #ui.ro-w5-est .estimate-list>.ro-w5-pb{display:grid;grid-template-columns:minmax(0,1fr) 120px;column-gap:16px;row-gap:2px;align-items:center;background:#fff;border:1px solid #BCDDE2;border-radius:16px;padding:12px 14px;margin:4px 0 16px}
+html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.t{grid-column:1;grid-row:1;margin:0;font:600 16px/24px Manrope,system-ui,sans-serif;color:#152A4B}
+html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.s{grid-column:2;grid-row:1;text-align:right;font:600 16px/24px Manrope,system-ui,sans-serif;color:#5B6B7F;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body #ui.ro-w5-est .estimate-list>.ro-w5-pb.on>.s{color:#152A4B;font-weight:700}
+html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.d{grid-column:1;grid-row:2;margin:0;font:400 13px/18px Manrope,system-ui,sans-serif;color:#5B6B7F}
+html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.btn{grid-column:2;grid-row:2;justify-self:end;width:120px;margin:0}
+@media (max-width:700px){html body #ui.ro-w5-est .estimate-list>.ro-w5-pb{grid-template-columns:minmax(0,1fr) 104px;column-gap:10px;padding:12px;margin:4px 0 12px}html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.btn{width:104px}html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.t,html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.s{font-size:15px;line-height:22px}}
+
+/* W5-33: ПК – одна строка: название и подпись | сумма | кнопка, всё по центру; кнопка 40 */
+@media (min-width:701px){html body #ui.ro-w5-est .estimate-list>.ro-w5-pb{grid-template-columns:minmax(0,1fr) 120px 120px;padding:12px 14px 12px 16px}
+html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.s{grid-column:2;grid-row:1/3}
+html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.btn{grid-column:3;grid-row:1/3}}
+html body #ui.ro-w5-est .estimate-list>.ro-w5-pb>.btn:not(#z1):not(#z2):not(#z3){height:40px!important;min-height:40px!important;padding:0 12px!important;font-size:15px!important}
 </style>
 <script id="ro-w5-smeta">
 /* W5, S1 v5 (25.11, 22:40: фидбэк Алины 19:55 – улучшить в контексте конструктора, не «как корзина»).
@@ -20653,16 +20668,22 @@ document.addEventListener('DOMContentLoaded',function(){
    return a+g+body+fin+mountBox(g,G.mount)+prepBox(g,G.prep)+end});
   if(KS.tool.length){var ton=KS.tool.filter(function(l){return l.on}),tsm=ton.reduce(function(x,l){return x+(l.sum||0)},0);
    var tall=ton.length===KS.tool.length,tpart=ton.length&&!tall;
-   var tg='<section class="estimate-group ro-w5-tools"><input type="checkbox" class="ro-w5-tc" id="w5s-tools" data-m="w5ids" data-k="'+KS.tool.map(function(l){return l.id}).join(',')+'" data-t="инструмент"'+(tall?' checked':'')+(tpart?' data-ind="1"':'')+' aria-label="Инструмент: выбрать все"><h4 class="eg"><span>Инструмент</span><small>'+R0(tsm)+'</small></h4><div class="ro-w5-k ro-w5-tk"><div id="w5b-tools"><div class="ro-w5-gl">'+KS.tool.map(row).join('')+'</div></div></div></section>';var li=h.lastIndexOf('</section>');if(li>=0)h=h.slice(0,li+10)+tg+h.slice(li+10)}
+   var tg='<section class="estimate-group ro-w5-tools"><h4 class="eg"><span>Инструмент</span><small>'+R0(tsm)+'</small></h4><div class="ro-w5-k ro-w5-tk"><div id="w5b-tools">'+grp2('tools-a','Выбрать все',KS.tool)+'</div></div></section>';var li=h.lastIndexOf('</section>');if(li>=0)h=h.slice(0,li+10)+tg+h.slice(li+10)}
   /* W5-31 (Алина 30.11 16:51): две карточки одного вида вместо «Выбрать всё»: «Отделка» (покрытия + обязательное для монтажа) и «Черновые материалы».
      Справа: если что-то отмечено – сумма отмеченного, если ничего – «+ полная сумма». Галочка: всё – отмечена, часть – «частично» (–), ничего – пустая. */
   function w5card(id,m,title,desc,R,cls){if(!R.length)return '';var on=R.filter(function(l){return l.on}),full=R.reduce(function(x,l){return x+(l.sum||0)},0),os=on.reduce(function(x,l){return x+(l.sum||0)},0),all=on.length===R.length,part=on.length&&!all;
    return '<label class="estimate-list-head ro-w5-prep'+(cls?' '+cls:'')+'"><input type="checkbox" id="'+id+'" data-m="'+m+'" data-k="'+R.map(function(l){return l.id}).join(',')+'" data-t="'+esc(title.toLowerCase())+'"'+(all?' checked':'')+(part?' data-ind="1"':'')+' aria-describedby="'+id+'-d"><span>'+esc(title)+'<span class="mut" id="'+id+'-d">'+esc(desc)+'</span></span><small'+(on.length?'':' class="off"')+'>'+(on.length?R0(os):'+ '+R0(full))+'</small></label>'}
   var mainV=C.lines.filter(function(l){return !l.kit&&(!T.grp||l.grp===T.grp)}),needV=[];GORD.forEach(function(g){var G=KS.g[g];G.fin.concat(G.mount).forEach(function(l){if(l.role==='need')needV.push(l)})});
   var nn=[];needV.forEach(function(l){var w=String(l.name||'').split(/[\s«]/)[0].toLowerCase();if(w&&nn.indexOf(w)<0)nn.push(w)});
-  var fcard=w5card('w5fin','w5fin','Отделка',(nn.length?'Покрытия, '+nn.slice(0,4).join(', '):'Покрытия'),mainV.concat(needV),'ro-w5-fc');
-  var ptg=w5card('w5prep','w5ids','Черновые материалы',prepDesc(KS.prepAll),KS.prepAll,'');
-  if(fcard||ptg)h=h.replace(/<label class="estimate-list-head">[\s\S]*?<\/label>/,fcard+ptg);
+  /* W5-33 (Алина 30.11 18:06 «всё криво, подумай»): сверху снова обычная строка «Выбрать всё · N из M» (как в любой корзине) –
+     она отмечает покрытия и обязательное для монтажа; черновые – отдельная плашка с кнопкой «Добавить / Убрать» (просьба клиента «кнопка»).
+     Сумма и кнопка – столбцы постоянной ширины: при нажатии ничего не прыгает. */
+  var allR=mainV.concat(needV),aon=mainV.filter(function(l){return l.on}).length,afull=allR.every(function(l){return l.on}),apart=!afull&&allR.some(function(l){return l.on});
+  h=h.replace(/<input type="checkbox" id="eall"[^>]*>/,'<input type="checkbox" id="eall" data-m="w5fin" data-k="'+allR.map(function(l){return l.id}).join(',')+'" data-t="всё"'+(afull?' checked data-chk="1"':'')+(apart?' data-ind="1"':'')+' aria-label="Выбрать всё">');
+  h=h.replace(/(<label class="estimate-list-head">[\s\S]*?<small>)[^<]*(<\/small>)/,'$1'+aon+' из '+mainV.length+'$2');
+  if(KS.prepAll.length){var pon=KS.prepAll.filter(function(l){return l.on}),pall=pon.length===KS.prepAll.length,pfull=KS.prepAll.reduce(function(x,l){return x+(l.sum||0)},0),psum=pon.reduce(function(x,l){return x+(l.sum||0)},0);
+   var pb='<div class="ro-w5-pb'+(pon.length?' on':'')+'"><p class="t">Черновые материалы</p><b class="s">'+(pon.length?R0(psum):'+ '+R0(pfull))+'</b><p class="d">'+esc(prepDesc(KS.prepAll))+'</p><button type="button" class="btn s40" data-act="ro-w5-prep" data-k="'+KS.prepAll.map(function(l){return l.id}).join(',')+'" data-on="'+(pall?1:0)+'">'+(pall?'Убрать':'Добавить')+'</button></div>';
+   h=h.replace(/(<label class="estimate-list-head">[\s\S]*?<\/label>)/,'$1'+pb)}
   /* W5-32: нижняя строка итога (планшет / телефон) – «Итого» вместо «Выбрано 13 из 26» (считало и материалы; PM аудит 27.11, DS §17) */
   h=h.replace(/(<div class="est-foot-s"><p class="sm mut">)Выбрано[\s\u00a0]*\d+[\s\u00a0]*из[\s\u00a0]*\d+(<\/p>)/,'$1Итого$2');
   var all=C.lines.length&&C.on===C.lines.length;
@@ -20719,6 +20740,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if(m==='eall'){try{if(!T.kon)T.kon={};scoped(function(){return estCalc(S)}).lines.forEach(function(l){if(!l.kit)return;if(el.checked)T.kon[l.id]=1;else delete T.kon[l.id]})}catch(e){}}
   return r};
  var _a=act;act=function(a,el,ev){var d=(el&&el.dataset)||{};
+  if(a==='ro-w5-prep'){var Ep=S.E,Tp=Ep.est;if(!Tp.kon)Tp.kon={};var on=d.on==='1';commit(Ep,(on?'убраны':'добавлены')+' черновые материалы');String(d.k).split(',').forEach(function(id){if(on)delete Tp.kon[id];else Tp.kon[id]=1});Tp.cartMsg='';render();try{var nb=document.querySelector('#ui [data-act="ro-w5-prep"]');if(nb)nb.focus({preventScroll:true})}catch(x){}return}
   if(a==='ro-w5-kt'){var T=S.E.est;if(!T.w5o)T.w5o={};T.w5o[d.id]=!T.w5o[d.id];render();
    var bt=document.querySelector('#ui .ro-w5-kh[data-id="'+d.id+'"]');if(bt)bt.focus({preventScroll:true});return}
   if(a==='ro-w5-rm'){S.E.est.roomOpen=!S.E.est.roomOpen;render();return}
@@ -20732,7 +20754,7 @@ document.addEventListener('DOMContentLoaded',function(){
  setTimeout(function(){var _ro=render;render=function(){
   var est=function(){return S.page==='editor'&&S.E&&S.E.stage==='est'?'est|'+S.E.est.mode:''};
   var k0=est(),c0=document.querySelector('#ui .ctr'),y0=c0?c0.scrollTop:0;
-  var r=_ro.apply(this,arguments);mob();try{document.querySelectorAll('#ui input[data-ind="1"]').forEach(function(x){x.indeterminate=true})}catch(e){}
+  var r=_ro.apply(this,arguments);mob();try{document.querySelectorAll('#ui input[data-ind="1"]').forEach(function(x){x.indeterminate=true});document.querySelectorAll('#ui input[data-chk="1"]').forEach(function(x){x.checked=true})}catch(e){}
   if(k0&&k0===est()&&!S._w5ret&&y0){var c1=document.querySelector('#ui .ctr');if(c1)c1.scrollTop=y0;
    /* «Смета неполная» дорисовывается чуть позже (ряд инструментов появляется) – прокрутку возвращаем ещё раз */
    Promise.resolve().then(function(){var c2=document.querySelector('#ui .ctr');if(c2&&k0===est())c2.scrollTop=y0})}
