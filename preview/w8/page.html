@@ -591,7 +591,7 @@ a.card.add3{display:flex}
 .cb h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 
 /* плашка «Продолжить работу» на главной (ТЗ 3.1) – ядро как у баннера хаба */
-.cp,a.card.cp{display:flex;align-items:center;gap:16px;padding:12px 12px 12px 12px;margin-bottom:24px}
+.cp{display:flex;align-items:center;gap:16px;padding:12px;margin-top:24px}
 .cp .pl{width:64px;height:48px;border-radius:10px;background:#EEF5F6;display:flex;align-items:center;justify-content:center;flex:none}
 .cp .pl svg{width:56px;height:42px}
 .cp .tx{flex:1;min-width:0}
@@ -688,8 +688,7 @@ function altBlock(){return '<section class="sec"><div class="sec-h"><h2 class="h
 
 /* ---------- главная: плашка ---------- */
 function vHome(){var r=OBJ[0].rooms[1];
- return '<a class="card cp" href="#"><span class="ov">Продолжить работу</span><span class="sep"></span><span class="pl">'+plan('kit')+'</span><span class="tx"><b>'+r.n+'</b><span>Этап «Отделка», '+OBJ[0].name+', '+r.a+'</span></span><span class="btn p m">Продолжить отделку'+ic('arrow')+'</span></a>'+
- '<div class="hh"><img class="d" src="home-hero.webp" alt=""><img class="m" src="home-hero-m.webp" alt=""></div>'}
+ return '<div class="hh"><img class="d" src="home-hero.webp" alt=""><img class="m" src="home-hero-m.webp" alt=""></div><div class="card cp"><span class="ov">Продолжить работу</span><span class="sep"></span><span class="pl">'+plan('kit')+'</span><span class="tx"><b>'+r.n+'</b><span>Этап «Отделка», '+OBJ[0].name+', '+r.a+'</span></span><a class="btn p m" href="#">Продолжить отделку'+ic('arrow')+'</a></div>'}
 
 /* ---------- v13: состояния ---------- */
 function roomsBlock(empty){var f=v5Full();var i=f.indexOf('<section class="s4">');var sec=f.slice(i);
