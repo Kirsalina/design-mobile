@@ -20560,7 +20560,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var need=b.R.filter(function(l){return l.role==='need'}),rec=b.R.filter(function(l){return l.role!=='need'});
     return grp2(sid(g)+'-m-'+sid(key)+'-n',t,need)+grp2(sid(g)+'-m-'+sid(key)+'-r',need.length?'Рекомендуем':t+' – рекомендуем',rec)}).join('')})}
  function prepBox(g,R){return box(g+':prep','Подготовка – черновые',R,function(){return grp2(sid(g)+'-p','Подготовка основания',R)})}
- function toolBox(R){return box('tools','Инструмент',R,function(){return grp2('tools-a','Один на всю смету',R)})}
+ function toolBox(R){return box('tools','Инструмент',R,function(){return grp2('tools-a','Выбрать все',R)})}
  function prepDesc(R){var nm=[],gs=[];R.forEach(function(l){var w=String(l.name||'').split(/[\s«]/)[0].toLowerCase();if(w&&nm.indexOf(w)<0)nm.push(w);(l._gs||[]).forEach(function(g){if(gs.indexOf(g)<0)gs.push(g)})});
   gs=GORD.filter(function(g){return gs.indexOf(g)>=0});var t=nm.join(', ');t=t.charAt(0).toUpperCase()+t.slice(1);return t+(gs.length?' – для '+andList2(gs.map(function(g){return GW[g]})):'')}
  /* S7 (Алина 26.11 09:37): выбор комнаты – в самой смете. Смета одной комнаты = расчёт так, как будто включена только она
@@ -20616,7 +20616,7 @@ document.addEventListener('DOMContentLoaded',function(){
    var fin=G.fin.length?'<div class="ro-w5-fin"><div class="ro-w5-gl">'+G.fin.map(row).join('')+'</div></div>':'';
    return a+g+body+fin+mountBox(g,G.mount)+prepBox(g,G.prep)+end});
   if(KS.tool.length){var ton=KS.tool.filter(function(l){return l.on}),tsm=ton.reduce(function(x,l){return x+(l.sum||0)},0);
-   var tg='<section class="estimate-group ro-w5-tools"><h4 class="eg"><span>Инструмент</span><small>'+R0(tsm)+'</small></h4><div class="ro-w5-k ro-w5-tk"><div id="w5b-tools">'+grp2('tools-a','Один на всю смету',KS.tool)+'</div></div></section>';var li=h.lastIndexOf('</section>');if(li>=0)h=h.slice(0,li+10)+tg+h.slice(li+10)}
+   var tg='<section class="estimate-group ro-w5-tools"><h4 class="eg"><span>Инструмент</span><small>'+R0(tsm)+'</small></h4><div class="ro-w5-k ro-w5-tk"><div id="w5b-tools">'+grp2('tools-a','Выбрать все',KS.tool)+'</div></div></section>';var li=h.lastIndexOf('</section>');if(li>=0)h=h.slice(0,li+10)+tg+h.slice(li+10)}
   if(KS.prepAll.length){var pon=KS.prepAll.filter(function(l){return l.on}).length,all1=pon===KS.prepAll.length,psm=KS.prepAll.reduce(function(x,l){return x+(l.sum||0)},0);
    var ptg='<label class="estimate-list-head ro-w5-prep"><input type="checkbox" id="w5prep" data-m="w5ids" data-k="'+KS.prepAll.map(function(l){return l.id}).join(',')+'" data-t="черновые материалы"'+(all1?' checked':'')+' aria-describedby="w5prep-d"><span>Черновые материалы<span class="mut" id="w5prep-d">'+esc(prepDesc(KS.prepAll))+'</span></span><small'+(all1?'':' class="off"')+'>'+(all1?'':'+ ')+R0(psm)+'</small></label>';
    h=h.replace(/(<label class="estimate-list-head">[\s\S]*?<\/label>)/,'$1'+ptg)}
