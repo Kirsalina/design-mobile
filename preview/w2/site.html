@@ -8847,7 +8847,7 @@ html body :is(.brand,.brand>span,.brand .wordmark):not(#ro-w4-a):not(#ro-w4-b):n
 @media (prefers-reduced-motion:reduce){html body :is(.button,.btn,.v-btn,.icon-button,.cart-stepper):not(#ro-w4-a):not(#ro-w4-b):not(#ro-w4-c){transition:none!important}}
 </style>
 <style id="ro-w2-home-css">
-/* W2 v38 (30.11 21:40): Кухня «Эспрессо» первой в «Популярном» раздела и на главной. W2 v37 (30.11 20:25): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
+/* W2 v39 (30.11 22:00): окно «Выберите комнату» – «Назад» плоской кнопкой, как крестик, с ровным отступом; у своих комнат только площадь, про мебель – в предупреждении. W2 v38 (30.11 21:40): Кухня «Эспрессо» первой в «Популярном» раздела и на главной. W2 v37 (30.11 20:25): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
    сетка 45/55, метка-строка 12 caps, заголовок 32 (тел. 28), описание 16/24, пункты с контурными иконками 24, кнопка 52. Справа – карусель популярных. */
 #design-app .ro-w2-banner{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);column-gap:32px;align-items:start;margin:24px 0 0;padding:48px;border-radius:16px;background:#EEF5F6;color:#152A4B}
 #design-app .ro-w2-hhead{grid-column:1;grid-row:1}
@@ -18272,7 +18272,7 @@ html body .shop .ro-w2-card .product-card-actions{display:flex!important;width:1
 #ro-w2-dlg .dialog-header{gap:8px}
 #ro-w2-dlg .ro-w2-back2{flex:none;margin:0 0 0 -8px;padding:0;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}
 #ro-w2-dlg .ro-w2-back2 svg{transform:none!important;width:20px;height:20px}
-#ro-w2-dlg .ro-w2-back2[hidden]{display:none}
+#ro-w2-dlg .ro-w2-back2[hidden]{display:none}html body #ro-w2-dlg .dialog-header .ro-w2-back2:not(#w2a):not(#w2b):not(#w2c):not(#w2d):not(#w2e):not(#w2f):not(#w2g):not(#w2h):not(#w2i):not(#w2j){width:44px!important;height:44px!important;margin:0!important;border-color:transparent!important;background:transparent!important;box-shadow:none!important;color:#152A4B!important}html body #ro-w2-dlg .dialog-header .ro-w2-back2:not(#w2a):not(#w2b):not(#w2c):not(#w2d):not(#w2e):not(#w2f):not(#w2g):not(#w2h):not(#w2i):not(#w2j):hover{background:rgba(21,42,75,.04)!important}
 #ro-w2-dlg .dialog-header h2{flex:1;min-width:0}
 html body #ro-w2-dlg .ro-w2-apt .ro-w2-ddw,html body #ro-w2-dlg .ro-w2-apt .ro-w2-ddw:first-child{margin-top:16px!important}
 #ro-w2-dlg .ro-w2-err:empty{display:none}
@@ -18667,7 +18667,7 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
    if(v==='new'){var R=aptRooms()||[],want=MATCH[d.folder]||[],pick=R.findIndex(function(r){return want.indexOf(r[1])>=0});
     h=R.map(function(r,k){return row('room',k,r[0],nb(num(r[2])+' м²'),k===pick)}).join('')+(R.length?'<p class="ro-w2-or">или</p>':'')+row('room','new','Новая комната',nb(num(d.area)+' м²')+'<br>Интерьер целиком, как на фото, с мебелью',pick<0)}
    else{var o=O[+v],full=!user&&o.rooms.length>=GUEST_ROOMS;
-    h=o.rooms.map(function(n,k){var a=o.areas&&o.areas[k];return row('room',k,n,(a?nb(num(a)+' м²')+'<br>':'')+'Только отделка, ваша мебель останется',false)}).join('')+(o.rooms.length?'<p class="ro-w2-or">или</p>':'')+row('room','new','Новая комната',full?'Нужен вход: без входа до '+GUEST_ROOMS+' комнат':nb(num(d.area)+' м²')+'<br>Интерьер целиком, как на фото, с мебелью',true)}
+    h=o.rooms.map(function(n,k){var a=o.areas&&o.areas[k];return row('room',k,n,(a?nb(num(a)+' м²')+'<br>':'')+'',false)}).join('')+(o.rooms.length?'<p class="ro-w2-or">или</p>':'')+row('room','new','Новая комната',full?'Нужен вход: без входа до '+GUEST_ROOMS+' комнат':nb(num(d.area)+' м²')+'<br>Интерьер целиком, как на фото, с мебелью',true)}
    box.innerHTML='<fieldset class="ro-w2-fs"><legend>Комната</legend><div class="pay-options ro-w2-rooms">'+h+'</div></fieldset>'}
   function setStep(n){step=n;s1.hidden=n!==1;s2.hidden=n!==2;
    dlg.querySelector('.ro-w2-back2').hidden=n!==2;dlg.querySelector('#ro-w2-dt').textContent=n===1?'Где примерить интерьер?':'Выберите комнату';
@@ -18678,7 +18678,7 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
   function label(){go.textContent=needLogin()?'Войти':step===1?'Далее':roomVal()!=='new'?'Применить к комнате':'Открыть';
    /* Алина 26.11: интерьер на свою комнату – предупредить, что отделка заменится */
    var w=f.querySelector('.ro-w2-warn'),v=objVal(),rv=roomVal(),o=v!=='new'&&v!=null?O[+v]:null;
-   if(step===2&&o&&rv!=='new'&&rv!=null&&!needLogin()){w.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>'+'<span>Отделку стен, пола и потолка в этой комнате заменим на интерьер.</span>';w.hidden=false}else{w.hidden=true;w.innerHTML=''}}
+   if(step===2&&o&&rv!=='new'&&rv!=null&&!needLogin()){w.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>'+'<span>Отделку стен, пола и потолка в этой комнате заменим на интерьер. Ваша мебель останется.</span>';w.hidden=false}else{w.hidden=true;w.innerHTML=''}}
   f.addEventListener('change',function(e){if(e.target.name==='obj')drawSlot();else label()});
   function err(n,t){var e=f.querySelector('[data-err="'+n+'"]'),i=f.elements[n];if(!e)return;e.innerHTML=t?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>'+t:'';i.toggleAttribute('aria-invalid',!!t)}
   f.addEventListener('submit',function(e){e.preventDefault();
