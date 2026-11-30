@@ -28,7 +28,7 @@ iframe{border:0;background:#fff;display:block;transform-origin:top left;position
 /* Одна ссылка: все состояния доставки и заказа. Каждая кнопка заново готовит данные (корзина, город, заказ) и открывает нужный экран. */
 var USER={phone:'79001234567',name:'Анна',email:'',addresses:[{id:'a1',street:'ул. Юбилейная, д. 25',flat:'14',entrance:'2',floor:'5',liftType:'yes',main:true}]};
 var CART=[['SH-020',6,true],['OB-102',3,true]];
-var DPL={sku:'DP-OBJ',name:'Дизайн-проект',pack:'PDF, 1 комната',price:2990,quantity:1};
+var DPL={sku:'DP-OBJ',name:'Дизайн-проект',pack:'Квартира на улице Мира, 3 комнаты',price:2990,quantity:1};
 var S=[
  {g:0,n:'Доставка: до бесплатной не хватает',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true]]},
  {g:0,n:'Доставка бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',16,true]]},
@@ -36,6 +36,8 @@ var S=[
  {g:0,n:'Проект: до бесплатного не хватает',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true],['DP-OBJ',1,true]]},
  {g:0,n:'Проект и доставка бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',30,true],['DP-OBJ',1,true]]},
  {g:0,n:'Только проект',h:'#/cart',cart:[['DP-OBJ',1,true]]},
+ {g:3,n:'Смета: добавить проект',h:'#/room/0-0/est',cart:[['SH-020',6,true]],scroll:'.ro-w3-dpe'},
+ {g:3,n:'Мои заказы: проект готов',h:'#/account/orders',order:'dpmat'},
  {g:3,n:'Оформление: только проект',h:'#/checkout',cart:[['DP-OBJ',1,true]],scroll:'.ro-w3-dponly'},
  {g:3,n:'Оформление: проект с материалами',h:'#/checkout',cart:[['SH-020',6,true],['OB-102',30,true],['DP-OBJ',1,true]],last:{how:'door'},scroll:'#ro-w3-dp-row'},
  {g:3,n:'Ждёт оплаты',h:'#/order/RO-1001',order:'dp',pay:'waiting'},
