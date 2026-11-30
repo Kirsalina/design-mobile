@@ -15,14 +15,14 @@ iframe{border:0;background:#fff;display:block;transform-origin:top left;position
 </style></head><body>
 <div class="bar" id="bar"><b>W8 Создать свой интерьер</b>
 
-<div class="g" data-k="s"><button data-x="0">Объектов нет</button><button data-x="1">Есть объекты</button></div>
+<div class="g" data-k="s"><button data-x="0">Объектов нет</button><button data-x="1">Есть объекты</button><button data-x="2">Объект без комнат</button><button data-x="3">Загрузка</button><button data-x="4">Ошибка</button></div>
 
 <div class="g" data-k="w"><button data-x="0">Компьютер</button><button data-x="768">Планшет</button><button data-x="390">Телефон</button><button data-x="360">360</button></div></div>
 <div class="stage" id="st"><div class="box" id="bx"><iframe id="fr" title="Страница"></iframe></div></div>
 <script>
 var fr=document.getElementById('fr'),st=document.getElementById('st'),bx=document.getElementById('bx'),bar=document.getElementById('bar');
 var C={v:"2",s:'0',u:'0',w:'0'};try{Object.assign(C,JSON.parse(localStorage.getItem('ro-pv-w8')||'{}'));C.v='12'}catch(_){}
-function load(){fr.src='page.html?v='+C.v+'&s='+C.s+'&u='+C.s}
+function load(){fr.src='page.html?v='+C.v+'&s='+C.s+'&u='+(C.s==='0'?'0':'1')}
 function fit(){document.querySelectorAll('.g').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.x===C[g.dataset.k]))})});
  st.style.top=bar.offsetHeight+'px';var W=+C.w;st.classList.toggle('full',!W);if(!W)return;
  var H=W===768?1024:844,k=Math.min(1,(st.clientWidth-16)/W),h=Math.max(H,Math.floor((st.clientHeight-16)/k));
