@@ -27424,7 +27424,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .acard .ro-w6-th svg rect{stroke:none}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .acard .ro-w6-t{display:flex;flex-direction:column;min-width:0}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .acard .ro-w6-nm{font-size:16px!important;line-height:24px!important;font-weight:600!important;color:#152A4B!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:anywhere}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .acard .ro-w6-q{font-size:14px;line-height:21px;color:#566273;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .acard .ro-w6-q{font-size:14px;line-height:21px;color:#566273;white-space:normal;overflow-wrap:anywhere}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .acard .ro-w6-p{font-size:16px;line-height:24px;font-weight:700;white-space:nowrap;color:#152A4B}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .acard .ro-w6-more{grid-template-columns:minmax(0,1fr) 20px!important;min-height:48px!important;font-size:16px!important;line-height:24px!important;font-weight:600!important}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g) .acard .ro-w6-more>.ic{width:20px;height:20px;color:#566273}
@@ -27721,10 +27721,10 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
    if(!ids.length){aText(E,cur?'Другого варианта нет: '+aMN(cur)+' уже '+KON[surfKind(k)]+'.':'Подходящих вариантов в каталоге нет.');return}
    var b0=String(say).replace(/\s*Показываю \d+ из \d+[^.]*\./,'').replace(/\s*(Какой|Какое) (ещё )?примерить\?\s*$/,'').replace(/\s*Примерить\?\s*$/,'').trim();if(b0&&!/[.!?:]$/.test(b0))b0+='.';
    if(ids.length===1){var id=ids[0],c=cost(E,id,k,'base'),d=c.sum-c0;
-    aSay(E,'info',(/:$/.test(b0)?b0:'Подходит один вариант:')+'\n'+aCap(noCol(aMN(id)))+' – '+c.qty+', '+rub(c.sum)+(cur?(d>0?', дороже на '+rub(d):d<0?', дешевле на '+rub(-d):''):'')+'.',{note:'Показал на плане, пока не применено.',w6:{mode:'fin',k:k,ids:[id],cur:cur,sel:id,one:1}});
+    aSay(E,'info',(/:$/.test(b0)?b0.replace(/:$/,'.'):'Подходит один вариант.')+(cur?'\nСейчас – '+noCol(aMN(cur))+', '+rub(c0)+'.':''),{w6:{mode:'fin',k:k,ids:[id],cur:cur,sel:id,one:1}});
     tryW6(E,k,id);if(E.view==='3d'&&k[0]==='w'&&typeof faceWall==='function')faceWall(E,+k.slice(1));return}
    var L=ids.slice(0,4),more=ids.length-L.length;
-   aSay(E,'info',(/:$/.test(b0)?b0:(b0||'Вот что подходит.')+(now?'\n'+now.trim():'')),{note:HINT++<1?'Нажмите на вариант – покажу на плане.':''},{w6:{mode:'fin',k:k,ids:L,all:more,cat:MAT[L[0]].cat,cur:cur,sel:null}});
+   aSay(E,'info',(/:$/.test(b0)?b0:(b0||'Вот что подходит.')+(now?'\n'+now.trim():'')),{note:HINT++<1?'Нажмите на вариант – покажу на плане.':'',w6:{mode:'fin',k:k,ids:L,all:more,cat:MAT[L[0]].cat,cur:cur,sel:null}});
    if(E.view==='3d'&&k[0]==='w'&&typeof faceWall==='function')faceWall(E,+k.slice(1))};finOffer.__w6=1}catch(e){}}
  function wrapEstAlts(){try{if(estAlts.__w6)return;estAlts=function(E,l,cheap){var A=alts(l),all=A.filter(function(a){return a.id!==l.eff}),ch=all.filter(function(a){return a.sum<l.sum});
    if(cheap&&!ch.length){aText(E,'Дешевле '+aMNg(l.eff)+' в каталоге нет – это самый доступный вариант для этого расчёта.');return}
@@ -27745,7 +27745,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
    '<span class="ro-w6-th" aria-hidden="true">'+(MAT[id]||PHOTO[id]?pthumb(id,'w6'+m.__i+'_'+i,40):'')+'</span><span class="ro-w6-t"><span class="ro-w6-nm">'+esc(noCol(MAT[id].name))+'</span><span class="ro-w6-q">'+(on&&w.mode==='fin'?'<span class="ro-w6-on">На плане</span>':'')+esc(sub)+'</span></span><b class="ro-w6-p">'+pr+'</b></div>'}
  function rowsHTML(m,last){var w=m.c.w6,E=S.E,on=w.mode==='fin'?selOf(E,m):w.sel;if(w.done)return '';if(!last)return '';
   var keep=w.mode==='fin'&&w.cur?'Оставить как есть':w.mode==='fin'?'Не применять':'';
-  if(w.one){return '<div class="ro-w6-ao"><button type="button" class="btn s48 pri" data-act="w6-ap">Применить</button><button type="button" class="btn s48" data-act="w6-keep">'+esc(keep)+'</button></div>'}
+  if(w.one){return '<div class="ro-w6-list" role="group" aria-label="Вариант">'+rowHTML(m,w,0,on===w.ids[0],true)+'</div><div class="ro-w6-ao"><button type="button" class="btn s48 pri" data-act="w6-ap">Применить</button><button type="button" class="btn s48" data-act="w6-keep">'+esc(keep)+'</button></div>'}
   var h='<div class="ro-w6-list" role="group" aria-label="Варианты">'+w.ids.map(function(id,i){var sel=w.mode==='estall'?w.sel===i:on===id;return rowHTML(m,w,i,sel,true)}).join('')+
    (w.all?'<button type="button" class="ro-w6-r ro-w6-more" data-act="w6-cat"><span>Ещё '+w.all+' в каталоге</span>'+I('chev')+'</button>':'')+'</div>';
   var has=w.mode==='estall'?w.sel!=null:!!on;
@@ -27754,7 +27754,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  function apply(E,m,lab){var w=m.c.w6,n0=E.chat.length;
   if(w.mode==='estall'){if(w.sel==null)return false;var it=w.items[w.sel];w.done=1;aiOpt(S,'eswap:'+it.line+':'+it.to)}
   else if(w.mode==='est'){if(!w.sel)return false;w.done=1;aiOpt(S,'eswap:'+w.line+':'+w.sel)}
-  else{var id=selOf(E,m);if(!id)return false;w.done=1;tryW6(E,w.k,id);aiOpt(S,'ftry:'+id)}
+  else{var id=selOf(E,m)||(w.one?w.ids[0]:null);if(!id)return false;w.done=1;tryW6(E,w.k,id);aiOpt(S,'ftry:'+id)}
   var u=E.chat[n0];if(u&&u.w==='u')u.t=lab;E.rtab='ai';return true}
  function wrapAct(){try{if(act.__w6)return;var _a=act;act=function(a,el,ev){var E=S.E,d=el&&el.dataset||{},m=E&&lastW6(E);
    if(/^w6-/.test(a)&&a!=='w6-half'&&a!=='w6-walls'&&E&&m){var w=m.c.w6,F=E.fin;
