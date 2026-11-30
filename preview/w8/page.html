@@ -588,7 +588,7 @@ a.card.add3{display:flex}
 .cb .pn.pn1 svg{display:block;width:auto!important;height:232px;aspect-ratio:242/214;max-width:100%;margin:0 auto}
 @media(max-width:1023px){.cb .pn.pn1 svg{height:200px}}
 /* длинное название комнаты – до 2 строк */
-.cb h1{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.cb h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 </style></head><body>
 <div id="app"></div>
 <script>
