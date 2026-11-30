@@ -20504,6 +20504,23 @@ document.addEventListener('DOMContentLoaded',function(){
  var nf=function(x){return String(Math.round(x*10)/10).replace('.',',')};
  var sid=function(id){return String(id).replace(/\W/g,'')};
  var noun=function(n){return String(n).split(/[\s«]/)[0].toLowerCase()};
+ /* W5-29 (Алина 30.11 15:51–15:59): общие материалы делятся по карточкам – у каждой поверхности свой грунт, шпаклёвка, затирка.
+    Считаем заново по формуле KIT для мест этой группы; округление в каждой группе своё (может выйти +1 упаковка). Инструмент («1 на объект»),
+    плинтус и порожек (только пол) не делим. id строки – «артикул@Группа»; галочка, аналог и «Подробнее» работают по этой строке. */
+ var W5GK={wall:'Стены',floor:'Пол',ceil:'Потолок'};
+ var _esp=estCalc;estCalc=function(s){var C=_esp.apply(this,arguments);try{var T=s.E.est;if(!T.kon)T.kon={};if(!T.kseen)T.kseen={};var K=roKit.KIT,out=[],ch=false,M=C.main||C.lines.filter(function(x){return !x.kit});
+  C.lines.forEach(function(l){if(!l.kit||l.kf==='obj'||l.kf==='perim'||l.kf==='doors'||/^TL-/.test(l.id)){out.push(l);return}
+   var per={},ord=[];M.forEach(function(p){var kd=roKit.kindOf(p.eff);if(!kd||!K[kd])return;K[kd].forEach(function(sl){if(sl[0]!==l.id)return;var f=sl[2],n=sl[3]||0;
+     p.places.forEach(function(pp){if(!pp.R)return;var sk=surfKind(pp.k),g=W5GK[sk],a=0;if(!g)return;var gg=targetGeo(pp.R,pp.k,pp.target);
+      if(f==='area')a=gg.area*n;else if(f==='tape'&&sk==='wall')a=2*(gg.W||0)/100;else return;
+      var o=per[g];if(!o){o=per[g]={amt:0,places:[],by:{},geo:{}};ord.push(g)}o.amt+=a;o.places.push(pp);if(!o.by[pp.ri])o.by[pp.ri]={amt:0,st:0}})})});
+   ord=ord.filter(function(g){return per[g].amt>0});if(ord.length===1){out.push(Object.assign({},l,{places:per[ord[0]].places}));return}if(ord.length<2){out.push(l);return}
+   Object.keys(l.kgeo||{}).forEach(function(gk){var x=l.kgeo[gk],g=W5GK[surfKind(x.k)];if(per[g])per[g].geo[gk]=x});
+   ord.forEach(function(g){var o=per[g],id=l.id+'@'+g,sw=T.kswap&&T.kswap[id]&&ACC[T.kswap[id]]?T.kswap[id]:l.eff,X=ACC[sw]||{};
+    if(!T.kseen[id]&&T.kon[l.id]){T.kon[id]=1;ch=true}
+    out.push(Object.assign({},l,fin1(sw,o.amt,0),{id:id,sku0:l.id,eff:sw,name:X.name||l.name,pack:X.pack,price:X.price,unit:'за '+X.pack,swapped:sw!==l.id,amt:o.amt,places:o.places,by:o.by,kgeo:o.geo,on:!!T.kon[id]}))})});
+  C.lines=out;var on=out.filter(function(l){return l.on});C.on=on.length;C.total=on.reduce(function(x,l){return x+(l.sum||0)},0);C.unk=on.filter(function(l){return l.sum==null}).length}catch(e){}return C};
+ if(typeof altsOf==='function'){var _w5alts=altsOf;altsOf=function(sku){return _w5alts(String(sku).split('@')[0])}}
  var _ec=estCalc;estCalc=function(s){var C=_ec.apply(this,arguments);try{var T=s.E.est;if(!T.kon)T.kon={};if(!T.kseen)T.kseen={};var ch=false,here={};
   C.lines.forEach(function(l){if(!l.kit)return;if(l.kf==='obj'&&l.role==='need')l.role='rec';here[l.id]=1;if(!T.kseen[l.id]){T.kseen[l.id]=1;if(l.role==='need'){T.kon[l.id]=1;l.on=true;ch=true}}});
   if(!S._w5sc)Object.keys(T.kseen).forEach(function(id){if(!here[id])delete T.kseen[id]});
@@ -20523,7 +20540,7 @@ document.addEventListener('DOMContentLoaded',function(){
  function row(l){var tg=l.swapped?'<span class="pbadge">Аналог</span>':'';
   return '<div class="ro-w5-r'+(l.on?'':' off')+'"><input type="checkbox" id="eon-'+l.id+'" data-m="eon" data-k="'+l.id+'"'+(l.on?' checked':'')+' aria-label="В смету: '+esc(l.name)+'">'+
    '<span class="ro-w5-th" aria-hidden="true">'+pthumb(l.eff,'w5'+sid(l.id),32)+'</span>'+
-   '<div class="ro-w5-t"><button type="button" class="ro-w5-n" data-act="ro-kit-det" data-id="'+l.id+'" title="'+esc(l.name)+'">'+pNb(esc(l.name))+'</button><span class="ro-w5-w">'+(l.swapped?'<span class="ro-w5-an">Аналог</span>':'')+kFor(l)+(l._gs&&l._gs.length>1?' · '+forWhom(l).toLowerCase():'')+'</span></div>'+
+   '<div class="ro-w5-t"><button type="button" class="ro-w5-n" data-act="ro-kit-det" data-id="'+l.id+'" title="'+esc(l.name)+'">'+pNb(esc(l.name))+'</button><span class="ro-w5-w">'+(l.swapped?'<span class="ro-w5-an">Аналог</span>':'')+kFor(l)+(l._gs&&l._gs.length>1?' · '+forWhom(l).toLowerCase():'')+(l.role!=='need'&&kCls(l.sku0||l.id)==='mount'?' · по желанию':'')+'</span></div>'+
    '<span class="ro-w5-q">'+qtyH(l.buy)+'</span><b class="ro-w5-s"'+(l.on?'':' aria-label="Не в смете, добавит '+R0(l.sum)+'"')+'>'+(l.on?'':'+\u00a0')+R0(l.sum)+'</b></div>'}
  function grp(own,key,title,R){if(!R.length)return '';var on=R.filter(function(l){return l.on}).length,id='w5g-'+sid(own.id)+'-'+key;
   return '<div class="ro-w5-rh"><input type="checkbox" id="'+id+'" data-m="w5g" data-k="'+own.id+':'+key+'"'+(on===R.length?' checked':'')+' aria-label="'+title+': выбрать все"><span class="t">'+title+'</span></div>'+'<div class="ro-w5-gl">'+R.map(row).join('')+'</div>'}
@@ -20548,18 +20565,20 @@ document.addEventListener('DOMContentLoaded',function(){
    var g=T.grp&&gs.indexOf(T.grp)>=0?T.grp:gs[0];R.g[g][c].push(l)});
   return R}
  function kKinds(l,g){var C=S._w5C,K=roKit.KIT,r=[];if(!C)return r;C.lines.forEach(function(p){if(p.kit)return;var kd=roKit.kindOf(p.eff);if(!kd||!K[kd]||r.indexOf(kd)>=0)return;
-   if(K[kd].some(function(x){return x[0]===l.id})&&p.places.some(function(pp){return GK[surfKind(pp.k)]&&(l._gs||[]).indexOf(GK[surfKind(pp.k)])>=0}))r.push(kd)});return r}
+   if(K[kd].some(function(x){return x[0]===(l.sku0||l.id)})&&p.places.some(function(pp){return GK[surfKind(pp.k)]&&(l._gs||[]).indexOf(GK[surfKind(pp.k)])>=0}))r.push(kd)});return r}
  function forWhom(l,g){var gs=l._gs||[g];return gs.length>1?'Для '+andList2(gs.map(function(x){return GW[x]})):''}
  function andList2(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' и '+a[a.length-1]}
  function grp2(key,title,R){if(!R.length)return '';var on=R.filter(function(l){return l.on}).length;
   return '<div class="ro-w5-rh"><input type="checkbox" id="w5s-'+key+'" data-m="w5ids" data-k="'+R.map(function(l){return l.id}).join(',')+'" data-t="'+esc(title.toLowerCase())+'"'+(on===R.length?' checked':'')+' aria-label="'+esc(title)+': выбрать все"><span class="t">'+esc(title)+'</span></div><div class="ro-w5-gl">'+R.map(row).join('')+'</div>'}
  function box(key,title,R,inner){if(!R.length)return '';var T=S.E.est;if(!T.w5o)T.w5o={};var op=!!T.w5o[key],on=R.filter(function(l){return l.on}),sm=on.reduce(function(x,l){return x+(l.sum||0)},0),k=sid(key);
   return '<div class="ro-w5-k" data-own="'+esc(key)+'"><button type="button" class="ro-w5-kh" data-act="ro-w5-kt" data-id="'+esc(key)+'" aria-expanded="'+op+'" aria-controls="w5b-'+k+'"><span class="t">'+title+'<span class="m"><span class="d"> · </span>'+on.length+' из '+R.length+'</span></span><b class="s'+(on.length?'':' z')+'">'+R0(sm)+'</b>'+I('down')+'</button>'+(op?'<div id="w5b-'+k+'">'+inner()+'</div>':'')+'</div>'}
+ var KGEN={paper:'обоев',paint:'краски',tile:'плитки',gres:'керамогранита',lam:'ламината',lino:'линолеума',panel:'панелей'};
+ /* W5-29: без «Рекомендуем» – подгруппа на покрытие «Для обоев / Для плитки…»; обязательное отмечено, остальное с подписью «по желанию» */
  function mountBox(g,R){return box(g+':mount','Для монтажа',R,function(){var by={},ord=[];R.forEach(function(l){var ks=kKinds(l,g),key=ks.join('+')||'x';if(!by[key]){by[key]={ks:ks,R:[]};ord.push(key)}by[key].R.push(l)});
-   return ord.map(function(key){var b=by[key],t=b.ks.length?'К '+andList2(b.ks.map(function(kd){return KTO[kd]||'отделке'})):'Для монтажа';
-    var need=b.R.filter(function(l){return l.role==='need'}),rec=b.R.filter(function(l){return l.role!=='need'});
-    return grp2(sid(g)+'-m-'+sid(key)+'-n',t,need)+grp2(sid(g)+'-m-'+sid(key)+'-r',need.length?'Рекомендуем':t+' – рекомендуем',rec)}).join('')})}
- function prepBox(g,R){return box(g+':prep','Подготовка – черновые',R,function(){return grp2(sid(g)+'-p','Подготовка основания',R)})}
+   return ord.map(function(key){var b=by[key],t=b.ks.length?'Для '+andList2(b.ks.map(function(kd){return KGEN[kd]||'отделки'})):'Для монтажа';
+    var Rs=b.R.filter(function(l){return l.role==='need'}).concat(b.R.filter(function(l){return l.role!=='need'}));
+    return grp2(sid(g)+'-m-'+sid(key),t,Rs)}).join('')})}
+ function prepBox(g,R){return box(g+':prep','Подготовка – черновые',R,function(){return grp2(sid(g)+'-p','Выбрать все',R)})}
  function toolBox(R){return box('tools','Инструмент',R,function(){return grp2('tools-a','Выбрать все',R)})}
  function prepDesc(R){var nm=[],gs=[];R.forEach(function(l){var w=String(l.name||'').split(/[\s«]/)[0].toLowerCase();if(w&&nm.indexOf(w)<0)nm.push(w);(l._gs||[]).forEach(function(g){if(gs.indexOf(g)<0)gs.push(g)})});
   gs=GORD.filter(function(g){return gs.indexOf(g)>=0});var t=nm.join(', ');t=t.charAt(0).toUpperCase()+t.slice(1);return t+(gs.length?' – для '+andList2(gs.map(function(g){return GW[g]})):'')}
@@ -20660,6 +20679,7 @@ document.addEventListener('DOMContentLoaded',function(){
      t.focus({preventScroll:true})}catch(x){}})}}
   return r};
  var _ch=estChange;estChange=function(m,k,v,el){if(el&&el.id&&(m==='eon'||m==='w5g'||m==='eall'))S._w5f=el.id;
+  if(m==='eon'&&String(k).indexOf('@')>0){var Eo=S.E,To=Eo.est;if(!To.kon)To.kon={};var Lo=estCalc(S).lines.filter(function(x){return x.id===k})[0];commit(Eo,(el.checked?'добавлено: ':'убрано: ')+String(Lo?Lo.name:'материал').toLowerCase());if(el.checked)To.kon[k]=1;else delete To.kon[k];To.cartMsg='';return true}
   var T=S.E.est;
   if(m==='w5room'){T.w5room=v===''||v==null?null:+v;return true}
   if(m==='w5ids'){var E2=S.E,ids=String(k).split(',').filter(Boolean);if(!T.kon)T.kon={};
