@@ -20485,6 +20485,16 @@ html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep:not(#
 #ui .ro-w5-k.ro-w5-ksel>.ro-w5-kc{position:absolute;left:14px;top:17px;margin:0!important;z-index:1}
 #ui .ro-w5-k.ro-w5-ksel>.ro-w5-kh{padding-left:48px!important}
 @media (max-width:700px){#ui .ro-w5-k.ro-w5-ksel>.ro-w5-kc{left:16px;top:16px}#ui .ro-w5-k.ro-w5-ksel>.ro-w5-kh{padding-left:46px!important}}
+
+/* W5-31: две карточки «Отделка» и «Черновые» – одна под другой с шагом 8 */
+html body #ui.ro-w5-est .estimate-list>label.estimate-list-head.ro-w5-prep.ro-w5-fc:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin:4px 0 8px!important}
+
+/* W5-32 (самоаудит): «частично» – тире на бирюзовом, как у галочки; «Инструмент» – «Выбрать все» в строке полосы, как у «Подготовки» */
+html body #ui input[type=checkbox]:indeterminate:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){background-color:rgb(25,203,216)!important;border-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E")!important;background-size:16px 16px!important;background-position:center!important;background-repeat:no-repeat!important}
+html body #ui.ro-w5-est .estimate-group.ro-w5-tools{position:relative}
+html body #ui.ro-w5-est .estimate-group.ro-w5-tools>.ro-w5-tc{position:absolute;left:15px;top:15px;margin:0!important;z-index:1}
+html body #ui.ro-w5-est .estimate-group.ro-w5-tools>h4.eg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){padding-left:48px!important}
+@media (max-width:700px){html body #ui.ro-w5-est .estimate-group.ro-w5-tools>.ro-w5-tc{left:17px;top:12px}html body #ui.ro-w5-est .estimate-group.ro-w5-tools>h4.eg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){padding-left:47px!important}}
 </style>
 <script id="ro-w5-smeta">
 /* W5, S1 v5 (25.11, 22:40: фидбэк Алины 19:55 – улучшить в контексте конструктора, не «как корзина»).
@@ -20577,7 +20587,7 @@ document.addEventListener('DOMContentLoaded',function(){
  function grp2(key,title,R){if(!R.length)return '';var on=R.filter(function(l){return l.on}).length;
   return '<div class="ro-w5-rh"><input type="checkbox" id="w5s-'+key+'" data-m="w5ids" data-k="'+R.map(function(l){return l.id}).join(',')+'" data-t="'+esc(title.toLowerCase())+'"'+(on===R.length?' checked':'')+' aria-label="'+esc(title)+': выбрать все"><span class="t">'+esc(title)+'</span></div><div class="ro-w5-gl">'+R.map(row).join('')+'</div>'}
  function box(key,title,R,inner,sel){if(!R.length)return '';var T=S.E.est;if(!T.w5o)T.w5o={};var op=!!T.w5o[key],on=R.filter(function(l){return l.on}),sm=on.reduce(function(x,l){return x+(l.sum||0)},0),k=sid(key);
-  var cb=sel?'<input type="checkbox" class="ro-w5-kc" id="w5s-'+k+'" data-m="w5ids" data-k="'+R.map(function(l){return l.id}).join(',')+'" data-t="'+esc(String(title).toLowerCase())+'"'+(on.length===R.length?' checked':'')+' aria-label="'+esc(title)+': выбрать все">':'';
+  var cb=sel?'<input type="checkbox" class="ro-w5-kc" id="w5s-'+k+'" data-m="w5ids" data-k="'+R.map(function(l){return l.id}).join(',')+'" data-t="'+esc(String(title).toLowerCase())+'"'+(on.length===R.length?' checked':'')+(on.length&&on.length<R.length?' data-ind="1"':'')+' aria-label="'+esc(title)+': выбрать все">':'';
   return '<div class="ro-w5-k'+(sel?' ro-w5-ksel':'')+'" data-own="'+esc(key)+'">'+cb+'<button type="button" class="ro-w5-kh" data-act="ro-w5-kt" data-id="'+esc(key)+'" aria-expanded="'+op+'" aria-controls="w5b-'+k+'"><span class="t">'+title+'<span class="m"><span class="d"> · </span>'+on.length+' из '+R.length+'</span></span><b class="s'+(on.length?'':' z')+'">'+R0(sm)+'</b>'+I('down')+'</button>'+(op?'<div id="w5b-'+k+'">'+inner()+'</div>':'')+'</div>'}
  var KGEN={paper:'обоев',paint:'краски',tile:'плитки',gres:'керамогранита',lam:'ламината',lino:'линолеума',panel:'панелей'};
  /* W5-29: без «Рекомендуем» – подгруппа на покрытие «Для обоев / Для плитки…»; обязательное отмечено, остальное с подписью «по желанию» */
@@ -20642,16 +20652,25 @@ document.addEventListener('DOMContentLoaded',function(){
    var fin=G.fin.length?'<div class="ro-w5-fin"><div class="ro-w5-gl">'+G.fin.map(row).join('')+'</div></div>':'';
    return a+g+body+fin+mountBox(g,G.mount)+prepBox(g,G.prep)+end});
   if(KS.tool.length){var ton=KS.tool.filter(function(l){return l.on}),tsm=ton.reduce(function(x,l){return x+(l.sum||0)},0);
-   var tg='<section class="estimate-group ro-w5-tools"><h4 class="eg"><span>Инструмент</span><small>'+R0(tsm)+'</small></h4><div class="ro-w5-k ro-w5-tk"><div id="w5b-tools">'+grp2('tools-a','Выбрать все',KS.tool)+'</div></div></section>';var li=h.lastIndexOf('</section>');if(li>=0)h=h.slice(0,li+10)+tg+h.slice(li+10)}
-  if(KS.prepAll.length){var pon=KS.prepAll.filter(function(l){return l.on}).length,all1=pon===KS.prepAll.length,psm=KS.prepAll.reduce(function(x,l){return x+(l.sum||0)},0);
-   var ptg='<label class="estimate-list-head ro-w5-prep"><input type="checkbox" id="w5prep" data-m="w5ids" data-k="'+KS.prepAll.map(function(l){return l.id}).join(',')+'" data-t="черновые материалы"'+(all1?' checked':'')+' aria-describedby="w5prep-d"><span>Черновые материалы<span class="mut" id="w5prep-d">'+esc(prepDesc(KS.prepAll))+'</span></span><small'+(all1?'':' class="off"')+'>'+(all1?'':'+ ')+R0(psm)+'</small></label>';
-   h=h.replace(/(<label class="estimate-list-head">[\s\S]*?<\/label>)/,'$1'+ptg)}
+   var tall=ton.length===KS.tool.length,tpart=ton.length&&!tall;
+   var tg='<section class="estimate-group ro-w5-tools"><input type="checkbox" class="ro-w5-tc" id="w5s-tools" data-m="w5ids" data-k="'+KS.tool.map(function(l){return l.id}).join(',')+'" data-t="инструмент"'+(tall?' checked':'')+(tpart?' data-ind="1"':'')+' aria-label="Инструмент: выбрать все"><h4 class="eg"><span>Инструмент</span><small>'+R0(tsm)+'</small></h4><div class="ro-w5-k ro-w5-tk"><div id="w5b-tools"><div class="ro-w5-gl">'+KS.tool.map(row).join('')+'</div></div></div></section>';var li=h.lastIndexOf('</section>');if(li>=0)h=h.slice(0,li+10)+tg+h.slice(li+10)}
+  /* W5-31 (Алина 30.11 16:51): две карточки одного вида вместо «Выбрать всё»: «Отделка» (покрытия + обязательное для монтажа) и «Черновые материалы».
+     Справа: если что-то отмечено – сумма отмеченного, если ничего – «+ полная сумма». Галочка: всё – отмечена, часть – «частично» (–), ничего – пустая. */
+  function w5card(id,m,title,desc,R,cls){if(!R.length)return '';var on=R.filter(function(l){return l.on}),full=R.reduce(function(x,l){return x+(l.sum||0)},0),os=on.reduce(function(x,l){return x+(l.sum||0)},0),all=on.length===R.length,part=on.length&&!all;
+   return '<label class="estimate-list-head ro-w5-prep'+(cls?' '+cls:'')+'"><input type="checkbox" id="'+id+'" data-m="'+m+'" data-k="'+R.map(function(l){return l.id}).join(',')+'" data-t="'+esc(title.toLowerCase())+'"'+(all?' checked':'')+(part?' data-ind="1"':'')+' aria-describedby="'+id+'-d"><span>'+esc(title)+'<span class="mut" id="'+id+'-d">'+esc(desc)+'</span></span><small'+(on.length?'':' class="off"')+'>'+(on.length?R0(os):'+ '+R0(full))+'</small></label>'}
+  var mainV=C.lines.filter(function(l){return !l.kit&&(!T.grp||l.grp===T.grp)}),needV=[];GORD.forEach(function(g){var G=KS.g[g];G.fin.concat(G.mount).forEach(function(l){if(l.role==='need')needV.push(l)})});
+  var nn=[];needV.forEach(function(l){var w=String(l.name||'').split(/[\s«]/)[0].toLowerCase();if(w&&nn.indexOf(w)<0)nn.push(w)});
+  var fcard=w5card('w5fin','w5fin','Отделка',(nn.length?'Покрытия, '+nn.slice(0,4).join(', '):'Покрытия'),mainV.concat(needV),'ro-w5-fc');
+  var ptg=w5card('w5prep','w5ids','Черновые материалы',prepDesc(KS.prepAll),KS.prepAll,'');
+  if(fcard||ptg)h=h.replace(/<label class="estimate-list-head">[\s\S]*?<\/label>/,fcard+ptg);
+  /* W5-32: нижняя строка итога (планшет / телефон) – «Итого» вместо «Выбрано 13 из 26» (считало и материалы; PM аудит 27.11, DS §17) */
+  h=h.replace(/(<div class="est-foot-s"><p class="sm mut">)Выбрано[\s\u00a0]*\d+[\s\u00a0]*из[\s\u00a0]*\d+(<\/p>)/,'$1Итого$2');
   var all=C.lines.length&&C.on===C.lines.length;
   h=h.replace(/(<input type="checkbox" id="eall"[^>]*?)\s?checked(?=[\s>])/,'$1');
   if(all)h=h.replace('<input type="checkbox" id="eall"','<input type="checkbox" id="eall" checked');
   var cv=C.lines.filter(function(l){return !l.kit});h=h.replace(/(<label class="estimate-list-head">[\s\S]*?<small>)[^<]*(<\/small>)/,'$1'+cv.filter(function(l){return l.on}).length+' из '+cv.length+'$2');
   var vis=C.lines.filter(function(l){return !l.kit&&(!T.grp||l.grp===T.grp)});
-  h=h.replace(/(<h4 class="eg"><span>(?:<i[\s\S]*?<\/i>)?)([^<]+)(<\/span><small>)[^<]*(<\/small>)/g,function(m,a,g,b,c){
+  h=h.replace(/(<h4 class="eg"><span>(?:<i[\s\S]*?<\/i>)?)([^<]+)(<\/span><small>)[^<]*(<\/small>)/g,function(m,a,g,b,c){if(g==='Инструмент')return m;
    var own=vis.filter(function(l){return l.grp===g}),ids={};own.forEach(function(l){ids[l.id]=1});
    var GG=KS.g[g]||{fin:[],mount:[],prep:[]},s=own.reduce(function(x,l){return x+(l.on?l.sum||0:0)},0)+GG.fin.concat(GG.mount,GG.prep).reduce(function(x,l){return x+(l.on?l.sum||0:0)},0);
    return a+g+b+R0(s)+c});
@@ -20685,10 +20704,12 @@ document.addEventListener('DOMContentLoaded',function(){
       var dy=t.getBoundingClientRect().top-y;if(sc&&sc!==document.body)sc.scrollTop+=dy;else window.scrollBy(0,dy)}
      t.focus({preventScroll:true})}catch(x){}})}}
   return r};
- var _ch=estChange;estChange=function(m,k,v,el){if(el&&el.id&&(m==='eon'||m==='w5g'||m==='eall'))S._w5f=el.id;
+ var _ch=estChange;estChange=function(m,k,v,el){if(el&&el.id&&(m==='eon'||m==='w5g'||m==='eall'||m==='w5fin'||m==='w5ids'))S._w5f=el.id;
   if(m==='eon'&&String(k).indexOf('@')>0){var Eo=S.E,To=Eo.est;if(!To.kon)To.kon={};var Lo=estCalc(S).lines.filter(function(x){return x.id===k})[0];commit(Eo,(el.checked?'добавлено: ':'убрано: ')+String(Lo?Lo.name:'материал').toLowerCase());if(el.checked)To.kon[k]=1;else delete To.kon[k];To.cartMsg='';return true}
   var T=S.E.est;
   if(m==='w5room'){T.w5room=v===''||v==null?null:+v;return true}
+  if(m==='w5fin'){var Ef=S.E,ids=String(k).split(',').filter(Boolean),Lf=scoped(function(){return estCalc(S)}).lines;if(!T.kon)T.kon={};if(!T.off)T.off={};
+   commit(Ef,(el.checked?'выбрана: ':'снята: ')+'отделка');ids.forEach(function(id){var l=Lf.filter(function(x){return x.id===id})[0];if(!l)return;if(l.kit){if(el.checked)T.kon[id]=1;else delete T.kon[id]}else{if(el.checked)delete T.off[id];else T.off[id]=1}});T.cartMsg='';return true}
   if(m==='w5ids'){var E2=S.E,ids=String(k).split(',').filter(Boolean);if(!T.kon)T.kon={};
    commit(E2,(el.checked?'выбраны: ':'сняты: ')+(el.dataset&&el.dataset.t||'материалы'));ids.forEach(function(id){if(el.checked)T.kon[id]=1;else delete T.kon[id]});T.cartMsg='';return true}
   if(m==='w5g'){var E=S.E,p=String(k).split(':'),own=p[0];if(!T.kon)T.kon={};
@@ -20711,7 +20732,7 @@ document.addEventListener('DOMContentLoaded',function(){
  setTimeout(function(){var _ro=render;render=function(){
   var est=function(){return S.page==='editor'&&S.E&&S.E.stage==='est'?'est|'+S.E.est.mode:''};
   var k0=est(),c0=document.querySelector('#ui .ctr'),y0=c0?c0.scrollTop:0;
-  var r=_ro.apply(this,arguments);mob();
+  var r=_ro.apply(this,arguments);mob();try{document.querySelectorAll('#ui input[data-ind="1"]').forEach(function(x){x.indeterminate=true})}catch(e){}
   if(k0&&k0===est()&&!S._w5ret&&y0){var c1=document.querySelector('#ui .ctr');if(c1)c1.scrollTop=y0;
    /* «Смета неполная» дорисовывается чуть позже (ряд инструментов появляется) – прокрутку возвращаем ещё раз */
    Promise.resolve().then(function(){var c2=document.querySelector('#ui .ctr');if(c2&&k0===est())c2.scrollTop=y0})}
