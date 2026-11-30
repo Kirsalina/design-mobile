@@ -23,7 +23,6 @@ body{display:flex;flex-direction:column}
 </style></head><body>
 <script id="ro-preview-label">(function(){var L="W1 Отделка",P=L+" – ";function fix(){if(document.title.indexOf(P)!==0)document.title=P+document.title.replace(/^W\d[^–]*– /,"");}fix();var t=document.querySelector("title");if(t)new MutationObserver(fix).observe(t,{childList:true,characterData:true,subtree:true});setInterval(fix,1000);function badge(){if(document.getElementById("ro-pv-badge"))return;var d=document.createElement("div");d.id="ro-pv-badge";d.textContent=L;d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;padding:4px 8px;border-radius:8px;background:rgba(21,42,75,.72);color:#fff;font:700 12px/16px Manrope,Arial,sans-serif;letter-spacing:.02em";document.body.appendChild(d);}if(document.body)badge();else document.addEventListener("DOMContentLoaded",badge);})();</script>
 
-
 <div class="ro-stage"><div class="ro-box" id="ro-box">
   <div class="ro-load" id="ro-load" hidden>Загружаем…</div>
   <div class="ro-stub" id="ro-stub" hidden><div class="in"><h1 id="ro-stub-h"></h1><p id="ro-stub-p"></p><a href="#/">На главную</a></div></div>
@@ -2372,7 +2371,7 @@ html body details.faq-item summary:active{background:#EEF5F6!important}
 <section aria-labelledby="materials-title" class="materials-section scale-catalog" id="catalog">
   <div class="scale-home">
     <div class="section-head"><div><h2 id="materials-title">Каталог материалов</h2><p class="section-description">Выберите поверхность или тип материала</p></div></div>
-    <div class="categories"><category-link style="--surface-photo:url(../home-first/assets/category-wall-photo.png)" label="Стены" detail="Обои, краски, плитка" kind="wall" target="walls"></category-link><category-link style="--surface-photo:url(../home-first/assets/category-floor-photo.png)" label="Пол" detail="Ламинат, керамогранит" kind="floor" target="floor"></category-link><category-link style="--surface-photo:url(../home-first/assets/category-ceiling-photo.png)" label="Потолок" detail="Отделка и комплектующие" kind="ceiling" target="ceiling"></category-link></div>
+    <div class="categories"><category-link style="--surface-photo:url(../home-first/../../assets/category-wall-photo.png)" label="Стены" detail="Обои, краски, плитка" kind="wall" target="walls"></category-link><category-link style="--surface-photo:url(../home-first/../../assets/category-floor-photo.png)" label="Пол" detail="Ламинат, керамогранит" kind="floor" target="floor"></category-link><category-link style="--surface-photo:url(../home-first/../../assets/category-ceiling-photo.png)" label="Потолок" detail="Отделка и комплектующие" kind="ceiling" target="ceiling"></category-link></div>
     <div class="scale-types-head"><h3 class="scale-types-title">По типу материала</h3><a class="scale-all" href="#all-materials" data-preview="Весь каталог">Все материалы <ui-icon name="arrow-right"></ui-icon></a></div>
     <nav class="material-nav" aria-label="Основные типы материалов"><a href="#paints" data-preview="Краски">Краски <ui-icon name="chevron-right"></ui-icon></a><a href="#wallpaper" data-preview="Обои">Обои <ui-icon name="chevron-right"></ui-icon></a><a href="#laminate" data-preview="Ламинат">Ламинат <ui-icon name="chevron-right"></ui-icon></a><a href="#tiles" data-preview="Плитка">Плитка <ui-icon name="chevron-right"></ui-icon></a><a href="#primers" data-preview="Грунтовки">Грунтовки <ui-icon name="chevron-right"></ui-icon></a><a href="#adhesives" data-preview="Клей">Клей <ui-icon name="chevron-right"></ui-icon></a></nav>
 
@@ -2390,7 +2389,7 @@ html body details.faq-item summary:active{background:#EEF5F6!important}
         <video controls playsinline muted preload="metadata" poster="../../assets/e6a470914b3f.jpg" aria-label="Пример подбора отделки комнаты" width="1280" height="720">
           <source src="../../assets/f5ac73b82dfc.webm" type="video/webm">
           <source src="../../assets/e82ef01385ff.mp4" type="video/mp4">
-          <a href="../assistant-section/../founder-assistant/assets/ai.mp4">Открыть видео подбора отделки</a>
+          <a href="../assistant-section/../founder-assistant/../../assets/ai.mp4">Открыть видео подбора отделки</a>
         </video>
         <button class="ai-play" type="button" aria-label="Воспроизвести пример подбора отделки" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button>
       </div>
@@ -2733,19 +2732,19 @@ return function render(_ctx, _cache) {
         _createElementVNode("section", _hoisted_14, [_createElementVNode("div", _hoisted_15, [
           _cache[23] || (_cache[23] = _createElementVNode("div", { class: "section-head" }, [_createElementVNode("div", null, [_createElementVNode("h2", { id: "materials-title" }, "Каталог материалов"), _createElementVNode("p", { class: "section-description" }, "Выберите поверхность или тип материала")])], -1)),
           _createElementVNode("div", _hoisted_16, [_createVNode(_component_category_link, {
-            style: {"--surface-photo":"url(../home-first/assets/category-wall-photo.png)"},
+            style: {"--surface-photo":"url(../home-first/../../assets/category-wall-photo.png)"},
             label: "Стены",
             detail: "Обои, краски, плитка",
             kind: "wall",
             target: "walls"
           }), _createVNode(_component_category_link, {
-            style: {"--surface-photo":"url(../home-first/assets/category-floor-photo.png)"},
+            style: {"--surface-photo":"url(../home-first/../../assets/category-floor-photo.png)"},
             label: "Пол",
             detail: "Ламинат, керамогранит",
             kind: "floor",
             target: "floor"
           }), _createVNode(_component_category_link, {
-            style: {"--surface-photo":"url(../home-first/assets/category-ceiling-photo.png)"},
+            style: {"--surface-photo":"url(../home-first/../../assets/category-ceiling-photo.png)"},
             label: "Потолок",
             detail: "Отделка и комплектующие",
             kind: "ceiling",
@@ -2785,7 +2784,7 @@ return function render(_ctx, _cache) {
           }), _createElementVNode("source", {
             src: "../../assets/e82ef01385ff.mp4",
             type: "video/mp4"
-          }), _createElementVNode("a", { href: "../assistant-section/../founder-assistant/assets/ai.mp4" }, "Открыть видео подбора отделки")]), _createElementVNode("button", {
+          }), _createElementVNode("a", { href: "../assistant-section/../founder-assistant/../../assets/ai.mp4" }, "Открыть видео подбора отделки")]), _createElementVNode("button", {
             class: "ai-play",
             type: "button",
             "aria-label": "Воспроизвести пример подбора отделки",
@@ -8848,7 +8847,7 @@ html body :is(.brand,.brand>span,.brand .wordmark):not(#ro-w4-a):not(#ro-w4-b):n
 @media (prefers-reduced-motion:reduce){html body :is(.button,.btn,.v-btn,.icon-button,.cart-stepper):not(#ro-w4-a):not(#ro-w4-b):not(#ro-w4-c){transition:none!important}}
 </style>
 <style id="ro-w2-home-css">
-/* W2 v35 (30.11 17:30): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
+/* W2 v39 (30.11 22:00): окно «Выберите комнату» – «Назад» плоской кнопкой, как крестик, с ровным отступом; у своих комнат только площадь, про мебель – в предупреждении. W2 v38 (30.11 21:40): Кухня «Эспрессо» первой в «Популярном» раздела и на главной. W2 v37 (30.11 20:25): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
    сетка 45/55, метка-строка 12 caps, заголовок 32 (тел. 28), описание 16/24, пункты с контурными иконками 24, кнопка 52. Справа – карусель популярных. */
 #design-app .ro-w2-banner{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);column-gap:32px;align-items:start;margin:24px 0 0;padding:48px;border-radius:16px;background:#EEF5F6;color:#152A4B}
 #design-app .ro-w2-hhead{grid-column:1;grid-row:1}
@@ -8956,7 +8955,7 @@ html body :is(.brand,.brand>span,.brand .wordmark):not(#ro-w4-a):not(#ro-w4-b):n
 /* W2 v4 (27.11 15:34: заголовок сильнее, карусель «популярная гостиная / кухня / спальня / ванная», карточка без списка материалов). v3 (27.11, Алина 07:41): блок главной «Готовые интерьеры» – свой hero, как «Примерьте отделку до покупки», но ниже ростом.
    Слева обещание, 3 довода, кнопка и миниатюры популярных интерьеров (переключают витрину); справа большое фото интерьера с карточкой: название, материалы, цена.
    Данные – копия из каталога (W2 D: 4 интерьера с отметкой «популярное», цена = отделка + «для работы»). В админке – отметка «популярное» (D7). */
- var F=[{"id": "liv-mocha", "n": "Гостиная «Мокко»", "f": "Гостиная", "a": 18, "t": 66520, "i": "../../assets/75fbbb6487de.webp", "m": [["Стены", "Краска «Мокко»"], ["Стены", "Краска «Шоколад»"], ["Пол", "Ламинат «Ёлочка Медовая»"], ["Потолок", "Натяжной потолок «Молочный»"]]}, {"id": "kit-oak-graphite", "n": "Кухня «Эспрессо»", "f": "Кухня", "a": 8.96, "t": 33724, "i": "../../assets/kit-oak-graphite-1.webp", "m": [["Стены", "Краска «Профи»"], ["Стены", "Плитка «Палочки Белые»"], ["Пол", "Ламинат «Дуб Натур»"], ["Потолок", "Полотно натяжное матовое"]]}, {"id": "bed-cocoon", "n": "Спальня «Кокон»", "f": "Спальня", "a": 12.8, "t": 82578, "i": "../../assets/bed-cocoon-1.webp", "m": [["Стены", "Обои «Лён Тёплый»"], ["Стены", "Панель реечная «Дуб Тёплый»"], ["Пол", "Ламинат «Ясень Тёплый»"], ["Потолок", "Натяжной потолок «Молочный»"]]}, {"id": "bath-malachite", "n": "Ванная «Малахит»", "f": "Ванная", "a": 2.55, "t": 51508, "i": "../../assets/bath-malachite-1.webp", "m": [["Стены", "Плитка «Малахит»"], ["Стены", "Плитка «Молоко»"], ["Пол", "Керамогранит «Терраццо Светлый»"], ["Потолок", "Полотно натяжное матовое"]]}];
+ var F=[{"id": "kit-oak-graphite", "n": "Кухня «Эспрессо»", "f": "Кухня", "a": 8.96, "t": 33724, "i": "../../assets/kit-oak-graphite-1.webp", "m": [["Стены", "Краска «Профи»"], ["Стены", "Плитка «Палочки Белые»"], ["Пол", "Ламинат «Дуб Натур»"], ["Потолок", "Полотно натяжное матовое"]]}, {"id": "liv-mocha", "n": "Гостиная «Мокко»", "f": "Гостиная", "a": 18, "t": 66520, "i": "../../assets/liv-mocha-1.webp", "m": [["Стены", "Краска «Мокко»"], ["Стены", "Краска «Шоколад»"], ["Пол", "Ламинат «Ёлочка Медовая»"], ["Потолок", "Натяжной потолок «Молочный»"]]}, {"id": "bed-cocoon", "n": "Спальня «Кокон»", "f": "Спальня", "a": 12.8, "t": 82578, "i": "../../assets/bed-cocoon-1.webp", "m": [["Стены", "Обои «Лён Тёплый»"], ["Стены", "Панель реечная «Дуб Тёплый»"], ["Пол", "Ламинат «Ясень Тёплый»"], ["Потолок", "Натяжной потолок «Молочный»"]]}, {"id": "bath-malachite", "n": "Ванная «Малахит»", "f": "Ванная", "a": 2.55, "t": 51508, "i": "../../assets/bath-malachite-1.webp", "m": [["Стены", "Плитка «Малахит»"], ["Стены", "Плитка «Молоко»"], ["Пол", "Керамогранит «Терраццо Светлый»"], ["Потолок", "Полотно натяжное матовое"]]}];
  var rub=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0')+'\u00A0₽'};
  var num=function(n){return String(n).replace('.',',')};
  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -18290,7 +18289,7 @@ html body .shop .ro-w2-card .product-card-actions{display:flex!important;width:1
 #ro-w2-dlg .dialog-header{gap:8px}
 #ro-w2-dlg .ro-w2-back2{flex:none;margin:0 0 0 -8px;padding:0;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}
 #ro-w2-dlg .ro-w2-back2 svg{transform:none!important;width:20px;height:20px}
-#ro-w2-dlg .ro-w2-back2[hidden]{display:none}
+#ro-w2-dlg .ro-w2-back2[hidden]{display:none}html body #ro-w2-dlg .dialog-header .ro-w2-back2:not(#w2a):not(#w2b):not(#w2c):not(#w2d):not(#w2e):not(#w2f):not(#w2g):not(#w2h):not(#w2i):not(#w2j){width:44px!important;height:44px!important;margin:0!important;border-color:transparent!important;background:transparent!important;box-shadow:none!important;color:#152A4B!important}html body #ro-w2-dlg .dialog-header .ro-w2-back2:not(#w2a):not(#w2b):not(#w2c):not(#w2d):not(#w2e):not(#w2f):not(#w2g):not(#w2h):not(#w2i):not(#w2j):hover{background:rgba(21,42,75,.04)!important}
 #ro-w2-dlg .dialog-header h2{flex:1;min-width:0}
 html body #ro-w2-dlg .ro-w2-apt .ro-w2-ddw,html body #ro-w2-dlg .ro-w2-apt .ro-w2-ddw:first-child{margin-top:16px!important}
 #ro-w2-dlg .ro-w2-err:empty{display:none}
@@ -18399,7 +18398,7 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
  if(typeof products==='undefined'||typeof syncRoute!=='function')return;
  var IMG=window.RO_W2_IMG||{};
  /* 29.11 18:45: настоящие фото W9 (960×720 webp) */
- ['kit-oak-graphite','bed-cocoon','bath-malachite'].forEach(function(id){for(var i=1;i<=3;i++)IMG[id+'-'+i]='../../assets/'+id+'-'+i+'.webp';IMG[id+'-top']='../../assets/'+id+'-top.png'});
+ ['liv-mocha','kit-oak-graphite','bed-cocoon','bath-malachite'].forEach(function(id){for(var i=1;i<=3;i++)IMG[id+'-'+i]='../../assets/'+id+'-'+i+'.webp';IMG[id+'-top']='../../assets/'+id+'-top.png'});
  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
  var nb=function(s){return String(s).replace(/ /g,' ')};
  var num=function(v){return String(v).replace('.',',')};
@@ -18418,7 +18417,7 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
  (function(){try{var ar=typeof activeRoute==='string'?activeRoute:'';var sku=new URLSearchParams(ar).get('product');if(sku&&products.some(function(p){return p.sku===sku})){var d=document.getElementById('info');if(d&&d.open&&/не найден/.test((document.getElementById('info-title')||{}).textContent||''))d.close();if(typeof syncRoute==='function')syncRoute(ar,true)}}catch(e){}})();
  var D=[
     /* W9 29.11 (выбор Алины 17:25): 4 новых интерьера – первые в своих папках и на главной. Фото пока временные (liv1, kit1 …), заменить на <id>-1..3 / -top */
-  ['liv-mocha','living','Гостиная «Мокко»',18.0,'3,6 × 5,0',2.6,['liv1','liv2','liv3'],[['Стены',27.8,[['KR-D10',2]]],['Акцентная стена',13.0,[['KR-D11',1]]],['Пол',18.0,[['LM-D07',14]]],['Потолок',18.0,[['NT-D02',18.0]]]]],
+  ['liv-mocha','living','Гостиная «Мокко»',18.0,'3,6 × 5,0',2.6,['liv-mocha-1','liv-mocha-2','liv-mocha-3','liv-mocha-top'],[['Стены',27.8,[['KR-D10',2]]],['Акцентная стена',13.0,[['KR-D11',1]]],['Пол',18.0,[['LM-D07',14]]],['Потолок',18.0,[['NT-D02',18.0]]]]],
   ['kit-oak-graphite','kitchen','Кухня «Эспрессо»',8.96,'2,8 × 3,2',2.6,['kit-oak-graphite-1','kit-oak-graphite-2','kit-oak-graphite-3','kit-oak-graphite-top'],[['Стены',25.5,[['KR-006',1]]],['Фартук',1.92,[['PL-D07',5]]],['Пол',8.96,[['LM-201',5]]],['Потолок',8.96,[['NT-01',8.96]]]]],
   ['bed-cocoon','bed','Спальня «Кокон»',12.8,'3,2 × 4,0',2.6,['bed-cocoon-1','bed-cocoon-2','bed-cocoon-3','bed-cocoon-top'],[['Стены',25.4,[['OB-103',4]]],['Акцентная стена',8.3,[['SP-D01',6]]],['Пол',12.8,[['LM-D02',7]]],['Потолок',12.8,[['NT-D02',12.8]]]]],
   ['bath-malachite','bath','Ванная «Малахит»',2.55,'1,7 × 1,5',2.5,['bath-malachite-1','bath-malachite-2','bath-malachite-3','bath-malachite-top'],[['Акцентная стена',4.25,[['PL-D08',10]]],['Стены',10.55,[['PL-D01',10]]],['Пол',2.55,[['KN-D07',2]]],['Потолок',2.55,[['NT-01',2.55]]]]],
@@ -18448,8 +18447,9 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
  (function(){var NEW=['liv-mocha','kit-oak-graphite','bed-cocoon','bath-malachite'];
   /* 30.11 16:11 (Алина): фото 4 эксклюзивных интерьеров – только у них. Остальным – дефолтный набор своей комнаты. Кухня и спальня – старые временные, пока нет новых дефолтных фото */
   IMG['kids-demo-1']='../../assets/kids-demo-1.webp';IMG['kids-demo-2']='../../assets/kids-demo-2.webp';IMG['kids-demo-3']='../../assets/kids-demo-3.webp';
-  /* 30.11 17:20 (Алина): у всех не-эксклюзивных интерьеров комнаты – одно и то же одно фото. Кухня и спальня – временно старые, ждём дефолтные фото */
-  var SET={living:['liv1'],kitchen:['kit1'],bed:['bed1'],kids:['kids-demo-1'],bath:['bath1'],entry:['ent1']};
+  /* 30.11 17:20 (Алина): у всех не-эксклюзивных интерьеров комнаты – одно и то же одно фото. Кухня и спальня – дефолтные фото Алины 30.11 */
+  IMG['kitchen-demo']='../../assets/kitchen-demo.webp';IMG['bed-demo']='../../assets/bed-demo.webp';
+  var SET={living:['liv1'],kitchen:['kitchen-demo'],bed:['bed-demo'],kids:['kids-demo-1'],bath:['bath1'],entry:['ent1']};
   var cnt={};D.forEach(function(d){var L=SET[d.folder];if(NEW.indexOf(d.id)<0&&L){var k=(cnt[d.folder]=(cnt[d.folder]||0)+1)%L.length;d.img=L.slice(k).concat(L.slice(0,k))}})})();
  /* Описание интерьера (Алина 26.11 15:53: «продать» интерьер; источник – админка, поле «Описание», D7) */
  var DESC={"liv-olive": "Глубокий оливковый на стенах и тёплый светлый дуб – природная палитра, которая сейчас в тренде. Днём комната полна мягкого света, вечером уютна, как загородный дом.", "liv-light": "Молочные обои с лёгким шёлковым блеском и белёный дуб – максимум света и воздуха. Даже небольшая комната выглядит просторной, а мебель подойдёт любая.", "liv-oak": "Спокойный серый на стенах и глубокий дымчатый дуб – приём современной классики. Светлый верх и тёмный низ делают гостиную собранной и уютной.", "liv-graphite": "Графитовые стены и тёплый орех – смелый контраст для солнечной стороны. Тёмный цвет делает комнату камерной, а светлый потолок оставляет её лёгкой.", "kit-white": "Белая плитка с белой затиркой и пол под светлый известняк – кухня в духе скандинавского минимализма. Светлые поверхности отражают свет и легко моются.", "kit-sage": "Плитка цвета шалфея и стены в тон – один из самых модных оттенков сезона. Пол под светлый бетон добавляет современности, зелёный успокаивает.", "kit-stone": "Плитка под песчаник и пол под серый сланец – кухня с фактурой натурального камня. Белые стены держат баланс, чтобы камень не утяжелял комнату.", "bed-calm": "Песочные обои и тёплый дуб – мягкая палитра, где глазу не за что зацепиться перед сном. Спальня в духе японди: тихо, тепло, ничего лишнего.", "bed-canvas": "Обои с фактурой холста и светлый ясень – лёгкая спальня в скандинавском духе. Фактура видна при боковом свете и добавляет уюта без рисунка.", "kid-mint": "Мятные стены успокаивают, а практичный пол под дерево не боится игр и машинок. Детская, которая будет нравиться и в 5, и в 12 лет.", "kid-sky": "Небесно-синие стены и светлый дуб – яркая, но не утомляющая детская. Жемчужный потолок мягко рассеивает свет, и комната кажется выше.", "bath-stone": "Светлая плитка «Соль» и пол под сланец – ванная в светлом камне, где не видны капли и разводы. Сдержанная палитра, которая не надоест.", "bath-sand": "Тёплый песчаник на стенах и известняк на полу – ванная, похожая на спа. Бежевые тона делают маленькую комнату уютной, а не тесной.", "ent-light": "Белые стены и медовый дуб – прихожая, которая встречает теплом и кажется больше. Светлый пол пачкается заметно меньше, чем кажется.", "ent-oak": "Льняные обои и натуральный дуб – уютная прихожая с природной фактурой. Лён прощает мелкие следы, а дуб не выйдет из моды.", "liv-mocha": "Тёплый беж на стенах, шоколадная стена за диваном и пол «ёлочкой» под медовый дуб. Цвета мокко сейчас на пике моды, а гостиная выглядит дорого и по-домашнему.", "kit-oak-graphite": "Глубокий цвет эспрессо наверху, светлый дуб внизу и белый фартук из узкой глянцевой плитки. Строгая кухня без ручек на фасадах выглядит дорого и легко держит порядок.", "bed-cocoon": "Вся стена за кроватью в дубовых рейках, на остальных стенах обои под лён, пол под тёплый ясень. Спальня окутывает теплом и тишиной, а рейки на войлоке ещё и приглушают звук.", "bath-malachite": "Малахитовая стена у ванны, светлые стены вокруг и пол под терраццо. Сочный зелёный оживляет маленькую ванную, а светлый фон делает её просторнее и легче."};
@@ -18500,7 +18500,7 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
    '<div class="card-body"><div class="card-head"><h3><a class="card-link" href="#design='+d.id+'" data-route>'+esc(d.name)+'</a></h3><div class="meta"><p>'+esc(folderName(d.folder))+', '+nb(num(d.area)+' м²')+'</p></div></div>'+
    '<div class="card-bottom"><p class="offer-price"><strong class="price">'+rub(s)+'</strong><span class="price-note">за все материалы</span></p><div class="product-card-actions"><button type="button" class="button" data-w2-open="'+d.id+'" aria-label="Примерить интерьер «'+esc(d.name)+'» у себя">Примерить</button></div></div></div></article>'}
  var PLURAL={living:'Гостиные',kitchen:'Кухни',bed:'Спальни',kids:'Детские',bath:'Ванные',entry:'Прихожие'};
- var POPS=['liv-mocha','kit-oak-graphite','bed-cocoon','bath-malachite']; /* «Популярное» – по одному на комнату, отметка в админке (D7) */
+ var POPS=['kit-oak-graphite','liv-mocha','bed-cocoon','bath-malachite']; /* «Популярное» – по одному на комнату, отметка в админке (D7) */
  function featImg(F){return '<a class="ro-w2-fimg2" href="#design='+F.id+'" data-route tabindex="-1" aria-hidden="true"><img src="'+img(F.img[0])+'" alt="" loading="lazy"></a>'}
  function featBody(F){var first=(DESC[F.id]||'').split('. ')[0];
   return '<span class="ro-w2-badge2">Популярное</span><h2 id="ro-w2-ft"><a href="#design='+F.id+'" data-route>'+esc(F.name)+'</a></h2><p class="meta">'+esc(folderName(F.folder))+', '+nb(num(F.area)+' м²')+'</p>'+
@@ -18508,9 +18508,9 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
    '<div class="ro-w2-fbuy"><p class="offer-price"><strong class="price">'+rub(total(F))+'</strong><span class="price-note">за все материалы</span></p></div>'}
  function byId(id){return D.filter(function(d){return d.id===id})[0]}
  var popI=0;var arrowR='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
- var PICK='liv-mocha'; /* «Популярное» – в админке отметка (D7) */
+ var PICK='kit-oak-graphite'; /* «Популярное» – в админке отметка (D7) */
  function drawHome(){var F=D.filter(function(d){return d.id===PICK})[0]||D[0];
-  /* 30.11 17:01 (Алина): фото 4 эксклюзивных интерьеров – только у них. Шапка раздела – свои 3 картинки (временно образцы/макет/краска, ждём новые) */
+  /* 30.11 17:01 (Алина): фото 4 эксклюзивных интерьеров – только у них. Шапка раздела – свои 3 картинки (гостиная-столовая, ванная, прихожая, Алина 30.11) */
   var hero=[1,2,3].map(function(i){return '../../assets/interiors-head-'+i+'.webp'});
   page.innerHTML=loc('','')+
    '<div class="ro-w2-hero"><div class="ro-w2-hcopy"><h1 id="ro-w2-t" tabindex="-1">Готовые интерьеры</h1>'+
@@ -18684,7 +18684,7 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
    if(v==='new'){var R=aptRooms()||[],want=MATCH[d.folder]||[],pick=R.findIndex(function(r){return want.indexOf(r[1])>=0});
     h=R.map(function(r,k){return row('room',k,r[0],nb(num(r[2])+' м²'),k===pick)}).join('')+(R.length?'<p class="ro-w2-or">или</p>':'')+row('room','new','Новая комната',nb(num(d.area)+' м²')+'<br>Интерьер целиком, как на фото, с мебелью',pick<0)}
    else{var o=O[+v],full=!user&&o.rooms.length>=GUEST_ROOMS;
-    h=o.rooms.map(function(n,k){var a=o.areas&&o.areas[k];return row('room',k,n,(a?nb(num(a)+' м²')+'<br>':'')+'Только отделка, ваша мебель останется',false)}).join('')+(o.rooms.length?'<p class="ro-w2-or">или</p>':'')+row('room','new','Новая комната',full?'Нужен вход: без входа до '+GUEST_ROOMS+' комнат':nb(num(d.area)+' м²')+'<br>Интерьер целиком, как на фото, с мебелью',true)}
+    h=o.rooms.map(function(n,k){var a=o.areas&&o.areas[k];return row('room',k,n,(a?nb(num(a)+' м²')+'<br>':'')+'',false)}).join('')+(o.rooms.length?'<p class="ro-w2-or">или</p>':'')+row('room','new','Новая комната',full?'Нужен вход: без входа до '+GUEST_ROOMS+' комнат':nb(num(d.area)+' м²')+'<br>Интерьер целиком, как на фото, с мебелью',true)}
    box.innerHTML='<fieldset class="ro-w2-fs"><legend>Комната</legend><div class="pay-options ro-w2-rooms">'+h+'</div></fieldset>'}
   function setStep(n){step=n;s1.hidden=n!==1;s2.hidden=n!==2;
    dlg.querySelector('.ro-w2-back2').hidden=n!==2;dlg.querySelector('#ro-w2-dt').textContent=n===1?'Где примерить интерьер?':'Выберите комнату';
@@ -18695,7 +18695,7 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
   function label(){go.textContent=needLogin()?'Войти':step===1?'Далее':roomVal()!=='new'?'Применить к комнате':'Открыть';
    /* Алина 26.11: интерьер на свою комнату – предупредить, что отделка заменится */
    var w=f.querySelector('.ro-w2-warn'),v=objVal(),rv=roomVal(),o=v!=='new'&&v!=null?O[+v]:null;
-   if(step===2&&o&&rv!=='new'&&rv!=null&&!needLogin()){w.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>'+'<span>Отделку стен, пола и потолка в этой комнате заменим на интерьер.</span>';w.hidden=false}else{w.hidden=true;w.innerHTML=''}}
+   if(step===2&&o&&rv!=='new'&&rv!=null&&!needLogin()){w.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>'+'<span>Отделку стен, пола и потолка в этой комнате заменим на интерьер. Ваша мебель останется.</span>';w.hidden=false}else{w.hidden=true;w.innerHTML=''}}
   f.addEventListener('change',function(e){if(e.target.name==='obj')drawSlot();else label()});
   function err(n,t){var e=f.querySelector('[data-err="'+n+'"]'),i=f.elements[n];if(!e)return;e.innerHTML=t?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>'+t:'';i.toggleAttribute('aria-invalid',!!t)}
   f.addEventListener('submit',function(e){e.preventDefault();
@@ -28117,6 +28117,9 @@ html body #ui.dev-m section.sheet .pcard.cv .cv-a{margin-top:12px}
 #ui .ro-w1-dn{font:600 14px/20px Manrope,system-ui,sans-serif;color:#152A4B;white-space:nowrap}
 #ui .ro-w1-dm{font:400 14px/20px Manrope,system-ui,sans-serif;color:#5B6B7E;text-align:right;min-width:0}
 #ui .ro-w1-dsg .pfoot{margin-top:4px!important}
+/* лишние стены – спокойный блок-сообщение, как в окне «Где примерить» (W2), не ошибка (Алина 30.11) */
+#ui .ro-w1-dnote{display:flex;gap:8px;align-items:center;margin:0;padding:10px 12px;border-radius:10px;background:#EEF5F6;color:#152A4B;border:1px solid #BCDDE2;box-shadow:0 1px 2px rgba(21,42,75,.04),0 10px 26px -18px rgba(21,42,75,.25);font:400 14px/21px Manrope,system-ui,sans-serif}
+#ui .ro-w1-dnote svg{width:20px;height:20px;flex:none;color:#006B79}
 /* телефон: шторка короткая, чтобы над ней был виден план с цветными стенами */
 #ui.dev-m .ro-w1-dsg>.mut:not(.sm),#ui.dev-m .ro-w1-dl{display:none}
 #ui.dev-m .ro-w1-dsg{gap:8px}
@@ -28205,10 +28208,10 @@ html body #ui.dev-m section.sheet .pcard.cv .cv-a{margin-top:12px}
   ['floor','ceil'].forEach(function(k){var b=m[k].base;rows+='<li class="ro-w1-dr"><span class="ro-w1-dt" aria-hidden="true">'+pthumb(b,'dt'+k,32)+'</span><span class="ro-w1-dn">'+surfName(k)+'</span><span class="ro-w1-dm">'+esc2(MAT[b].name)+'</span></li>'});
   var tot=0;try{tot=estCalc(S).total}catch(e){}
   return '<h3>Интерьер на вашу комнату</h3><p class="ro-w1-dsub">'+esc2(d.n)+'</p>'+
-   '<p class="mut">Нажимайте «Повернуть», пока отделка не ляжет как нравится. На плане стены окрашены в цвет своего покрытия.</p>'+
+   '<p class="mut">Нажимайте «Повернуть», пока отделка не ляжет как нравится.</p>'+
    '<ul class="ro-w1-dl">'+rows+'</ul>'+
-   (miss.length?'<p class="warnp" role="status">'+I('alert')+'<span>Интерьер рассчитан на 4 стены, а в комнате их '+n+'. '+(miss.length>1?'Стены '+miss.join(', ')+' останутся':'Стена '+miss[0]+' останется')+' без покрытия – выберите для '+(miss.length>1?'них':'неё')+' покрытие после «Применить».</p>':'')+
-   '<p class="mut sm">Примеряем только отделку, ваша мебель останется на месте.</p>'+
+   (miss.length?'<p class="ro-w1-dnote" role="status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>'+'<span>Интерьер рассчитан на 4 стены, а в комнате их '+n+'. '+(miss.length>1?'Стены '+miss.join(', ')+' останутся':'Стена '+miss[0]+' останется')+' без покрытия – выберите для '+(miss.length>1?'них':'неё')+' покрытие после «Применить».</p>':'')+
+   
    '<div class="pfoot"><button type="button" class="btn pri wide" data-ro-dsg="ok">Применить</button><div class="half"><button type="button" class="btn" data-ro-dsg="rot">'+I('rot')+'Повернуть</button><button type="button" class="btn" data-ro-dsg="x">Отменить</button></div></div>'}
  function bands(E){var sv=document.querySelector('#ui .ctr .plan svg');if(!sv||sv.querySelector('.ro-w1-band'))return;var n=E.pts.length,g='<g class="ro-w1-band" pointer-events="none">';
   for(var i=0;i<n;i++){var w=wall(E,i),b=E.fin.mats['w'+i].base,o=9,s=[w.a[0]+w.n[0]*o+w.d[0]*o,w.a[1]+w.n[1]*o+w.d[1]*o],e=[w.b[0]+w.n[0]*o-w.d[0]*o,w.b[1]+w.n[1]*o-w.d[1]*o];
