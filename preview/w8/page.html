@@ -589,6 +589,19 @@ a.card.add3{display:flex}
 @media(max-width:1023px){.cb .pn.pn1 svg{height:200px}}
 /* длинное название комнаты – до 2 строк */
 .cb h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+
+/* плашка «Продолжить работу» на главной (ТЗ 3.1) – ядро как у баннера хаба */
+.cp,a.card.cp{display:flex;align-items:center;gap:16px;padding:12px 12px 12px 12px;margin-bottom:24px}
+.cp .pl{width:64px;height:48px;border-radius:10px;background:#EEF5F6;display:flex;align-items:center;justify-content:center;flex:none}
+.cp .pl svg{width:56px;height:42px}
+.cp .tx{flex:1;min-width:0}
+.cp .tx b{display:block;font:600 16px/24px Manrope;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp .tx span{display:block;font:400 14px/21px Manrope;color:#566273;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp .ov{font:600 14px/20px Manrope;color:#006B79;white-space:nowrap}
+.cp .sep{width:1px;height:32px;background:#E3E6EA;flex:none}
+.hh img{width:100%;display:block;border-radius:16px}
+.hh .m{display:none}
+@media(max-width:767px){.cp{flex-wrap:wrap;padding:12px;gap:12px}.cp .ov,.cp .sep{display:none}.cp .btn{width:100%}.hh .d{display:none}.hh .m{display:block}}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -642,7 +655,7 @@ function addCard(){return '<a class="card add" href="#"><i>'+ic('plus')+'</i>Д�
 
 function header(){var logged=U==='1';
  return '<div class="wrap"><header class="hd"><a class="burger" href="#" aria-label="Меню">'+ic('menu')+'</a><a class="logo" href="#"><img src="'+LOGO+'" alt="">RemOnLine</a>'+
- '<nav class="nav"><a href="#">Главная</a><a href="#">Каталог материалов</a><a href="#">Готовые интерьеры</a><a href="#" aria-current="page">Создать свой интерьер</a></nav>'+
+ '<nav class="nav"><a href="#"'+(S==='6'?' aria-current="page"':'')+'>Главная</a><a href="#">Каталог материалов</a><a href="#">Готовые интерьеры</a><a href="#"'+(S==='6'?'':' aria-current="page"')+'>Создать свой интерьер</a></nav>'+
  '<div class="hd-r"><a href="#">'+ic('user')+'<span>'+(logged?'Кабинет':'Войти')+'</span></a><a href="#">'+ic('cart')+'<span>Корзина</span></a></div></header>'+
  '<div class="search">'+ic('search')+'<span>Товар, категория или артикул</span><b>Найти</b></div></div>'}
 
@@ -671,6 +684,12 @@ function altBlock(){return '<section class="sec"><div class="sec-h"><h2 class="h
 
 
 
+
+
+/* ---------- главная: плашка ---------- */
+function vHome(){var r=OBJ[0].rooms[1];
+ return '<a class="card cp" href="#"><span class="ov">Продолжить работу</span><span class="sep"></span><span class="pl">'+plan('kit')+'</span><span class="tx"><b>'+r.n+'</b><span>Этап «Отделка», '+OBJ[0].name+', '+r.a+'</span></span><span class="btn p m">Продолжить отделку'+ic('arrow')+'</span></a>'+
+ '<div class="hh"><img class="d" src="home-hero.webp" alt=""><img class="m" src="home-hero-m.webp" alt=""></div>'}
 
 /* ---------- v13: состояния ---------- */
 function roomsBlock(empty){var f=v5Full();var i=f.indexOf('<section class="s4">');var sec=f.slice(i);
@@ -918,7 +937,7 @@ function bFull(){var o=OBJ[0],r=o.rooms[1];
  '<aside class="card summ"><div class="tot"><h3 class="h3" style="margin-bottom:8px">Смета объекта</h3><span>3 комнаты, 27 м²</span><b>'+o.sum+'</b></div><ul>'+
  o.rooms.map(function(x){return '<li><span>'+x.n+'</span>'+(x.sum?'<b>'+x.sum+'</b>':'<b class="n">Без отделки</b>')+'</li>'}).join('')+'</ul><a class="btn w m" href="#">Открыть смету</a></aside></div></section>'+altBlock();return h}
 
-var body=V==='12'?(S==='1'||S==='5'?v12Full():S==='2'?vNoRooms():S==='3'?vLoading():S==='4'?vError():v9Empty()):V==='11'?(S==='1'?v11Full():v9Empty()):V==='10'?(S==='1'?v10Full():v9Empty()):V==='9'?(S==='1'?v9Full():v9Empty()):V==='8'?(S==='1'?v8Full():v8Empty()):V==='7'?(S==='1'?v7Full():v7Empty()):V==='6'?(S==='1'?v6Full():v6Empty()):V==='5'?(S==='1'?v5Full():v5Empty()):V==='4'?(S==='1'?v4Full():v4Empty()):V==='3'?(S==='1'?v3Full():v3Empty()):V==='2'?(S==='1'?v2Full():v2Empty()):V==='a'?(S==='1'?aFull():aEmpty()):(S==='1'?bFull():bEmpty());
+var body=V==='12'?(S==='6'?vHome():S==='1'||S==='5'?v12Full():S==='2'?vNoRooms():S==='3'?vLoading():S==='4'?vError():v9Empty()):V==='11'?(S==='1'?v11Full():v9Empty()):V==='10'?(S==='1'?v10Full():v9Empty()):V==='9'?(S==='1'?v9Full():v9Empty()):V==='8'?(S==='1'?v8Full():v8Empty()):V==='7'?(S==='1'?v7Full():v7Empty()):V==='6'?(S==='1'?v6Full():v6Empty()):V==='5'?(S==='1'?v5Full():v5Empty()):V==='4'?(S==='1'?v4Full():v4Empty()):V==='3'?(S==='1'?v3Full():v3Empty()):V==='2'?(S==='1'?v2Full():v2Empty()):V==='a'?(S==='1'?aFull():aEmpty()):(S==='1'?bFull():bEmpty());
 document.getElementById('app').innerHTML=header()+'<main><div class="wrap">'+body+'</div></main>'+footer();
 document.addEventListener('click',function(e){var a=e.target.closest('a[href="#"]');if(a)e.preventDefault();
  var dd=document.getElementById('dd'),mn=document.getElementById('mn');if(!dd)return;
