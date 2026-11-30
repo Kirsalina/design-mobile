@@ -8323,7 +8323,7 @@ if(params.get('selection')!=='explicit'){window.desiignReturnFixture.selected=nu
 
 const header104 = {
  setup() {
-  const {width}=Vuetify.useDisplay(),compactHeader=Vue.ref(width.value<=700),projectNavigationLabel='Мои объекты';
+  const {width}=Vuetify.useDisplay(),compactHeader=Vue.ref(width.value<=700),projectNavigationLabel='Готовые интерьеры';
   const canvas=document.createElement('canvas').getContext('2d');let observer;
   const textWidth=(element,text)=>{const style=getComputedStyle(element);canvas.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;return canvas.measureText(text.trim()).width+(parseFloat(style.letterSpacing)||0)*text.trim().length;};
   const measure=()=>{
@@ -9124,6 +9124,49 @@ box.addEventListener('click',function(e){e.stopImmediatePropagation();e.preventD
 document.addEventListener('visibilitychange',sync);
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;sync()},{threshold:.2}).observe(box)}else{vis=true;sync()}upd()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,1500)})();
+<%/script>
+<style id="ro-w4-7">
+/* W4-7 (29.11): поля и поиск плоские – без внутренней тени (Алина 20:10); шапка «Главная | Каталог материалов | Готовые интерьеры | Создать свой интерьер» (Алина 29.11 12:02) */
+html body :is(form.search,form.gsearch,.v-field,:is(input,select,textarea).field,.range input,.fld :is(input,select),.objsel>button,.cmp,.dd-trigger,.rsw-b,.room-trigger,.wrow input,.tryon-code-row):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){box-shadow:none!important}
+html body :is(form.search,form.gsearch,.cmp,.tryon-code-row):focus-within:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){box-shadow:none!important}
+/* шапка: «Готовые интерьеры» стоит перед «Создать свой интерьер» (порядок пунктов, без переразметки) */
+html body :is(header,.header,.top,.hd,[role=menu],.mnav,.mmenu,.shared-header,.header-menu-overlay) .ro-w4-des{order:1!important}
+html body :is(header,.header,.top,.hd,[role=menu],.mnav,.mmenu,.shared-header,.header-menu-overlay) .ro-w4-ctor{order:2!important}
+html body :is(.header-menu-overlay .v-list,[role=menu].v-list){display:flex!important;flex-direction:column!important}
+/* фокус с клавиатуры и при открытии меню – тонкий 1 px #006B79 везде (был 3 px / почти чёрный – W6, Алина 29.11) */
+html body :is(a,button,[role=menuitem],[role=tab],.v-list-item,.v-btn,summary,[tabindex]):focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:1px solid #006B79!important;outline-offset:1px!important}
+html body .v-list-item:focus-visible>.v-list-item__overlay:not(#z1){opacity:0!important}
+</style>
+<script id="ro-w4-7js">
+/* W4-7: пункт шапки «Мои объекты» → «Готовые интерьеры» (ведёт в раздел /designs), стоит перед «Создать свой интерьер».
+   «Мои объекты» остаются в меню профиля и в подвале. Работает во всех частях сайта, переживает перерисовку. */
+(function(){if(window.__roW47)return;window.__roW47=1;
+var ZONE='header,.header,.top,.hd,.mnav,.mmenu,#main-menu,.shared-header,[role=menu],.header-menu-overlay,.v-overlay__content';
+var SKIP='footer,.site-footer,.foot,.section-nav,.secmenu,aside,.acc-side,.cab-menu,.ro-w2-banner,main';
+function lbl(el){return (el.textContent||'').replace(/\s+/g,' ').trim()}
+function post(){try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(e){}}
+function onDes(){try{var h=top.location.hash||'';return /^#\/designs?(\/|$|\?)/.test(h)}catch(e){return false}}
+function setText(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,done=false;while((n=w.nextNode())){if(/Мои объекты/.test(n.nodeValue)){if(!done){n.nodeValue=n.nodeValue.replace('Мои объекты','Готовые интерьеры');done=true}}}
+ if(el.getAttribute('data-preview')==='Мои объекты')el.setAttribute('data-preview','Готовые интерьеры');
+ if(el.getAttribute('title')&&/Мои объекты/.test(el.getAttribute('title')))el.removeAttribute('title');
+ var ic=el.querySelector('[data-icon="folder"],[data-icon="folder-open"]');if(ic)ic.setAttribute('data-icon','layout-grid')}
+var SOFA='<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/>';
+function icon(el){var sv=el.querySelector('svg');if(sv&&!sv.getAttribute('data-ro-sofa')){sv.setAttribute('viewBox','0 0 24 24');sv.innerHTML=SOFA;sv.setAttribute('data-ro-sofa','1')}}
+function fix(){var des=onDes();
+ document.querySelectorAll('a,button,[role=menuitem]').forEach(function(el){
+  if(!el.closest(ZONE)||el.closest(SKIP))return;var t=lbl(el);
+  if(t==='Создать свой интерьер')el.classList.add('ro-w4-ctor');
+  if((t==='Мои объекты'||(el.matches('.projects-entry')&&t==='Готовые интерьеры'))&&!el.classList.contains('ro-w4-des')){if(el.closest('.account,.acc-menu,.profile-menu'))return;
+   setText(el);el.classList.add('ro-w4-des');el.removeAttribute('data-nav');if(el.getAttribute('href')==='#projects')el.setAttribute('href','#ro-designs');if(el.dataset.act)el.dataset.act='ro-w4-des';
+}
+  if(el.classList.contains('ro-w4-des')){icon(el);if(lbl(el)!=='Готовые интерьеры')setText(el);if(el.getAttribute('href')==='#projects')el.setAttribute('href','#ro-designs');
+   if(des){el.setAttribute('aria-current','page');var p=el.parentElement;if(p)p.querySelectorAll('[aria-current]').forEach(function(x){if(x!==el)x.removeAttribute('aria-current')})}
+   else if(el.getAttribute('aria-current')==='page')el.removeAttribute('aria-current')}
+ })}
+window.addEventListener('click',function(e){var el=e.target&&e.target.closest&&e.target.closest('.ro-w4-des');if(!el)return;e.preventDefault();e.stopImmediatePropagation();post()},true);
+var q=0;function sch(){if(q)return;q=requestAnimationFrame(function(){q=0;try{fix()}catch(e){}})}
+new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+setInterval(sch,700);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sch);else sch()})();
 <%/script>
 </body></html>
 </script>
@@ -18811,6 +18854,49 @@ html body :is(.shop .product-card-actions .button:not(.secondary),#detail #purch
 /* 10. Вкладки «Параметры / ИИ-помощник» в правой панели 320: помещаются при любой ширине окна (у Алины ~1210 «ИИ-помощник» обрезался) */
 html body #ui .tabs>button:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){flex:1 1 auto!important;min-width:0!important;padding:0 10px!important;gap:6px!important;font-size:14px!important;line-height:20px!important;overflow:hidden!important;text-overflow:ellipsis!important}
 </style>
+<style id="ro-w4-7">
+/* W4-7 (29.11): поля и поиск плоские – без внутренней тени (Алина 20:10); шапка «Главная | Каталог материалов | Готовые интерьеры | Создать свой интерьер» (Алина 29.11 12:02) */
+html body :is(form.search,form.gsearch,.v-field,:is(input,select,textarea).field,.range input,.fld :is(input,select),.objsel>button,.cmp,.dd-trigger,.rsw-b,.room-trigger,.wrow input,.tryon-code-row):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){box-shadow:none!important}
+html body :is(form.search,form.gsearch,.cmp,.tryon-code-row):focus-within:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){box-shadow:none!important}
+/* шапка: «Готовые интерьеры» стоит перед «Создать свой интерьер» (порядок пунктов, без переразметки) */
+html body :is(header,.header,.top,.hd,[role=menu],.mnav,.mmenu,.shared-header,.header-menu-overlay) .ro-w4-des{order:1!important}
+html body :is(header,.header,.top,.hd,[role=menu],.mnav,.mmenu,.shared-header,.header-menu-overlay) .ro-w4-ctor{order:2!important}
+html body :is(.header-menu-overlay .v-list,[role=menu].v-list){display:flex!important;flex-direction:column!important}
+/* фокус с клавиатуры и при открытии меню – тонкий 1 px #006B79 везде (был 3 px / почти чёрный – W6, Алина 29.11) */
+html body :is(a,button,[role=menuitem],[role=tab],.v-list-item,.v-btn,summary,[tabindex]):focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:1px solid #006B79!important;outline-offset:1px!important}
+html body .v-list-item:focus-visible>.v-list-item__overlay:not(#z1){opacity:0!important}
+</style>
+<script id="ro-w4-7js">
+/* W4-7: пункт шапки «Мои объекты» → «Готовые интерьеры» (ведёт в раздел /designs), стоит перед «Создать свой интерьер».
+   «Мои объекты» остаются в меню профиля и в подвале. Работает во всех частях сайта, переживает перерисовку. */
+(function(){if(window.__roW47)return;window.__roW47=1;
+var ZONE='header,.header,.top,.hd,.mnav,.mmenu,#main-menu,.shared-header,[role=menu],.header-menu-overlay,.v-overlay__content';
+var SKIP='footer,.site-footer,.foot,.section-nav,.secmenu,aside,.acc-side,.cab-menu,.ro-w2-banner,main';
+function lbl(el){return (el.textContent||'').replace(/\s+/g,' ').trim()}
+function post(){try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(e){}}
+function onDes(){try{var h=top.location.hash||'';return /^#\/designs?(\/|$|\?)/.test(h)}catch(e){return false}}
+function setText(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,done=false;while((n=w.nextNode())){if(/Мои объекты/.test(n.nodeValue)){if(!done){n.nodeValue=n.nodeValue.replace('Мои объекты','Готовые интерьеры');done=true}}}
+ if(el.getAttribute('data-preview')==='Мои объекты')el.setAttribute('data-preview','Готовые интерьеры');
+ if(el.getAttribute('title')&&/Мои объекты/.test(el.getAttribute('title')))el.removeAttribute('title');
+ var ic=el.querySelector('[data-icon="folder"],[data-icon="folder-open"]');if(ic)ic.setAttribute('data-icon','layout-grid')}
+var SOFA='<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/>';
+function icon(el){var sv=el.querySelector('svg');if(sv&&!sv.getAttribute('data-ro-sofa')){sv.setAttribute('viewBox','0 0 24 24');sv.innerHTML=SOFA;sv.setAttribute('data-ro-sofa','1')}}
+function fix(){var des=onDes();
+ document.querySelectorAll('a,button,[role=menuitem]').forEach(function(el){
+  if(!el.closest(ZONE)||el.closest(SKIP))return;var t=lbl(el);
+  if(t==='Создать свой интерьер')el.classList.add('ro-w4-ctor');
+  if((t==='Мои объекты'||(el.matches('.projects-entry')&&t==='Готовые интерьеры'))&&!el.classList.contains('ro-w4-des')){if(el.closest('.account,.acc-menu,.profile-menu'))return;
+   setText(el);el.classList.add('ro-w4-des');el.removeAttribute('data-nav');if(el.getAttribute('href')==='#projects')el.setAttribute('href','#ro-designs');if(el.dataset.act)el.dataset.act='ro-w4-des';
+}
+  if(el.classList.contains('ro-w4-des')){icon(el);if(lbl(el)!=='Готовые интерьеры')setText(el);if(el.getAttribute('href')==='#projects')el.setAttribute('href','#ro-designs');
+   if(des){el.setAttribute('aria-current','page');var p=el.parentElement;if(p)p.querySelectorAll('[aria-current]').forEach(function(x){if(x!==el)x.removeAttribute('aria-current')})}
+   else if(el.getAttribute('aria-current')==='page')el.removeAttribute('aria-current')}
+ })}
+window.addEventListener('click',function(e){var el=e.target&&e.target.closest&&e.target.closest('.ro-w4-des');if(!el)return;e.preventDefault();e.stopImmediatePropagation();post()},true);
+var q=0;function sch(){if(q)return;q=requestAnimationFrame(function(){q=0;try{fix()}catch(e){}})}
+new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+setInterval(sch,700);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sch);else sch()})();
+<%/script>
 </body>
 </html>
 </script>
@@ -27691,6 +27777,49 @@ html body :is(.shop .product-card-actions .button:not(.secondary),#detail #purch
 /* 10. Вкладки «Параметры / ИИ-помощник» в правой панели 320: помещаются при любой ширине окна (у Алины ~1210 «ИИ-помощник» обрезался) */
 html body #ui .tabs>button:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){flex:1 1 auto!important;min-width:0!important;padding:0 10px!important;gap:6px!important;font-size:14px!important;line-height:20px!important;overflow:hidden!important;text-overflow:ellipsis!important}
 </style>
+<style id="ro-w4-7">
+/* W4-7 (29.11): поля и поиск плоские – без внутренней тени (Алина 20:10); шапка «Главная | Каталог материалов | Готовые интерьеры | Создать свой интерьер» (Алина 29.11 12:02) */
+html body :is(form.search,form.gsearch,.v-field,:is(input,select,textarea).field,.range input,.fld :is(input,select),.objsel>button,.cmp,.dd-trigger,.rsw-b,.room-trigger,.wrow input,.tryon-code-row):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){box-shadow:none!important}
+html body :is(form.search,form.gsearch,.cmp,.tryon-code-row):focus-within:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){box-shadow:none!important}
+/* шапка: «Готовые интерьеры» стоит перед «Создать свой интерьер» (порядок пунктов, без переразметки) */
+html body :is(header,.header,.top,.hd,[role=menu],.mnav,.mmenu,.shared-header,.header-menu-overlay) .ro-w4-des{order:1!important}
+html body :is(header,.header,.top,.hd,[role=menu],.mnav,.mmenu,.shared-header,.header-menu-overlay) .ro-w4-ctor{order:2!important}
+html body :is(.header-menu-overlay .v-list,[role=menu].v-list){display:flex!important;flex-direction:column!important}
+/* фокус с клавиатуры и при открытии меню – тонкий 1 px #006B79 везде (был 3 px / почти чёрный – W6, Алина 29.11) */
+html body :is(a,button,[role=menuitem],[role=tab],.v-list-item,.v-btn,summary,[tabindex]):focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:1px solid #006B79!important;outline-offset:1px!important}
+html body .v-list-item:focus-visible>.v-list-item__overlay:not(#z1){opacity:0!important}
+</style>
+<script id="ro-w4-7js">
+/* W4-7: пункт шапки «Мои объекты» → «Готовые интерьеры» (ведёт в раздел /designs), стоит перед «Создать свой интерьер».
+   «Мои объекты» остаются в меню профиля и в подвале. Работает во всех частях сайта, переживает перерисовку. */
+(function(){if(window.__roW47)return;window.__roW47=1;
+var ZONE='header,.header,.top,.hd,.mnav,.mmenu,#main-menu,.shared-header,[role=menu],.header-menu-overlay,.v-overlay__content';
+var SKIP='footer,.site-footer,.foot,.section-nav,.secmenu,aside,.acc-side,.cab-menu,.ro-w2-banner,main';
+function lbl(el){return (el.textContent||'').replace(/\s+/g,' ').trim()}
+function post(){try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(e){}}
+function onDes(){try{var h=top.location.hash||'';return /^#\/designs?(\/|$|\?)/.test(h)}catch(e){return false}}
+function setText(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,done=false;while((n=w.nextNode())){if(/Мои объекты/.test(n.nodeValue)){if(!done){n.nodeValue=n.nodeValue.replace('Мои объекты','Готовые интерьеры');done=true}}}
+ if(el.getAttribute('data-preview')==='Мои объекты')el.setAttribute('data-preview','Готовые интерьеры');
+ if(el.getAttribute('title')&&/Мои объекты/.test(el.getAttribute('title')))el.removeAttribute('title');
+ var ic=el.querySelector('[data-icon="folder"],[data-icon="folder-open"]');if(ic)ic.setAttribute('data-icon','layout-grid')}
+var SOFA='<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/>';
+function icon(el){var sv=el.querySelector('svg');if(sv&&!sv.getAttribute('data-ro-sofa')){sv.setAttribute('viewBox','0 0 24 24');sv.innerHTML=SOFA;sv.setAttribute('data-ro-sofa','1')}}
+function fix(){var des=onDes();
+ document.querySelectorAll('a,button,[role=menuitem]').forEach(function(el){
+  if(!el.closest(ZONE)||el.closest(SKIP))return;var t=lbl(el);
+  if(t==='Создать свой интерьер')el.classList.add('ro-w4-ctor');
+  if((t==='Мои объекты'||(el.matches('.projects-entry')&&t==='Готовые интерьеры'))&&!el.classList.contains('ro-w4-des')){if(el.closest('.account,.acc-menu,.profile-menu'))return;
+   setText(el);el.classList.add('ro-w4-des');el.removeAttribute('data-nav');if(el.getAttribute('href')==='#projects')el.setAttribute('href','#ro-designs');if(el.dataset.act)el.dataset.act='ro-w4-des';
+}
+  if(el.classList.contains('ro-w4-des')){icon(el);if(lbl(el)!=='Готовые интерьеры')setText(el);if(el.getAttribute('href')==='#projects')el.setAttribute('href','#ro-designs');
+   if(des){el.setAttribute('aria-current','page');var p=el.parentElement;if(p)p.querySelectorAll('[aria-current]').forEach(function(x){if(x!==el)x.removeAttribute('aria-current')})}
+   else if(el.getAttribute('aria-current')==='page')el.removeAttribute('aria-current')}
+ })}
+window.addEventListener('click',function(e){var el=e.target&&e.target.closest&&e.target.closest('.ro-w4-des');if(!el)return;e.preventDefault();e.stopImmediatePropagation();post()},true);
+var q=0;function sch(){if(q)return;q=requestAnimationFrame(function(){q=0;try{fix()}catch(e){}})}
+new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+setInterval(sch,700);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sch);else sch()})();
+<%/script>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
@@ -32591,6 +32720,49 @@ html body :is(.shop .product-card-actions .button:not(.secondary),#detail #purch
 /* 10. Вкладки «Параметры / ИИ-помощник» в правой панели 320: помещаются при любой ширине окна (у Алины ~1210 «ИИ-помощник» обрезался) */
 html body #ui .tabs>button:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){flex:1 1 auto!important;min-width:0!important;padding:0 10px!important;gap:6px!important;font-size:14px!important;line-height:20px!important;overflow:hidden!important;text-overflow:ellipsis!important}
 </style>
+<style id="ro-w4-7">
+/* W4-7 (29.11): поля и поиск плоские – без внутренней тени (Алина 20:10); шапка «Главная | Каталог материалов | Готовые интерьеры | Создать свой интерьер» (Алина 29.11 12:02) */
+html body :is(form.search,form.gsearch,.v-field,:is(input,select,textarea).field,.range input,.fld :is(input,select),.objsel>button,.cmp,.dd-trigger,.rsw-b,.room-trigger,.wrow input,.tryon-code-row):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){box-shadow:none!important}
+html body :is(form.search,form.gsearch,.cmp,.tryon-code-row):focus-within:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){box-shadow:none!important}
+/* шапка: «Готовые интерьеры» стоит перед «Создать свой интерьер» (порядок пунктов, без переразметки) */
+html body :is(header,.header,.top,.hd,[role=menu],.mnav,.mmenu,.shared-header,.header-menu-overlay) .ro-w4-des{order:1!important}
+html body :is(header,.header,.top,.hd,[role=menu],.mnav,.mmenu,.shared-header,.header-menu-overlay) .ro-w4-ctor{order:2!important}
+html body :is(.header-menu-overlay .v-list,[role=menu].v-list){display:flex!important;flex-direction:column!important}
+/* фокус с клавиатуры и при открытии меню – тонкий 1 px #006B79 везде (был 3 px / почти чёрный – W6, Алина 29.11) */
+html body :is(a,button,[role=menuitem],[role=tab],.v-list-item,.v-btn,summary,[tabindex]):focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:1px solid #006B79!important;outline-offset:1px!important}
+html body .v-list-item:focus-visible>.v-list-item__overlay:not(#z1){opacity:0!important}
+</style>
+<script id="ro-w4-7js">
+/* W4-7: пункт шапки «Мои объекты» → «Готовые интерьеры» (ведёт в раздел /designs), стоит перед «Создать свой интерьер».
+   «Мои объекты» остаются в меню профиля и в подвале. Работает во всех частях сайта, переживает перерисовку. */
+(function(){if(window.__roW47)return;window.__roW47=1;
+var ZONE='header,.header,.top,.hd,.mnav,.mmenu,#main-menu,.shared-header,[role=menu],.header-menu-overlay,.v-overlay__content';
+var SKIP='footer,.site-footer,.foot,.section-nav,.secmenu,aside,.acc-side,.cab-menu,.ro-w2-banner,main';
+function lbl(el){return (el.textContent||'').replace(/\s+/g,' ').trim()}
+function post(){try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(e){}}
+function onDes(){try{var h=top.location.hash||'';return /^#\/designs?(\/|$|\?)/.test(h)}catch(e){return false}}
+function setText(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,done=false;while((n=w.nextNode())){if(/Мои объекты/.test(n.nodeValue)){if(!done){n.nodeValue=n.nodeValue.replace('Мои объекты','Готовые интерьеры');done=true}}}
+ if(el.getAttribute('data-preview')==='Мои объекты')el.setAttribute('data-preview','Готовые интерьеры');
+ if(el.getAttribute('title')&&/Мои объекты/.test(el.getAttribute('title')))el.removeAttribute('title');
+ var ic=el.querySelector('[data-icon="folder"],[data-icon="folder-open"]');if(ic)ic.setAttribute('data-icon','layout-grid')}
+var SOFA='<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/>';
+function icon(el){var sv=el.querySelector('svg');if(sv&&!sv.getAttribute('data-ro-sofa')){sv.setAttribute('viewBox','0 0 24 24');sv.innerHTML=SOFA;sv.setAttribute('data-ro-sofa','1')}}
+function fix(){var des=onDes();
+ document.querySelectorAll('a,button,[role=menuitem]').forEach(function(el){
+  if(!el.closest(ZONE)||el.closest(SKIP))return;var t=lbl(el);
+  if(t==='Создать свой интерьер')el.classList.add('ro-w4-ctor');
+  if((t==='Мои объекты'||(el.matches('.projects-entry')&&t==='Готовые интерьеры'))&&!el.classList.contains('ro-w4-des')){if(el.closest('.account,.acc-menu,.profile-menu'))return;
+   setText(el);el.classList.add('ro-w4-des');el.removeAttribute('data-nav');if(el.getAttribute('href')==='#projects')el.setAttribute('href','#ro-designs');if(el.dataset.act)el.dataset.act='ro-w4-des';
+}
+  if(el.classList.contains('ro-w4-des')){icon(el);if(lbl(el)!=='Готовые интерьеры')setText(el);if(el.getAttribute('href')==='#projects')el.setAttribute('href','#ro-designs');
+   if(des){el.setAttribute('aria-current','page');var p=el.parentElement;if(p)p.querySelectorAll('[aria-current]').forEach(function(x){if(x!==el)x.removeAttribute('aria-current')})}
+   else if(el.getAttribute('aria-current')==='page')el.removeAttribute('aria-current')}
+ })}
+window.addEventListener('click',function(e){var el=e.target&&e.target.closest&&e.target.closest('.ro-w4-des');if(!el)return;e.preventDefault();e.stopImmediatePropagation();post()},true);
+var q=0;function sch(){if(q)return;q=requestAnimationFrame(function(){q=0;try{fix()}catch(e){}})}
+new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+setInterval(sch,700);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sch);else sch()})();
+<%/script>
 </body>
 </html>
 </script>
@@ -33965,6 +34137,7 @@ const PAGES = {
    ['Оплата не прошла','Банк отклонил платёж, не хватило средств или вышло время. Деньги не списаны.','Откройте заказ и нажмите «Оплатить снова». Способ оплаты можно поменять.'],
    ['Статус не обновился','Банк подтверждает платёж дольше обычного.','Не оплачивайте повторно. Нажмите в заказе «Обновить статус».'],
    ['Резерв снят','Заказ не оплатили за N минут, товары вернулись в продажу.','Оформите заказ заново: цены и наличие проверятся ещё раз.']])}
+  ${block('p-design','Дизайн-проект',p('Дизайн-проект комнаты – файл PDF: план, виды и список материалов. Стоит 2 990 ₽, при заказе материалов от 50 000 ₽ в том же заказе – бесплатно. Оплачивается онлайн вместе с заказом, доставка не нужна: скачать файл можно в заказе сразу после оплаты, ссылку пришлём в SMS.'))}
   ${block('p-money','Возврат денег',p('Если заказ отменён или товар вернули, деньги придут на карту или счёт, с которых была оплата. Срок зачисления зависит от банка.'))}`}
 };
 
@@ -33977,6 +34150,7 @@ const OFFER = [
  ['Общие положения',['Документ является публичной офертой магазина RemOnLine. Оформляя заказ на сайте, покупатель принимает её условия.','Продавец: ООО «Название», ИНН 0000000000.']],
  ['Предмет договора',['Продавец передаёт товар, покупатель оплачивает и принимает его на условиях оферты.','Описание, цена и наличие товара указаны на странице товара.']],
  ['Оформление и оплата заказа',['Заказ оформляется на сайте после подтверждения номера телефона кодом из SMS.','Оплата только онлайн. Неоплаченный заказ хранится N минут, затем резерв снимается.']],
+ ['Дизайн-проект',['Дизайн-проект комнаты – файл PDF с планом, видами и списком материалов. Цена – 2 990 ₽. При заказе материалов от 50 000 ₽ в том же заказе проект предоставляется бесплатно.','Проект оплачивается онлайн вместе с заказом. Файл доступен для скачивания в заказе после оплаты, доставка не требуется.','Если заказ отменён после оплаты и файл не скачан, цена проекта возвращается. Оплаченный проект после получения файла возврату не подлежит.','Если после возврата части товаров сумма заказа стала меньше 50 000 ₽, цена бесплатного проекта не удерживается.']],
  ['Доставка',['Доставка по Тольятти. Срок и стоимость видны при оформлении.']],
  ['Возврат товара и денег',['Условия возврата описаны в разделе «Возврат и обмен».','Деньги возвращаются тем же способом, которым был оплачен заказ.']],
  ['Ответственность сторон',['Стороны отвечают за исполнение договора по законодательству Российской Федерации.','Продавец не отвечает за перенос доставки, если покупатель указал неверный адрес или не был на связи в выбранный интервал.']],
@@ -33998,7 +34172,11 @@ Object.assign(PAGES,{
    ['Мы проверим заявку','Ответим в течение '+DAYS+'. Решение придёт в SMS и появится в заказе.'],
    ['Передайте товар','Курьер заберёт товар в удобное время и позвонит за час.'],
    ['Получите деньги','На карту, с которой платили. Срок зачисления зависит от банка.']])}
-  <section class="block" aria-labelledby="r-rule"><h2 id="r-rule">Что можно вернуть</h2><div class="rule-grid"><div class="rule"><h3>Можно вернуть</h3><p>Целые упаковки с сохранённым товарным видом в течение ${DAYS} после получения.</p></div><div class="rule"><h3>Только в случае брака</h3><p>Товары, которые режут или изготавливают под вас. Они отмечены на странице товара и в заказе.</p></div></div></section>`},
+  <section class="block" aria-labelledby="r-rule"><h2 id="r-rule">Что можно вернуть</h2><div class="rule-grid"><div class="rule"><h3>Можно вернуть</h3><p>Целые упаковки с сохранённым товарным видом в течение ${DAYS} после получения.</p></div><div class="rule"><h3>Только в случае брака</h3><p>Товары, которые режут или изготавливают под вас. Они отмечены на странице товара и в заказе.</p></div></div></section>
+  ${sit('r-design','Дизайн-проект: если…',[
+   ['Дизайн-проект: отмена до скачивания','Отменили оплаченный заказ, а файл дизайн-проекта ещё не скачали?','Вернём всю сумму, в том числе 2 990 ₽ за проект.'],
+   ['Дизайн-проект куплен отдельно','Купили дизайн-проект отдельно и уже скачали файл?','Деньги за проект не возвращаются: файл – цифровой товар, он уже получен.'],
+   ['Дизайн-проект и возврат части товаров','Вернули часть материалов, и сумма заказа стала меньше 50 000 ₽?','Дизайн-проект остаётся бесплатным – его цену из возврата не удерживаем.']])}`},
  contacts:{group:'buyers',nav:'Контакты',title:'Контакты',
   hero:()=>hero('Контакты','Ответим на вопросы о заказе, доставке и возврате.',null,'contacts'),
   body:()=>`
@@ -34447,6 +34625,49 @@ html body :is(.shop .product-card-actions .button:not(.secondary),#detail #purch
 /* 10. Вкладки «Параметры / ИИ-помощник» в правой панели 320: помещаются при любой ширине окна (у Алины ~1210 «ИИ-помощник» обрезался) */
 html body #ui .tabs>button:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){flex:1 1 auto!important;min-width:0!important;padding:0 10px!important;gap:6px!important;font-size:14px!important;line-height:20px!important;overflow:hidden!important;text-overflow:ellipsis!important}
 </style>
+<style id="ro-w4-7">
+/* W4-7 (29.11): поля и поиск плоские – без внутренней тени (Алина 20:10); шапка «Главная | Каталог материалов | Готовые интерьеры | Создать свой интерьер» (Алина 29.11 12:02) */
+html body :is(form.search,form.gsearch,.v-field,:is(input,select,textarea).field,.range input,.fld :is(input,select),.objsel>button,.cmp,.dd-trigger,.rsw-b,.room-trigger,.wrow input,.tryon-code-row):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){box-shadow:none!important}
+html body :is(form.search,form.gsearch,.cmp,.tryon-code-row):focus-within:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){box-shadow:none!important}
+/* шапка: «Готовые интерьеры» стоит перед «Создать свой интерьер» (порядок пунктов, без переразметки) */
+html body :is(header,.header,.top,.hd,[role=menu],.mnav,.mmenu,.shared-header,.header-menu-overlay) .ro-w4-des{order:1!important}
+html body :is(header,.header,.top,.hd,[role=menu],.mnav,.mmenu,.shared-header,.header-menu-overlay) .ro-w4-ctor{order:2!important}
+html body :is(.header-menu-overlay .v-list,[role=menu].v-list){display:flex!important;flex-direction:column!important}
+/* фокус с клавиатуры и при открытии меню – тонкий 1 px #006B79 везде (был 3 px / почти чёрный – W6, Алина 29.11) */
+html body :is(a,button,[role=menuitem],[role=tab],.v-list-item,.v-btn,summary,[tabindex]):focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:1px solid #006B79!important;outline-offset:1px!important}
+html body .v-list-item:focus-visible>.v-list-item__overlay:not(#z1){opacity:0!important}
+</style>
+<script id="ro-w4-7js">
+/* W4-7: пункт шапки «Мои объекты» → «Готовые интерьеры» (ведёт в раздел /designs), стоит перед «Создать свой интерьер».
+   «Мои объекты» остаются в меню профиля и в подвале. Работает во всех частях сайта, переживает перерисовку. */
+(function(){if(window.__roW47)return;window.__roW47=1;
+var ZONE='header,.header,.top,.hd,.mnav,.mmenu,#main-menu,.shared-header,[role=menu],.header-menu-overlay,.v-overlay__content';
+var SKIP='footer,.site-footer,.foot,.section-nav,.secmenu,aside,.acc-side,.cab-menu,.ro-w2-banner,main';
+function lbl(el){return (el.textContent||'').replace(/\s+/g,' ').trim()}
+function post(){try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(e){}}
+function onDes(){try{var h=top.location.hash||'';return /^#\/designs?(\/|$|\?)/.test(h)}catch(e){return false}}
+function setText(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,done=false;while((n=w.nextNode())){if(/Мои объекты/.test(n.nodeValue)){if(!done){n.nodeValue=n.nodeValue.replace('Мои объекты','Готовые интерьеры');done=true}}}
+ if(el.getAttribute('data-preview')==='Мои объекты')el.setAttribute('data-preview','Готовые интерьеры');
+ if(el.getAttribute('title')&&/Мои объекты/.test(el.getAttribute('title')))el.removeAttribute('title');
+ var ic=el.querySelector('[data-icon="folder"],[data-icon="folder-open"]');if(ic)ic.setAttribute('data-icon','layout-grid')}
+var SOFA='<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/>';
+function icon(el){var sv=el.querySelector('svg');if(sv&&!sv.getAttribute('data-ro-sofa')){sv.setAttribute('viewBox','0 0 24 24');sv.innerHTML=SOFA;sv.setAttribute('data-ro-sofa','1')}}
+function fix(){var des=onDes();
+ document.querySelectorAll('a,button,[role=menuitem]').forEach(function(el){
+  if(!el.closest(ZONE)||el.closest(SKIP))return;var t=lbl(el);
+  if(t==='Создать свой интерьер')el.classList.add('ro-w4-ctor');
+  if((t==='Мои объекты'||(el.matches('.projects-entry')&&t==='Готовые интерьеры'))&&!el.classList.contains('ro-w4-des')){if(el.closest('.account,.acc-menu,.profile-menu'))return;
+   setText(el);el.classList.add('ro-w4-des');el.removeAttribute('data-nav');if(el.getAttribute('href')==='#projects')el.setAttribute('href','#ro-designs');if(el.dataset.act)el.dataset.act='ro-w4-des';
+}
+  if(el.classList.contains('ro-w4-des')){icon(el);if(lbl(el)!=='Готовые интерьеры')setText(el);if(el.getAttribute('href')==='#projects')el.setAttribute('href','#ro-designs');
+   if(des){el.setAttribute('aria-current','page');var p=el.parentElement;if(p)p.querySelectorAll('[aria-current]').forEach(function(x){if(x!==el)x.removeAttribute('aria-current')})}
+   else if(el.getAttribute('aria-current')==='page')el.removeAttribute('aria-current')}
+ })}
+window.addEventListener('click',function(e){var el=e.target&&e.target.closest&&e.target.closest('.ro-w4-des');if(!el)return;e.preventDefault();e.stopImmediatePropagation();post()},true);
+var q=0;function sch(){if(q)return;q=requestAnimationFrame(function(){q=0;try{fix()}catch(e){}})}
+new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+setInterval(sch,700);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sch);else sch()})();
+<%/script>
 </body></html></script>
 
 <script>
