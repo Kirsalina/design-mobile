@@ -595,13 +595,21 @@ a.card.add3{display:flex}
 .cp .pl{width:64px;height:48px;border-radius:10px;background:#EEF5F6;display:flex;align-items:center;justify-content:center;flex:none}
 .cp .pl svg{width:56px;height:42px}
 .cp .tx{flex:1;min-width:0}
-.cp .tx b{display:block;font:600 16px/24px Manrope;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cp .tx span{display:block;font:400 14px/21px Manrope;color:#566273;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp .tx b{display:block;min-width:0;font:600 16px/24px Manrope;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cp .ov{font:600 14px/20px Manrope;color:#006B79;white-space:nowrap}
 .cp .sep{width:1px;height:32px;background:#E3E6EA;flex:none}
 .hh img{width:100%;display:block;border-radius:16px}
 .hh .m{display:none}
-@media(max-width:767px){.cp{flex-wrap:wrap;padding:12px;gap:12px}.cp .ov,.cp .sep{display:none}.cp .btn{width:100%}.hh .d{display:none}.hh .m{display:block}}
+@media(max-width:767px){.hh .d{display:none}.hh .m{display:block}}
+
+.cp .ttl{display:flex;align-items:center;gap:8px;min-width:0}
+.cp .ttl b{min-width:0}
+.cp .ttl .tag{flex:none}
+.cp .tx .sub{display:block;font:400 14px/21px Manrope;color:#566273;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp .om{display:none}
+.cp .ov.om{font:600 14px/20px Manrope}
+@media(max-width:1023px){.cp .od,.cp .sep{display:none!important}.cp .om{display:block;margin-bottom:2px}.cp .pl{width:72px;height:72px}.cp .pl svg{width:60px;height:52px}}
+@media(max-width:767px){.cp{display:grid!important;grid-template-columns:72px minmax(0,1fr);gap:12px 16px;padding:16px}.cp .btn{grid-column:1/-1;width:100%}}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -688,7 +696,7 @@ function altBlock(){return '<section class="sec"><div class="sec-h"><h2 class="h
 
 /* ---------- главная: плашка ---------- */
 function vHome(){var r=OBJ[0].rooms[1];
- return '<div class="hh"><img class="d" src="home-hero.webp" alt=""><img class="m" src="home-hero-m.webp" alt=""></div><div class="card cp"><span class="ov">Продолжить работу</span><span class="sep"></span><span class="pl">'+plan('kit')+'</span><span class="tx"><b>'+r.n+'</b><span>Этап «Отделка», '+OBJ[0].name+', '+r.a+'</span></span><a class="btn p m" href="#">Продолжить отделку'+ic('arrow')+'</a></div>'}
+ return '<div class="hh"><img class="d" src="home-hero.webp" alt=""><img class="m" src="home-hero-m.webp" alt=""></div><div class="card cp"><span class="ov od">Продолжить работу</span><span class="sep"></span><span class="pl">'+plan('kit')+'</span><span class="tx"><span class="ov om">Продолжить работу</span><span class="ttl"><b>'+r.n+'</b><span class="tag">Этап: Отделка</span></span><span class="sub">'+OBJ[0].name+', '+r.a+'</span></span><a class="btn p m" href="#">Продолжить отделку'+ic('arrow')+'</a></div>'}
 
 /* ---------- v13: состояния ---------- */
 function roomsBlock(empty){var f=v5Full();var i=f.indexOf('<section class="s4">');var sec=f.slice(i);
