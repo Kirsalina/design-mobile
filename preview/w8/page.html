@@ -582,6 +582,13 @@ a.card.add3{display:flex}
 
 .mo-sel:focus-visible{outline:none;border-color:#006B79;box-shadow:inset 0 0 0 1px #006B79}
 .menu .it:focus-visible{outline:none;box-shadow:inset 0 0 0 1px #006B79}
+
+/* план всегда по центру панели, явные пропорции (Safari) */
+.cb .pn.pn1{display:flex!important;align-items:center;justify-content:center}
+.cb .pn.pn1 svg{display:block;width:auto!important;height:232px;aspect-ratio:242/214;max-width:100%;margin:0 auto}
+@media(max-width:1023px){.cb .pn.pn1 svg{height:200px}}
+/* длинное название комнаты – до 2 строк */
+.cb h1{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -679,7 +686,7 @@ function vLoading(){var h=v12Full();
 function vError(){var e=v9Empty();var a=e.indexOf('<section class="s4">');return e.slice(0,a)+'<section class="s4"><h2 class="h2" style="margin-bottom:24px">Мои объекты</h2><div class="msg" role="alert"><h3>Не удалось загрузить объекты</h3><p>Проверьте интернет и нажмите «Повторить».</p><a class="btn p" href="#">Повторить</a></div></section>'}
 
 /* ---------- v12 ---------- */
-function finPlan(){return '<svg viewBox="18 0 216 214" aria-hidden="true" fill="none" font-family="Manrope">'+
+function finPlan(){return '<svg viewBox="18 0 242 214" aria-hidden="true" fill="none" font-family="Manrope">'+
  '<defs><pattern id="lam" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="#DDBF94"/><rect y="0" width="96" height="12" fill="#E3C79E"/><rect y="12" width="96" height="12" fill="#D6B588"/><rect y="24" width="96" height="12" fill="#E0C399"/><rect y="36" width="96" height="12" fill="#D9BA8E"/><g stroke="#C9A676" stroke-width="1"><path d="M0 12H96M0 24H96M0 36H96M0 48H96"/><path d="M60 0V12M20 12V24M76 24V36M38 36V48"/></g><g stroke="#CDAB7C" stroke-width=".5" opacity=".6"><path d="M4 5H50M66 8H92M10 18H70M30 29H90M4 42H34M46 44H92"/></g></pattern></defs>'+
  '<rect x="64" y="34" width="150" height="170" fill="url(#lam)"/>'+
  '<g stroke="#152A4B" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"><path d="M170 204H214V34H64V204H122"/></g>'+
@@ -687,10 +694,10 @@ function finPlan(){return '<svg viewBox="18 0 216 214" aria-hidden="true" fill="
  '<path d="M170 204a48 48 0 0 0-48-48V204" stroke="#152A4B" stroke-width="2"/>'+
  '<g stroke="#7FB9C2" stroke-width="1"><path d="M64 14H214M64 9V19M214 9V19"/><path d="M44 34V204M39 34H49M39 204H49"/></g>'+
  '<g fill="#566273" font-size="13" font-weight="400" text-anchor="middle"><rect x="118" y="6" width="42" height="16" fill="#fff"/><text x="139" y="19">3,0 м</text><rect x="26" y="111" width="36" height="16" fill="#fff"/><text x="44" y="123">3,1 м</text></g></svg>'}
-function v12Full(){var f=v5Full();var i=f.indexOf('<section class="s4">');var r=OBJ[0].rooms[1];
+function v12Full(){var f=v5Full();var i=f.indexOf('<section class="s4">');var r=OBJ[0].rooms[1];if(S==='5'){r=Object.assign({},r,{n:'Кухня-гостиная с выходом на лоджию и рабочей зоной у окна для всей семьи'})}
  var names=['Планировка','Отделка','Обстановка'],tr='';
  names.forEach(function(x,k){var c=k<r.st?'done':k===r.st?'cur':'';if(k)tr+='<span class="ln'+(k<=r.st?' done':'')+'"></span>';tr+='<span class="t '+c+'"><i>'+(k<r.st?CHK:'')+'</i>'+x+'</span>'});
- return '<section class="cb"><div class="l"><p class="ov">Продолжить работу</p><h1>'+r.n+'</h1><p class="ob">'+OBJ[0].name+', '+r.a+'</p>'+
+ return '<section class="cb"><div class="l"><p class="ov">Продолжить работу</p><h1 title="'+r.n+'">'+r.n+'</h1><p class="ob">'+OBJ[0].name+', '+r.a+'</p>'+
  '<div class="trk2">'+steps(r.st,0,1)+'</div>'+
  '<div class="act"><a class="btn p" href="#">Продолжить отделку'+ic('arrow')+'</a></div></div>'+
  '<div class="pn pn1">'+finPlan()+'</div></section>'+f.slice(i)}
@@ -719,7 +726,7 @@ function v10Full(){var f=v5Full();var i=f.indexOf('<section class="s4">');var r=
 var HERO_IMG='<div class="ph"><img src="w8-hero.webp" alt="" style="object-position:60% 55%"></div>';
 function v9Empty(){var e=v8Empty();var a=e.indexOf('<section class="hb">'),b=e.indexOf('</section>',a)+10;
  var hero='<section class="hb"><div><h1 style="margin:0 0 20px">Создать свой интерьер</h1>'+
- '<ul class="ip"><li>'+ic('ruler')+'Ваши размеры или планировка вашего дома</li><li>'+ic('roller')+'Отделка из нашего каталога прямо на ваших стенах</li><li>'+ic('list')+'Точная смета и заказ в один клик</li></ul>'+
+ '<ul class="ip"><li>'+ic('ruler')+'Свои размеры или готовая планировка дома</li><li>'+ic('roller')+'Материалы из каталога прямо в вашей комнате</li><li>'+ic('list')+'Точная смета и заказ в один клик</li></ul>'+
  '<a class="btn p" href="#">Создать комнату'+ic('arrow')+'</a></div>'+HERO_IMG+'</section>';
  return hero+e.slice(b)}
 function v9Full(){var f=v5Full();var i=f.indexOf('<section class="s4">');var r=OBJ[0].rooms[1];
@@ -911,7 +918,7 @@ function bFull(){var o=OBJ[0],r=o.rooms[1];
  '<aside class="card summ"><div class="tot"><h3 class="h3" style="margin-bottom:8px">Смета объекта</h3><span>3 комнаты, 27 м²</span><b>'+o.sum+'</b></div><ul>'+
  o.rooms.map(function(x){return '<li><span>'+x.n+'</span>'+(x.sum?'<b>'+x.sum+'</b>':'<b class="n">Без отделки</b>')+'</li>'}).join('')+'</ul><a class="btn w m" href="#">Открыть смету</a></aside></div></section>'+altBlock();return h}
 
-var body=V==='12'?(S==='1'?v12Full():S==='2'?vNoRooms():S==='3'?vLoading():S==='4'?vError():v9Empty()):V==='11'?(S==='1'?v11Full():v9Empty()):V==='10'?(S==='1'?v10Full():v9Empty()):V==='9'?(S==='1'?v9Full():v9Empty()):V==='8'?(S==='1'?v8Full():v8Empty()):V==='7'?(S==='1'?v7Full():v7Empty()):V==='6'?(S==='1'?v6Full():v6Empty()):V==='5'?(S==='1'?v5Full():v5Empty()):V==='4'?(S==='1'?v4Full():v4Empty()):V==='3'?(S==='1'?v3Full():v3Empty()):V==='2'?(S==='1'?v2Full():v2Empty()):V==='a'?(S==='1'?aFull():aEmpty()):(S==='1'?bFull():bEmpty());
+var body=V==='12'?(S==='1'||S==='5'?v12Full():S==='2'?vNoRooms():S==='3'?vLoading():S==='4'?vError():v9Empty()):V==='11'?(S==='1'?v11Full():v9Empty()):V==='10'?(S==='1'?v10Full():v9Empty()):V==='9'?(S==='1'?v9Full():v9Empty()):V==='8'?(S==='1'?v8Full():v8Empty()):V==='7'?(S==='1'?v7Full():v7Empty()):V==='6'?(S==='1'?v6Full():v6Empty()):V==='5'?(S==='1'?v5Full():v5Empty()):V==='4'?(S==='1'?v4Full():v4Empty()):V==='3'?(S==='1'?v3Full():v3Empty()):V==='2'?(S==='1'?v2Full():v2Empty()):V==='a'?(S==='1'?aFull():aEmpty()):(S==='1'?bFull():bEmpty());
 document.getElementById('app').innerHTML=header()+'<main><div class="wrap">'+body+'</div></main>'+footer();
 document.addEventListener('click',function(e){var a=e.target.closest('a[href="#"]');if(a)e.preventDefault();
  var dd=document.getElementById('dd'),mn=document.getElementById('mn');if(!dd)return;
