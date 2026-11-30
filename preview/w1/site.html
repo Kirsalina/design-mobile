@@ -28171,8 +28171,9 @@ html body #ui.dev-m section.sheet .pcard.cv .cv-a{margin-top:12px}
    /* у комнаты ещё нет планировки – сначала планировка, интерьер ляжет при переходе в «Отделку» */
    if(!S.E.closed){S.E.stage='plan';S.E.dsgPend=id;S.E.status='Сначала задайте планировку комнаты – потом интерьер «'+DSG[id].n.replace(/^.*«|»$/g,'')+'» ляжет на неё в «Отделке».';render();return true}
    if(S.E.stage!=='finish')act('stage',{dataset:{s:'1'}});dsgStart(S.E,id);render();return true}
-  var ri=o.rooms.findIndex(function(r){return r.name===rn&&r.design===id});
-  if(ri<0){o.rooms.push(rec(id,rn));ri=o.rooms.length-1}
+  /* «Новая комната» – всегда свежая комната по интерьеру (старая с тем же названием не открывается вместо неё) */
+  var nm=rn,c=2;while(o.rooms.some(function(r){return r.name===nm}))nm=rn+' '+(c++);
+  o.rooms.push(rec(id,nm));var ri=o.rooms.length-1;
   S.cur=oi;S.page='objects';S.newObj=null;S.login=null;
   act('room-open',{dataset:{i:String(ri)}});return true}catch(e){console.error(e);return false}};
 
