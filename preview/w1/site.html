@@ -22704,6 +22704,7 @@ const LIB=[
  {t:'vanity',n:'Тумба с раковиной',cat:'Сантехника',w:60,d:45,h:85,c:'#D9C7A7',rm:'Санузел'},
  {t:'pend',n:'Подвесной светильник',cat:'Светильники',w:40,d:40,h:25,c:'#2B2D31',z:150,rm:'Кухня Гостиная Спальня'},
  {t:'mirror',n:'Зеркало',cat:'Декор',w:60,d:3,h:60,c:'#E0B84A',z:110,rm:'Санузел Спальня'},
+ {t:'rrug',n:'Ковёр круглый',cat:'Декор',w:200,d:200,h:2,c:'#D9C7A7',flat:1,rm:'Гостиная Спальня'},
  {t:'rad',n:'Батарея',cat:'Сантехника',w:80,d:10,h:50,c:'#FFFFFF',z:15,rm:'Гостиная Спальня Кухня Санузел'}
 ];
 /* W1-15: подвесные предметы (верхние шкафы, светильник, зеркало) не мешают тем, что стоят под ними */
@@ -22715,7 +22716,7 @@ const CATCOL={'Белый':'#F4F2EC','Светло-серый':'#D6D6D2','Сер
 const FCATS=['Мебель','Сантехника','Светильники','Декор'],FCOL=['#FFFFFF','#D5D8DC','#9AA0A6','#2B2D31','#D9C7A7','#8B5E3C','#C0453B','#E58A3C','#E0B84A','#5E8C61','#3E9A9A','#4A6FA5'],FCOLN={'#E0B84A':'Жёлтый','#3E9A9A':'Бирюзовый','#FFFFFF':'Белый','#D5D8DC':'Светло-серый','#2B2D31':'Чёрный','#9AA0A6':'Серый','#D9C7A7':'Бежевый','#8B5E3C':'Коричневый','#C0453B':'Красный','#E58A3C':'Оранжевый','#5E8C61':'Зелёный','#4A6FA5':'Синий'};
 const FWID=[['','Любая'],['100','До 100 см'],['200','До 200 см']],FROOM=[['','Все помещения'],['Гостиная','Гостиная'],['Спальня','Спальня'],['Кухня','Кухня'],['Санузел','Санузел']];
 let FID=100;
-const FIC={sofa:'fi-sofa',sofac:'fi-sofa',bed:'fi-bed',ward:'fi-ward',chair:'fi-chair',table:'fi-table',coffee:'fi-coffee',stool:'fi-chair',chest:'fi-chest',bath:'fi-bath',sink:'fi-sink',wc:'fi-wc',wash:'fi-wash',lamp:'fi-lamp',plant:'fi-plant',rug:'fi-rug',tvst:'fi-chest',kbase:'fi-chest',kwall:'fi-ward',kcol:'fi-ward',rtable:'fi-table',nstand:'fi-chest',vanity:'fi-sink',pend:'fi-lamp',mirror:'fi-plant',rad:'fi-wash'};
+const FIC={sofa:'fi-sofa',sofac:'fi-sofa',bed:'fi-bed',ward:'fi-ward',chair:'fi-chair',table:'fi-table',coffee:'fi-coffee',stool:'fi-chair',chest:'fi-chest',bath:'fi-bath',sink:'fi-sink',wc:'fi-wc',wash:'fi-wash',lamp:'fi-lamp',plant:'fi-plant',rug:'fi-rug',tvst:'fi-chest',kbase:'fi-chest',kwall:'fi-ward',kcol:'fi-ward',rtable:'fi-table',nstand:'fi-chest',vanity:'fi-sink',pend:'fi-lamp',mirror:'fi-plant',rad:'fi-wash',rrug:'fi-rug'};
 function doorHits(E,it,p){
  if(it.flat||p.kind!=='door')return false;const cs=corners(it),w=wall(E,p.wall),ax=w.a[0]+w.d[0]*p.off,ay=w.a[1]+w.d[1]*p.off;
  for(let r=.2;r<=1.001;r+=.2)for(let t=0;t<=90;t+=10){const c=Math.cos(t*Math.PI/180)*p.w*r,q=Math.sin(t*Math.PI/180)*p.w*r,x=ax+w.d[0]*c+w.n[0]*q,y=ay+w.d[1]*c+w.n[1]*q;if(inQuad(x,y,cs))return true}
@@ -22796,6 +22797,7 @@ function furnParts(t,w,d,h){
  case 'nstand':return[...legs(3,8,4),B(0,0,8,w,d,h,0),B(3,d-.2,h*.55,w-3,d+1,h-3,.12)];
  case 'vanity':return[B(0,0,30,w,d,h-8,0),B(3,d-.2,33,w-3,d+1,h-11,.12),B(0,0,h-8,w,d,h,.6),B(7,8,h-.4,w-7,d-6,h,.35),B(w/2-2,2,h,w/2+2,8,h+14,-.45)];
  case 'pend':{const Z=150;return[B(w/2-.6,d/2-.6,Z+h,w/2+.6,d/2+.6,Z+h+70,-.5),B(w*.2,d*.2,Z+h*.6,w*.8,d*.8,Z+h,-.1),B(0,0,Z,w,d,Z+h*.6,0)]}
+ case 'rrug':return[B(w*.15,0,0,w*.85,d,h,0),B(0,d*.15,0,w,d*.85,h,0),B(w*.07,d*.07,0,w*.93,d*.93,h,0)];
  case 'rad':{const Z=15,r=[B(0,0,Z,w,d,Z+h,0)];for(let x=8;x<w-4;x+=8)r.push(B(x-.6,d-.2,Z+3,x+.6,d+.5,Z+h-3,-.12));return r}
  case 'mirror':{const Z=110;return[B(0,0,Z,w,d,Z+h,-.05),B(4,d-.3,Z+4,w-4,d+.3,Z+h-4,.75)]}
  default:return[B(0,0,0,w,d,h,0)]}
@@ -22814,7 +22816,7 @@ function drawBoxes(boxes,col,pr,v,st){
 const localBoxes=(t,w,d,h)=>furnParts(t,w,d,h).map(b=>({cs:[[b[0],b[1]],[b[3],b[1]],[b[3],b[4]],[b[0],b[4]]],z0:b[2],z1:b[5],k:b[6]}));
 function worldBoxes(it){const [fw,fd]=fp(it),cx=it.x+fw/2,cy=it.y+fd/2,r=it.rot*Math.PI/180,c=Math.cos(r),s=Math.sin(r),T=p=>{const u=p[0]-it.w/2,v=p[1]-it.d/2;return[cx+u*c-v*s,cy+u*s+v*c]};return localBoxes(it.t,it.w,it.d,it.h).map(b=>({...b,cs:b.cs.map(T)}))}
 /* Top view for the plan: lower tops first. */
-function planModel(it,x0,y0,kk){/* W1-15: круглый стол – кругом */if(it.t==='rtable')return `<ellipse cx="${x0+it.w/2}" cy="${y0+it.d/2}" rx="${it.w/2}" ry="${it.d/2}" fill="${shade(tone(it.color,.06),.06)}" stroke="#152A4B" stroke-opacity=".38" stroke-width="${.9*kk}"/>`;return furnParts(it.t,it.w,it.d,it.h).slice().sort((a,b)=>a[5]-b[5]).map(b=>`<rect x="${x0+b[0]}" y="${y0+b[1]}" width="${Math.max(.5,b[3]-b[0])}" height="${Math.max(.5,b[4]-b[1])}" rx="${Math.min(2.5,(b[3]-b[0])/4)}" fill="${shade(tone(it.color,b[6]),.06)}" stroke="#152A4B" stroke-opacity=".38" stroke-width="${.9*kk}"/>`).join('')}
+function planModel(it,x0,y0,kk){/* W1-15: круглый стол – кругом */if(it.t==='rtable'||it.t==='rrug')return `<ellipse cx="${x0+it.w/2}" cy="${y0+it.d/2}" rx="${it.w/2}" ry="${it.d/2}" fill="${shade(tone(it.color,.06),.06)}" stroke="#152A4B" stroke-opacity=".38" stroke-width="${.9*kk}"/>`;return furnParts(it.t,it.w,it.d,it.h).slice().sort((a,b)=>a[5]-b[5]).map(b=>`<rect x="${x0+b[0]}" y="${y0+b[1]}" width="${Math.max(.5,b[3]-b[0])}" height="${Math.max(.5,b[4]-b[1])}" rx="${Math.min(2.5,(b[3]-b[0])/4)}" fill="${shade(tone(it.color,b[6]),.06)}" stroke="#152A4B" stroke-opacity=".38" stroke-width="${.9*kk}"/>`).join('')}
 function boxFaces(x0,y0,x1,y1,h,c,pr){const P=a=>a.map(p=>pr(p[0],p[1],p[2]).map(v=>v.toFixed(1)).join(',')).join(' '),s='stroke="#152A4B" stroke-opacity=".35" stroke-linejoin="round"';
  return `<polygon points="${P([[x0,y1,0],[x1,y1,0],[x1,y1,h],[x0,y1,h]])}" fill="${c}" ${s}/><polygon points="${P([[x1,y0,0],[x1,y1,0],[x1,y1,h],[x1,y0,h]])}" fill="${shade(c,-.16)}" ${s}/><polygon points="${P([[x0,y0,h],[x1,y0,h],[x1,y1,h],[x0,y1,h]])}" fill="${shade(c,.14)}" ${s}/>`}
 function boxThumb(m){const pr=(x,y,z)=>[(x-y)*.866,(x+y)*.5-z],bx=localBoxes(m.t,m.w,m.d,m.h),zt=Math.max(...bx.map(b=>b.z1)),p=10,
@@ -28087,9 +28089,10 @@ html body #ui.dev-m section.sheet .pcard.cv .cv-a{margin-top:12px}
     f: [предмет, x, y, поворот, ширина, глубина, цвет] – x, y – левый верхний угол предмета на плане; цвета – только из палитры 12 цветов (иначе в «Параметрах» ни один не выбран); 3D открывается с угла, откуда видны акцентная стена и мебель */
  var DSG={
   'liv-mocha':{n:'Гостиная «Мокко»',key:'living',type:'living',W:500,L:360,H:260,
-   ops:[['win',2,105,150,150,85],['door',3,20,80,205,0,'ir']],
+   ops:[['win',2,105,150,150,85],['door',4,120,80,205,0,'il']],
    mats:['KR-D11','KR-D10','KR-D10','KR-D10'],floor:'LM-D07',dir:'along',ceil:'NT-D02',
-   f:[['rug',150,110,0,200,140,'#FFFFFF'],['sofa',140,0,0,220,95,'#D9C7A7'],['coffee',205,140,0,90,50,'#8B5E3C'],['chair',375,12,45,80,85,'#D9C7A7'],['lamp',98,12,0,36,36,'#FFFFFF'],['plant',448,302,0,40,40,'#5E8C61'],['tvst',160,320,180,180,40,'#8B5E3C']]},
+   f:[['rrug',95,50,0,240,240,'#FFFFFF'],['sofa',95,0,0,230,95,'#D9C7A7'],['coffee',150,120,0,120,60,'#D9C7A7'],['lamp',342,12,0,36,36,'#FFFFFF'],['plant',392,8,0,44,44,'#5E8C61'],
+      ['rad',490,130,90,100,10,'#FFFFFF'],['chair',362,150,70,80,85,'#D9C7A7'],['tvst',150,315,180,220,45,'#8B5E3C']]},
   'kit-oak-graphite':{n:'Кухня «Эспрессо»',key:'kitchen',type:'kitchen',W:320,L:280,H:260,
    ops:[['win',2,70,140,150,85],['door',4,180,80,205,0,'il']],
    mats:['KR-006','KR-006','KR-006','KR-006'],zones:{w0:[['PL-D07',90,60]]},floor:'LM-201',dir:'along',ceil:'NT-01',
