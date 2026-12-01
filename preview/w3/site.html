@@ -28825,11 +28825,18 @@ html body :is(.stock-label,.availability-badge,.row-badge,.ord-badge):not(#z1):n
 #ui .ro-w3-dpe-m{margin:24px 0 8px;padding:16px;border:1px solid #BCDDE2;border-radius:16px;background:#fff}
 #ui .ro-w3-dpe-m.ro-w3-dpe{border-top:1px solid #BCDDE2}
 /* Заголовок и кнопка — исходные ro-w5-k / ro-w5-kh, без своих правил. */
+html body #ui .ro-w5-k.ro-w3-dpestimate,
+html body #ui .ro-w5-k.ro-w3-dpestimate>.ro-w5-kh,
+html body #ui .ro-w5-k.ro-w3-dpestimate>.ro-w3-dpdescription{background:#fff!important}
+html body #ui .ro-w5-k.ro-w5-ksel.ro-w3-dpestimate>.ro-w5-kh{padding-left:66px!important}
+html body #ui .ro-w5-k.ro-w3-dpestimate>.ro-w5-kc{left:34px;width:20px!important;height:20px!important;top:18px}
 #ui .ro-w3-dpdescription{min-width:0;padding:0 14px 12px 48px;font-size:13px;line-height:19px;color:#566273}
 #ui .ro-w3-dpdescription[hidden]{display:none!important}
 #ui .ro-w3-dpdescription p{margin:0 0 6px}
 #ui .ro-w3-dpdescription .lnk{font-size:13px;line-height:19px}
 @media (max-width:700px){
+ html body #ui .ro-w5-k.ro-w5-ksel.ro-w3-dpestimate>.ro-w5-kh{padding-left:52px!important}
+ html body #ui .ro-w5-k.ro-w3-dpestimate>.ro-w5-kc{left:22px;top:14px}
  #ui .ro-w3-dpdescription{padding:0 12px 12px 46px}
 }
 </style>
@@ -28861,7 +28868,10 @@ html body :is(.stock-label,.availability-badge,.row-badge,.ord-badge):not(#z1):n
  /* строка в «Составе сметы» (W5): как «Отделка» и «Черновые материалы» */
  function compRow(){var c=document.querySelector('#ui .ro-w5-comp');if(!c)return;var old=c.querySelector('.ro-w3-dpestimate');if(old)old.remove();var o=obj();if(!o||!rooms(o).length)return;
   var on=inCart(key(o.name)),tot=0;try{tot=estCalc(S).total||0}catch(e){}var free=tot>=FREE;
-    c.insertAdjacentHTML('beforeend','<div class="ro-w5-k ro-w5-ksel ro-w3-dpestimate"><input type="checkbox" class="ro-w5-kc" id="ro-w3-dpc" data-ro-dpc="1" aria-label="Дизайн-проект: добавить в корзину"'+(on?' checked':'')+'><button type="button" class="ro-w5-kh ro-w3-dpexpand" aria-expanded="false" aria-controls="ro-w3-dpdescription"><span class="t">Дизайн-проект</span><b class="s'+(on?'':' z')+'">'+(on?(free?'Бесплатно':r_(BASE)):'+ '+r_(BASE))+'</b>'+I('down')+'</button><div id="ro-w3-dpdescription" class="ro-w3-dpdescription" hidden><p>3D-виды комнат, план с размерами, развёртки стен и список материалов в одном файле.</p><a class="lnk" href="'+PDF+'" target="_blank" rel="noopener">Посмотреть пример</a></div></div>')}
+    c.insertAdjacentHTML('beforeend','<div class="ro-w5-k ro-w5-ksel ro-w3-dpestimate"><input type="checkbox" class="ro-w5-kc" id="ro-w3-dpc" data-ro-dpc="1" aria-label="Дизайн-проект: добавить в корзину"'+(on?' checked':'')+'><button type="button" class="ro-w5-kh ro-w3-dpexpand" aria-expanded="false" aria-controls="ro-w3-dpdescription"><span class="t">Дизайн-проект</span><b class="s'+(on?'':' z')+'">'+(on?(free?'Бесплатно':r_(BASE)):'+ '+r_(BASE))+'</b>'+I('down')+'</button><div id="ro-w3-dpdescription" class="ro-w3-dpdescription" hidden><p>3D-виды комнат, план с размерами, развёртки стен и список материалов в одном файле.</p><a class="lnk" href="'+PDF+'" target="_blank" rel="noopener">Посмотреть пример</a></div></div>');
+   /* Типографика берётся из соседней строки состава, не из заголовков групп. */
+   requestAnimationFrame(function(){var source=c.querySelector('.ro-w5-cmr2'),target=c.querySelector('.ro-w3-dpestimate');
+   if(source&&target)['.t','.s'].forEach(function(sel){var a=source.querySelector(sel),b=target.querySelector(sel);if(!a||!b)return;var st=getComputedStyle(a);['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','color'].forEach(function(k){b.style[k]=st[k]})})})}
  function setDp(want){var o=obj();if(!o)return;var k=key(o.name),m=ls('ro-w3-dp')||{};if(m.obj){var mm={};mm[DP]=m;m=mm}
   var c=ls(CK);if(!Array.isArray(c))c=[];var i=c.findIndex(function(x){return Array.isArray(x)&&x[0]===k});
   if(want){m[k]={obj:o.name,rooms:rooms(o),manual:true};try{localStorage.setItem('ro-w3-dp',JSON.stringify(m))}catch(e){}if(i>=0){c[i][1]=1;c[i][2]=true}else c.push([k,1,true])}else if(i>=0)c.splice(i,1);
