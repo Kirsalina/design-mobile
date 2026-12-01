@@ -26,7 +26,25 @@ body{display:flex;flex-direction:column}
   <div class="ro-stub" id="ro-stub" hidden><div class="in"><h1 id="ro-stub-h"></h1><p id="ro-stub-p"></p><a href="#/">На главную</a></div></div>
 </div></div>
 <script type="text/x-ro-module" id="mod-home"><!doctype html>
-<html lang="ru"><head><script id="ro-pm-logo-home">
+<html lang="ru"><head><style id="ro-pm-hdr2">
+/* PM-hdr v2: одна шапка во всех частях на узком ПК (см. патч 2026-12-01-PM-hdr-shapka) */
+html body .hd nav:not(.mmenu) .nv,html body #ui header .nv,html body #design-app .header nav .nav-link{white-space:nowrap!important}
+@media (min-width:1101px) and (max-width:1380px){
+ html body .hd nav:not(.mmenu) .nv,html body #ui header .nv{font-size:14px!important}
+ html body .hd nav:not(.mmenu):not(#z1):not(#z2):not(#z3),html body #ui header nav:not(.mmenu):not(#z1){gap:24px!important}
+ html body .hd nav:not(.mmenu) .nv:not(#z1):not(#z2):not(#z3),html body #ui header nav:not(.mmenu) .nv:not(#z1){padding-left:8px!important;padding-right:8px!important}
+ html body .header:not(#z1):not(#z2){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}
+}
+@media (min-width:1101px) and (max-width:1199px){html body .shop .hd:not(#z1){min-height:72px!important;gap:8px!important;padding:0 24px!important}html body .shop .hd .brand img{width:44px!important;height:44px!important}html body .shop .hd .header-menu{display:inline-flex!important;flex:none!important}html body .shop .hd nav:not(.mmenu){display:none!important}html body .shop .hd .util{margin-left:auto!important;gap:0!important}html body .shop .hd .util .ut:not(#z1):not(#z2):not(#z3){justify-content:center!important;width:48px!important;min-width:48px!important;max-width:48px!important;padding:0!important}html body .shop .hd .ut .label{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%)!important;overflow:hidden!important}html body .shop .hd .cart-count{position:absolute!important;top:2px!important;right:2px!important;min-width:20px!important;height:20px!important;font-size:12px!important}html body #design-app header.header.is-compact.wrap{width:calc(100% - 48px)!important}}
+@media (min-width:1200px) and (max-width:1240px){html body #ui header.hd nav:not(.mmenu){position:relative!important;left:4px!important}html body .hd .util .ut .label,html body #design-app .header .account :is(.cart-label,.account-label){display:none!important}html body #ui .hd .util .ut{font-size:0!important}html body #ui .hd .util .ut .cartn{font-size:12px!important}}
+</style><script id="ro-pm-fdes">
+/* PM 01.12: в подвале «Ваш ремонт» – «Готовые интерьеры» первым пунктом, во всех частях (Алина 21:36) */
+(function(){if(window.__roPmFdes)return;window.__roPmFdes=1;
+function add(){document.querySelectorAll('footer nav[aria-label="Ваш ремонт"]').forEach(function(n){if(n.querySelector('.ro-pm-fdes'))return;var a0=n.querySelector('a');if(!a0)return;
+ var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#ro-designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
+ a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}});n.insertBefore(a,a0)})}
+add();document.addEventListener('DOMContentLoaded',add);try{new MutationObserver(function(){add()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+<%/script><script id="ro-pm-logo-home">
 /* Capture before module-specific navigation: ctor brand previously pointed to ctor. */
 window.addEventListener('click',function(e){
  var t=e.target.closest&&e.target.closest('header .brand');
@@ -8339,10 +8357,10 @@ const header104 = {
    const style=getComputedStyle(header),gap=parseFloat(style.getPropertyValue('--open-header-gap')),navGap=parseFloat(style.getPropertyValue('--open-nav-gap')),padding=parseFloat(style.getPropertyValue('--open-link-padding'));
    const brandWidth=brand.querySelector('.brand-mark').getBoundingClientRect().width+parseFloat(getComputedStyle(brand).columnGap)+Math.max(textWidth(word,word.textContent),city?textWidth(city,city.textContent):0);
    const labels=['Главная','Каталог материалов','Создать свой интерьер',projectNavigationLabel];
-   const account=header.querySelector('.account'),accountLabels=account?[...account.querySelectorAll('.cart-label,.account-label')]:[];
+   const account=header.querySelector('.account'),accountLabels=account?[...account.querySelectorAll('.cart-label,.account-label')].filter(l=>getComputedStyle(l).display!=='none'):[];
    const accountWidth=accountLabels.reduce((sum,label)=>sum+24+8+16+textWidth(label,label.textContent),0)+(account?parseFloat(getComputedStyle(account).columnGap)||8:0)+28;
-   const required=brandWidth+gap+(labels.length-1)*navGap+labels.reduce((sum,label)=>sum+Math.max(48,(canvas.font='600 '+(innerWidth<=1240?14:16)+'px Manrope, system-ui, sans-serif',canvas.measureText(label).width)+2*padding),0) /* 23.11: меряем шрифтом открытой шапки, а не пункта свёрнутого меню */+gap+accountWidth;
-   compactHeader.value=required>header.getBoundingClientRect().width;
+   const required=brandWidth+gap+(labels.length-1)*navGap+labels.reduce((sum,label)=>sum+Math.max(48,(canvas.font='600 '+(innerWidth<=1380?14:16)+'px Manrope, system-ui, sans-serif',canvas.measureText(label).width)+2*padding),0) /* 23.11: меряем шрифтом открытой шапки, а не пункта свёрнутого меню */+gap+accountWidth;
+   compactHeader.value=required>header.getBoundingClientRect().width||innerWidth<1200;
    /* W4-7: если «Кабинет» всё же ушёл на вторую строку – свернуть шапку в меню */requestAnimationFrame(()=>{const a=header.querySelector('.account'),b=header.querySelector('.brand');if(!compactHeader.value&&a&&b&&a.getBoundingClientRect().top>b.getBoundingClientRect().top+8)compactHeader.value=true;});
   };
   Vue.onMounted(()=>{const header=document.querySelector('.header');if(header){observer=new ResizeObserver(measure);observer.observe(header);document.fonts.ready.then(measure);measure();try{document.fonts.addEventListener('loadingdone',measure)}catch(e){}setTimeout(measure,800);setTimeout(measure,2500);}});
@@ -9174,7 +9192,7 @@ html body :is(.header-menu-overlay .v-list,[role=menu].v-list){display:flex!impo
 html body :is(a,button,[role=menuitem],[role=tab],.v-list-item,.v-btn,summary,[tabindex]:not([tabindex="-1"])):focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:1px solid #006B79!important;outline-offset:1px!important}
 html body .v-list-item:focus-visible>.v-list-item__overlay:not(#z1){opacity:0!important}
 /* шапка главной: с «Готовыми интерьерами» пункты длиннее – на 1201–1320 меньше промежутки, чтобы «Кабинет» не уезжал на вторую строку (Алина 30.11) */
-@media (max-width:1320px){html body .header:not(#z1){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}html body #design-app .header.is-open nav .nav-link:not(#z1){font-size:14px!important}}
+@media (max-width:1380px){html body .header:not(#z1){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}html body #design-app .header.is-open nav .nav-link:not(#z1){font-size:14px!important}}
 html body #design-app .header.is-compact .account .account-entry:not(#z1):not(#z2){min-width:48px!important;width:48px!important;padding:8px!important;justify-content:center!important}
 /* заголовок, на который переводится фокус при переходе (tabindex=-1), – без рамки */
 html body [tabindex="-1"]:focus:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:none!important;box-shadow:none!important}
@@ -9302,7 +9320,25 @@ html body footer.shop-footer.shop-footer .shop-footer-legal>a:not(#z1):not(#z2):
 </script>
 <script type="text/x-ro-module" id="mod-catalog"><!doctype html>
 <html lang="ru">
-<head><script id="ro-pm-logo-home">
+<head><style id="ro-pm-hdr2">
+/* PM-hdr v2: одна шапка во всех частях на узком ПК (см. патч 2026-12-01-PM-hdr-shapka) */
+html body .hd nav:not(.mmenu) .nv,html body #ui header .nv,html body #design-app .header nav .nav-link{white-space:nowrap!important}
+@media (min-width:1101px) and (max-width:1380px){
+ html body .hd nav:not(.mmenu) .nv,html body #ui header .nv{font-size:14px!important}
+ html body .hd nav:not(.mmenu):not(#z1):not(#z2):not(#z3),html body #ui header nav:not(.mmenu):not(#z1){gap:24px!important}
+ html body .hd nav:not(.mmenu) .nv:not(#z1):not(#z2):not(#z3),html body #ui header nav:not(.mmenu) .nv:not(#z1){padding-left:8px!important;padding-right:8px!important}
+ html body .header:not(#z1):not(#z2){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}
+}
+@media (min-width:1101px) and (max-width:1199px){html body .shop .hd:not(#z1){min-height:72px!important;gap:8px!important;padding:0 24px!important}html body .shop .hd .brand img{width:44px!important;height:44px!important}html body .shop .hd .header-menu{display:inline-flex!important;flex:none!important}html body .shop .hd nav:not(.mmenu){display:none!important}html body .shop .hd .util{margin-left:auto!important;gap:0!important}html body .shop .hd .util .ut:not(#z1):not(#z2):not(#z3){justify-content:center!important;width:48px!important;min-width:48px!important;max-width:48px!important;padding:0!important}html body .shop .hd .ut .label{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%)!important;overflow:hidden!important}html body .shop .hd .cart-count{position:absolute!important;top:2px!important;right:2px!important;min-width:20px!important;height:20px!important;font-size:12px!important}html body #design-app header.header.is-compact.wrap{width:calc(100% - 48px)!important}}
+@media (min-width:1200px) and (max-width:1240px){html body #ui header.hd nav:not(.mmenu){position:relative!important;left:4px!important}html body .hd .util .ut .label,html body #design-app .header .account :is(.cart-label,.account-label){display:none!important}html body #ui .hd .util .ut{font-size:0!important}html body #ui .hd .util .ut .cartn{font-size:12px!important}}
+</style><script id="ro-pm-fdes">
+/* PM 01.12: в подвале «Ваш ремонт» – «Готовые интерьеры» первым пунктом, во всех частях (Алина 21:36) */
+(function(){if(window.__roPmFdes)return;window.__roPmFdes=1;
+function add(){document.querySelectorAll('footer nav[aria-label="Ваш ремонт"]').forEach(function(n){if(n.querySelector('.ro-pm-fdes'))return;var a0=n.querySelector('a');if(!a0)return;
+ var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#ro-designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
+ a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}});n.insertBefore(a,a0)})}
+add();document.addEventListener('DOMContentLoaded',add);try{new MutationObserver(function(){add()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+<%/script><script id="ro-pm-logo-home">
 /* Capture before module-specific navigation: ctor brand previously pointed to ctor. */
 window.addEventListener('click',function(e){
  var t=e.target.closest&&e.target.closest('header .brand');
@@ -17619,8 +17655,7 @@ post({type:'ready'});
 <%/script>
 <style id="ro-home-nv-css">
 /* 4 пункта шапки на узком ПК (1101–1240): плотнее, без переноса строки */
-@media (min-width:1101px) and (max-width:1380px){html body .hd{gap:24px!important}html body .hd nav:not(.mmenu){gap:8px!important}html body .hd nav:not(.mmenu) .nv{padding-left:8px!important;padding-right:8px!important;white-space:nowrap!important}}
-/* ro-pm-hdr */html body .hd nav:not(.mmenu) .nv{white-space:nowrap!important}@media (min-width:1101px) and (max-width:1220px){html body .hd .util .ut .label{display:none!important}}
+@media (min-width:1101px) and (max-width:1240px){html body .hd{gap:24px!important}html body .hd nav:not(.mmenu){gap:8px!important}html body .hd nav:not(.mmenu) .nv{padding-left:8px!important;padding-right:8px!important;white-space:nowrap!important}}
 </style>
 <style id="ro-kit-cat-css">
 /* Страница товара: «Понадобится для работы» (22.11, сопутствующие – задача Димы). Та же логика, что в смете:
@@ -19418,7 +19453,7 @@ html body :is(.header-menu-overlay .v-list,[role=menu].v-list){display:flex!impo
 html body :is(a,button,[role=menuitem],[role=tab],.v-list-item,.v-btn,summary,[tabindex]:not([tabindex="-1"])):focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:1px solid #006B79!important;outline-offset:1px!important}
 html body .v-list-item:focus-visible>.v-list-item__overlay:not(#z1){opacity:0!important}
 /* шапка главной: с «Готовыми интерьерами» пункты длиннее – на 1201–1320 меньше промежутки, чтобы «Кабинет» не уезжал на вторую строку (Алина 30.11) */
-@media (max-width:1320px){html body .header:not(#z1){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}html body #design-app .header.is-open nav .nav-link:not(#z1){font-size:14px!important}}
+@media (max-width:1380px){html body .header:not(#z1){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}html body #design-app .header.is-open nav .nav-link:not(#z1){font-size:14px!important}}
 html body #design-app .header.is-compact .account .account-entry:not(#z1):not(#z2){min-width:48px!important;width:48px!important;padding:8px!important;justify-content:center!important}
 /* заголовок, на который переводится фокус при переходе (tabindex=-1), – без рамки */
 html body [tabindex="-1"]:focus:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:none!important;box-shadow:none!important}
@@ -20473,7 +20508,25 @@ html body .shop #transaction #ro-w3-retdlg .ro-w3-rq .cart-stepper :is(button,in
 </body>
 </html>
 </script>
-<script type="text/x-ro-module" id="mod-ctor"><!doctype html><html><head><script id="ro-pm-logo-home">
+<script type="text/x-ro-module" id="mod-ctor"><!doctype html><html><head><style id="ro-pm-hdr2">
+/* PM-hdr v2: одна шапка во всех частях на узком ПК (см. патч 2026-12-01-PM-hdr-shapka) */
+html body .hd nav:not(.mmenu) .nv,html body #ui header .nv,html body #design-app .header nav .nav-link{white-space:nowrap!important}
+@media (min-width:1101px) and (max-width:1380px){
+ html body .hd nav:not(.mmenu) .nv,html body #ui header .nv{font-size:14px!important}
+ html body .hd nav:not(.mmenu):not(#z1):not(#z2):not(#z3),html body #ui header nav:not(.mmenu):not(#z1){gap:24px!important}
+ html body .hd nav:not(.mmenu) .nv:not(#z1):not(#z2):not(#z3),html body #ui header nav:not(.mmenu) .nv:not(#z1){padding-left:8px!important;padding-right:8px!important}
+ html body .header:not(#z1):not(#z2){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}
+}
+@media (min-width:1101px) and (max-width:1199px){html body .shop .hd:not(#z1){min-height:72px!important;gap:8px!important;padding:0 24px!important}html body .shop .hd .brand img{width:44px!important;height:44px!important}html body .shop .hd .header-menu{display:inline-flex!important;flex:none!important}html body .shop .hd nav:not(.mmenu){display:none!important}html body .shop .hd .util{margin-left:auto!important;gap:0!important}html body .shop .hd .util .ut:not(#z1):not(#z2):not(#z3){justify-content:center!important;width:48px!important;min-width:48px!important;max-width:48px!important;padding:0!important}html body .shop .hd .ut .label{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%)!important;overflow:hidden!important}html body .shop .hd .cart-count{position:absolute!important;top:2px!important;right:2px!important;min-width:20px!important;height:20px!important;font-size:12px!important}html body #design-app header.header.is-compact.wrap{width:calc(100% - 48px)!important}}
+@media (min-width:1200px) and (max-width:1240px){html body #ui header.hd nav:not(.mmenu){position:relative!important;left:4px!important}html body .hd .util .ut .label,html body #design-app .header .account :is(.cart-label,.account-label){display:none!important}html body #ui .hd .util .ut{font-size:0!important}html body #ui .hd .util .ut .cartn{font-size:12px!important}}
+</style><script id="ro-pm-fdes">
+/* PM 01.12: в подвале «Ваш ремонт» – «Готовые интерьеры» первым пунктом, во всех частях (Алина 21:36) */
+(function(){if(window.__roPmFdes)return;window.__roPmFdes=1;
+function add(){document.querySelectorAll('footer nav[aria-label="Ваш ремонт"]').forEach(function(n){if(n.querySelector('.ro-pm-fdes'))return;var a0=n.querySelector('a');if(!a0)return;
+ var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#ro-designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
+ a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}});n.insertBefore(a,a0)})}
+add();document.addEventListener('DOMContentLoaded',add);try{new MutationObserver(function(){add()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+<%/script><script id="ro-pm-logo-home">
 /* Capture before module-specific navigation: ctor brand previously pointed to ctor. */
 window.addEventListener('click',function(e){
  var t=e.target.closest&&e.target.closest('header .brand');
@@ -22953,7 +23006,7 @@ html body #ui .crumbs>.ro-gsv-b{border:1px solid #DCE4E2;height:40px}
 <style id="ro-nav-long-css">
 /* 23.11: «Создать свой интерьер» в шапке конструктора – в одну строку */
 html body #ui header .nv{white-space:nowrap}
-@media (min-width:1101px) and (max-width:1380px){html body #ui header .nv{padding-left:10px!important;padding-right:10px!important}}
+@media (min-width:1101px) and (max-width:1240px){html body #ui header .nv{padding-left:10px!important;padding-right:10px!important}}
 </style>
 <style id="ro-pick-css">
 /* 24.11: «Примерить в своей комнате» для отделки стен – сначала выбор стены на плане (стены подсвечены), потом примерка. */
@@ -29827,7 +29880,7 @@ html body :is(.header-menu-overlay .v-list,[role=menu].v-list){display:flex!impo
 html body :is(a,button,[role=menuitem],[role=tab],.v-list-item,.v-btn,summary,[tabindex]:not([tabindex="-1"])):focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:1px solid #006B79!important;outline-offset:1px!important}
 html body .v-list-item:focus-visible>.v-list-item__overlay:not(#z1){opacity:0!important}
 /* шапка главной: с «Готовыми интерьерами» пункты длиннее – на 1201–1320 меньше промежутки, чтобы «Кабинет» не уезжал на вторую строку (Алина 30.11) */
-@media (max-width:1320px){html body .header:not(#z1){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}html body #design-app .header.is-open nav .nav-link:not(#z1){font-size:14px!important}}
+@media (max-width:1380px){html body .header:not(#z1){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}html body #design-app .header.is-open nav .nav-link:not(#z1){font-size:14px!important}}
 html body #design-app .header.is-compact .account .account-entry:not(#z1):not(#z2){min-width:48px!important;width:48px!important;padding:8px!important;justify-content:center!important}
 /* заголовок, на который переводится фокус при переходе (tabindex=-1), – без рамки */
 html body [tabindex="-1"]:focus:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:none!important;box-shadow:none!important}
@@ -31734,7 +31787,25 @@ html.ro-w1-ovm #ro-w1-picker,html.ro-w1-ovm #ro-w1-picker *{visibility:visible!i
 <%/script></body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
-<head><script id="ro-pm-logo-home">
+<head><style id="ro-pm-hdr2">
+/* PM-hdr v2: одна шапка во всех частях на узком ПК (см. патч 2026-12-01-PM-hdr-shapka) */
+html body .hd nav:not(.mmenu) .nv,html body #ui header .nv,html body #design-app .header nav .nav-link{white-space:nowrap!important}
+@media (min-width:1101px) and (max-width:1380px){
+ html body .hd nav:not(.mmenu) .nv,html body #ui header .nv{font-size:14px!important}
+ html body .hd nav:not(.mmenu):not(#z1):not(#z2):not(#z3),html body #ui header nav:not(.mmenu):not(#z1){gap:24px!important}
+ html body .hd nav:not(.mmenu) .nv:not(#z1):not(#z2):not(#z3),html body #ui header nav:not(.mmenu) .nv:not(#z1){padding-left:8px!important;padding-right:8px!important}
+ html body .header:not(#z1):not(#z2){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}
+}
+@media (min-width:1101px) and (max-width:1199px){html body .shop .hd:not(#z1){min-height:72px!important;gap:8px!important;padding:0 24px!important}html body .shop .hd .brand img{width:44px!important;height:44px!important}html body .shop .hd .header-menu{display:inline-flex!important;flex:none!important}html body .shop .hd nav:not(.mmenu){display:none!important}html body .shop .hd .util{margin-left:auto!important;gap:0!important}html body .shop .hd .util .ut:not(#z1):not(#z2):not(#z3){justify-content:center!important;width:48px!important;min-width:48px!important;max-width:48px!important;padding:0!important}html body .shop .hd .ut .label{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%)!important;overflow:hidden!important}html body .shop .hd .cart-count{position:absolute!important;top:2px!important;right:2px!important;min-width:20px!important;height:20px!important;font-size:12px!important}html body #design-app header.header.is-compact.wrap{width:calc(100% - 48px)!important}}
+@media (min-width:1200px) and (max-width:1240px){html body #ui header.hd nav:not(.mmenu){position:relative!important;left:4px!important}html body .hd .util .ut .label,html body #design-app .header .account :is(.cart-label,.account-label){display:none!important}html body #ui .hd .util .ut{font-size:0!important}html body #ui .hd .util .ut .cartn{font-size:12px!important}}
+</style><script id="ro-pm-fdes">
+/* PM 01.12: в подвале «Ваш ремонт» – «Готовые интерьеры» первым пунктом, во всех частях (Алина 21:36) */
+(function(){if(window.__roPmFdes)return;window.__roPmFdes=1;
+function add(){document.querySelectorAll('footer nav[aria-label="Ваш ремонт"]').forEach(function(n){if(n.querySelector('.ro-pm-fdes'))return;var a0=n.querySelector('a');if(!a0)return;
+ var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#ro-designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
+ a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}});n.insertBefore(a,a0)})}
+add();document.addEventListener('DOMContentLoaded',add);try{new MutationObserver(function(){add()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+<%/script><script id="ro-pm-logo-home">
 /* Capture before module-specific navigation: ctor brand previously pointed to ctor. */
 window.addEventListener('click',function(e){
  var t=e.target.closest&&e.target.closest('header .brand');
@@ -36470,8 +36541,7 @@ post({type:'ready'});
 <%/script>
 <style id="ro-home-nv-css">
 /* 4 пункта шапки на узком ПК (1101–1240): плотнее, без переноса строки */
-@media (min-width:1101px) and (max-width:1380px){html body .hd{gap:24px!important}html body .hd nav:not(.mmenu){gap:8px!important}html body .hd nav:not(.mmenu) .nv{padding-left:8px!important;padding-right:8px!important;white-space:nowrap!important}}
-/* ro-pm-hdr */html body .hd nav:not(.mmenu) .nv{white-space:nowrap!important}@media (min-width:1101px) and (max-width:1220px){html body .hd .util .ut .label{display:none!important}}
+@media (min-width:1101px) and (max-width:1240px){html body .hd{gap:24px!important}html body .hd nav:not(.mmenu){gap:8px!important}html body .hd nav:not(.mmenu) .nv{padding-left:8px!important;padding-right:8px!important;white-space:nowrap!important}}
 </style>
 <style id="ro-nohome-css">
 /* 23.11: «← Главная» на ПК убрана – «Главная» есть в шапке. Телефон – без изменений. */
@@ -36653,7 +36723,7 @@ html body :is(.header-menu-overlay .v-list,[role=menu].v-list){display:flex!impo
 html body :is(a,button,[role=menuitem],[role=tab],.v-list-item,.v-btn,summary,[tabindex]:not([tabindex="-1"])):focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:1px solid #006B79!important;outline-offset:1px!important}
 html body .v-list-item:focus-visible>.v-list-item__overlay:not(#z1){opacity:0!important}
 /* шапка главной: с «Готовыми интерьерами» пункты длиннее – на 1201–1320 меньше промежутки, чтобы «Кабинет» не уезжал на вторую строку (Алина 30.11) */
-@media (max-width:1320px){html body .header:not(#z1){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}html body #design-app .header.is-open nav .nav-link:not(#z1){font-size:14px!important}}
+@media (max-width:1380px){html body .header:not(#z1){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}html body #design-app .header.is-open nav .nav-link:not(#z1){font-size:14px!important}}
 html body #design-app .header.is-compact .account .account-entry:not(#z1):not(#z2){min-width:48px!important;width:48px!important;padding:8px!important;justify-content:center!important}
 /* заголовок, на который переводится фокус при переходе (tabindex=-1), – без рамки */
 html body [tabindex="-1"]:focus:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:none!important;box-shadow:none!important}
@@ -36729,7 +36799,25 @@ html body footer.shop-footer.shop-footer .shop-footer-legal>a:not(#z1):not(#z2):
 </body>
 </html>
 </script>
-<script type="text/x-ro-module" id="mod-info"><!doctype html><html lang="ru"><head><script id="ro-pm-logo-home">
+<script type="text/x-ro-module" id="mod-info"><!doctype html><html lang="ru"><head><style id="ro-pm-hdr2">
+/* PM-hdr v2: одна шапка во всех частях на узком ПК (см. патч 2026-12-01-PM-hdr-shapka) */
+html body .hd nav:not(.mmenu) .nv,html body #ui header .nv,html body #design-app .header nav .nav-link{white-space:nowrap!important}
+@media (min-width:1101px) and (max-width:1380px){
+ html body .hd nav:not(.mmenu) .nv,html body #ui header .nv{font-size:14px!important}
+ html body .hd nav:not(.mmenu):not(#z1):not(#z2):not(#z3),html body #ui header nav:not(.mmenu):not(#z1){gap:24px!important}
+ html body .hd nav:not(.mmenu) .nv:not(#z1):not(#z2):not(#z3),html body #ui header nav:not(.mmenu) .nv:not(#z1){padding-left:8px!important;padding-right:8px!important}
+ html body .header:not(#z1):not(#z2){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}
+}
+@media (min-width:1101px) and (max-width:1199px){html body .shop .hd:not(#z1){min-height:72px!important;gap:8px!important;padding:0 24px!important}html body .shop .hd .brand img{width:44px!important;height:44px!important}html body .shop .hd .header-menu{display:inline-flex!important;flex:none!important}html body .shop .hd nav:not(.mmenu){display:none!important}html body .shop .hd .util{margin-left:auto!important;gap:0!important}html body .shop .hd .util .ut:not(#z1):not(#z2):not(#z3){justify-content:center!important;width:48px!important;min-width:48px!important;max-width:48px!important;padding:0!important}html body .shop .hd .ut .label{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%)!important;overflow:hidden!important}html body .shop .hd .cart-count{position:absolute!important;top:2px!important;right:2px!important;min-width:20px!important;height:20px!important;font-size:12px!important}html body #design-app header.header.is-compact.wrap{width:calc(100% - 48px)!important}}
+@media (min-width:1200px) and (max-width:1240px){html body #ui header.hd nav:not(.mmenu){position:relative!important;left:4px!important}html body .hd .util .ut .label,html body #design-app .header .account :is(.cart-label,.account-label){display:none!important}html body #ui .hd .util .ut{font-size:0!important}html body #ui .hd .util .ut .cartn{font-size:12px!important}}
+</style><script id="ro-pm-fdes">
+/* PM 01.12: в подвале «Ваш ремонт» – «Готовые интерьеры» первым пунктом, во всех частях (Алина 21:36) */
+(function(){if(window.__roPmFdes)return;window.__roPmFdes=1;
+function add(){document.querySelectorAll('footer nav[aria-label="Ваш ремонт"]').forEach(function(n){if(n.querySelector('.ro-pm-fdes'))return;var a0=n.querySelector('a');if(!a0)return;
+ var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#ro-designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
+ a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}});n.insertBefore(a,a0)})}
+add();document.addEventListener('DOMContentLoaded',add);try{new MutationObserver(function(){add()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+<%/script><script id="ro-pm-logo-home">
 /* Capture before module-specific navigation: ctor brand previously pointed to ctor. */
 window.addEventListener('click',function(e){
  var t=e.target.closest&&e.target.closest('header .brand');
@@ -38459,8 +38547,7 @@ post({type:'ready'});
 <%/script>
 <style id="ro-home-nv-css">
 /* 4 пункта шапки на узком ПК (1101–1240): плотнее, без переноса строки */
-@media (min-width:1101px) and (max-width:1380px){html body .hd{gap:24px!important}html body .hd nav:not(.mmenu){gap:8px!important}html body .hd nav:not(.mmenu) .nv{padding-left:8px!important;padding-right:8px!important;white-space:nowrap!important}}
-/* ro-pm-hdr */html body .hd nav:not(.mmenu) .nv{white-space:nowrap!important}@media (min-width:1101px) and (max-width:1220px){html body .hd .util .ut .label{display:none!important}}
+@media (min-width:1101px) and (max-width:1240px){html body .hd{gap:24px!important}html body .hd nav:not(.mmenu){gap:8px!important}html body .hd nav:not(.mmenu) .nv{padding-left:8px!important;padding-right:8px!important;white-space:nowrap!important}}
 </style>
 <style id="ro-w4-btn">
 /* W4 G1, 25.11: кнопки, поля и логотип – «средний» вариант (Алина 25.11, 12:24–12:53). Образец: Context/TEAM/mock/knopki-srednee.css.
@@ -38638,7 +38725,7 @@ html body :is(.header-menu-overlay .v-list,[role=menu].v-list){display:flex!impo
 html body :is(a,button,[role=menuitem],[role=tab],.v-list-item,.v-btn,summary,[tabindex]:not([tabindex="-1"])):focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:1px solid #006B79!important;outline-offset:1px!important}
 html body .v-list-item:focus-visible>.v-list-item__overlay:not(#z1){opacity:0!important}
 /* шапка главной: с «Готовыми интерьерами» пункты длиннее – на 1201–1320 меньше промежутки, чтобы «Кабинет» не уезжал на вторую строку (Алина 30.11) */
-@media (max-width:1320px){html body .header:not(#z1){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}html body #design-app .header.is-open nav .nav-link:not(#z1){font-size:14px!important}}
+@media (max-width:1380px){html body .header:not(#z1){--open-header-gap:16px!important;--open-nav-gap:4px!important;--open-link-padding:8px!important}html body #design-app .header.is-open nav .nav-link:not(#z1){font-size:14px!important}}
 html body #design-app .header.is-compact .account .account-entry:not(#z1):not(#z2){min-width:48px!important;width:48px!important;padding:8px!important;justify-content:center!important}
 /* заголовок, на который переводится фокус при переходе (tabindex=-1), – без рамки */
 html body [tabindex="-1"]:focus:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){outline:none!important;box-shadow:none!important}
@@ -38795,7 +38882,7 @@ var CSS='@font-face{font-family:Manrope;src:url("../../assets/7126dfc2280a.ttf")
 '.ro-w7-sf::placeholder{color:#566273}.ro-w7-sf:focus{outline:0;border-color:#006B79}'+
 '.ro-w7-ls{max-height:min(420px,60vh);overflow:auto}.ro-w7-no{margin:0;font:600 16px/24px Manrope,system-ui,sans-serif}'+
 '@media (max-width:600px){.ro-w7-ov{align-items:flex-end}.ro-w7-dl{width:100%;max-width:none;border-radius:16px 16px 0 0;padding:24px 16px}.ro-w7-hd h2{font-size:20px;line-height:28px}}'+
-/* W7-3 */'.ro-w7-op{min-height:0;padding:12px 16px}.ro-w7-op b{font:600 20px/28px Manrope,system-ui,sans-serif;margin:0 0 4px}'+'.ro-w7-ls{max-height:min(460px,64vh)}'+'@media (max-width:600px){.ro-w7-op b{font-size:18px;line-height:25px}}'+
+/* PM: размеры W7-2 */'.ro-w7-ls{max-height:min(460px,64vh)}'+
 '@media (prefers-reduced-motion:no-preference){.ro-w7-dl{animation:roW7in .2s ease-out}}@keyframes roW7in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}';
 var ov,back=null,kb=false;window.__roW7kb=false;
 addEventListener('pointerdown',function(){window.__roW7kb=false},true);addEventListener('keydown',function(){window.__roW7kb=true},true);
@@ -38816,7 +38903,7 @@ function build(){if(ov)return;var st=document.createElement('style');st.id='ro-w
 function norm(t){return String(t||'').toLowerCase().replace(/ё/g,'е').trim()}
 function list(q){var n=cur(),k=norm(q),cs=D.cities.filter(function(c){return !k||norm(c.name).indexOf(k)===0||norm(c.name).indexOf(' '+k)>=0||norm(c.name).indexOf('-'+k)>=0});
   ov.querySelector('.ro-w7-ls').innerHTML=cs.length?cs.map(function(c){var on=c.name===n;
-    return '<button type="button" class="ro-w7-op" role="radio" aria-checked="'+on+'" data-city="'+c.name+'"><span><b>'+c.name+'</b>'+parts(c.name).map(function(t){return '<small>'+t+'</small>'}).join('')+'</span><i>'+(on?CHECK:'')+'</i></button>'}).join('')
+    return '<button type="button" class="ro-w7-op" role="radio" aria-checked="'+on+'" data-city="'+c.name+'"><span><b>'+c.name+'</b>'+'<small>'+parts(c.name).map(function(t,i){return i?String(t).charAt(0).toLowerCase()+String(t).slice(1):t}).join(', ')+'</small>'+'</span><i>'+(on?CHECK:'')+'</i></button>'}).join('')
     :'<p class="ro-w7-no">Такого города пока нет в списке.</p>'}
 function open(from){build();back=from||null;kb=window.__roW7kb;var sf=ov.querySelector('.ro-w7-sf');if(sf)sf.value='';list('');
   ov.hidden=false;(sf||ov.querySelector('.ro-w7-dl')).focus()}
