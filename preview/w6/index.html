@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>W6 Помощник – предпросмотр</title>
+<title>W6 Помощник – W6-11, 01.12</title>
 <style>
 html,body{margin:0;height:100%;background:#EEF1F3;font:600 14px/20px Manrope,system-ui,sans-serif;color:#152A4B;overflow:hidden}
 .bar{position:fixed;top:0;left:0;right:0;height:48px;z-index:10;display:flex;align-items:center;gap:4px;padding:0 12px;background:#152A4B;color:#fff;overflow-x:auto}
@@ -30,7 +30,7 @@ iframe{border:0;background:#fff;display:block;transform-origin:top left;position
 #dp li b{font-weight:600;color:#152A4B}
 #dp .st{margin-top:6px;color:#566273}
 </style></head><body>
-<div class="bar"><b>W6 Помощник</b><button data-w="0">Компьютер</button><button data-w="768">Планшет</button><button data-w="390">Телефон</button><a class="sy" href="system.html" target="_blank" rel="noopener">Система помощника</a><button class="dm" id="dmb" type="button">Демо помощника</button></div>
+<div class="bar"><b>W6 Помощник – 01.12</b><button data-w="0">Компьютер</button><button data-w="768">Планшет</button><button data-w="390">Телефон</button><a class="sy" href="system.html" target="_blank" rel="noopener">Система помощника</a><button class="dm" id="dmb" type="button">Демо помощника</button></div>
 <div id="dp" role="dialog" aria-label="Сквозной диалог"><h4>Сквозной диалог: все виды ответов</h4><div>Нажмите «Проиграть всё» или любой шаг. Работает на всех трёх ширинах.</div><div class="row"><button class="go" id="dpgo" type="button">Проиграть всё</button><button id="dpst" type="button">Стоп</button></div><ol id="dpl"></ol><div class="st" id="dps"></div></div>
 <div class="stage" id="st"><div class="box" id="bx"><iframe id="fr" title="Сайт"></iframe></div></div>
 <script>
@@ -86,18 +86,19 @@ var STEPS=[
  ['Снова «тёмный ламинат на пол» → «Применить»','Готово + материалы к ламинату',async function(){await say('тёмный ламинат на пол');await click('Применить',true)}],
  ['«найди дешевле»','только ламинат, честно: дешевле есть или нет',async function(){await say('найди дешевле')}],
  ['«замени ламинат на керамогранит»','один вариант на плане',async function(){await say('замени ламинат на керамогранит');await act('w6-keep')}],
- ['«сколько нужно краски на все стены»','расчёт по стенам',async function(){await say('сколько нужно краски на все стены')}],
+ ['«сколько нужно краски»','по поверхностям (стены, потолок) и итог в вёдрах, без цены',async function(){await say('сколько нужно краски')}],
  ['«убери покрытие со стены 1» → «Отменить» → «Вернуть»','Готово, отмена, повтор',async function(){await say('убери покрытие со стены 1');await click('Отменить',true);await click('Вернуть',true)}],
  ['Планировка: «добавь окно 120 см на стену 1 и дверь на стену 3»','без «Выполнить?»: окно не влезает – вопрос',async function(){await stage('Планировка');await say('добавь окно 120 см на стену 1 и дверь на стену 3')}],
  ['«Поставить на стену 2»','окно поставлено, дверь – сама следом',async function(){await click('Поставить на стену 2',true)}],
  ['«удали все окна» → «Не удалять»','подтверждение, отказ',async function(){await say('удали все окна');await click('Не удалять',true)}],
- ['Обстановка: «поставь диван и шкаф» → «В угол»','вопрос про диван, потом сам про шкаф',async function(){await stage('Обстановка');await say('поставь диван и шкаф');await click('В угол',true)}],
+ ['Обстановка: «поставь диван и шкаф»','диван уже стоит – «Переставить этот или добавить ещё один?»',async function(){await stage('Обстановка');await say('поставь диван и шкаф')}],
+ ['«Переставить этот» → «В угол»','места – только где помещается; потом сам спросит про шкаф',async function(){await click('Переставить этот',true);await click('В угол',true)}],
  ['Смета: «найди дешевле»','где сэкономить, списком',async function(){await stage('Смета');await say('найди дешевле')}],
  ['Первая строка → «Заменить в смете»','Готово, смета дешевле',async function(){await sw(0);await click('Заменить в смете',true)}],
  ['«убери покрытие со стены 3»','убрал, смета до и после',async function(){await say('убери покрытие со стены 3')}],
- ['«добавь всё в корзину» → «Не добавлять»','итог и подтверждение',async function(){await say('добавь всё в корзину');await sleep(1500);await click('Не добавлять',true)}],
+ ['«добавь всё в корзину» → «Не добавлять»','итог как в смете («6 из 6»), подтверждение',async function(){await say('добавь всё в корзину');await sleep(1500);await click('Не добавлять',true)}],
  ['Голос','запись и стоп',async function(){await aiOpen();var w=cw(),m=w.document.querySelector('#ui .cmp .micb');if(m){m.click();await sleep(3000);var s=w.document.querySelector('#ui .cmp .stopb');if(s)s.click();await sleep(1200)}}],
- ['Ошибка микрофона','красная строка под полем',async function(){await ev("micStop&&micStop(1);S.E.mic=false;S.E.micErr=MICERR['not-allowed'];render()",2200);await ev("S.E.micErr='';render()",300)}],
+ ['Ошибка микрофона','плашка над полем, крестик закрывает',async function(){await ev("micStop&&micStop(1);S.E.mic=false;S.E.micErr=MICERR['not-allowed'];render()",2200);await ev("var x=document.querySelector('#ui .cnote .ro-w6-nx');if(x)x.click()",900)}],
  ['Нет связи','«Не отправлено» и «Повторить» под сообщением',async function(){await ev("S.E.netErr='Не получилось отправить: нет связи.';render()",2400);await ev("S.E.netErr='';render()",600)}],
  ['Телефон: ручка сверху','полэкрана ↔ весь экран (в режиме «Телефон»)',async function(){if(!mob()){note('Включите «Телефон» сверху');return}await half();await sleep(800);await half()}]
 ];
