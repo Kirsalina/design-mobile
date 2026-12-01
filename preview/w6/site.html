@@ -30487,6 +30487,8 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  function isDark(M){var q=rgbOf(M),a=typeof aTone==='function'?aTone(M):M.lum;return a===1||!!(q&&q.y<=130&&a!==3)}
  function isLight(M){var q=rgbOf(M),a=typeof aTone==='function'?aTone(M):M.lum;return a===3||!!(q&&q.y>=190&&a!==1)}
  function finShade(E,raw,t,sf,cat){var F=E.fin;
+  /* v2 (PM 01.12): первое сообщение после «Начать с помощником» идёт мимо деления на дела – делим здесь, иначе «теплее» уходило в пол */
+  try{var SH=/теплее|потепл|темнее|потемн|светлее|посветл/,ps=aSplit(raw);if(ps.length>1&&ps.some(function(p){return SH.test(aiNorm(p))})&&ps.every(function(p){var n=aiNorm(p);return (SH.test(n)&&/стен|(^| )пол|потол/.test(n))||aStageOf(E,n)==='fin'})){aUser(E,raw);finishBatch(S,ps.map(function(p){return p.replace(/^(а|и)\s+/i,'')}));return true}}catch(x){}
   var warm=/теплее|потепл|т[её]пл(ый|ые|ая|ое|ых|ую|ом|ого)?\s+(цвет|оттен|тон)|в т[её]пл/.test(t)&&!/т[её]пл[а-я]*\s+пол|подогрев|обогрев/.test(t),
    dark=/темнее|потемн/.test(t),light=/светлее|посветл/.test(t);
   if(!(warm||dark||light)||/убери|удали|сними|сколько|дешев|дорож|«/.test(t))return false;
@@ -30822,7 +30824,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
     var out=E.chat.slice(n0),last=out[out.length-1];
     if(last&&(last.c&&last.c.w6||last.o&&last.o.length||last.c&&/^(ask|conf)$/.test(last.c.k))){
      E.w6rest=list.length?list:null;E.w6fresh=fresh?1:0;E.w6askI=E.chat.length-1;break}}
-   E.rtab='ai';try{cleanNames(E,0)}catch(x){}}
+   E.rtab='ai';if(S.dev==='m')E.sheet='ai';try{cleanNames(E,0)}catch(x){}}
   function wrapBatch(){try{if(aBatchRun.__w6)return;var f=aBatchRun;aBatchRun=function(s){var E=s.E,list=(E.aiBatch||[]).slice(),n0=E.chat.length;
     if(list.length&&list.every(function(p){var n=aiNorm(p);return aStageOf(E,n)==='fin'||/теплее|потепл|темнее|потемн|светлее|посветл/.test(n)&&/стен|(^| )пол|потол/.test(n)}))return finishBatch(s,list);
     var r=f.apply(this,arguments);
