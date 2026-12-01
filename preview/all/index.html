@@ -15833,8 +15833,18 @@ var _roCR=renderCartRow;renderCartRow=function(e){if(!roIsDp(e.item))return _roC
   '<div class="cart-row-buy"><strong class="cart-row-total'+(free?' ro-w3-freep':'')+'">'+(free?'Бесплатно':rub(it.full))+'</strong></div>'+
   '<button type="button" class="cart-remove" data-cart-remove="'+it.sku+'" aria-label="Удалить дизайн-проект, '+roDpEsc(it.obj)+'">'+icon('trash')+'</button></article>'};
 /* объекты человека – из сохранённого конструктора (у вошедшего без сохранения – демо-объекты конструктора) */
-function roDpObjList(){var L=[];try{var v=JSON.parse(localStorage.getItem('remonline-site-v1')||'null'),S0=v&&v.S;if(S0&&Array.isArray(S0.objs))L=S0.objs.map(function(o){return {obj:o.name,rooms:(o.rooms||[]).map(function(r){return r&&r.name}).filter(Boolean)}})}catch(e){}
- var demo=false;try{demo=sessionStorage.getItem('ro-w3-dpdemo')==='1'}catch(e){}if((!L.length&&phoneAuth.account)||demo)L=[{obj:'Квартира на улице Мира',rooms:['Гостиная','Кухня','Санузел']},{obj:'Дача в Ягодном',rooms:['Веранда']},{obj:'Офис на Юбилейной',rooms:[]}];return L}
+function roDpObjList(){/* PM-dp-guest-objects */
+ var L=[],account=!!phoneAuth.account;
+ function seed(o){return !!(o&&o.name==='Квартира на улице Мира'&&Array.isArray(o.rooms)&&o.rooms.length===3&&o.rooms.every(function(r){return r&&Object.keys(r).every(function(k){return ['name','key','area','st'].indexOf(k)>=0})}))}
+ try{
+  var v=JSON.parse(localStorage.getItem('remonline-site-v1')||'null'),S0=v&&v.S;
+  if(S0&&Array.isArray(S0.objs)&&(account||S0.anon))
+   L=S0.objs.filter(function(o){return account||!seed(o)}).map(function(o){return {obj:o.name,rooms:(o.rooms||[]).map(function(r){return r&&r.name}).filter(Boolean)}});
+ }catch(e){}
+ var demo=false;try{demo=sessionStorage.getItem('ro-w3-dpdemo')==='1'}catch(e){}
+ if(account&&(!L.length||demo))L=[{obj:'Квартира на улице Мира',rooms:['Гостиная','Кухня','Санузел']},{obj:'Дача в Ягодном',rooms:['Веранда']},{obj:'Офис на Юбилейной',rooms:[]}];
+ return L}
+
 var _roFC=renderFullCart;renderFullCart=function(){try{if(roDpSync())saveCart()}catch(e){}return _roFC.apply(this,arguments)};
 const addressComplete = value => /\d/.test(value) && /[а-яё]{2}/i.test(value);
 function deliveryQuote(form) {
