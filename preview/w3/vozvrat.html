@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W3 Заказ – возврат одной заявкой (предложение)</title>
+<style>
+@font-face{font-family:Manrope;src:local("Manrope")}
+*{box-sizing:border-box}
+body{margin:0;background:#F7FAFB;color:#152A4B;font:400 16px/24px Manrope,system-ui,Arial,sans-serif}
+.page{max-width:1240px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:32px;line-height:40px;margin:0 0 8px}
+.lead{color:#566273;margin:0 0 24px;max-width:860px}
+.why{background:#EEF5F6;border-radius:16px;padding:24px;margin:0 0 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.why h3{margin:0 0 4px;font-size:16px;line-height:24px}
+.why p{margin:0;color:#566273;font-size:14px;line-height:21px}
+.step{display:grid;grid-template-columns:280px 1fr;gap:32px;margin:0 0 40px;align-items:start}
+.step-t{position:sticky;top:20px}
+.step-t .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:14px;background:#19CBD8;font-weight:700;font-size:14px;margin-bottom:8px}
+.step-t h2{margin:0 0 8px;font-size:20px;line-height:28px}
+.step-t p{margin:0 0 8px;color:#566273;font-size:14px;line-height:21px}
+.shots{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.lbl{font:600 12px/18px Manrope,Arial;color:#566273;margin:0 0 6px}
+.card{background:#fff;border:1px solid #BCDDE2;border-radius:16px;padding:20px}
+.desk{width:640px}.mob{width:360px}
+.mob .card{padding:16px}
+.row{display:flex;gap:12px;align-items:center}
+.sp{flex:1}
+.ph{width:56px;height:56px;border-radius:10px;border:1px solid #BCDDE2;flex:none}
+.nm{font-weight:600}
+.meta{color:#566273;font-size:14px;line-height:21px}
+.pr{font-weight:700;white-space:nowrap}
+.hr{height:1px;background:#E3E6EA;margin:14px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border-radius:10px;font:600 16px/24px Manrope,Arial;color:#152A4B;border:1px solid transparent;background:#19CBD8 linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 52%);box-shadow:0 1px 2px rgba(21,42,75,.14),0 4px 10px -4px rgba(16,140,150,.35);white-space:nowrap}
+.btn.w{background:#fff;border-color:#BCDDE2;box-shadow:0 1px 2px rgba(21,42,75,.06)}
+.btn.full{width:100%}
+.link{color:#006B79;font-weight:600;font-size:14px}
+.badge{display:inline-flex;align-items:center;height:28px;padding:0 10px;border:1px solid #BCDDE2;border-radius:8px;background:#fff;font:700 14px/20px Manrope,Arial;color:#006B79}
+.badge.n{color:#152A4B}
+.ck{width:22px;height:22px;border-radius:7px;border:2px solid #7FB9C2;flex:none;background:#fff}
+.ck.on{border:0;background:linear-gradient(180deg,#22D2DE,#13B4D3);position:relative}
+.ck.on:after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ck.off{background:#EEF5F6;border:1px solid #BCDDE2}
+.stp{display:inline-flex;align-items:center;height:40px;border:1px solid #BCDDE2;border-radius:10px;background:#fff}
+.stp span{width:36px;text-align:center;color:#566273}.stp b{width:28px;text-align:center}
+.field{height:44px;border:1px solid #BCDDE2;border-radius:10px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:#fff;font-size:15px}
+.field:after{content:"";width:8px;height:8px;border:solid #566273;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px)}
+.opt{border:1px solid #BCDDE2;border-radius:12px;padding:12px 14px;margin-top:8px}
+.opt.sel{background:#EDF6F7;border-color:#19CBD8}
+.sum{background:#EEF5F6;border-radius:12px;padding:12px 14px;margin-top:14px}
+.dlg-h{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 12px}
+.dlg-h h3{margin:0;font-size:20px;line-height:28px}
+.x{width:36px;height:36px;border:1px solid #BCDDE2;border-radius:10px;display:grid;place-items:center;color:#566273}
+.prog{display:flex;gap:6px;margin:0 0 14px}.prog i{flex:1;height:4px;border-radius:2px;background:#E3E6EA}.prog i.on{background:#19CBD8}
+.steps{display:flex;gap:0;margin:12px 0 4px;padding:0;list-style:none}
+.steps li{flex:1;position:relative;padding-top:18px;font-size:13px;line-height:18px;color:#566273;text-align:center}
+.steps li:before{content:"";position:absolute;top:4px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:5px;background:#E3E6EA}
+.steps li:after{content:"";position:absolute;top:8px;left:calc(50% + 8px);right:calc(-50% + 8px);height:2px;background:#E3E6EA}
+.steps li:last-child:after{display:none}
+.steps li.done{color:#006B79}.steps li.done:before{background:#19CBD8}.steps li.done:after{background:#19CBD8}
+.steps li.now{color:#152A4B;font-weight:600}.steps li.now:before{background:#fff;border:2px solid #19CBD8;width:12px;height:12px;margin-left:-6px;top:3px}
+.code{font:700 22px/28px Manrope,Arial;letter-spacing:.5px}
+.pin{display:inline-block;width:10px;height:10px;border-radius:5px 5px 5px 0;transform:rotate(-45deg);background:#006B79;margin-right:8px}
+.note{font-size:13px;line-height:19px;color:#566273;margin-top:8px}
+.mut{opacity:.55}
+.tag{font-size:13px;color:#006B79;font-weight:600}
+.q{background:#fff;border:1px solid #BCDDE2;border-radius:16px;padding:20px 24px;margin-top:8px}
+.q h2{margin:0 0 8px;font-size:20px}
+.q ol{margin:0;padding-left:20px;color:#152A4B}.q li{margin:4px 0}
+.ro-preview-label{position:fixed;left:8px;bottom:8px;background:#152A4B;color:#fff;font:700 12px/18px Arial;padding:3px 8px;border-radius:6px;pointer-events:none}
+@media(max-width:1000px){.step{grid-template-columns:minmax(0,1fr)}.card{max-width:100%}.desk .card{width:auto!important}.desk .row{flex-wrap:wrap}.step-t{position:static}.desk{width:100%}.why{grid-template-columns:1fr}}
+@media(max-width:420px){.mob{width:100%}}
+</style></head><body><div class="page">
+
+<h1>Возврат одной заявкой на заказ</h1>
+<p class="lead">Предложение W3, на сайте пока не сделано. Сейчас у каждой позиции своя кнопка, своя форма и свой статус под товаром. Предлагаю как на Ozon: одна кнопка «Вернуть товары» у заказа, в заявке выбираешь несколько позиций, у заявки свой номер, свой путь передачи (курьер или пункт СДЭК / ПЭК) и свой статус. Возврат по-прежнему «по позиции», без отмены всего чека (ТЗ 6.8).</p>
+
+<div class="why">
+ <div><h3>Одна заявка – один номер</h3><p>Человек сдаёт одну коробку, курьер или пункт принимает её по одному номеру. Магазин проверяет и возвращает деньги одной суммой.</p></div>
+ <div><h3>Статус в одном месте</h3><p>Карточка «Возврат В-1004-1» над составом заказа и строка в «Моих заказах». Под товарами только короткая метка «В возврате: 1 из 2».</p></div>
+ <div><h3>Способ сдачи зависит от доставки</h3><p>Если привозили мы, заберёт наш курьер (выбор дня). Если везли СДЭК или ПЭК, человек сдаёт товар в пункт, по умолчанию в тот, где получал.</p></div>
+</div>
+
+<!-- 1 -->
+<div class="step"><div class="step-t"><span class="n">1</span><h2>Заказ: одна кнопка</h2><p>Вместо «Оформить возврат» у каждой строки – кнопка «Вернуть товары» у заказа, рядом с «Повторить заказ» и чеком.</p><p>Кнопка есть 7 дней после получения. Невозвратные позиции (линолеум на отрез, натяжной потолок) в заявке будут с пометкой «только при браке».</p></div>
+<div class="shots">
+ <div class="desk"><p class="lbl">Компьютер – страница заказа</p><div class="card">
+  <div class="row"><div class="sp"><div class="nm" style="font-size:20px">Заказ RO-1004</div><div class="meta">Получен 28 ноября, пункт СДЭК, ул. Юбилейная, 31</div></div><span class="badge">Получен</span></div>
+  <div class="row" style="margin-top:14px;gap:8px"><span class="btn w">Вернуть товары</span><span class="btn w">Повторить заказ</span><span class="link" style="margin-left:8px">Чек об оплате</span></div>
+  <div class="hr"></div>
+  <div class="row"><div class="ph" style="background:#D9C7A8"></div><div class="sp"><div class="nm">Ламинат «Дуб Натур»</div><div class="meta">2 упаковки × 2 860 ₽, LM-201</div></div><div class="pr">5 720 ₽</div></div>
+  <div class="hr"></div>
+  <div class="row"><div class="ph" style="background:#C9CED2"></div><div class="sp"><div class="nm">Подложка под ламинат</div><div class="meta">1 рулон × 890 ₽, PD-01</div></div><div class="pr">890 ₽</div></div>
+  <div class="hr"></div>
+  <div class="row"><div class="ph" style="background:#C8BCA8"></div><div class="sp"><div class="nm">Линолеум «Камень Светлый»</div><div class="meta">6 м² × 1 030 ₽, LN-301</div></div><div class="pr">6 180 ₽</div></div>
+ </div></div>
+ <div class="mob"><p class="lbl">Телефон</p><div class="card">
+  <div class="row"><div class="sp"><div class="nm">Заказ RO-1004</div><div class="meta">Получен 28 ноября</div></div><span class="badge">Получен</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><span class="btn w">Вернуть товары</span><span class="btn w">Повторить</span></div>
+  <div class="hr"></div>
+  <div class="row"><div class="ph" style="background:#D9C7A8;width:48px;height:48px"></div><div class="sp"><div class="nm">Ламинат «Дуб Натур»</div><div class="meta">2 упаковки × 2 860 ₽</div></div><div class="pr">5 720 ₽</div></div>
+ </div></div>
+</div></div>
+
+<!-- 2 -->
+<div class="step"><div class="step-t"><span class="n">2</span><h2>Шаг 1 из 2: что вернуть</h2><p>Окно (на телефоне – шторка). Галочки у позиций, количество, причина у каждой. Для «Брак» и «Повреждена упаковка» – фото обязательно.</p><p>Внизу сразу сумма: «Вернём 2 860 ₽».</p></div>
+<div class="shots">
+ <div class="desk"><p class="lbl">Компьютер – окно 560</p><div class="card" style="width:560px;box-shadow:0 12px 32px rgba(21,42,75,.16)">
+  <div class="dlg-h"><h3>Вернуть товары</h3><span class="x">✕</span></div>
+  <div class="prog"><i class="on"></i><i></i></div>
+  <p class="meta" style="margin:0 0 6px">Заказ RO-1004. Целые упаковки – до 5 декабря.</p>
+  <div class="row" style="align-items:flex-start;margin-top:10px"><span class="ck on" style="margin-top:2px"></span><div class="sp"><div class="nm">Ламинат «Дуб Натур»</div><div class="meta">куплено 2 упаковки</div>
+    <div class="row" style="margin-top:8px;gap:8px"><span class="stp"><span>−</span><b>1</b><span>+</span></span><div class="field" style="flex:1">Излишек, упаковка целая</div></div></div><div class="pr">2 860 ₽</div></div>
+  <div class="hr"></div>
+  <div class="row"><span class="ck"></span><div class="sp"><div class="nm">Подложка под ламинат</div><div class="meta">куплен 1 рулон</div></div><div class="pr meta">890 ₽</div></div>
+  <div class="hr"></div>
+  <div class="row"><span class="ck"></span><div class="sp"><div class="nm">Линолеум «Камень Светлый»</div><div class="meta">Отрезан по вашему размеру – только при браке</div></div><div class="pr meta">6 180 ₽</div></div>
+  <div class="sum row"><div class="sp"><b>Вернём 2 860 ₽</b><div class="meta">1 позиция, на карту, которой платили</div></div><span class="btn">Далее</span></div>
+ </div></div>
+ <div class="mob"><p class="lbl">Телефон – шторка</p><div class="card" style="border-radius:16px 16px 0 0">
+  <div class="dlg-h"><h3>Вернуть товары</h3><span class="x">✕</span></div>
+  <div class="prog"><i class="on"></i><i></i></div>
+  <div class="row" style="align-items:flex-start"><span class="ck on"></span><div class="sp"><div class="nm">Ламинат «Дуб Натур»</div><div class="meta">куплено 2, вернуть 1</div>
+   <div class="row" style="margin-top:8px"><span class="stp"><span>−</span><b>1</b><span>+</span></span></div>
+   <div class="field" style="margin-top:8px">Излишек, упаковка целая</div></div></div>
+  <div class="hr"></div>
+  <div class="row"><span class="ck"></span><div class="sp"><div class="nm">Подложка под ламинат</div><div class="meta">куплен 1 рулон</div></div></div>
+  <div class="sum"><b>Вернём 2 860 ₽</b><div class="meta">1 позиция</div></div>
+  <span class="btn full" style="margin-top:12px">Далее</span>
+ </div></div>
+</div></div>
+
+<!-- 3 -->
+<div class="step"><div class="step-t"><span class="n">3</span><h2>Шаг 2 из 2: как передать</h2><p>Варианты зависят от того, как везли заказ.</p><p><b>СДЭК / ПЭК</b> – пункт, по умолчанию тот, где получали; «Другой пункт» открывает тот же список пунктов, что в оформлении.</p><p><b>Доставка RemOnLine</b> – «Курьер заберёт»: день и интервал, адрес из заказа.</p></div>
+<div class="shots">
+ <div class="desk"><p class="lbl">Компьютер – заказ привезли в пункт СДЭК</p><div class="card" style="width:560px;box-shadow:0 12px 32px rgba(21,42,75,.16)">
+  <div class="dlg-h"><h3>Как передать товар</h3><span class="x">✕</span></div>
+  <div class="prog"><i class="on"></i><i class="on"></i></div>
+  <div class="opt sel"><div class="row"><div class="sp"><div class="nm"><span class="pin"></span>Пункт СДЭК, где получали заказ</div><div class="meta">ул. Юбилейная, 31, Пн–Вс 10:00–21:00</div></div><span class="link">Другой пункт</span></div></div>
+  <p class="note">Отправка за наш счёт. После отправки заявки дадим номер возврата – назовите его в пункте. Принести нужно до 5 декабря.</p>
+  <div class="sum row"><div class="sp"><b>Вернём 2 860 ₽</b><div class="meta">Ламинат «Дуб Натур», 1 упаковка</div></div><span class="btn w" style="margin-right:8px">Назад</span><span class="btn">Отправить заявку</span></div>
+ </div></div>
+ <div class="mob"><p class="lbl">Телефон – заказ привёз наш курьер</p><div class="card" style="border-radius:16px 16px 0 0">
+  <div class="dlg-h"><h3>Как передать товар</h3><span class="x">✕</span></div>
+  <div class="prog"><i class="on"></i><i class="on"></i></div>
+  <div class="opt sel"><div class="nm">Курьер заберёт</div><div class="meta">ул. Юбилейная, д. 25, кв. 14</div></div>
+  <div class="field" style="margin-top:10px">Чт, 3 декабря, 13:00–18:00</div>
+  <p class="note">Курьер позвонит за час. Подготовьте товар в упаковке.</p>
+  <span class="btn full" style="margin-top:8px">Отправить заявку</span>
+ </div></div>
+</div></div>
+
+<!-- 4 -->
+<div class="step"><div class="step-t"><span class="n">4</span><h2>Заявка в заказе</h2><p>Карточка заявки – над составом заказа, со своими шагами: Отправлена → Одобрена → Товар у нас → Деньги.</p><p>Одобрена (СДЭК / ПЭК) – крупно номер возврата и пункт. Под товаром только метка «В возврате: 1 из 2». В «Моих заказах» у заказа строка «Возврат В-1004-1: одобрен».</p><p>Можно оформить ещё одну заявку по остальным позициям – будет вторая карточка.</p></div>
+<div class="shots">
+ <div class="desk"><p class="lbl">Компьютер – заявка одобрена</p><div class="card">
+  <div class="row"><div class="sp"><div class="nm" style="font-size:20px">Заказ RO-1004</div><div class="meta">Получен 28 ноября, пункт СДЭК, ул. Юбилейная, 31</div></div><span class="badge">Получен</span></div>
+  <div class="sum" style="background:#EEF5F6;margin-top:16px;padding:16px">
+   <div class="row"><div class="sp"><div class="nm">Возврат В-1004-1</div><div class="meta">Ламинат «Дуб Натур», 1 упаковка – 2 860 ₽</div></div><span class="badge">Одобрен</span></div>
+   <ol class="steps"><li class="done">Отправлена</li><li class="now">Одобрена</li><li>Товар у нас</li><li>Деньги</li></ol>
+   <div class="card" style="margin-top:12px;padding:14px 16px">
+    <div class="row"><div class="sp"><div class="meta">Номер возврата</div><div class="code">1300 1351</div></div><span class="link">Скопировать</span></div>
+    <div class="meta" style="margin-top:8px">Отнесите товар в пункт СДЭК, где получали заказ: ул. Юбилейная, 31, до 5 декабря. Назовите номер возврата, отправка за наш счёт.</div>
+   </div>
+   <div class="row" style="margin-top:12px"><span class="link">Отменить заявку</span></div>
+  </div>
+  <div class="hr"></div>
+  <div class="row"><div class="ph" style="background:#D9C7A8"></div><div class="sp"><div class="nm">Ламинат «Дуб Натур»</div><div class="meta">2 упаковки × 2 860 ₽, LM-201</div><div class="tag">В возврате: 1 из 2</div></div><div class="pr">5 720 ₽</div></div>
+  <div class="hr"></div>
+  <div class="row"><div class="ph" style="background:#C9CED2"></div><div class="sp"><div class="nm">Подложка под ламинат</div><div class="meta">1 рулон × 890 ₽, PD-01</div></div><div class="pr">890 ₽</div></div>
+ </div></div>
+ <div class="mob"><p class="lbl">Телефон – «Мои заказы»</p><div class="card">
+  <div class="row"><div class="sp"><div class="nm">RO-1004</div><div class="meta">28 ноября, 3 товара</div></div><div class="pr">12 790 ₽</div></div>
+  <div class="row" style="margin-top:8px;gap:8px"><span class="badge">Получен</span></div>
+  <div class="tag" style="margin-top:8px">Возврат В-1004-1: одобрен, сдайте до 5 декабря</div>
+  <div class="hr"></div>
+  <div class="row"><div class="sp"><div class="nm">RO-1003</div><div class="meta">26 ноября, 5 товаров</div></div><div class="pr">8 410 ₽</div></div>
+  <div class="row" style="margin-top:8px"><span class="badge n">Собираем</span></div>
+ </div></div>
+</div></div>
+
+<div class="q"><h2>Что нужно от вас</h2><ol>
+<li>Схема «одна заявка на несколько позиций» – ок? Делаю на сайте, старый возврат у каждой позиции убираю.</li>
+<li>Номер заявки «В-1004-1» и номер возврата для пункта – разные: первый для нас и человека, второй выдаёт СДЭК / ПЭК. Рекомендую так, как на Ozon.</li>
+</ol></div>
+</div><div class="ro-preview-label">W3 Заказ</div></body></html>
