@@ -8359,7 +8359,7 @@ app.component('store-header', {
  props:{compact:Boolean},
  render(){return Vue.h('header',{class:['header wrap',this.compact?'is-compact':'is-open']},(this.compact?['navigation','brand','account','status']:['brand','navigation','account','status']).map(name=>Vue.h(Vue.Fragment,{key:name},this.$slots[name]?.())));}
 });
-// Точная геометрия lucide-static 1.65.0 из проверенного #32; ISC/MIT в ../../assets/lucide-LICENSE.txt.
+// Точная геометрия lucide-static 1.65.0 из проверенного #32; ISC/MIT в assets/lucide-LICENSE.txt.
 const icons = {
   "play": '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />',
   "pause": '<rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" />',
@@ -17619,7 +17619,8 @@ post({type:'ready'});
 <%/script>
 <style id="ro-home-nv-css">
 /* 4 пункта шапки на узком ПК (1101–1240): плотнее, без переноса строки */
-@media (min-width:1101px) and (max-width:1240px){html body .hd{gap:24px!important}html body .hd nav:not(.mmenu){gap:8px!important}html body .hd nav:not(.mmenu) .nv{padding-left:8px!important;padding-right:8px!important;white-space:nowrap!important}}
+@media (min-width:1101px) and (max-width:1380px){html body .hd{gap:24px!important}html body .hd nav:not(.mmenu){gap:8px!important}html body .hd nav:not(.mmenu) .nv{padding-left:8px!important;padding-right:8px!important;white-space:nowrap!important}}
+/* ro-pm-hdr */html body .hd nav:not(.mmenu) .nv{white-space:nowrap!important}@media (min-width:1101px) and (max-width:1220px){html body .hd .util .ut .label{display:none!important}}
 </style>
 <style id="ro-kit-cat-css">
 /* Страница товара: «Понадобится для работы» (22.11, сопутствующие – задача Димы). Та же логика, что в смете:
@@ -20451,6 +20452,24 @@ html body .shop #transaction #ro-w3-retdlg .ro-w3-rq .cart-stepper :is(button,in
  try{syncPk(document.getElementById('checkout-form'));title()}catch(e){}
 })();
 <%/script>
+<script id="ro-w3-19">
+/* W3-19: оформление – выбранный вариант остаётся на месте экрана при переключении */
+(function(){
+ var anc=null,raf=0,until=0;
+ function grp(name){var l=[].slice.call(document.querySelectorAll('#checkout-form input[type=radio][name="'+CSS.escape(name)+'"]')).map(function(i){return i.closest('label')||i}).filter(function(x){return x.getClientRects().length});return l[0]||null}
+ function rec(t){var i=t&&t.closest&&(t.closest('label')&&t.closest('label').querySelector('input[type=radio]')||(t.matches&&t.matches('input[type=radio]')?t:null));
+  if(!i||!i.form||i.form.id!=='checkout-form')return;var g=grp(i.name);if(!g)return;anc={name:i.name,top:g.getBoundingClientRect().top};until=Date.now()+600;if(!raf)raf=requestAnimationFrame(fix);
+  var n=i.name,kb=!t.closest('label')||t===i;clearTimeout(rec.ft);rec.ft=setTimeout(function(){refocus(n)},120)}
+ /* фокус: варианты перерисовываются – вернуть его на выбранный, без прокрутки */
+ function refocus(n){var a=document.activeElement;if(a&&a!==document.body&&document.contains(a)&&a.name===n)return;if(a&&a!==document.body&&document.contains(a)&&!(a.form&&a.form.id==='checkout-form'))return;
+  var i=document.querySelector('#checkout-form input[type=radio][name="'+CSS.escape(n)+'"]:checked');if(i&&i.getClientRects().length)try{i.focus({preventScroll:true})}catch(x){}}
+ function fix(){raf=0;if(!anc)return;var g=grp(anc.name);if(g){var d=g.getBoundingClientRect().top-anc.top;if(Math.abs(d)>1)window.scrollBy(0,d)}
+  if(Date.now()<until)raf=requestAnimationFrame(fix);else anc=null}
+ document.addEventListener('pointerdown',function(e){rec(e.target)},true);
+ document.addEventListener('click',function(e){if(!anc)rec(e.target)},true);
+ document.addEventListener('keydown',function(e){if(/^(Arrow|\s$| $)/.test(e.key)||e.key===' ')rec(e.target)},true);
+})();
+<%/script>
 </body>
 </html>
 </script>
@@ -22934,7 +22953,7 @@ html body #ui .crumbs>.ro-gsv-b{border:1px solid #DCE4E2;height:40px}
 <style id="ro-nav-long-css">
 /* 23.11: «Создать свой интерьер» в шапке конструктора – в одну строку */
 html body #ui header .nv{white-space:nowrap}
-@media (min-width:1101px) and (max-width:1240px){html body #ui header .nv{padding-left:10px!important;padding-right:10px!important}}
+@media (min-width:1101px) and (max-width:1380px){html body #ui header .nv{padding-left:10px!important;padding-right:10px!important}}
 </style>
 <style id="ro-pick-css">
 /* 24.11: «Примерить в своей комнате» для отделки стен – сначала выбор стены на плане (стены подсвечены), потом примерка. */
@@ -36451,7 +36470,8 @@ post({type:'ready'});
 <%/script>
 <style id="ro-home-nv-css">
 /* 4 пункта шапки на узком ПК (1101–1240): плотнее, без переноса строки */
-@media (min-width:1101px) and (max-width:1240px){html body .hd{gap:24px!important}html body .hd nav:not(.mmenu){gap:8px!important}html body .hd nav:not(.mmenu) .nv{padding-left:8px!important;padding-right:8px!important;white-space:nowrap!important}}
+@media (min-width:1101px) and (max-width:1380px){html body .hd{gap:24px!important}html body .hd nav:not(.mmenu){gap:8px!important}html body .hd nav:not(.mmenu) .nv{padding-left:8px!important;padding-right:8px!important;white-space:nowrap!important}}
+/* ro-pm-hdr */html body .hd nav:not(.mmenu) .nv{white-space:nowrap!important}@media (min-width:1101px) and (max-width:1220px){html body .hd .util .ut .label{display:none!important}}
 </style>
 <style id="ro-nohome-css">
 /* 23.11: «← Главная» на ПК убрана – «Главная» есть в шапке. Телефон – без изменений. */
@@ -38439,7 +38459,8 @@ post({type:'ready'});
 <%/script>
 <style id="ro-home-nv-css">
 /* 4 пункта шапки на узком ПК (1101–1240): плотнее, без переноса строки */
-@media (min-width:1101px) and (max-width:1240px){html body .hd{gap:24px!important}html body .hd nav:not(.mmenu){gap:8px!important}html body .hd nav:not(.mmenu) .nv{padding-left:8px!important;padding-right:8px!important;white-space:nowrap!important}}
+@media (min-width:1101px) and (max-width:1380px){html body .hd{gap:24px!important}html body .hd nav:not(.mmenu){gap:8px!important}html body .hd nav:not(.mmenu) .nv{padding-left:8px!important;padding-right:8px!important;white-space:nowrap!important}}
+/* ro-pm-hdr */html body .hd nav:not(.mmenu) .nv{white-space:nowrap!important}@media (min-width:1101px) and (max-width:1220px){html body .hd .util .ut .label{display:none!important}}
 </style>
 <style id="ro-w4-btn">
 /* W4 G1, 25.11: кнопки, поля и логотип – «средний» вариант (Алина 25.11, 12:24–12:53). Образец: Context/TEAM/mock/knopki-srednee.css.
