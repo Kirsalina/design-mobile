@@ -28213,10 +28213,15 @@ html body #ui.dev-m section.sheet .pcard.cv .cv-a{margin-top:12px}
    (miss.length?'<p class="ro-w1-dnote" role="status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>'+'<span>Интерьер рассчитан на 4 стены, а в комнате их '+n+'. '+(miss.length>1?'Стены '+miss.join(', ')+' останутся':'Стена '+miss[0]+' останется')+' без покрытия – выберите для '+(miss.length>1?'них':'неё')+' покрытие после «Применить».</p>':'')+
    
    '<div class="pfoot"><button type="button" class="btn pri wide" data-ro-dsg="ok">Применить</button><div class="half"><button type="button" class="btn" data-ro-dsg="rot">'+I('rot')+'Повернуть</button><button type="button" class="btn" data-ro-dsg="x">Отменить</button></div></div>'}
- function bands(E){var sv=document.querySelector('#ui .ctr .plan svg');if(!sv||sv.querySelector('.ro-w1-band'))return;var n=E.pts.length,g='<g class="ro-w1-band" pointer-events="none">';
-  for(var i=0;i<n;i++){var w=wall(E,i),b=E.fin.mats['w'+i].base,o=9,s=[w.a[0]+w.n[0]*o+w.d[0]*o,w.a[1]+w.n[1]*o+w.d[1]*o],e=[w.b[0]+w.n[0]*o-w.d[0]*o,w.b[1]+w.n[1]*o-w.d[1]*o];
-   g+='<line x1="'+s[0]+'" y1="'+s[1]+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="'+(b?MAT[b].c:'#FFFFFF')+'" stroke-width="12" stroke-linecap="butt"'+(b?'':' stroke-dasharray="10 6"')+'/>'+
-    '<line x1="'+s[0]+'" y1="'+s[1]+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="#152A4B" stroke-opacity="'+(b?'.18':'.5')+'" stroke-width="12" fill="none" stroke-dasharray="'+(b?'0':'10 6')+'" style="mix-blend-mode:multiply"/>'}
+ /* стены цветом покрытия (Алина 30.11 22:30): тонкая полоса вдоль внутренней стороны стены, углы встык (по смещённому контуру),
+    стена без покрытия – без заливки, только наш пунктирный контур выбора */
+ function bands(E){var sv=document.querySelector('#ui .ctr .plan svg');if(!sv||sv.querySelector('.ro-w1-band'))return;var n=E.pts.length;
+  var vb=sv.viewBox&&sv.viewBox.baseVal,pw=sv.getBoundingClientRect().width,k=vb&&vb.width&&pw?vb.width/pw:1,h0=WT/2*k,bw=6*k;
+  var A=insetPoly(E.pts,h0),B=insetPoly(E.pts,h0+bw),A2=insetPoly(E.pts,h0+.75*k),B2=insetPoly(E.pts,h0+bw-.75*k),P=function(L){return L.map(function(q){return q[0].toFixed(2)+','+q[1].toFixed(2)}).join(' ')};
+  var g='<g class="ro-w1-band" pointer-events="none">';
+  for(var i=0;i<n;i++){var j=(i+1)%n,m=E.fin.mats['w'+i].base;
+   g+=m?'<polygon points="'+P([A[i],A[j],B[j],B[i]])+'" fill="'+MAT[m].c+'" stroke="#152A4B" stroke-opacity=".22" stroke-width="'+(.75*k).toFixed(2)+'" stroke-linejoin="miter"/>'
+    :'<polygon points="'+P([A2[i],A2[j],B2[j],B2[i]])+'" fill="none" stroke="'+SELC+'" stroke-width="'+(1.5*k).toFixed(2)+'" stroke-linejoin="miter" '+e1Dash(k)+'/>'}
   sv.insertAdjacentHTML('beforeend',g+'</g>')}
  function place(){var E=S.E;if(!E||!E.dsgTry)return;if(E.stage!=='finish'||S.page!=='editor'){dsgEnd(E,false);return}
   var host=null;document.querySelectorAll('#ui .pan').forEach(function(p){if(p.querySelector(':scope>.tabs'))host=p});
