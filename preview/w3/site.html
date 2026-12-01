@@ -20637,7 +20637,7 @@ html body #ui .estimate-list h4.eg>small{font-size:16px!important;line-height:24
 #ui .ro-w5-kh .m{font:400 14px/21px Manrope,system-ui,sans-serif;color:#566273}
 #ui .ro-w5-kh .s{font:700 16px/24px Manrope,system-ui,sans-serif;color:#152A4B;white-space:nowrap;text-align:right;margin-right:16px}
 #ui .ro-w5-kh .s.z{color:#566273;font-weight:600}
-#ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{width:20px;height:20px;color:#566273;transition:transform .15s ease}
+#ui .ro-w5-kh>svg{width:20px;height:20px;color:#566273;transition:transform .15s ease}
 #ui .ro-w5-kh[aria-expanded="true"]>svg{transform:rotate(180deg)}
 #ui .ro-w5-kh:focus-visible{outline:none;box-shadow:inset 0 0 0 1px #006B79;border-radius:8px}
 @media (hover:hover){#ui .ro-w5-kh:hover>svg{color:#152A4B}}
@@ -20767,7 +20767,7 @@ html body #ui.ro-w5-est .ed .ctr>.empty:not(#z1):not(#z2):not(#z3):not(#z4):not(
  html body #ui .estimate-row.r2 .estimate-q .estimate-sum{font-size:16px!important;line-height:24px!important;font-weight:700!important}
  html body #ui .estimate-list article .estimate-row.r2>button.estimate-toggle{align-self:center!important}
 }
-@media (prefers-reduced-motion:reduce){#ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg,#ui .ro-w5-kh .t,#ui .ro-w5-n{transition:none}}
+@media (prefers-reduced-motion:reduce){#ui .ro-w5-kh>svg,#ui .ro-w5-kh .t,#ui .ro-w5-n{transition:none}}
 /* W5-5 (26.11 20:30) смета как таблица (Алина 20:14): все суммы в одной колонке, стрелки – своей колонкой справа.
    Уровни: группа – серая полоса с суммой; покрытие – строка с фото, 16 жирная цена; материалы – тихие строки 14 серым, без фото, без серого блока. */
 #ui .ro-w5-k{margin:0;padding:0;border:0;border-radius:0;background:none}
@@ -20778,7 +20778,7 @@ html body #ui .estimate-list h4.eg>small{grid-column:2;text-align:right;white-sp
 #ui .ro-w5-kh .t{grid-column:3;font:400 14px/21px Manrope,system-ui,sans-serif;color:#566273}
 #ui .ro-w5-kh .m{font:inherit;color:inherit}
 #ui .ro-w5-kh .s,#ui .ro-w5-kh .s.z{grid-column:5;margin:0;font:400 14px/21px Manrope,system-ui,sans-serif;color:#566273;text-align:right}
-#ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{grid-column:6;justify-self:center}
+#ui .ro-w5-kh>svg{grid-column:6;justify-self:center}
 @media (hover:hover){#ui .ro-w5-kh:hover .t,#ui .ro-w5-kh:hover>svg{color:#152A4B}}
 #ui .ro-w5-rh{min-height:40px;border-top:0}
 #ui .ro-w5-rh>input{grid-column:2;justify-self:start}
@@ -20801,7 +20801,7 @@ html body #ui .estimate-list h4.eg>small{grid-column:2;text-align:right;white-sp
  html body #ui .estimate-list h4.eg{grid-template-columns:minmax(0,1fr) auto 32px;column-gap:8px;padding:10px 8px 10px 12px!important}
  #ui .ro-w5-kh,#ui .ro-w5-rh,#ui .ro-w5-r,#ui .ro-w5-k .ro-w5-r{grid-template-columns:22px 40px minmax(0,1fr) auto 32px;column-gap:8px;padding-left:12px;padding-right:8px}
  #ui .ro-w5-kh .s,#ui .ro-w5-kh .s.z,#ui .ro-w5-s,#ui .ro-w5-r.off .ro-w5-s{grid-column:4;grid-row:auto}
- #ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{grid-column:5}
+ #ui .ro-w5-kh>svg{grid-column:5}
  #ui .ro-w5-kh .m{display:block;font-size:12px;line-height:18px}
  #ui .ro-w5-kh .m .d{display:none}
  #ui .ro-w5-rh .t{grid-column:3/5}
@@ -20825,7 +20825,7 @@ html body #ui .estimate-list h4.eg>small{grid-column:2;text-align:right;white-sp
  #ui .ro-w5-kh,#ui .ro-w5-rh,#ui .ro-w5-r,#ui .ro-w5-k .ro-w5-r{grid-template-columns:22px 64px minmax(0,1fr) 120px 110px 40px;column-gap:12px;padding-left:14px;padding-right:14px}
  #ui .ro-w5-kh .t{grid-column:3}
  #ui .ro-w5-kh .s,#ui .ro-w5-kh .s.z{grid-column:5}
- #ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{grid-column:6}
+ #ui .ro-w5-kh>svg{grid-column:6}
  #ui .ro-w5-rh>input,#ui .ro-w5-r>input{grid-column:1}
  #ui .ro-w5-rh .t{grid-column:3/6}
  #ui .ro-w5-t{grid-column:3}
@@ -20837,7 +20837,7 @@ html body #ui .estimate-list h4.eg>small{grid-column:2;text-align:right;white-sp
  #ui .ro-w5-kh{padding-top:6px;padding-bottom:6px}
  #ui .ro-w5-kh .t{grid-column:3}
  #ui .ro-w5-kh .s,#ui .ro-w5-kh .s.z{grid-column:4}
- #ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{grid-column:5;justify-self:center}
+ #ui .ro-w5-kh>svg{grid-column:5;justify-self:center}
  #ui .ro-w5-rh>input{grid-column:1}
  #ui .ro-w5-rh .t{grid-column:3/5}
  #ui .ro-w5-r>input{grid-column:1;grid-row:1/3}
@@ -20853,7 +20853,7 @@ html body #ui .estimate-list h4.eg>small{grid-column:2;text-align:right;white-sp
  #ui .ro-w5-kh{grid-template-columns:minmax(0,1fr) 110px 40px!important;column-gap:12px;padding:0 14px!important;min-height:44px}
  #ui .ro-w5-kh .t{grid-column:1!important}
  #ui .ro-w5-kh .s,#ui .ro-w5-kh .s.z{grid-column:2!important}
- #ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{grid-column:3!important}
+ #ui .ro-w5-kh>svg{grid-column:3!important}
  #ui .ro-w5-rh,#ui .ro-w5-r,#ui .ro-w5-k .ro-w5-r{grid-template-columns:22px minmax(0,1fr) 120px 110px 40px!important;column-gap:12px;padding-left:14px!important;padding-right:14px!important}
  #ui .ro-w5-rh>input,#ui .ro-w5-r>input{grid-column:1!important}
  #ui .ro-w5-rh .t{grid-column:2/5!important}
@@ -20865,7 +20865,7 @@ html body #ui .estimate-list h4.eg>small{grid-column:2;text-align:right;white-sp
  #ui .ro-w5-kh{grid-template-columns:minmax(0,1fr) auto 32px!important;column-gap:8px;padding:6px 8px 6px 12px!important;min-height:44px}
  #ui .ro-w5-kh .t{grid-column:1!important}
  #ui .ro-w5-kh .s,#ui .ro-w5-kh .s.z{grid-column:2!important}
- #ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{grid-column:3!important}
+ #ui .ro-w5-kh>svg{grid-column:3!important}
  #ui .ro-w5-rh,#ui .ro-w5-r,#ui .ro-w5-k .ro-w5-r{grid-template-columns:22px minmax(0,1fr) auto 32px!important;column-gap:8px;padding-left:12px!important;padding-right:8px!important}
  #ui .ro-w5-rh>input{grid-column:1!important}
  #ui .ro-w5-rh .t{grid-column:2/4!important}
@@ -21031,7 +21031,7 @@ html body #ui.ro-w5-est .estimate-group>.ro-w5-k+article{border-top:1px solid #E
  #ui .ro-w5-gl>.ro-w5-r{grid-template-columns:22px 32px minmax(0,1fr) 120px 110px 28px!important;padding:8px 0 8px 12px!important}
 }
 /* стрелка раскрытия – одна на всех уровнях (как у покрытия) */
-#ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{box-sizing:border-box;width:40px!important;height:40px!important;padding:10px;border:1px solid #BCDDE2;border-radius:10px;background:#fff}
+#ui .ro-w5-kh>svg{box-sizing:border-box;width:40px!important;height:40px!important;padding:10px;border:1px solid #BCDDE2;border-radius:10px;background:#fff}
 /* «Аналог» – первым словом в подписи; «Нет в наличии» – своя строка */
 #ui .ro-w5-an{color:#006B79;font-weight:600}
 html body #ui.ro-w5-est .estimate-group>article.ro-w5-out{background:#FFF7F8!important}
@@ -21043,7 +21043,7 @@ html body #ui.ro-w5-est .estimate-group>article.ro-w5-out{background:#FFF7F8!imp
  html body #ui.ro-w5-est .estimate-list h4.eg>small:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){font-size:16px!important;line-height:24px!important}
  #ui .ro-w5-k{padding:0 12px 12px 16px}
  #ui .ro-w5-kh{grid-template-columns:minmax(0,1fr) auto 32px!important;padding:6px 0 6px 10px!important;column-gap:8px!important}
- #ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{width:32px!important;height:32px!important;padding:7px}
+ #ui .ro-w5-kh>svg{width:32px!important;height:32px!important;padding:7px}
  #ui .ro-w5-rh{grid-template-columns:22px minmax(0,1fr)!important;padding:0 10px!important}
  #ui .ro-w5-gl{margin:0 8px 6px!important}
  #ui .ro-w5-gl>.ro-w5-r{grid-template-columns:22px 28px minmax(0,1fr) auto 24px!important;column-gap:8px!important;padding:10px 0 10px 8px!important}
@@ -21092,18 +21092,18 @@ html body #ui.ro-w5-est .estimate-list h4.eg:not(#z1):not(#z2):not(#z3):not(#z4)
 #ui .ro-w5-t{min-width:0}
 html body #ui.ro-w5-est .ro-w5-t>.ro-w5-n:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;hyphens:none!important;max-width:100%}
 html body #ui.ro-w5-est .ro-w5-t>.ro-w5-w{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{box-sizing:border-box!important;background:#fff!important;border:1px solid #BCDDE2!important;border-radius:8px!important;justify-self:end}
+#ui .ro-w5-kh>svg{box-sizing:border-box!important;background:#fff!important;border:1px solid #BCDDE2!important;border-radius:8px!important;justify-self:end}
 @media (min-width:701px){
  #ui .ro-w5-k{padding:0 14px 12px 48px!important}
  #ui .ro-w5-kh{grid-template-columns:minmax(0,1fr) 110px 32px!important;column-gap:12px!important;padding:8px 8px 8px 12px!important}
- #ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{width:32px!important;height:32px!important;padding:7px!important}
+ #ui .ro-w5-kh>svg{width:32px!important;height:32px!important;padding:7px!important}
  #ui .ro-w5-rh{grid-template-columns:22px minmax(0,1fr)!important;column-gap:12px!important}
  #ui .ro-w5-gl>.ro-w5-r{grid-template-columns:22px 32px minmax(0,1fr) 120px 110px 32px!important;column-gap:12px!important;padding:8px 0 8px 12px!important}
 }
 @media (max-width:700px){
  #ui .ro-w5-k{padding:0 12px 12px 46px!important}
  #ui .ro-w5-kh{grid-template-columns:minmax(0,1fr) auto 24px!important;column-gap:8px!important;padding:8px 8px 8px 10px!important;min-height:40px!important}
- #ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{width:24px!important;height:24px!important;padding:4px!important;border-radius:6px!important}
+ #ui .ro-w5-kh>svg{width:24px!important;height:24px!important;padding:4px!important;border-radius:6px!important}
  #ui .ro-w5-rh{grid-template-columns:22px minmax(0,1fr)!important;column-gap:10px!important}
  #ui .ro-w5-gl>.ro-w5-r{grid-template-columns:22px 28px minmax(0,1fr) auto 24px!important;column-gap:8px!important;padding:10px 0 10px 8px!important}
  #ui .ro-w5-gl>.ro-w5-r>.ro-w5-th{margin-right:4px}
@@ -21114,17 +21114,17 @@ html body #ui.ro-w5-est .ro-w5-t>.ro-w5-w{white-space:nowrap;overflow:hidden;tex
 #ui .ro-w5-k{padding:0 0 12px!important}
 #ui .ro-w5-kh,#ui .ro-w5-kh[aria-expanded="true"]{border-radius:0!important}
 #ui .ro-w5-k>div[id^="w5b-"]{border-radius:0!important}
-#ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{border-radius:10px!important}
+#ui .ro-w5-kh>svg{border-radius:10px!important}
 @media (min-width:701px){
  #ui .ro-w5-kh{grid-template-columns:minmax(0,1fr) 110px 40px!important;column-gap:12px!important;padding:8px 14px!important;min-height:56px!important}
- #ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{width:40px!important;height:40px!important;padding:10px!important}
+ #ui .ro-w5-kh>svg{width:40px!important;height:40px!important;padding:10px!important}
  #ui .ro-w5-k>div[id^="w5b-"]{padding:0 6px 8px!important}
  #ui .ro-w5-rh{padding:0 0 0 8px!important;grid-template-columns:22px minmax(0,1fr)!important;column-gap:12px!important}
  #ui .ro-w5-gl>.ro-w5-r{grid-template-columns:22px 32px minmax(0,1fr) 120px 110px 48px!important;column-gap:12px!important;padding:8px 0 8px 8px!important}
 }
 @media (max-width:700px){
  #ui .ro-w5-kh{grid-template-columns:minmax(0,1fr) auto 32px!important;column-gap:8px!important;padding:8px 12px 8px 16px!important;min-height:48px!important}
- #ui :is(.ro-w5-kh,.ro-w3-dpexpand)>svg{width:32px!important;height:32px!important;padding:7px!important}
+ #ui .ro-w5-kh>svg{width:32px!important;height:32px!important;padding:7px!important}
  #ui .ro-w5-k>div[id^="w5b-"]{padding:0 6px 8px!important}
  #ui .ro-w5-rh{padding:0 0 0 10px!important;grid-template-columns:22px minmax(0,1fr)!important;column-gap:8px!important}
  #ui .ro-w5-gl>.ro-w5-r{grid-template-columns:22px 40px minmax(0,1fr) auto 38px!important;column-gap:8px!important;padding:10px 0 10px 10px!important}
@@ -28824,28 +28824,13 @@ html body :is(.stock-label,.availability-badge,.row-badge,.ord-badge):not(#z1):n
 #ui .ro-w3-dpe .ro-w3-dpe-ex:hover{color:#152A4B}
 #ui .ro-w3-dpe-m{margin:24px 0 8px;padding:16px;border:1px solid #BCDDE2;border-radius:16px;background:#fff}
 #ui .ro-w3-dpe-m.ro-w3-dpe{border-top:1px solid #BCDDE2}
-#ui .ro-w3-dpc .t{display:inline-flex;align-items:center;gap:6px}
-#ui .ro-w5-comp{overflow:visible!important}
-
-/* строка «Дизайн-проект»: как «Черновые материалы» — цена в своём столбце, справа маленькая стрелка */
-#ui .ro-w3-dpestimate{display:grid;grid-template-columns:minmax(0,1fr) 40px;column-gap:8px;align-items:start;padding-right:18px}
-html body #ui.ro-w5-est .ro-w5-comp .ro-w3-dpestimate label.ro-w5-cmr.ro-w3-dpc{grid-template-columns:22px minmax(0,1fr) 120px!important;padding:12px 0 12px 14px!important;min-width:0;width:100%;box-sizing:border-box}
-html body #ui.ro-w5-est .ro-w5-comp .ro-w3-dpestimate label.ro-w5-cmr.ro-w3-dpc:not(#z1):not(#z2):not(#z3){grid-template-columns:22px minmax(0,1fr) 120px!important;padding:12px 0 12px 14px!important}
-html body #ui.ro-w5-est .ro-w3-dpestimate .ro-w3-dpc>.t{min-width:0;white-space:normal;font-weight:600}
-html body #ui.ro-w5-est .ro-w3-dpestimate .ro-w3-dpc>.s{white-space:nowrap;justify-self:end;width:auto!important;text-align:right;font-weight:600}
-#ui .ro-w3-dpexpand{width:40px;height:44px;margin:0;padding:0;border:0;background:none;color:#566273;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-#ui .ro-w3-dpexpand:hover{color:#152A4B}
-#ui .ro-w3-dpexpand[aria-expanded=true] svg{transform:rotate(180deg)}
-#ui .ro-w3-dpdescription{grid-column:1/-1;min-width:0;padding:0 8px 12px 46px;font-size:13px;line-height:19px;color:#566273}
+/* Заголовок и кнопка — исходные ro-w5-k / ro-w5-kh, без своих правил. */
+#ui .ro-w3-dpdescription{min-width:0;padding:0 14px 12px 48px;font-size:13px;line-height:19px;color:#566273}
 #ui .ro-w3-dpdescription[hidden]{display:none!important}
 #ui .ro-w3-dpdescription p{margin:0 0 6px}
 #ui .ro-w3-dpdescription .lnk{font-size:13px;line-height:19px}
 @media (max-width:700px){
- html body #ui.ro-w5-est .ro-w5-comp .ro-w3-dpestimate label.ro-w5-cmr.ro-w3-dpc{grid-template-columns:20px minmax(0,1fr) 96px!important;padding:6px 0 12px 22px!important}
- html body #ui.ro-w5-est .ro-w5-comp .ro-w3-dpestimate label.ro-w5-cmr.ro-w3-dpc:not(#z1):not(#z2):not(#z3){grid-template-columns:20px minmax(0,1fr) 96px!important;padding:6px 0 12px 22px!important}
- #ui .ro-w3-dpestimate{grid-template-columns:minmax(0,1fr) 32px;padding-right:12px}
- #ui .ro-w3-dpexpand{width:32px}
- #ui .ro-w3-dpdescription{padding:0 4px 10px 42px}
+ #ui .ro-w3-dpdescription{padding:0 12px 12px 46px}
 }
 </style>
 <script id="ro-w3-14">
@@ -28876,15 +28861,13 @@ html body #ui.ro-w5-est .ro-w3-dpestimate .ro-w3-dpc>.s{white-space:nowrap;justi
  /* строка в «Составе сметы» (W5): как «Отделка» и «Черновые материалы» */
  function compRow(){var c=document.querySelector('#ui .ro-w5-comp');if(!c)return;var old=c.querySelector('.ro-w3-dpestimate');if(old)old.remove();var o=obj();if(!o||!rooms(o).length)return;
   var on=inCart(key(o.name)),tot=0;try{tot=estCalc(S).total||0}catch(e){}var free=tot>=FREE;
-  var ch=c.querySelector('.ro-w5-cmr2'),hc=ch?ch.cloneNode(false):null;
-  var cls=hc?hc.className.replace(/\bon\b/,'').trim():'ro-w5-cmr ro-w5-cmr2';
-   c.insertAdjacentHTML('beforeend','<div class="ro-w3-dpestimate"><label class="'+cls+(on?' on':'')+' ro-w3-dpc"><input type="checkbox" id="ro-w3-dpc" data-ro-dpc="1"'+(on?' checked':'')+'><span class="t">Дизайн-проект</span><span class="d" hidden></span><b class="s">'+(on?(free?'Бесплатно':r_(BASE)):'+ '+r_(BASE))+'</b></label><button type="button" class="ro-w3-dpexpand" aria-label="Подробнее о дизайн-проекте" aria-expanded="false" aria-controls="ro-w3-dpdescription">'+I('down')+'</button><div id="ro-w3-dpdescription" class="ro-w3-dpdescription" hidden><p>Готовый план ремонта в одном файле: 3D-виды комнат, план с размерами, развёртки стен и список материалов.</p><a class="lnk" href="'+PDF+'" target="_blank" rel="noopener">Посмотреть пример</a></div></div>')}
+    c.insertAdjacentHTML('beforeend','<div class="ro-w5-k ro-w5-ksel ro-w3-dpestimate"><input type="checkbox" class="ro-w5-kc" id="ro-w3-dpc" data-ro-dpc="1" aria-label="Дизайн-проект: добавить в корзину"'+(on?' checked':'')+'><button type="button" class="ro-w5-kh ro-w3-dpexpand" aria-expanded="false" aria-controls="ro-w3-dpdescription"><span class="t">Дизайн-проект</span><b class="s'+(on?'':' z')+'">'+(on?(free?'Бесплатно':r_(BASE)):'+ '+r_(BASE))+'</b>'+I('down')+'</button><div id="ro-w3-dpdescription" class="ro-w3-dpdescription" hidden><p>3D-виды комнат, план с размерами, развёртки стен и список материалов в одном файле.</p><a class="lnk" href="'+PDF+'" target="_blank" rel="noopener">Посмотреть пример</a></div></div>')}
  function setDp(want){var o=obj();if(!o)return;var k=key(o.name),m=ls('ro-w3-dp')||{};if(m.obj){var mm={};mm[DP]=m;m=mm}
   var c=ls(CK);if(!Array.isArray(c))c=[];var i=c.findIndex(function(x){return Array.isArray(x)&&x[0]===k});
   if(want){m[k]={obj:o.name,rooms:rooms(o),manual:true};try{localStorage.setItem('ro-w3-dp',JSON.stringify(m))}catch(e){}if(i>=0){c[i][1]=1;c[i][2]=true}else c.push([k,1,true])}else if(i>=0)c.splice(i,1);
   try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}
   try{(typeof RO_POST==='function'?RO_POST:function(x){parent.postMessage(Object.assign({ro:1},x),'*')})({type:'cart:changed'})}catch(e){}}
- document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.ro-w3-dpexpand');if(!b)return;ev.preventDefault();ev.stopPropagation();var d=b.parentNode.querySelector('.ro-w3-dpdescription'),open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));d.hidden=!open},true);
+  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.ro-w3-dpexpand');if(!b)return;ev.preventDefault();ev.stopPropagation();var d=b.parentNode.querySelector('.ro-w3-dpdescription'),open=b.getAttribute('aria-expanded')!=='true';var next=b.cloneNode(true);next.setAttribute('aria-expanded',String(open));b.replaceWith(next);d.hidden=!open;next.focus({preventScroll:true})},true);
  document.addEventListener('change',function(ev){var t=ev.target;if(!(t&&t.dataset&&t.dataset.roDpc))return;ev.stopImmediatePropagation();setDp(t.checked);setTimeout(function(){try{render()}catch(e){}},60)},true);
  document.addEventListener('input',function(ev){if(ev.target&&ev.target.dataset&&ev.target.dataset.roDpc)ev.stopImmediatePropagation()},true);
  /* телефон: блок – последним внутри списка сметы (список прокручивается сам) */
