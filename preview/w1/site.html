@@ -18882,6 +18882,18 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
  var boot=function(h){h=String(h||'');var m=/^#?\/designs(?:\/([a-z]+))?\/?$/.exec(h),n=/^#?\/design\/([a-z-]+)/.exec(h);if(m)h='designs='+(m[1]||'1');else if(n)h='design='+n[1];else if(h.indexOf('?')>=0)h=h.split('?')[1];if(/(^|&)designs?=/.test(h)){syncRoute(h,true);return true}};
  try{boot(typeof activeRoute==='string'?activeRoute:'')||boot(location.hash.slice(1))||boot(parent.location.hash)}catch(e){}
 })();
+<%/script><script id="ro-w1-24-cat">
+/* W1-24 (C19): «Примерить в своей комнате» и «Примерить» интерьера открывают общее окно W1 в конструкторе. */
+(function(){
+ if(window.parent===window)return;
+ document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('#try-on-open,[data-w2-open]');if(!t||typeof RO_POST!=='function')return;
+  var path;
+  if(t.id==='try-on-open'){var v=typeof activeVariant!=='undefined'&&activeVariant;if(!v||!v.sku)return;path='/room?sku='+encodeURIComponent(v.sku)+'&w1back=1'}
+  else path='/ctor?w1design='+encodeURIComponent(t.dataset.w2Open)+'&w1back=1';
+  e.preventDefault();e.stopImmediatePropagation();RO_POST({type:'nav',path:path});
+ },true);
+})();
 <%/script>
 <style id="ro-w4-2">
 /* W4-2, 25.11: счётчик корзины в шапке – один размер во всех частях (G7). 20×20, двузначное число – отступы 5 с боков, как в каталоге и конструкторе. */
@@ -19906,7 +19918,8 @@ addEventListener('message',function(e){
  if(e.source!==parent)return;var d=e.data||{};if(!d.ro||d.type!=='route')return;
  var q=new URLSearchParams(d.q||'');
  window.roW1Intent=q.get('w1resume')==='1'?{kind:'resume'}:q.get('new')==='room'?{kind:'new'}:q.get('ai')?{kind:'ai'}:
-  q.get('sku')&&d.path==='/room'?{kind:'catalog',sku:q.get('sku')}:null;
+  q.get('w1design')?{kind:'design',sku:q.get('w1design')}:q.get('sku')&&d.path==='/room'?{kind:'catalog',sku:q.get('sku')}:null;
+ if(window.roW1Intent&&q.get('w1back'))window.roW1Intent.back=1;
  /* Не отдаём intent старому route: он успевал открыть первую комнату до загрузки окна. */
  if(window.roW1Intent){
   e.stopImmediatePropagation();
@@ -30338,12 +30351,16 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  var P=null,baseAct=act,originFocus=null,pendingLogin=null,lockOwned=false,viewObserver=null;
  var LIMIT=10,RESUME_KEY='ro-w1-entry-v22';
  function e(v){return esc(String(v==null?'':v))}
+ function demo(o){
+  return !!(o&&o.name==='Квартира на улице Мира'&&Array.isArray(o.rooms)&&o.rooms.length===3&&o.rooms.every(function(r){
+   return r&&Object.keys(r).every(function(k){return ['name','key','area','st'].indexOf(k)>=0})}));
+ }
  function guest(){
   var u=null,d=null;try{u=JSON.parse(localStorage.getItem('ro-user')||'null');d=JSON.parse(localStorage.getItem('remonline-site-v1')||'null')}catch(x){}
   if(u&&u.phone){S.auth='user';S.anon=false;return}
-  if(S.auth==='user'&&S.anon)return;
+  if(S.auth==='user'&&S.anon){if(S.objs.some(demo)){S.objs=S.objs.filter(function(o){return !demo(o)});S.cur=Math.max(0,Math.min(S.cur||0,S.objs.length-1));S.activeRef=null}return}
   S.auth='user';S.anon=true;
-  S.objs=d&&d.S&&d.S.anon&&Array.isArray(d.S.objs)?d.S.objs:[];
+  S.objs=(d&&d.S&&d.S.anon&&Array.isArray(d.S.objs)?d.S.objs:[]).filter(function(o){return !demo(o)});
   S.cur=Math.max(0,Math.min(S.cur||0,S.objs.length-1));
   if(!(S.activeRef&&S.objs[S.activeRef[0]]&&S.objs[S.activeRef[0]].rooms[S.activeRef[1]]))S.activeRef=null;
  }
@@ -30352,7 +30369,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   var a=n%100,b=n%10;return n+' '+(b===1&&a!==11?'комната':b>=2&&b<=4&&(a<12||a>14)?'комнаты':'комнат');
  }
  function requiresLogin(){
-  return !!(S.anon&&((P.oi==='new'&&S.objs.length)||(P.step===2&&P.ri==='new'&&rooms().length>=LIMIT)));
+  return !!(S.anon&&((P.oi==='new'&&S.objs.length)||(P.step>=2&&P.ri==='new'&&rooms().length>=LIMIT)));
  }
  function clearPending(){pendingLogin=null;try{sessionStorage.removeItem(RESUME_KEY)}catch(x){}}
  function readPending(){
@@ -30372,9 +30389,13 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   guest();if(S.page==='editor'&&S.E&&S.E.phase==='edit')syncRoom(S);
   originFocus=document.activeElement;
   var oi=S.objs[S.cur]?S.cur:0,ri=S.activeRef&&S.activeRef[0]===oi?S.activeRef[1]:null;
-  P={kind:kind,sku:sku||'',back:back||'',step:1,oi:kind==='object'||!S.objs.length?'new':oi,ri:kind==='new'?'new':ri,originPage:S.page,
+  P={kind:kind,sku:sku||'',back:back||'',step:1,oi:kind==='object'||!S.objs.length?'new':oi,ri:kind==='new'||kind==='design'?'new':ri,originPage:S.page,
    draft:{name:'',addr:'',apt:'none',rooms:''},type:'living',roomName:'Гостиная',err:'',roomErr:''};
   window.__roAI=0;window.__roAddRoom=0;window.__roGate=0;S.roAI=0;S.dd=null;draw(true);
+ }
+ function cancel(){
+  var b=P&&P.back;close();
+  if(b)parent.postMessage({ro:1,type:'nav',path:'back'},'*');
  }
  function close(){
   clearPending();P=null;S.dd=null;draw();if(originFocus&&originFocus.isConnected)originFocus.focus();originFocus=null;
@@ -30393,21 +30414,30 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  }
  function objectFields(){
   var n=P.draft,a=APT.find(function(x){return x[0]===n.apt}),h='<div class="ro-w1-fields">';
+  h+='<p>Объект – это квартира, дом или офис. В нём хранятся ваши комнаты и общая смета ремонта.</p>';
   h+=field('name','Название объекта',n.name,'Например, моя квартира',P.err);
   h+=sel('w1entry','apt','Типовая планировка',n.apt,[['none','Без планировки','Комнаты добавлю сам']].concat(APT.map(function(a){return [a[0],a[1],a[2]]})));
   if(a){
    var v=aptVar(a[0],n.rooms);
    h+=sel('w1entry','rooms','Вариант',v[0],a[4].map(function(x){return [x[0],x[1].charAt(0).toUpperCase()+x[1].slice(1),String(aptTot(x)).replace('.',',')+' м²','r']}));
    h+=aptScheme(a[0],v[0]);
-   h+='<div class="aptlist"><ul>'+v[2].map(function(r){var name=r[0]==='Комната'?({living:'Гостиная',bed:'Спальня',kids:'Детская'}[r[1]]||r[0]):r[0];return '<li><span>'+e(name)+'</span><span class="mut">'+e(String(r[2]).replace('.',','))+' м²</span></li>'}).join('')+'</ul></div>';
+   if(P.kind!=='object')h+='<p>На следующем шаге выберите комнату из этой планировки или добавьте свою.</p>';
   }
+  return h+'</div>';
+ }
+ function roomFields(){
+  var h='<div class="ro-w1-fields"><p>'+(rooms().length?'Укажите тип и название новой комнаты. Размеры зададите на плане.':'Добавьте первую комнату: укажите тип и название. Размеры зададите на плане.')+'</p>';
+  h+=sel('w1entry','type','Тип помещения',P.type,RTYPES);
+  h+=field('roomName','Название комнаты',P.roomName,'Например, гостиная',P.roomErr);
+  if(P.kind==='ai')h+='<p>После создания комнаты откроется помощник.</p>';
   return h+'</div>';
  }
  function label(){
   if(requiresLogin())return 'Войти';
-  if(P.step===1)return P.kind==='object'?'Создать объект':'Далее';
-  if(requiresLogin())return 'Войти';
-  if(P.ri==='new')return 'Перейти к плану';
+  if(P.step===1)return P.kind==='object'?'Создать объект':P.kind==='design'&&!rooms().length?'Примерить интерьер':'Далее';
+  if(P.step===3)return 'Перейти к плану';
+  if(P.kind==='design')return 'Примерить интерьер';
+  if(P.ri==='new')return 'Далее';
   return P.kind==='ai'?'Открыть помощника':P.kind==='catalog'?(P.sku?'Примерить':'Открыть каталог'):P.kind==='estimate'?'Открыть смету':'Открыть комнату';
  }
  function draw(focus){
@@ -30417,13 +30447,14 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   var ui=document.getElementById('ui');
   if(!P){if(lockOwned){ui.classList.remove('lock');lockOwned=false}return}
   if(!ui.classList.contains('lock')){ui.classList.add('lock');lockOwned=true}
-  var os=S.objs||[],h='',title=P.step===1?(P.kind==='object'||!os.length?'Новый объект':'Выберите объект'):'Выберите комнату';
+  if(P.lastDrawStep!==P.step)scroll=0;P.lastDrawStep=P.step;
+  var os=S.objs||[],h='',title=P.step===1?(P.kind==='object'||!os.length?'Новый объект':'Выберите объект'):P.step===3?'Новая комната':'Выберите комнату';
   h='<div class="dlg ro-w1-picker" role="dialog" aria-modal="true" aria-labelledby="ro-w1-picker-title"><div class="ro-w1-head">';
-  if(P.step===2)h+='<button type="button" class="icb" data-w1-pick="back" aria-label="Назад к выбору объекта">'+I('back')+'</button>';
+  if(P.step>1)h+='<button type="button" class="icb" data-w1-pick="back" aria-label="'+(P.step===3&&P.roomBack===2?'Назад к выбору комнаты':'Назад к выбору объекта')+'">'+I('back')+'</button>';
   h+='<h3 id="ro-w1-picker-title" tabindex="-1">'+title+'</h3><button type="button" class="icb" data-w1-pick="x" aria-label="Закрыть">'+I('x')+'</button></div><form id="ro-w1-picker-form" class="ro-w1-body" novalidate>';
   if(P.step===1){
    if(os.length&&P.kind!=='object'){
-    h+='<fieldset><legend>Объект</legend><div class="ro-w1-options">';
+    h+='<p>Выберите, в каком объекте будете работать.</p><fieldset><legend>Объект</legend><div class="ro-w1-options">';
     os.forEach(function(o,i){h+=option('obj',i,o.name,roomCount((o.rooms||[]).length),P.oi===i)});
     h+=option('obj','new','Новый объект','',P.oi==='new')+'</div></fieldset>';
    }
@@ -30431,27 +30462,19 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
     if(S.anon&&os.length)h+='<p class="ro-w1-login-note">Войдите, чтобы добавить ещё один объект. Текущий объект сохранится.</p>';
     else h+=objectFields();
    }
-  }else{
+  }else if(P.step===2){
    var rs=rooms();
-   if(rs.length){
-    h+='<fieldset><legend>Комната</legend><div class="ro-w1-options">';
-    rs.forEach(function(r,i){h+=option('room',i,r.name,'',P.ri===i)});
-    h+='</div></fieldset><p class="ro-w1-or">или</p>';
-   }else h+='<p>В этом объекте пока нет комнат. Добавьте первую.</p>';
-   h+=option('room','new','Новая комната',S.anon&&rs.length>=LIMIT?'Чтобы добавить ещё одну комнату, войдите.':'Шаблон или свой контур',P.ri==='new');
-   if(P.ri==='new'&&requiresLogin())h+='<p class="ro-w1-login-note">Без входа доступно до 10 комнат. Войдите, чтобы добавить ещё одну.</p>';
-   if(P.ri==='new'&&!requiresLogin()){
-    h+='<div class="ro-w1-fields">'+sel('w1entry','type','Тип помещения',P.type,RTYPES);
-    h+=field('roomName','Название комнаты',P.roomName,'Например, гостиная',P.roomErr);
-    h+='<p>Размеры зададите на плане: выберите шаблон или нарисуйте сами. Можно с помощником.</p></div>';
-   }
-  }
+   h+='<p>'+(P.kind==='design'?'Выберите комнату, на которую примерить интерьер, или создайте новую по его размерам.':'Выберите комнату или добавьте новую.')+'</p><fieldset aria-label="Комната"><div class="ro-w1-options">';
+   rs.forEach(function(r,i){h+=option('room',i,r.name,'',P.ri===i)});
+   h+='</div></fieldset>';
+   if(rs.length)h+='<p class="ro-w1-or">или</p>';
+   h+=option('room','new','Новая комната',P.kind==='design'?'Размеры как в интерьере':'Укажите свои размеры на плане',P.ri==='new');
+   if(requiresLogin())h+='<p class="ro-w1-login-note">Без входа доступно до 10 комнат. Войдите, чтобы добавить ещё одну.</p>';
+  }else h+=roomFields();
   h+='</form><div class="ro-w1-footer"><button type="submit" form="ro-w1-picker-form" class="btn pri">'+label()+'</button></div></div>';
   var box=document.createElement('div');box.id='ro-w1-picker';box.className='ovl';box.innerHTML=h;
-  document.getElementById('ui').appendChild(box);
-  box.querySelector('.ro-w1-body').scrollTop=scroll;
+  ui.appendChild(box);box.style.top=ui.scrollTop+'px';box.style.height=ui.clientHeight+'px';box.querySelector('.ro-w1-body').scrollTop=scroll;
   if(focus){P.revealStep=P.step;box.querySelector('#ro-w1-picker-title').focus()}
-  /* Начальный iframe может ещё быть скрыт. Прокрутка — после реальной раскладки. */
   if(P.revealStep===P.step){
    var body=box.querySelector('.ro-w1-body');
    viewObserver=new ResizeObserver(function(){
@@ -30490,21 +30513,37 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
    if(S.dev==='m')S.E.sheet='params';
   }
  }
+ function finishDesign(){
+  var rs=rooms(),ri=P.ri,id=P.sku,fresh=ri==='new'||!rs[ri],oi=commitObject(),o=S.objs[oi];
+  var q=new URLSearchParams({design:id,obj:o.name,mode:fresh?'new':'apply',room:fresh?'':rs[ri].name});
+  close();S.cur=oi;S.activeRef=null;
+  if(!(window.roW1Design&&window.roW1Design(q))){S.page='objects';render()}
+ }
  function submit(){
   if(!P)return;
   if(requiresLogin()){login();return}
   if(P.step===1){
    if(P.oi==='new'&&!P.draft.name.trim()){P.err='Введите название объекта.';draw();document.getElementById('w1-entry-name').focus();return}
    if(P.kind==='object'){S.cur=commitObject();S.activeRef=null;close();S.page='objects';render();return}
-   var rs=rooms();if(P.ri!=='new'&&(P.ri===null||!rs[P.ri]))P.ri=P.kind==='new'?'new':rs.length?0:'new';
-   P.step=2;S.dd=null;draw(true);return;
+   var rs=rooms();
+   if(P.kind==='design'&&!rs.length){P.ri='new';finishDesign();return}
+   if(!rs.length||(P.kind==='new'&&P.oi!=='new')){
+    P.ri='new';P.roomBack=1;P.step=3;
+   }else{
+    if(P.kind==='design'){if(P.ri===null||(P.ri!=='new'&&!rs[P.ri]))P.ri='new'}
+    else if(P.oi==='new'&&(P.ri==='new'||P.ri===null))P.ri=0;
+    else if(P.ri!=='new'&&(P.ri===null||!rs[P.ri]))P.ri=0;
+    P.step=2;
+   }
+   S.dd=null;draw(true);return;
   }
-  if(P.ri==='new'&&!P.roomName.trim()){P.roomErr='Введите название комнаты.';draw();document.getElementById('w1-entry-roomName').focus();return}
+  if(P.step===2&&P.kind==='design'){finishDesign();return}
+  if(P.step===2&&P.ri==='new'){P.roomBack=2;P.step=3;S.dd=null;draw(true);return}
+  if(P.step===3&&!P.roomName.trim()){P.roomErr='Введите название комнаты.';draw();document.getElementById('w1-entry-roomName').focus();return}
   var t={kind:P.kind,sku:P.sku,back:P.back},ri=P.ri,typ=P.type,name=P.roomName;
   S.cur=commitObject();close();
   if(ri==='new'){
    baseAct('room-add',{dataset:{}});S.E.type=typ;S.E.name=name.trim();S.E.nameSet=true;S.E.w1Entry=t;
-   /* Помощник откроется после подтверждения плана: шторка не должна закрывать «Создать комнату». */
    if(t.kind==='ai'){S.E.rtab='params';S.E.sheet=null}
   }else{baseAct('room-open',{dataset:{i:String(ri)}});next(t)}
   render();
@@ -30515,7 +30554,9 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   if(q.get('w1resume')==='1'||t&&t.kind==='resume')return resume();
   if(!t&&q.get('new')==='room')t={kind:'new'};
   if(!t&&q.get('ai'))t={kind:'ai'};
+  if(!t&&q.get('w1design'))t={kind:'design',sku:q.get('w1design')};
   if(!t&&q.get('sku')&&path==='/room')t={kind:'catalog',sku:q.get('sku')};
+  if(t&&q.get('w1back'))t.back=1;
   if(!t)return false;open(t.kind,t.sku,t.back);return true;
  };
  act=function(a,el,ev){
@@ -30528,23 +30569,23 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  };
  document.addEventListener('click',function(ev){
   var box=document.getElementById('ro-w1-picker'),b=ev.target.closest&&ev.target.closest('[data-w1-pick]');
-  if(box&&ev.target===box){ev.stopImmediatePropagation();close();return}
+  if(box&&ev.target===box){ev.stopImmediatePropagation();cancel();return}
   if(box&&box.contains(ev.target)){
    var dd=ev.target.closest('[data-act="dd"],[data-act="dd-pick"]');
    if(dd){
     ev.preventDefault();ev.stopImmediatePropagation();
     if(dd.dataset.act==='dd'){S.dd=S.dd===dd.dataset.id?null:dd.dataset.id;draw();document.getElementById(dd.dataset.id).focus()}
     else{var k=dd.dataset.k,v=dd.dataset.v;
-     if(k==='type'){P.type=v;P.roomName=typeName(v)||'Комната'}
+     if(k==='type'){var oldName=typeName(P.type)||'Комната';P.type=v;if(!P.roomName.trim()||P.roomName===oldName)P.roomName=typeName(v)||'Комната'}
      else{P.draft[k]=v;if(k==='apt')P.draft.rooms=''}
      S.dd=null;draw();var f=document.getElementById('f-w1entry-'+k);if(f)f.focus();
     }return;
    }
    if(b){
     ev.preventDefault();ev.stopImmediatePropagation();var a=b.dataset.w1Pick,v=b.dataset.v;
-    if(a==='x'){close();return}
-    if(a==='back'){P.step=1;S.dd=null;draw(true);return}
-    if(a==='obj'){var oi=v==='new'?'new':+v;if(oi!==P.oi)P.ri=P.kind==='new'?'new':S.activeRef&&S.activeRef[0]===oi?S.activeRef[1]:null;P.oi=oi;S.dd=null;draw();return}
+    if(a==='x'){cancel();return}
+    if(a==='back'){P.step=P.step===3?(P.roomBack||2):1;S.dd=null;draw(true);return}
+    if(a==='obj'){var oi=v==='new'?'new':+v;if(oi!==P.oi)P.ri=P.kind==='new'||P.kind==='design'?'new':S.activeRef&&S.activeRef[0]===oi?S.activeRef[1]:null;P.oi=oi;S.dd=null;draw();return}
     if(a==='room'){P.ri=v==='new'?'new':+v;draw();return}
    }
    return;
@@ -30562,7 +30603,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  document.addEventListener('submit',function(ev){if(P&&ev.target.matches('#ro-w1-picker form')){ev.preventDefault();ev.stopImmediatePropagation();submit()}},true);
  document.addEventListener('keydown',function(ev){
   var box=document.getElementById('ro-w1-picker');if(!P||!box)return;
-  if(ev.key==='Escape'){ev.preventDefault();ev.stopImmediatePropagation();if(S.dd){S.dd=null;draw()}else close();return}
+  if(ev.key==='Escape'){ev.preventDefault();ev.stopImmediatePropagation();if(S.dd){S.dd=null;draw()}else cancel();return}
   if(ev.key==='Tab'){
    var fs=[].slice.call(box.querySelectorAll('button:not([disabled]),input:not([disabled]),[tabindex="0"]')).filter(function(x){return x.getClientRects().length});
    var first=fs[0],last=fs[fs.length-1],active=document.activeElement;
@@ -30625,7 +30666,34 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  #ui #ro-w1-picker{align-items:flex-end}
  #ui #ro-w1-picker .ro-w1-footer{padding:0 16px max(20px,env(safe-area-inset-bottom))}
 }
-</style><span id="ro-w1-22" hidden></span></body></html></script>
+</style><span id="ro-w1-22" hidden></span><style id="ro-w1-23-css">
+/* Relative-список не должен наследовать top:calc(100% + 6px)!important.
+   Из-за него список отъезжал на высоту поля и перекрывал схему. */
+#ui #ro-w1-picker .ddsel>.room-options{position:relative!important;top:0!important;bottom:auto!important;left:0!important;right:auto!important;margin:4px 0 0!important;width:100%;max-width:100%;box-sizing:border-box}
+#ui #ro-w1-picker .room-trigger{height:auto!important;min-height:52px;padding:10px 12px 10px 16px}
+#ui #ro-w1-picker .room-trigger .dl{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:22px}
+#ui #ro-w1-picker .room-trigger .dm,#ui #ro-w1-picker .room-option .dm{flex:none;white-space:nowrap}
+#ui #ro-w1-picker .room-options .room-option{height:auto;min-height:48px}
+#ui #ro-w1-picker .aptsch{box-sizing:border-box;max-width:100%;margin:0;padding:12px;background:#EEF5F6;border-radius:16px}
+#ui #ro-w1-picker .aptsch svg{display:block;width:100%;max-width:100%;height:auto}
+</style><span id="ro-w1-23" hidden></span><style id="ro-w1-24-css">
+/* Окно как остальные .ovl: внутри #ui на видимой части (top/height ставит draw и pinOverlays). */
+#ui #ro-w1-picker{position:absolute!important;left:0!important;right:0!important;bottom:auto!important}
+</style><style id="ro-w1-25-css">
+/* Один размер окна на всех шагах; шапка как у окон входа и «Аналогов» – без линии. */
+#ui #ro-w1-picker .ro-w1-picker{height:min(640px,calc(100dvh - 48px));max-height:none}
+#ui #ro-w1-picker .ro-w1-head{border-bottom:0;padding:24px 24px 0;min-height:44px}
+#ui #ro-w1-picker .ro-w1-head .icb{width:44px;height:44px;margin:-8px -10px -8px 0}
+#ui #ro-w1-picker .ro-w1-head .icb[data-w1-pick=back]{margin:-8px 0 -8px -10px}
+#ui #ro-w1-picker .ro-w1-body{padding:16px 24px 20px}
+#ui #ro-w1-picker .ro-w1-footer{padding:12px 24px 24px}
+@media(max-width:700px){
+ #ui #ro-w1-picker .ro-w1-picker{height:min(640px,calc(100dvh - 48px))}
+ #ui #ro-w1-picker .ro-w1-head{padding:20px 16px 0}
+ #ui #ro-w1-picker .ro-w1-body{padding:16px 16px 20px}
+ #ui #ro-w1-picker .ro-w1-footer{padding:12px 16px max(20px,env(safe-area-inset-bottom))}
+}
+</style></body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
 <head>
