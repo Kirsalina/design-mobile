@@ -9014,7 +9014,7 @@ html body :is(#ui input[type=checkbox]:checked):not(#z1):not(#z2):not(#z3):not(#
 html body input[type=checkbox]:is(:checked,:indeterminate):not(#z1):not(#z2):not(#z3):not(#z4)::after{border-color:#FFFFFF!important;background-color:#FFFFFF}
 html body input[type=checkbox]:checked:not(#z1):not(#z2):not(#z3):not(#z4)::after{background-color:transparent}
 html body :is(input[type=checkbox]:not(:checked):not(:indeterminate):not(:disabled)):not(#z1):not(#z2):not(#z3):not(#z4){border-color:#7FB9C2!important}
-html body :is(#ui .stages,#ui .sw,#ui .tabs):not(#z1):not(#z2):not(#z3):not(#z4){background:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px #BCDDE2!important;border-radius:10px!important}
+html body :is(#ui .stages,#ui .sw:where(div),#ui .tabs):not(#z1):not(#z2):not(#z3):not(#z4){background:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px #BCDDE2!important;border-radius:10px!important}
 html body :is(#ui .stages>.stg[aria-current],#ui .sw>button[aria-pressed=true],#ui .tabs>button[aria-selected=true],#transaction .ro-w3-seg input:checked+span):not(#z1):not(#z2):not(#z3):not(#z4){background:#FFFFFF!important;border-radius:8px!important;box-shadow:inset 0 0 0 1px #9ECBD2,0 1px 2px rgba(21,42,75,.08),0 3px 8px -4px rgba(21,42,75,.16)!important;color:#152A4B!important}
 html body :is(:is(.nv,.nav-link,.site-nav a)[aria-current]):not(#z1):not(#z2):not(#z3):not(#z4){background:#EDF6F7!important;color:#152A4B!important}
 html body :is(.shop .product-card-actions .button:not(.secondary),#detail #purchase,#design-app .product-action .v-btn.bg-primary .v-btn__content,#ui .btn:is([data-act=f-cart],[data-act=ro-kit-cart],[data-act=e-cart],[data-act=e-sync])):not(#z1):not(#z2):not(#z3):not(#z4)::before{content:"";display:inline-block;width:20px;height:20px;flex:none;margin-right:8px;vertical-align:-4px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%278%27 cy=%2721%27 r=%271%27/%3E%3Ccircle cx=%2719%27 cy=%2721%27 r=%271%27/%3E%3Cpath d=%27M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12%27/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%278%27 cy=%2721%27 r=%271%27/%3E%3Ccircle cx=%2719%27 cy=%2721%27 r=%271%27/%3E%3Cpath d=%27M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12%27/%3E%3C/svg%3E") center/20px no-repeat}
@@ -9026,7 +9026,7 @@ html body :is(#gallery-thumbs .gallery-thumb:not([aria-current=true]):not([aria-
 </style>
 <style id="ro-w4-5">
 /* W4-5 G15: один переключатель на весь сайт – как пункты шапки: без дорожки, сегмент 40, выбранный залит #EDF6F7 (Алина 27.11 07:54: «старые чище») */
-html body :is(#ui .stages,#ui .sw,#ui .tabs,#ui .ro-w5-seg,#transaction .ro-w3-seg):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:4px!important;padding:0!important;margin-top:0;box-sizing:border-box!important;height:auto!important;min-height:40px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:auto}
+html body :is(#ui .stages,#ui .sw:where(div),#ui .tabs,#ui .ro-w5-seg,#transaction .ro-w3-seg):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:4px!important;padding:0!important;margin-top:0;box-sizing:border-box!important;height:auto!important;min-height:40px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:auto}
 html body :is(#ui .stages>.stg,#ui .sw>button,#ui .tabs>button,#ui .ro-w5-seg>button,#transaction .ro-w3-seg span):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;align-items:center!important;justify-content:center!important;gap:8px;height:40px!important;min-height:40px!important;margin:0!important;padding:0 16px!important;box-sizing:border-box!important;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;color:#566273!important;font-size:16px!important;line-height:24px!important;font-weight:600!important;white-space:nowrap!important;transition:background-color .15s ease,box-shadow .15s ease,color .15s ease}
 html body #transaction .ro-w3-seg label:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;padding:0!important;margin:0!important;border-radius:10px!important}
 @media (hover:hover){html body :is(#ui .stages>.stg:not([aria-current]),#ui .sw>button:not([aria-pressed=true]),#ui .tabs>button:not([aria-selected=true]),#ui .ro-w5-seg>button:not([aria-pressed=true]),#transaction .ro-w3-seg label:hover input:not(:checked)+span):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:rgba(21,42,75,.04)!important;color:#152A4B!important}}
@@ -9174,6 +9174,26 @@ var q=0;function sch(){if(q)return;q=requestAnimationFrame(function(){q=0;try{fi
 new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 setInterval(sch,700);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sch);else sch()})();
 <%/script>
+<style id="ro-w4-9">
+/* W4-9 (01.12): выбранный образец и миниатюра – белая, контур 2 px #19CBD8 (один вид на сайт) */
+html body #ui .pdet .pdet-vl>button[aria-pressed=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:#FFFFFF!important;border-color:#19CBD8!important;box-shadow:inset 0 0 0 1px #19CBD8!important}
+html body .product-gallery .gallery-thumb[aria-current=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:#19CBD8!important;box-shadow:none!important}
+@media (hover:hover){html body .product-gallery .gallery-thumb:not([aria-current=true]):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:#7FB9C2!important;background:#FFFFFF!important}}
+/* галочка неактивная – как неактивная кнопка: фон #EEF5F6, контур #BCDDE2, галка #7D8996, без прозрачности */
+html body input[type=checkbox]:disabled:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){opacity:1!important;cursor:default!important;background-color:#EEF5F6!important;background-image:none!important;border-color:#BCDDE2!important}
+html body input[type=checkbox]:disabled:is(:checked,:indeterminate):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)::after{border-color:#7D8996!important;background-color:transparent!important}
+html body #ui input[type=checkbox]:disabled:checked:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%237D8996%27 stroke-width=%273.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M20 6 9 17l-5-5%27/%3E%3C/svg%3E")!important;background-size:14px 14px!important;background-position:center!important;background-repeat:no-repeat!important}
+html body #ui input[type=checkbox]:disabled:checked:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)::after{display:none!important}
+/* полоса прокрутки списка вариантов в примерке */
+html body #ui .ro-try :is(.ro-tl,.ro-pl):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){scrollbar-color:#BCDDE2 transparent!important}
+/* подвал на планшете и телефоне: зона нажатия 44, нижняя строка 14, заголовки как на ПК */
+@media (max-width:1100px){
+html body footer.shop-footer.shop-footer .shop-footer-grid nav a:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;align-items:center!important;min-height:44px!important;padding:0!important;font-size:14px!important;line-height:21px!important}
+html body footer.shop-footer.shop-footer .shop-footer-grid nav h2:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){font-size:14px!important;line-height:20px!important;font-weight:700!important;color:#566273!important}
+html body footer.shop-footer.shop-footer .shop-footer-legal>*:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){font-size:14px!important;line-height:21px!important}
+html body footer.shop-footer.shop-footer .shop-footer-legal>a:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;align-items:center!important;min-height:44px!important;padding:0!important}
+}
+</style>
 </body></html>
 </script>
 <script type="text/x-ro-module" id="mod-catalog"><!doctype html>
@@ -18565,7 +18585,7 @@ html body :is(#ui input[type=checkbox]:checked):not(#z1):not(#z2):not(#z3):not(#
 html body input[type=checkbox]:is(:checked,:indeterminate):not(#z1):not(#z2):not(#z3):not(#z4)::after{border-color:#FFFFFF!important;background-color:#FFFFFF}
 html body input[type=checkbox]:checked:not(#z1):not(#z2):not(#z3):not(#z4)::after{background-color:transparent}
 html body :is(input[type=checkbox]:not(:checked):not(:indeterminate):not(:disabled)):not(#z1):not(#z2):not(#z3):not(#z4){border-color:#7FB9C2!important}
-html body :is(#ui .stages,#ui .sw,#ui .tabs):not(#z1):not(#z2):not(#z3):not(#z4){background:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px #BCDDE2!important;border-radius:10px!important}
+html body :is(#ui .stages,#ui .sw:where(div),#ui .tabs):not(#z1):not(#z2):not(#z3):not(#z4){background:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px #BCDDE2!important;border-radius:10px!important}
 html body :is(#ui .stages>.stg[aria-current],#ui .sw>button[aria-pressed=true],#ui .tabs>button[aria-selected=true],#transaction .ro-w3-seg input:checked+span):not(#z1):not(#z2):not(#z3):not(#z4){background:#FFFFFF!important;border-radius:8px!important;box-shadow:inset 0 0 0 1px #9ECBD2,0 1px 2px rgba(21,42,75,.08),0 3px 8px -4px rgba(21,42,75,.16)!important;color:#152A4B!important}
 html body :is(:is(.nv,.nav-link,.site-nav a)[aria-current]):not(#z1):not(#z2):not(#z3):not(#z4){background:#EDF6F7!important;color:#152A4B!important}
 html body :is(.shop .product-card-actions .button:not(.secondary),#detail #purchase,#design-app .product-action .v-btn.bg-primary .v-btn__content,#ui .btn:is([data-act=f-cart],[data-act=ro-kit-cart],[data-act=e-cart],[data-act=e-sync])):not(#z1):not(#z2):not(#z3):not(#z4)::before{content:"";display:inline-block;width:20px;height:20px;flex:none;margin-right:8px;vertical-align:-4px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%278%27 cy=%2721%27 r=%271%27/%3E%3Ccircle cx=%2719%27 cy=%2721%27 r=%271%27/%3E%3Cpath d=%27M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12%27/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%278%27 cy=%2721%27 r=%271%27/%3E%3Ccircle cx=%2719%27 cy=%2721%27 r=%271%27/%3E%3Cpath d=%27M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12%27/%3E%3C/svg%3E") center/20px no-repeat}
@@ -18774,7 +18794,7 @@ html body .sort-control.ro-w3-seldd.ro-w3-inv button.room-trigger:not(#z1):not(#
 <%/script>
 <style id="ro-w4-5">
 /* W4-5 G15: один переключатель на весь сайт – как пункты шапки: без дорожки, сегмент 40, выбранный залит #EDF6F7 (Алина 27.11 07:54: «старые чище») */
-html body :is(#ui .stages,#ui .sw,#ui .tabs,#ui .ro-w5-seg,#transaction .ro-w3-seg):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:4px!important;padding:0!important;margin-top:0;box-sizing:border-box!important;height:auto!important;min-height:40px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:auto}
+html body :is(#ui .stages,#ui .sw:where(div),#ui .tabs,#ui .ro-w5-seg,#transaction .ro-w3-seg):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:4px!important;padding:0!important;margin-top:0;box-sizing:border-box!important;height:auto!important;min-height:40px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:auto}
 html body :is(#ui .stages>.stg,#ui .sw>button,#ui .tabs>button,#ui .ro-w5-seg>button,#transaction .ro-w3-seg span):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;align-items:center!important;justify-content:center!important;gap:8px;height:40px!important;min-height:40px!important;margin:0!important;padding:0 16px!important;box-sizing:border-box!important;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;color:#566273!important;font-size:16px!important;line-height:24px!important;font-weight:600!important;white-space:nowrap!important;transition:background-color .15s ease,box-shadow .15s ease,color .15s ease}
 html body #transaction .ro-w3-seg label:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;padding:0!important;margin:0!important;border-radius:10px!important}
 @media (hover:hover){html body :is(#ui .stages>.stg:not([aria-current]),#ui .sw>button:not([aria-pressed=true]),#ui .tabs>button:not([aria-selected=true]),#ui .ro-w5-seg>button:not([aria-pressed=true]),#transaction .ro-w3-seg label:hover input:not(:checked)+span):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:rgba(21,42,75,.04)!important;color:#152A4B!important}}
@@ -18908,6 +18928,26 @@ var q=0;function sch(){if(q)return;q=requestAnimationFrame(function(){q=0;try{fi
 new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 setInterval(sch,700);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sch);else sch()})();
 <%/script>
+<style id="ro-w4-9">
+/* W4-9 (01.12): выбранный образец и миниатюра – белая, контур 2 px #19CBD8 (один вид на сайт) */
+html body #ui .pdet .pdet-vl>button[aria-pressed=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:#FFFFFF!important;border-color:#19CBD8!important;box-shadow:inset 0 0 0 1px #19CBD8!important}
+html body .product-gallery .gallery-thumb[aria-current=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:#19CBD8!important;box-shadow:none!important}
+@media (hover:hover){html body .product-gallery .gallery-thumb:not([aria-current=true]):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:#7FB9C2!important;background:#FFFFFF!important}}
+/* галочка неактивная – как неактивная кнопка: фон #EEF5F6, контур #BCDDE2, галка #7D8996, без прозрачности */
+html body input[type=checkbox]:disabled:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){opacity:1!important;cursor:default!important;background-color:#EEF5F6!important;background-image:none!important;border-color:#BCDDE2!important}
+html body input[type=checkbox]:disabled:is(:checked,:indeterminate):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)::after{border-color:#7D8996!important;background-color:transparent!important}
+html body #ui input[type=checkbox]:disabled:checked:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%237D8996%27 stroke-width=%273.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M20 6 9 17l-5-5%27/%3E%3C/svg%3E")!important;background-size:14px 14px!important;background-position:center!important;background-repeat:no-repeat!important}
+html body #ui input[type=checkbox]:disabled:checked:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)::after{display:none!important}
+/* полоса прокрутки списка вариантов в примерке */
+html body #ui .ro-try :is(.ro-tl,.ro-pl):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){scrollbar-color:#BCDDE2 transparent!important}
+/* подвал на планшете и телефоне: зона нажатия 44, нижняя строка 14, заголовки как на ПК */
+@media (max-width:1100px){
+html body footer.shop-footer.shop-footer .shop-footer-grid nav a:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;align-items:center!important;min-height:44px!important;padding:0!important;font-size:14px!important;line-height:21px!important}
+html body footer.shop-footer.shop-footer .shop-footer-grid nav h2:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){font-size:14px!important;line-height:20px!important;font-weight:700!important;color:#566273!important}
+html body footer.shop-footer.shop-footer .shop-footer-legal>*:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){font-size:14px!important;line-height:21px!important}
+html body footer.shop-footer.shop-footer .shop-footer-legal>a:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;align-items:center!important;min-height:44px!important;padding:0!important}
+}
+</style>
 </body>
 </html>
 </script>
@@ -27443,7 +27483,7 @@ html body :is(#ui input[type=checkbox]:checked):not(#z1):not(#z2):not(#z3):not(#
 html body input[type=checkbox]:is(:checked,:indeterminate):not(#z1):not(#z2):not(#z3):not(#z4)::after{border-color:#FFFFFF!important;background-color:#FFFFFF}
 html body input[type=checkbox]:checked:not(#z1):not(#z2):not(#z3):not(#z4)::after{background-color:transparent}
 html body :is(input[type=checkbox]:not(:checked):not(:indeterminate):not(:disabled)):not(#z1):not(#z2):not(#z3):not(#z4){border-color:#7FB9C2!important}
-html body :is(#ui .stages,#ui .sw,#ui .tabs):not(#z1):not(#z2):not(#z3):not(#z4){background:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px #BCDDE2!important;border-radius:10px!important}
+html body :is(#ui .stages,#ui .sw:where(div),#ui .tabs):not(#z1):not(#z2):not(#z3):not(#z4){background:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px #BCDDE2!important;border-radius:10px!important}
 html body :is(#ui .stages>.stg[aria-current],#ui .sw>button[aria-pressed=true],#ui .tabs>button[aria-selected=true],#transaction .ro-w3-seg input:checked+span):not(#z1):not(#z2):not(#z3):not(#z4){background:#FFFFFF!important;border-radius:8px!important;box-shadow:inset 0 0 0 1px #9ECBD2,0 1px 2px rgba(21,42,75,.08),0 3px 8px -4px rgba(21,42,75,.16)!important;color:#152A4B!important}
 html body :is(:is(.nv,.nav-link,.site-nav a)[aria-current]):not(#z1):not(#z2):not(#z3):not(#z4){background:#EDF6F7!important;color:#152A4B!important}
 html body :is(.shop .product-card-actions .button:not(.secondary),#detail #purchase,#design-app .product-action .v-btn.bg-primary .v-btn__content,#ui .btn:is([data-act=f-cart],[data-act=ro-kit-cart],[data-act=e-cart],[data-act=e-sync])):not(#z1):not(#z2):not(#z3):not(#z4)::before{content:"";display:inline-block;width:20px;height:20px;flex:none;margin-right:8px;vertical-align:-4px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%278%27 cy=%2721%27 r=%271%27/%3E%3Ccircle cx=%2719%27 cy=%2721%27 r=%271%27/%3E%3Cpath d=%27M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12%27/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%278%27 cy=%2721%27 r=%271%27/%3E%3Ccircle cx=%2719%27 cy=%2721%27 r=%271%27/%3E%3Cpath d=%27M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12%27/%3E%3C/svg%3E") center/20px no-repeat}
@@ -27702,7 +27742,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b) .acard .ao.chips>.btn{min-height:40
 <%/script>
 <style id="ro-w4-5">
 /* W4-5 G15: один переключатель на весь сайт – как пункты шапки: без дорожки, сегмент 40, выбранный залит #EDF6F7 (Алина 27.11 07:54: «старые чище») */
-html body :is(#ui .stages,#ui .sw,#ui .tabs,#ui .ro-w5-seg,#transaction .ro-w3-seg):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:4px!important;padding:0!important;margin-top:0;box-sizing:border-box!important;height:auto!important;min-height:40px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:auto}
+html body :is(#ui .stages,#ui .sw:where(div),#ui .tabs,#ui .ro-w5-seg,#transaction .ro-w3-seg):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:4px!important;padding:0!important;margin-top:0;box-sizing:border-box!important;height:auto!important;min-height:40px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:auto}
 html body :is(#ui .stages>.stg,#ui .sw>button,#ui .tabs>button,#ui .ro-w5-seg>button,#transaction .ro-w3-seg span):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;align-items:center!important;justify-content:center!important;gap:8px;height:40px!important;min-height:40px!important;margin:0!important;padding:0 16px!important;box-sizing:border-box!important;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;color:#566273!important;font-size:16px!important;line-height:24px!important;font-weight:600!important;white-space:nowrap!important;transition:background-color .15s ease,box-shadow .15s ease,color .15s ease}
 html body #transaction .ro-w3-seg label:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;padding:0!important;margin:0!important;border-radius:10px!important}
 @media (hover:hover){html body :is(#ui .stages>.stg:not([aria-current]),#ui .sw>button:not([aria-pressed=true]),#ui .tabs>button:not([aria-selected=true]),#ui .ro-w5-seg>button:not([aria-pressed=true]),#transaction .ro-w3-seg label:hover input:not(:checked)+span):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:rgba(21,42,75,.04)!important;color:#152A4B!important}}
@@ -27836,6 +27876,26 @@ var q=0;function sch(){if(q)return;q=requestAnimationFrame(function(){q=0;try{fi
 new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 setInterval(sch,700);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sch);else sch()})();
 <%/script>
+<style id="ro-w4-9">
+/* W4-9 (01.12): выбранный образец и миниатюра – белая, контур 2 px #19CBD8 (один вид на сайт) */
+html body #ui .pdet .pdet-vl>button[aria-pressed=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:#FFFFFF!important;border-color:#19CBD8!important;box-shadow:inset 0 0 0 1px #19CBD8!important}
+html body .product-gallery .gallery-thumb[aria-current=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:#19CBD8!important;box-shadow:none!important}
+@media (hover:hover){html body .product-gallery .gallery-thumb:not([aria-current=true]):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:#7FB9C2!important;background:#FFFFFF!important}}
+/* галочка неактивная – как неактивная кнопка: фон #EEF5F6, контур #BCDDE2, галка #7D8996, без прозрачности */
+html body input[type=checkbox]:disabled:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){opacity:1!important;cursor:default!important;background-color:#EEF5F6!important;background-image:none!important;border-color:#BCDDE2!important}
+html body input[type=checkbox]:disabled:is(:checked,:indeterminate):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)::after{border-color:#7D8996!important;background-color:transparent!important}
+html body #ui input[type=checkbox]:disabled:checked:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%237D8996%27 stroke-width=%273.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M20 6 9 17l-5-5%27/%3E%3C/svg%3E")!important;background-size:14px 14px!important;background-position:center!important;background-repeat:no-repeat!important}
+html body #ui input[type=checkbox]:disabled:checked:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)::after{display:none!important}
+/* полоса прокрутки списка вариантов в примерке */
+html body #ui .ro-try :is(.ro-tl,.ro-pl):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){scrollbar-color:#BCDDE2 transparent!important}
+/* подвал на планшете и телефоне: зона нажатия 44, нижняя строка 14, заголовки как на ПК */
+@media (max-width:1100px){
+html body footer.shop-footer.shop-footer .shop-footer-grid nav a:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;align-items:center!important;min-height:44px!important;padding:0!important;font-size:14px!important;line-height:21px!important}
+html body footer.shop-footer.shop-footer .shop-footer-grid nav h2:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){font-size:14px!important;line-height:20px!important;font-weight:700!important;color:#566273!important}
+html body footer.shop-footer.shop-footer .shop-footer-legal>*:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){font-size:14px!important;line-height:21px!important}
+html body footer.shop-footer.shop-footer .shop-footer-legal>a:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;align-items:center!important;min-height:44px!important;padding:0!important}
+}
+</style>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
@@ -32638,7 +32698,7 @@ html body :is(#ui input[type=checkbox]:checked):not(#z1):not(#z2):not(#z3):not(#
 html body input[type=checkbox]:is(:checked,:indeterminate):not(#z1):not(#z2):not(#z3):not(#z4)::after{border-color:#FFFFFF!important;background-color:#FFFFFF}
 html body input[type=checkbox]:checked:not(#z1):not(#z2):not(#z3):not(#z4)::after{background-color:transparent}
 html body :is(input[type=checkbox]:not(:checked):not(:indeterminate):not(:disabled)):not(#z1):not(#z2):not(#z3):not(#z4){border-color:#7FB9C2!important}
-html body :is(#ui .stages,#ui .sw,#ui .tabs):not(#z1):not(#z2):not(#z3):not(#z4){background:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px #BCDDE2!important;border-radius:10px!important}
+html body :is(#ui .stages,#ui .sw:where(div),#ui .tabs):not(#z1):not(#z2):not(#z3):not(#z4){background:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px #BCDDE2!important;border-radius:10px!important}
 html body :is(#ui .stages>.stg[aria-current],#ui .sw>button[aria-pressed=true],#ui .tabs>button[aria-selected=true],#transaction .ro-w3-seg input:checked+span):not(#z1):not(#z2):not(#z3):not(#z4){background:#FFFFFF!important;border-radius:8px!important;box-shadow:inset 0 0 0 1px #9ECBD2,0 1px 2px rgba(21,42,75,.08),0 3px 8px -4px rgba(21,42,75,.16)!important;color:#152A4B!important}
 html body :is(:is(.nv,.nav-link,.site-nav a)[aria-current]):not(#z1):not(#z2):not(#z3):not(#z4){background:#EDF6F7!important;color:#152A4B!important}
 html body :is(.shop .product-card-actions .button:not(.secondary),#detail #purchase,#design-app .product-action .v-btn.bg-primary .v-btn__content,#ui .btn:is([data-act=f-cart],[data-act=ro-kit-cart],[data-act=e-cart],[data-act=e-sync])):not(#z1):not(#z2):not(#z3):not(#z4)::before{content:"";display:inline-block;width:20px;height:20px;flex:none;margin-right:8px;vertical-align:-4px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%278%27 cy=%2721%27 r=%271%27/%3E%3Ccircle cx=%2719%27 cy=%2721%27 r=%271%27/%3E%3Cpath d=%27M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12%27/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%278%27 cy=%2721%27 r=%271%27/%3E%3Ccircle cx=%2719%27 cy=%2721%27 r=%271%27/%3E%3Cpath d=%27M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12%27/%3E%3C/svg%3E") center/20px no-repeat}
@@ -32650,7 +32710,7 @@ html body :is(#gallery-thumbs .gallery-thumb:not([aria-current=true]):not([aria-
 </style>
 <style id="ro-w4-5">
 /* W4-5 G15: один переключатель на весь сайт – как пункты шапки: без дорожки, сегмент 40, выбранный залит #EDF6F7 (Алина 27.11 07:54: «старые чище») */
-html body :is(#ui .stages,#ui .sw,#ui .tabs,#ui .ro-w5-seg,#transaction .ro-w3-seg):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:4px!important;padding:0!important;margin-top:0;box-sizing:border-box!important;height:auto!important;min-height:40px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:auto}
+html body :is(#ui .stages,#ui .sw:where(div),#ui .tabs,#ui .ro-w5-seg,#transaction .ro-w3-seg):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:4px!important;padding:0!important;margin-top:0;box-sizing:border-box!important;height:auto!important;min-height:40px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:auto}
 html body :is(#ui .stages>.stg,#ui .sw>button,#ui .tabs>button,#ui .ro-w5-seg>button,#transaction .ro-w3-seg span):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;align-items:center!important;justify-content:center!important;gap:8px;height:40px!important;min-height:40px!important;margin:0!important;padding:0 16px!important;box-sizing:border-box!important;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;color:#566273!important;font-size:16px!important;line-height:24px!important;font-weight:600!important;white-space:nowrap!important;transition:background-color .15s ease,box-shadow .15s ease,color .15s ease}
 html body #transaction .ro-w3-seg label:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;padding:0!important;margin:0!important;border-radius:10px!important}
 @media (hover:hover){html body :is(#ui .stages>.stg:not([aria-current]),#ui .sw>button:not([aria-pressed=true]),#ui .tabs>button:not([aria-selected=true]),#ui .ro-w5-seg>button:not([aria-pressed=true]),#transaction .ro-w3-seg label:hover input:not(:checked)+span):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:rgba(21,42,75,.04)!important;color:#152A4B!important}}
@@ -32784,6 +32844,26 @@ var q=0;function sch(){if(q)return;q=requestAnimationFrame(function(){q=0;try{fi
 new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 setInterval(sch,700);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sch);else sch()})();
 <%/script>
+<style id="ro-w4-9">
+/* W4-9 (01.12): выбранный образец и миниатюра – белая, контур 2 px #19CBD8 (один вид на сайт) */
+html body #ui .pdet .pdet-vl>button[aria-pressed=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:#FFFFFF!important;border-color:#19CBD8!important;box-shadow:inset 0 0 0 1px #19CBD8!important}
+html body .product-gallery .gallery-thumb[aria-current=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:#19CBD8!important;box-shadow:none!important}
+@media (hover:hover){html body .product-gallery .gallery-thumb:not([aria-current=true]):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:#7FB9C2!important;background:#FFFFFF!important}}
+/* галочка неактивная – как неактивная кнопка: фон #EEF5F6, контур #BCDDE2, галка #7D8996, без прозрачности */
+html body input[type=checkbox]:disabled:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){opacity:1!important;cursor:default!important;background-color:#EEF5F6!important;background-image:none!important;border-color:#BCDDE2!important}
+html body input[type=checkbox]:disabled:is(:checked,:indeterminate):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)::after{border-color:#7D8996!important;background-color:transparent!important}
+html body #ui input[type=checkbox]:disabled:checked:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%237D8996%27 stroke-width=%273.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M20 6 9 17l-5-5%27/%3E%3C/svg%3E")!important;background-size:14px 14px!important;background-position:center!important;background-repeat:no-repeat!important}
+html body #ui input[type=checkbox]:disabled:checked:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)::after{display:none!important}
+/* полоса прокрутки списка вариантов в примерке */
+html body #ui .ro-try :is(.ro-tl,.ro-pl):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){scrollbar-color:#BCDDE2 transparent!important}
+/* подвал на планшете и телефоне: зона нажатия 44, нижняя строка 14, заголовки как на ПК */
+@media (max-width:1100px){
+html body footer.shop-footer.shop-footer .shop-footer-grid nav a:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;align-items:center!important;min-height:44px!important;padding:0!important;font-size:14px!important;line-height:21px!important}
+html body footer.shop-footer.shop-footer .shop-footer-grid nav h2:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){font-size:14px!important;line-height:20px!important;font-weight:700!important;color:#566273!important}
+html body footer.shop-footer.shop-footer .shop-footer-legal>*:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){font-size:14px!important;line-height:21px!important}
+html body footer.shop-footer.shop-footer .shop-footer-legal>a:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;align-items:center!important;min-height:44px!important;padding:0!important}
+}
+</style>
 </body>
 </html>
 </script>
@@ -34549,7 +34629,7 @@ html body :is(#ui input[type=checkbox]:checked):not(#z1):not(#z2):not(#z3):not(#
 html body input[type=checkbox]:is(:checked,:indeterminate):not(#z1):not(#z2):not(#z3):not(#z4)::after{border-color:#FFFFFF!important;background-color:#FFFFFF}
 html body input[type=checkbox]:checked:not(#z1):not(#z2):not(#z3):not(#z4)::after{background-color:transparent}
 html body :is(input[type=checkbox]:not(:checked):not(:indeterminate):not(:disabled)):not(#z1):not(#z2):not(#z3):not(#z4){border-color:#7FB9C2!important}
-html body :is(#ui .stages,#ui .sw,#ui .tabs):not(#z1):not(#z2):not(#z3):not(#z4){background:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px #BCDDE2!important;border-radius:10px!important}
+html body :is(#ui .stages,#ui .sw:where(div),#ui .tabs):not(#z1):not(#z2):not(#z3):not(#z4){background:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px #BCDDE2!important;border-radius:10px!important}
 html body :is(#ui .stages>.stg[aria-current],#ui .sw>button[aria-pressed=true],#ui .tabs>button[aria-selected=true],#transaction .ro-w3-seg input:checked+span):not(#z1):not(#z2):not(#z3):not(#z4){background:#FFFFFF!important;border-radius:8px!important;box-shadow:inset 0 0 0 1px #9ECBD2,0 1px 2px rgba(21,42,75,.08),0 3px 8px -4px rgba(21,42,75,.16)!important;color:#152A4B!important}
 html body :is(:is(.nv,.nav-link,.site-nav a)[aria-current]):not(#z1):not(#z2):not(#z3):not(#z4){background:#EDF6F7!important;color:#152A4B!important}
 html body :is(.shop .product-card-actions .button:not(.secondary),#detail #purchase,#design-app .product-action .v-btn.bg-primary .v-btn__content,#ui .btn:is([data-act=f-cart],[data-act=ro-kit-cart],[data-act=e-cart],[data-act=e-sync])):not(#z1):not(#z2):not(#z3):not(#z4)::before{content:"";display:inline-block;width:20px;height:20px;flex:none;margin-right:8px;vertical-align:-4px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%278%27 cy=%2721%27 r=%271%27/%3E%3Ccircle cx=%2719%27 cy=%2721%27 r=%271%27/%3E%3Cpath d=%27M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12%27/%3E%3C/svg%3E") center/20px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%278%27 cy=%2721%27 r=%271%27/%3E%3Ccircle cx=%2719%27 cy=%2721%27 r=%271%27/%3E%3Cpath d=%27M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12%27/%3E%3C/svg%3E") center/20px no-repeat}
@@ -34561,7 +34641,7 @@ html body :is(#gallery-thumbs .gallery-thumb:not([aria-current=true]):not([aria-
 </style>
 <style id="ro-w4-5">
 /* W4-5 G15: один переключатель на весь сайт – как пункты шапки: без дорожки, сегмент 40, выбранный залит #EDF6F7 (Алина 27.11 07:54: «старые чище») */
-html body :is(#ui .stages,#ui .sw,#ui .tabs,#ui .ro-w5-seg,#transaction .ro-w3-seg):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:4px!important;padding:0!important;margin-top:0;box-sizing:border-box!important;height:auto!important;min-height:40px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:auto}
+html body :is(#ui .stages,#ui .sw:where(div),#ui .tabs,#ui .ro-w5-seg,#transaction .ro-w3-seg):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:4px!important;padding:0!important;margin-top:0;box-sizing:border-box!important;height:auto!important;min-height:40px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:auto}
 html body :is(#ui .stages>.stg,#ui .sw>button,#ui .tabs>button,#ui .ro-w5-seg>button,#transaction .ro-w3-seg span):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;align-items:center!important;justify-content:center!important;gap:8px;height:40px!important;min-height:40px!important;margin:0!important;padding:0 16px!important;box-sizing:border-box!important;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;color:#566273!important;font-size:16px!important;line-height:24px!important;font-weight:600!important;white-space:nowrap!important;transition:background-color .15s ease,box-shadow .15s ease,color .15s ease}
 html body #transaction .ro-w3-seg label:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;padding:0!important;margin:0!important;border-radius:10px!important}
 @media (hover:hover){html body :is(#ui .stages>.stg:not([aria-current]),#ui .sw>button:not([aria-pressed=true]),#ui .tabs>button:not([aria-selected=true]),#ui .ro-w5-seg>button:not([aria-pressed=true]),#transaction .ro-w3-seg label:hover input:not(:checked)+span):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:rgba(21,42,75,.04)!important;color:#152A4B!important}}
@@ -34609,6 +34689,12 @@ html body #ui .ro-fs-none:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin:0!
 /* аудит 27.11: старая рамка #DCE4E2 и тёмно-серая #566273 у карточек, панелей, меток – один контур #BCDDE2 (DS §0) */
 html body :is(.unpaid-strip .unpaid-inner,aside.filter-panel,.gallery-frame,.ro-kc,#checkout-form.checkout-form,aside.order-summary,.ro-w2-chip,.ro-w2-feat,nav.cab-menu,a.ord-row,nav.acc-side,.info-layout aside.side,.track-card,.sum-card,.faq-list,#ui .pcard.cv,.hero-motion,.ai-video,.hero-play,.ai-play,.fld>button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:#BCDDE2!important}
 html body :is(.stock-label,.availability-badge,.row-badge,.ord-badge):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:#BCDDE2!important}
+</style>
+<style id="ro-w4-8">
+.ro-dp>p{margin:0 0 16px;color:#566273}
+.ro-dp .rule h3{margin:0}
+.rule-grid.ro-rg3{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1100px){.rule-grid.ro-rg3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <style id="ro-w4-6">
 /* W4-6 (27.11, Алина 18:02–18:06): промо-баннеры одним вариантом, метки, наличие, поиск, плитки, пауза видео */
@@ -34695,11 +34781,25 @@ var q=0;function sch(){if(q)return;q=requestAnimationFrame(function(){q=0;try{fi
 new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 setInterval(sch,700);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sch);else sch()})();
 <%/script>
-<style id="ro-w4-8">
-.ro-dp>p{margin:0 0 16px;color:#566273}
-.ro-dp .rule h3{margin:0}
-.rule-grid.ro-rg3{grid-template-columns:minmax(0,1fr)}
-@media (min-width:1100px){.rule-grid.ro-rg3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+<style id="ro-w4-9">
+/* W4-9 (01.12): выбранный образец и миниатюра – белая, контур 2 px #19CBD8 (один вид на сайт) */
+html body #ui .pdet .pdet-vl>button[aria-pressed=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:#FFFFFF!important;border-color:#19CBD8!important;box-shadow:inset 0 0 0 1px #19CBD8!important}
+html body .product-gallery .gallery-thumb[aria-current=true]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:#19CBD8!important;box-shadow:none!important}
+@media (hover:hover){html body .product-gallery .gallery-thumb:not([aria-current=true]):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:#7FB9C2!important;background:#FFFFFF!important}}
+/* галочка неактивная – как неактивная кнопка: фон #EEF5F6, контур #BCDDE2, галка #7D8996, без прозрачности */
+html body input[type=checkbox]:disabled:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){opacity:1!important;cursor:default!important;background-color:#EEF5F6!important;background-image:none!important;border-color:#BCDDE2!important}
+html body input[type=checkbox]:disabled:is(:checked,:indeterminate):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)::after{border-color:#7D8996!important;background-color:transparent!important}
+html body #ui input[type=checkbox]:disabled:checked:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%237D8996%27 stroke-width=%273.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M20 6 9 17l-5-5%27/%3E%3C/svg%3E")!important;background-size:14px 14px!important;background-position:center!important;background-repeat:no-repeat!important}
+html body #ui input[type=checkbox]:disabled:checked:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5)::after{display:none!important}
+/* полоса прокрутки списка вариантов в примерке */
+html body #ui .ro-try :is(.ro-tl,.ro-pl):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){scrollbar-color:#BCDDE2 transparent!important}
+/* подвал на планшете и телефоне: зона нажатия 44, нижняя строка 14, заголовки как на ПК */
+@media (max-width:1100px){
+html body footer.shop-footer.shop-footer .shop-footer-grid nav a:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:flex!important;align-items:center!important;min-height:44px!important;padding:0!important;font-size:14px!important;line-height:21px!important}
+html body footer.shop-footer.shop-footer .shop-footer-grid nav h2:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){font-size:14px!important;line-height:20px!important;font-weight:700!important;color:#566273!important}
+html body footer.shop-footer.shop-footer .shop-footer-legal>*:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){font-size:14px!important;line-height:21px!important}
+html body footer.shop-footer.shop-footer .shop-footer-legal>a:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;align-items:center!important;min-height:44px!important;padding:0!important}
+}
 </style>
 </body></html></script>
 
