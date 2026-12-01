@@ -19256,6 +19256,9 @@ function openPick(k,onOk){var dlg=document.getElementById('ro-w3-ptdlg');if(!dlg
 #transaction .ro-w3-dpadd .ro-w3-dpaddb{display:inline-flex;align-items:center;gap:8px;padding:8px 0}
 #transaction .ro-w3-dpadd .ro-w3-dpaddb svg{width:20px;height:20px}
 #transaction .ro-w3-dpadd .meta{font-size:14px;line-height:21px;color:#566273}
+#transaction .ro-w3-dpdlg .ro-w3-dpdx{margin:-4px 0 16px;font-size:16px;line-height:24px}
+#transaction .ro-w3-dpdlg .ro-w3-dpdx a{color:#006B79;font-weight:600;text-decoration:none}
+#transaction .ro-w3-dpdlg .ro-w3-dpdx a:hover{color:#152A4B}
 #transaction .ro-w3-dpdlg .ro-w3-dpdi{margin:0 0 12px;font-size:16px;line-height:24px;color:#566273}
 #transaction .ro-w3-dpdlg .ro-w3-dpdp{display:grid;gap:4px;margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#EEF5F6;font-size:14px;line-height:21px;color:#152A4B}
 #transaction .ro-w3-dpdlg .ro-w3-dpdp span:first-child{font-weight:700}
@@ -19276,6 +19279,14 @@ function openPick(k,onOk){var dlg=document.getElementById('ro-w3-ptdlg');if(!dlg
 #transaction .ro-w3-dpne{margin:0}
 @media (max-width:760px){#transaction .ro-w3-dpgh,#transaction .ro-w3-dpadd{padding-left:16px;padding-right:16px}#transaction .ro-w3-dpdf{flex-direction:column}}
 #transaction .ord-row-main .ro-w3-dph{display:block}
+/* заказ: «Товары в заказе» – цена справа по центру строки, как в корзине */
+html body .shop #transaction .ord-items .pos-list .pos-row{grid-template-columns:64px minmax(0,1fr) auto!important;grid-template-areas:none!important;row-gap:4px!important;column-gap:16px!important;align-items:center}
+html body .shop #transaction .ord-items .pos-row .pos-media{grid-column:1!important;grid-row:1 / span 2!important}
+html body .shop #transaction .ord-items .pos-row .pos-text{grid-column:2!important;grid-row:1!important;align-self:end}
+html body .shop #transaction .ord-items .pos-row .pos-bot{display:contents!important}
+html body .shop #transaction .ord-items .pos-row .pos-bot>.meta{grid-column:2!important;grid-row:2!important;align-self:start}
+html body .shop #transaction .ord-items .pos-row .pos-bot>strong{grid-column:3!important;grid-row:1 / span 2!important;align-self:center;text-align:right}
+html body .shop #transaction .ord-items .pos-row .pos-extra{grid-column:1 / -1!important;grid-row:3!important}
 #transaction .ro-w3-dpcard .ro-w3-dpst{margin:0!important}
 #transaction .ro-w3-dpcard .ro-w3-load{display:flex;gap:8px;align-items:center}
 #transaction .ro-w3-dpcard .ro-w3-spin{width:16px;height:16px;border-width:2px}
@@ -19322,6 +19333,7 @@ function openPick(k,onOk){var dlg=document.getElementById('ro-w3-ptdlg');if(!dlg
  var _cd=roCartDlv;roCartDlv=function(sel){var lab=document.querySelector('#transaction .cart-summary-total span');if(lab)lab.textContent=roDpLines(true).length?'Итого':'Итого за товары';var mats=sel.filter(function(l){return !roIsDp(l.item)});_cd(mats);
   var aside=document.querySelector('#transaction .cart-summary'),rows=document.querySelector('#transaction .cart-rows');if(!aside||!rows)return;
   var h=dpBlock();
+  rows.querySelectorAll('.ro-w3-dprow[data-cart-row]').forEach(function(r){var l=cart.get(r.dataset.cartRow);if(!l)return;var t=r.querySelector('.cart-row-total');if(!t)return;var fr=l.item.price===0;t.textContent=fr?'Бесплатно':rub(l.item.full);t.classList.toggle('ro-w3-freep',fr)});
   rows.querySelectorAll('.ro-w3-dpgh,.ro-w3-dpadd').forEach(function(x){x.remove()});
   var dps=rows.querySelectorAll('.ro-w3-dprow');dps.forEach(function(r){r.parentNode.appendChild(r)});
   if(cart===shopperCart&&mats.concat(roDpLines()).length){var par=dps.length?dps[0].parentNode:(rows.querySelector('.cart-row')||{}).parentNode||rows;
@@ -19356,7 +19368,7 @@ function openPick(k,onOk){var dlg=document.getElementById('ro-w3-ptdlg');if(!dlg
   var meta='',act='',GET='<a class="button" href="'+PDF_URL+'" target="_blank" rel="noopener" data-dp-get>Скачать</a>',OFF='<a class="button secondary" aria-disabled="true">Скачать</a>';
   if(['waiting','failed'].indexOf(pay)>=0){meta='Файл станет доступен после оплаты';act=OFF}
   else if(['cancelled','expired'].indexOf(pay)>=0){meta='Заказ отменён'}
-  else if(st==='building'){meta='<span class="ro-w3-load"><span class="ro-w3-spin" aria-hidden="true"></span><span>Готовим файл. Обычно это занимает до минуты</span></span>';act=OFF}
+  else if(st==='building'){meta='<span class="ro-w3-load"><span class="ro-w3-spin" aria-hidden="true"></span><span>Готовим файл. Обычно это занимает пару минут</span></span>';act=OFF}
   else if(st==='error'){meta='Не получилось подготовить файл. Наша команда уже знает об этом и работает над исправлением. Если остались вопросы, напишите нам на <a href="mailto:help@remonline.ru">help@remonline.ru</a>';act='<button class="button secondary" type="button" data-dp-retry>Попробовать снова</button>'}
   else {meta='Файл PDF готов, скачать его можно здесь в любое время';act=GET}
   if(['refunding','refunded'].indexOf(pay)>=0&&line.item.price>0)meta=got?'Стоимость скачанного дизайн-проекта не возвращается':'Дизайн-проект не скачан, его стоимость вернём вместе с остальной суммой';
@@ -19372,7 +19384,7 @@ function openPick(k,onOk){var dlg=document.getElementById('ro-w3-ptdlg');if(!dlg
    var ol=sec.querySelector('.ord-steps');if(ol)ol.hidden=true;var cap=sec.querySelector('.ord-step-cap');if(cap)cap.hidden=true;
    var sums=sec.querySelector('.ord-sums');if(sums){var dt=[].find.call(sums.querySelectorAll('dt'),function(x){return x.textContent==='Доставка'});if(dt)dt.parentNode.remove();var tt=[].find.call(sums.querySelectorAll('dt'),function(x){return x.textContent==='Товары'});if(tt)tt.textContent=dls.length>1?'Дизайн-проекты':'Дизайн-проект'}
    sec.querySelectorAll('[data-order-cancel]').forEach(function(b){if(o.payment!=='waiting')b.hidden=true});
-   if(['paid','shipping','delivered'].indexOf(o.payment)>=0){var t=document.getElementById('ord-status-title');if(t)t.textContent='Оплачен';var tx=sec.querySelector('.ord-status-text');if(tx){tx.querySelectorAll('p:not(.payment-note)').forEach(function(x){x.remove()});var np=document.createElement('p');var ds=dps();np.textContent=ds==='building'?'Оплата прошла, файл будет готов в течение минуты.':ds==='error'?'Оплата прошла, но при подготовке файла возникла ошибка.':'Дизайн-проект готов к скачиванию.';tx.insertBefore(np,tx.querySelector('.payment-note'))}
+   if(['paid','shipping','delivered'].indexOf(o.payment)>=0){var t=document.getElementById('ord-status-title');if(t)t.textContent='Оплачен';var tx=sec.querySelector('.ord-status-text');if(tx){tx.querySelectorAll('p:not(.payment-note)').forEach(function(x){x.remove()});var np=document.createElement('p');var ds=dps();np.textContent=ds==='building'?'Оплата прошла, файл будет готов через пару минут.':ds==='error'?'Оплата прошла, но при подготовке файла возникла ошибка.':'Дизайн-проект готов к скачиванию.';tx.insertBefore(np,tx.querySelector('.payment-note'))}
     var act=sec.querySelector('.ord-actions');if(act)act.hidden=true}
    if(o.payment==='waiting'){var tx2=sec.querySelector('.ord-status-text');if(tx2){var p0=tx2.querySelector('p:not(.payment-note)');if(p0)p0.textContent='Дизайн-проект можно будет скачать сразу после оплаты.'}}
    sec.querySelectorAll('[data-order-window]').forEach(function(b){b.hidden=true})}}
@@ -19389,7 +19401,7 @@ function openPick(k,onOk){var dlg=document.getElementById('ro-w3-ptdlg');if(!dlg
   var body=L.length?'<ul class="ro-w3-dpol">'+L.map(function(o){var n=o.rooms.length,dis=!n;return '<li><label class="ro-w3-dpo'+(dis?' is-off':'')+'"><span class="cart-check ro-w3-dpck"><input type="checkbox" data-dpd="'+roDpEsc(JSON.stringify(o))+'"'+(inC(o.obj)&&!dis?' checked':'')+(dis?' disabled':'')+'></span><span class="ro-w3-dpon"><b>'+roDpEsc(o.obj)+'</b><span class="meta">'+(n?roRoomsWord(n):'Пока без комнат')+'</span></span>'+(dis?'':'<strong>'+rub(RO_DP.base)+'</strong>')+'</label></li>'}).join('')+'</ul>'
    :'';
   dlg.innerHTML='<div class="order-return-heading"><h2 id="ro-w3-dpdlg-t">Дизайн-проект</h2><button class="button secondary" type="button" data-dpd-close aria-label="Закрыть">'+icon('close')+'</button></div>'+
-   '<p class="ro-w3-dpdi">Готовый план ремонта в одном файле: 3D-виды комнат, план с размерами, развёртки стен и список материалов. Его удобно показать мастеру или распечатать. <a href="'+PDF_URL+'" target="_blank" rel="noopener">Посмотреть пример</a></p>'+
+   '<p class="ro-w3-dpdi">Готовый план ремонта в одном файле: 3D-виды комнат, план с размерами, развёртки стен и список материалов. Его удобно показать мастеру или распечатать. </p><p class="ro-w3-dpdx"><a href="'+PDF_URL+'" target="_blank" rel="noopener">Посмотреть пример</a></p>'+
    '<p class="ro-w3-dpdp"><span>'+rub(RO_DP.base)+' за объект</span><span>Один проект в заказе – бесплатно при заказе от '+rub(RO_DP.free)+'</span></p>'+body+
    (L.length?'<div class="ro-w3-dpdf"><button class="button" type="button" data-dpd-ok>Готово</button><button class="button secondary" type="button" data-dpd-close>Отмена</button></div>':'');
   document.documentElement.classList.add('ro-w3-lock');dlg.showModal();var f=dlg.querySelector('input:not([disabled])');if(f)f.focus()}
@@ -28796,6 +28808,17 @@ html body :is(.stock-label,.availability-badge,.row-badge,.ord-badge):not(#z1):n
 #ui .ro-w3-dpe .ro-w3-dpe-ex:hover{color:#152A4B}
 #ui .ro-w3-dpe-m{margin:24px 0 8px;padding:16px;border:1px solid #BCDDE2;border-radius:16px;background:#fff}
 #ui .ro-w3-dpe-m.ro-w3-dpe{border-top:1px solid #BCDDE2}
+#ui .ro-w3-dpc .t{display:inline-flex;align-items:center;gap:6px}
+#ui .ro-w3-dpi{position:relative;display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;color:#006B79;cursor:help;border-radius:50%}
+#ui .ro-w3-dpi>svg{width:16px;height:16px}
+#ui .ro-w3-dpi:focus-visible{outline:1px solid #006B79;outline-offset:1px}
+#ui .ro-w3-dpip{position:absolute;left:-8px;top:calc(100% + 8px);z-index:30;width:280px;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid #BCDDE2;box-shadow:0 8px 24px rgba(21,42,75,.12);font:400 14px/21px Manrope,system-ui,sans-serif;color:#152A4B;white-space:normal;opacity:0;visibility:hidden;transition:opacity .15s ease}
+#ui .ro-w3-dpip a{display:block;margin-top:8px;color:#006B79;font-weight:600;text-decoration:none}
+#ui .ro-w3-dpip a:hover{color:#152A4B}
+@media (hover:hover){#ui .ro-w3-dpi:hover .ro-w3-dpip{opacity:1;visibility:visible}}
+#ui .ro-w3-dpi:focus-within .ro-w3-dpip,#ui .ro-w3-dpi.open .ro-w3-dpip{opacity:1;visibility:visible}
+#ui .ro-w5-comp{overflow:visible!important}
+@media (max-width:600px){#ui .ro-w3-dpip{left:-150px;width:min(280px,calc(100vw - 48px))}}
 
 </style>
 <script id="ro-w3-14">
@@ -28828,12 +28851,15 @@ html body :is(.stock-label,.availability-badge,.row-badge,.ord-badge):not(#z1):n
   var on=inCart(key(o.name)),tot=0;try{tot=estCalc(S).total||0}catch(e){}var free=tot>=FREE;
   var ch=c.querySelector('.ro-w5-cmr2'),hc=ch?ch.cloneNode(false):null;
   var cls=hc?hc.className.replace(/\bon\b/,'').trim():'ro-w5-cmr ro-w5-cmr2';
-  c.insertAdjacentHTML('beforeend','<label class="'+cls+(on?' on':'')+' ro-w3-dpc" title="3D-виды, план с размерами, развёртки стен и смета в одном файле"><input type="checkbox" id="ro-w3-dpc" data-ro-dpc="1"'+(on?' checked':'')+'><span class="t">Дизайн-проект</span><span class="d" hidden></span><b class="s">'+(on?(free?'Бесплатно':r_(BASE)):'+ '+r_(BASE))+'</b></label>')}
+  c.insertAdjacentHTML('beforeend','<label class="'+cls+(on?' on':'')+' ro-w3-dpc" title="3D-виды, план с размерами, развёртки стен и смета в одном файле"><input type="checkbox" id="ro-w3-dpc" data-ro-dpc="1"'+(on?' checked':'')+'><span class="t">Дизайн-проект<span class="ro-w3-dpi" tabindex="0" role="button" aria-label="Что такое дизайн-проект" aria-describedby="ro-w3-dpi-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="ro-w3-dpip" id="ro-w3-dpi-p" role="tooltip">Готовый план ремонта в одном файле: 3D-виды комнат, план с размерами, развёртки стен и список материалов. Удобно показать мастеру или распечатать.<a href="'+PDF+'" target="_blank" rel="noopener">Посмотреть пример</a></span></span></span><span class="d" hidden></span><b class="s">'+(on?(free?'Бесплатно':r_(BASE)):'+ '+r_(BASE))+'</b></label>')}
  function setDp(want){var o=obj();if(!o)return;var k=key(o.name),m=ls('ro-w3-dp')||{};if(m.obj){var mm={};mm[DP]=m;m=mm}
   var c=ls(CK);if(!Array.isArray(c))c=[];var i=c.findIndex(function(x){return Array.isArray(x)&&x[0]===k});
   if(want){m[k]={obj:o.name,rooms:rooms(o),manual:true};try{localStorage.setItem('ro-w3-dp',JSON.stringify(m))}catch(e){}if(i>=0){c[i][1]=1;c[i][2]=true}else c.push([k,1,true])}else if(i>=0)c.splice(i,1);
   try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}
   try{(typeof RO_POST==='function'?RO_POST:function(x){parent.postMessage(Object.assign({ro:1},x),'*')})({type:'cart:changed'})}catch(e){}}
+ /* «i» у дизайн-проекта: не переключает галочку; нажатие открывает подсказку (телефон) */
+ document.addEventListener('click',function(ev){var i=ev.target.closest&&ev.target.closest('.ro-w3-dpi');document.querySelectorAll('.ro-w3-dpi.open').forEach(function(x){if(x!==i)x.classList.remove('open')});if(!i)return;
+  if(ev.target.closest('a'))return;ev.preventDefault();ev.stopPropagation();i.classList.toggle('open')},true);
  document.addEventListener('change',function(ev){var t=ev.target;if(!(t&&t.dataset&&t.dataset.roDpc))return;ev.stopImmediatePropagation();setDp(t.checked);setTimeout(function(){try{render()}catch(e){}},60)},true);
  document.addEventListener('input',function(ev){if(ev.target&&ev.target.dataset&&ev.target.dataset.roDpc)ev.stopImmediatePropagation()},true);
  /* телефон: блок – последним внутри списка сметы (список прокручивается сам) */
