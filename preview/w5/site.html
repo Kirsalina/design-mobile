@@ -20543,6 +20543,15 @@ html body #ui.ro-w5-est label.ro-w5-cmr.ro-w5-cmr2{grid-template-columns:20px mi
 /* W5-35: суммы «Состава» в одном столбце с суммами групп */
 @media (min-width:701px){html body #ui.ro-w5-est label.ro-w5-cmr:not(#z1):not(#z2):not(#z3){padding-right:66px!important}}
 @media (max-width:700px){html body #ui.ro-w5-est label.ro-w5-cmr:not(#z1):not(#z2):not(#z3){padding-right:52px!important;grid-template-columns:22px minmax(0,1fr) auto!important}html body #ui.ro-w5-est label.ro-w5-cmr.ro-w5-cmr2:not(#z1):not(#z2):not(#z3){grid-template-columns:20px minmax(0,1fr) auto!important}}
+/* W5-38: удалить из сметы. Покрытие – ссылка-действие в раскрытой строке; материал – значок корзины в последней колонке строки */
+html body #ui.ro-w5-est .ro-w5-dela{display:flex;justify-content:flex-end;margin:4px 0 0;padding:0}
+html body #ui.ro-w5-est .ro-w5-del{display:inline-flex;align-items:center;min-height:40px;margin:0;padding:0 4px;border:0;border-radius:8px;background:none;box-shadow:none;font:600 14px/21px Manrope,system-ui,sans-serif;color:#A32637;cursor:pointer;text-decoration:none}
+html body #ui.ro-w5-est .ro-w5-del:focus-visible{outline:0;box-shadow:inset 0 0 0 1px #006B79}
+html body #ui.ro-w5-est .ro-w5-r>.ro-w5-x{grid-column:-2/-1!important;grid-row:1/-1;justify-self:center;align-self:center;display:inline-flex;align-items:center;justify-content:center;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;margin:0;padding:0;border:0!important;border-radius:8px;background:none!important;box-shadow:none!important;color:#566273;cursor:pointer}
+html body #ui.ro-w5-est .ro-w5-r>.ro-w5-x svg{width:16px;height:16px}
+@media (hover:hover){html body #ui.ro-w5-est .ro-w5-r>.ro-w5-x:hover{color:#A32637}}
+html body #ui.ro-w5-est .ro-w5-r>.ro-w5-x:focus-visible{outline:0;box-shadow:inset 0 0 0 1px #006B79!important}
+@media (max-width:700px){html body #ui.ro-w5-est .ro-w5-r>.ro-w5-x{grid-row:1/3;height:44px!important;min-height:44px!important}html body #ui.ro-w5-est .ro-w5-del{min-height:44px}}
 </style>
 <script id="ro-w5-smeta">
 /* W5, S1 v5 (25.11, 22:40: фидбэк Алины 19:55 – улучшить в контексте конструктора, не «как корзина»).
@@ -20802,6 +20811,58 @@ document.addEventListener('DOMContentLoaded',function(){
  function mob(){var ui=document.getElementById('ui');if(!ui||!ui.classList.contains('ro-w5-est')||!matchMedia('(max-width:1100px)').matches)return;
   var cr=ui.querySelector('.sub .crumbs'),rf=ui.querySelector('.ctr .ro-w5-rf'),sv=ui.querySelector('.ctr>.tb .saved');if(!cr)return;
   cr.classList.add('ro-w5-cr');if(rf&&rf.parentNode!==cr)cr.insertBefore(rf,cr.firstChild);if(sv&&sv.parentNode!==cr&&matchMedia('(max-width:700px)').matches&&!sv.classList.contains('ro-gsv'))cr.appendChild(sv)}
+
+ /* W5-38 (01.12, PM 10:45 п. 2–4).
+    S2: удалить покрытие из сметы – «Удалить из сметы» в раскрытой строке покрытия → окно «Удалить … из сметы?» со списком,
+        с каких поверхностей уйдёт покрытие (при выбранной комнате – только в ней). После – эти поверхности «Без покрытия»,
+        материалы к нему уходят из сметы сами; «Отменить» возвращает всё, в том числе в других комнатах (как «На другие стены»).
+        Материал («Для монтажа», «Черновые», «Инструмент») – значок корзины в конце строки, без окна; удалённый не возвращается
+        сам при пересчёте (est.kdel), вернуть – «Отменить».
+    S3: window.roW5OpenKit(покрытие, материал) – из примерки (W1, «В смете»): смета на «Все», комната сохраняется, если покрытие в ней есть;
+        раскрыт блок «Для монтажа» его группы, прокрутка к нему, фокус на заголовке блока.
+    S4: переход к товару – по названию (так и есть с W5-1; фото не кликается) – без изменений. */
+ function w5Full(){var T=S.E.est,r=T.w5room;T.w5room=null;try{return estCalc(S)}finally{T.w5room=r}}
+ var _ec5=estCalc;estCalc=function(s){var C=_ec5.apply(this,arguments);try{var T=s&&s.E&&s.E.est,K=T&&T.kdel;
+  if(K&&C&&C.lines&&C.lines.some(function(l){return l.kit&&K[l.id]})){C.lines=C.lines.filter(function(l){return !(l.kit&&K[l.id])});
+   var on=C.lines.filter(function(l){return l.on});C.on=on.length;C.total=on.reduce(function(x,l){return x+(l.sum||0)},0);C.unk=on.filter(function(l){return l.sum==null}).length}}catch(e){}
+  return C};
+ function w5Places(id){var T=S.E.est,C=w5Full(),l=C.lines.filter(function(x){return !x.kit&&x.id===id})[0];if(!l)return null;
+  var P=l.places.filter(function(p){return T.w5room==null||p.ri===T.w5room}),by={},ord=[];
+  P.forEach(function(p){if(!by[p.ri]){by[p.ri]=[];ord.push(p.ri)}var lb=String(p.label||'').split(', ').slice(1).join(', ');if(by[p.ri].indexOf(lb)<0)by[p.ri].push(lb)});
+  var o=S.objs[S.cur]||{rooms:[]};
+  return{l:l,P:P,L:ord.map(function(ri){return{txt:((o.rooms[ri]||{}).name||'')+': '+by[ri].join(', ')}})}}
+ var _ce5=estCenter;estCenter=function(){var h=_ce5.apply(this,arguments);
+  try{h=h.replace(/(data-act="e-details" data-id="([^"]+)"[^>]*>[\s\S]*?<div class="estimate-detail[^"]*">[\s\S]*?<\/dl>)/g,function(m,a,id){
+   return a+'<div class="ro-w5-dela"><button type="button" class="ro-w5-del" data-act="ro-w5-del" data-id="'+id+'">Удалить из сметы</button></div>'});
+   h=h.replace(/(<div class="ro-w5-r[^"]*"><input type="checkbox" id="eon-([^"]+)"[\s\S]*?<b class="ro-w5-s"[^>]*>[\s\S]*?<\/b>)<\/div>/g,function(m,a,id){
+    var nm=(a.match(/title="([^"]*)"/)||['',''])[1];
+    return a+'<button type="button" class="icb ro-w5-x" data-act="ro-w5-kdel" data-id="'+id+'" aria-label="Удалить из сметы: '+nm+'">'+I('trash')+'</button></div>'})}catch(e){}
+  return h};
+ var _a5=act;act=function(a,el,ev){var d=(el&&el.dataset)||{},E=S.E;
+  if(a==='ro-w5-del'&&E&&d.id){var q=w5Places(d.id);if(!q||!q.P.length){render();return}
+   var nm=q.l.name,low=nm.charAt(0).toLowerCase()+nm.slice(1);
+   if(!d.force){E.ask={t:'Удалить из сметы?',p:esc(nm)+' уйдёт с этих поверхностей, они станут «Без покрытия». Материалы к нему тоже уйдут из сметы.',L:q.L,yes:'Удалить из сметы',a:'ro-w5-del',d:{id:d.id},sel:E.sel};render();
+    setTimeout(function(){var b=document.querySelector('#ui [data-act="ask-no"]');if(b)b.focus()},0);return}
+   commit(E,'удаление из сметы: '+low);var x=[],o=S.objs[S.cur],oth={};
+   q.P.forEach(function(p){if(p.R===E){var m=E.fin.mats[p.k];if(!m)return;if(p.target==='base')m.base=null;else(m.zones||[]).forEach(function(z){if(z.id===p.target)z.mat=null});return}
+    if(!oth[p.ri])oth[p.ri]=JSON.parse(JSON.stringify(roomE(S,p.ri).fin.mats));var mm=oth[p.ri],t=mm[p.k];if(!t)return;
+    if(p.target==='base'){x.push({ri:p.ri,k:p.k,old:t.base});t.base=null}else(t.zones||[]).forEach(function(z){if(z.id===p.target)z.mat=null})});
+   Object.keys(oth).forEach(function(ri){var r=o&&o.rooms[ri];if(r)cpSetRoom(r,oth[ri])});
+   if(x.length&&E.hist.length)E.hist[E.hist.length-1].x=x;
+   E.est.cartMsg='';E.est.sel=null;E.status='Удалено из сметы: '+low+'. Чтобы вернуть, нажмите «Отменить действие».';try{autosave(E)}catch(e){}
+   render();setTimeout(function(){var t=document.querySelector('#ui .estimate-list .estimate-group h4, #ui .estimate-list .empty h3, #ui .estimate-list');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}},0);return}
+  if(a==='ro-w5-kdel'&&E&&d.id){var T=E.est,L=estCalc(S).lines.filter(function(x){return x.id===d.id})[0],nx=null;
+   try{var rs=[].slice.call(document.querySelectorAll('#ui .ro-w5-x')),i=rs.indexOf(el);nx=(rs[i+1]||rs[i-1]||{}).dataset;nx=nx&&nx.id}catch(e){}
+   commit(E,'удаление из сметы: '+String(L?L.name:'материал').toLowerCase());if(!T.kdel)T.kdel={};T.kdel[d.id]=1;if(T.kon)delete T.kon[d.id];T.cartMsg='';render();
+   setTimeout(function(){var b=nx&&document.querySelector('#ui .ro-w5-x[data-id="'+nx+'"]');if(b)b.focus({preventScroll:true})},0);return}
+  return _a5.apply(this,arguments)};
+ window.roW5OpenKit=function(cur,id){var E=S.E;if(!E||E.stage!=='est')return;var T=E.est,C=w5Full(),l=C.lines.filter(function(x){return !x.kit&&(x.id===cur||x.eff===cur)})[0];
+  if(!l){l=C.lines.filter(function(x){return x.kit&&(x.sku0===id||x.id===id||String(x.id).split('@')[0]===id)})[0];if(!l)return}
+  var g=l.grp||(l._gs||[])[0];T.grp='';T.mode='view';T.sel=null;if(T.w5room!=null&&!l.places.some(function(p){return p.ri===T.w5room}))T.w5room=null;
+  if(!T.w5o)T.w5o={};if(g)T.w5o[g+':mount']=true;S._w5ret=null;render();
+  setTimeout(function(){var b=document.querySelector('#ui .ro-w5-k[data-own="'+g+':mount"] .ro-w5-kh')||document.querySelector('#ui .estimate-list [data-id="'+l.id+'"]');
+   if(b){b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}},60)};
+
  if(S.page==='editor'&&S.E&&S.E.stage==='est')render();
 });
 <%/script>
@@ -22037,8 +22098,8 @@ const toStored=(E,i,disp,w)=>refRev(E,i)&&w>0?Math.round(wlen(E,i)-disp-w):disp;
 const dispOff=(E,f)=>{if(f.off===''||f.off==null)return '';const off=N(f.off);if(!isFinite(off))return f.off;if(f.wall==null||f.wall==='')return off;return toStored(E,+f.wall,off,N(f.w))};
 
 /* ---------- editor actions ---------- */
-const snap=E=>JSON.stringify({mode:E.mode,pickEnd:!!E.pickEnd,head:!!E.head,tpl:E.tpl,pts:E.pts,closed:E.closed,ops:E.ops,cnt:E.cnt,H:E.H,fm:E.fin.mats,fu:E.fur.items,es:{swap:E.est.swap,off:E.est.off,kon:E.est.kon||{},kswap:E.est.kswap||{},kseen:E.est.kseen||{}}});
-const load=(E,s)=>{Object.assign(E,JSON.parse(s));if(E.es){E.est.swap=E.es.swap;E.est.off=E.es.off;if(E.es.kon)E.est.kon=E.es.kon;if(E.es.kswap)E.est.kswap=E.es.kswap;if(E.es.kseen)E.est.kseen=E.es.kseen;delete E.es}E.est.mode='view';if(E.fm){E.fin.mats=E.fm;delete E.fm}if(E.fu){E.fur.items=E.fu;delete E.fu;E.fur.mode=E.fur.mode==='lib'?'lib':'view';E.fur.ghost=null;E.fur.menu=null;E.fur.errs={};if(!E.fur.items.some(i=>i.id===E.fur.sel))E.fur.sel=null;syncForm(E)}E.fin.mode='view';E.fin.zform=null;E.fin.zerrs={};E.sel=null;E.tool=null;E.form=null;E.errs={}};
+const snap=E=>JSON.stringify({mode:E.mode,pickEnd:!!E.pickEnd,head:!!E.head,tpl:E.tpl,pts:E.pts,closed:E.closed,ops:E.ops,cnt:E.cnt,H:E.H,fm:E.fin.mats,fu:E.fur.items,es:{swap:E.est.swap,off:E.est.off,kon:E.est.kon||{},kswap:E.est.kswap||{},kseen:E.est.kseen||{},kdel:E.est.kdel||{}}});
+const load=(E,s)=>{Object.assign(E,JSON.parse(s));if(E.es){E.est.swap=E.es.swap;E.est.off=E.es.off;if(E.es.kon)E.est.kon=E.es.kon;if(E.es.kswap)E.est.kswap=E.es.kswap;if(E.es.kseen)E.est.kseen=E.es.kseen;E.est.kdel=E.es.kdel||{};delete E.es}E.est.mode='view';if(E.fm){E.fin.mats=E.fm;delete E.fm}if(E.fu){E.fur.items=E.fu;delete E.fu;E.fur.mode=E.fur.mode==='lib'?'lib':'view';E.fur.ghost=null;E.fur.menu=null;E.fur.errs={};if(!E.fur.items.some(i=>i.id===E.fur.sel))E.fur.sel=null;syncForm(E)}E.fin.mode='view';E.fin.zform=null;E.fin.zerrs={};E.sel=null;E.tool=null;E.form=null;E.errs={}};
 const HIST_MAX=20;
 const histPush=(E,x)=>{if(typeof AI_ON!=='undefined'&&AI_ON)x.ai=1;E.hist.push(x);if(E.hist.length>HIST_MAX){E.hist.splice(0,E.hist.length-HIST_MAX);E.histCut=true}};
 const commit=(E,label)=>{histPush(E,{t:Date.now(),s:snap(E),label});E.fut=[];autosave(E)};
