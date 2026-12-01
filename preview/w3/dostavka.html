@@ -79,6 +79,7 @@ try{W=+(localStorage.getItem('ro-pv-w')||1440)||1440;CUR=+(sessionStorage.getIte
 S.forEach(function(s,i){var b=document.createElement('button');b.textContent=s.n;b.dataset.s=i;document.getElementById('sc'+s.g).appendChild(b)});
 function ls(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(_){}}
 function prep(s){
+ try{sessionStorage.setItem('ro-w3-dpdemo','1')}catch(_){}
  ['ro-user','remonline-catalog-demo-cart','ro-w3-last','remonline-catalog-demo-orders-v1','ro-w3-dest','ro-w3-tko','ro-w3-addr','ro-w3-dpdl','ro-w3-dp','ro-est-meta'].forEach(function(k){ls(k,null)});
  ls('ro-pv-w',String(W));ls('ro-cookies','1');ls('remonline-cookies-ok','1');ls('ro-city',JSON.stringify(s.city||'Тольятти'));ls('ro-city-asked','1');
  if(s.user==='many'){var st=['ул. Юбилейная, д. 25','ул. Мира, д. 48','Ленинский пр-т, д. 10','ул. Свердлова, д. 22','ул. Революционная, д. 56','б-р Королёва, д. 8','ул. 40 лет Победы, д. 54','ул. Дзержинского, д. 38','Приморский б-р, д. 15','ул. Степана Разина, д. 36'];ls('ro-user',{phone:USER.phone,name:'Анна',email:'',addresses:st.map(function(x,i){return {id:'a'+i,street:x,flat:String(10+i),entrance:'1',floor:String(2+i),liftType:'yes',main:i===0}})})}
