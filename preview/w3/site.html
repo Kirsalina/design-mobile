@@ -20130,13 +20130,44 @@ html body .shop #transaction .ord-items .pos-row .pos-extra{grid-column:1 / -1!i
 <%/script>
 <style id="ro-w3-16-css">
 /* W3-16: возврат одной заявкой – только раскладка, цвета и элементы – из системы */
-#transaction .ro-w3-rc{display:grid;gap:12px}
-#transaction .ro-w3-rch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-#transaction .ro-w3-rch h2{margin:0;font-size:20px;line-height:28px;font-weight:600}
-#transaction .ro-w3-rch .meta{display:block;margin-top:2px}
-#transaction .ro-w3-rc .row-badge{flex:none}
+/* v3: карточка заявки – как статус заказа */
+#transaction .ro-w3-rc{display:grid;gap:20px}
+#transaction .ro-w3-rch h2{margin:0;font-size:20px;line-height:28px;font-weight:600;color:#152A4B}
+#transaction .ro-w3-rch .meta{display:block;margin-top:4px;font-size:14px;line-height:21px;color:#566273}
 #transaction .ro-w3-rc p{margin:0}
-#transaction .ro-w3-rc .ret-copy b{white-space:nowrap}
+#transaction .ro-w3-rc .ord-steps{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#transaction .ro-w3-rc .ro-w3-rmsg{padding:12px 16px;border-radius:12px;background:#EEF5F6;font-size:14px;line-height:21px;color:#152A4B}
+#transaction .ro-w3-rc .ro-w3-rmsg b{white-space:nowrap}
+#transaction .ro-w3-rc .ro-w3-ract{display:flex;flex-wrap:wrap;gap:12px}
+#transaction .ro-w3-rc .ro-w3-ract .button{min-height:40px;height:40px;padding:0 16px;font-size:14px;line-height:20px}
+#transaction .ro-w3-rc.is-rejected .ro-w3-rch h2{color:#A32637}
+/* v3: подтверждение отмены */
+#transaction #ro-w3-retdlg .ro-w3-rcq{margin:0 0 16px;font-size:16px;line-height:24px;color:#152A4B}
+#transaction #ro-w3-retdlg .ro-w3-rcq .meta{display:block;margin-top:4px;font-size:14px;line-height:21px;color:#566273}
+html body .shop #transaction #ro-w3-retdlg .ro-w3-danger{color:#A32637!important}
+/* v3: фото – плитки */
+#transaction #ro-w3-retdlg .ro-w3-phbox{display:grid;gap:8px;margin-top:16px}
+#transaction #ro-w3-retdlg .ro-w3-phbox[hidden]{display:none}
+#transaction #ro-w3-retdlg .ro-w3-phlab{font-size:14px;line-height:21px;font-weight:600;color:#152A4B}
+#transaction #ro-w3-retdlg .ro-w3-phlab .meta{font-weight:400;color:#566273}
+#transaction #ro-w3-retdlg .ro-w3-phrow{display:flex;flex-wrap:wrap;gap:8px}
+#transaction #ro-w3-retdlg .ro-w3-phl{display:contents;list-style:none;margin:0;padding:0}
+#transaction #ro-w3-retdlg .ro-w3-phl li{position:relative;width:80px;height:80px;border:1px solid #BCDDE2;border-radius:8px;overflow:hidden;box-sizing:border-box;background:#fff}
+#transaction #ro-w3-retdlg .ro-w3-phl img{display:block;width:100%;height:100%;object-fit:cover}
+html body .shop #transaction #ro-w3-retdlg .ro-w3-phl .ro-w3-phdel{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:28px;height:28px;min-height:28px;padding:0;border:1px solid #BCDDE2!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important;color:#152A4B;cursor:pointer}
+#transaction #ro-w3-retdlg .ro-w3-phl .ro-w3-phdel svg{width:16px;height:16px}
+#transaction #ro-w3-retdlg .ro-w3-phl .ro-w3-phdel:hover{border-color:#7FB9C2!important}
+html body .shop #transaction #ro-w3-retdlg label.ro-w3-phadd{display:grid!important;justify-items:center;text-align:center;place-items:center;align-content:center;gap:4px;width:80px;height:80px;box-sizing:border-box;border:1px solid #BCDDE2;border-radius:8px;background:#fff;color:#006B79;font-size:14px;line-height:20px;font-weight:600;cursor:pointer}
+html body .shop #transaction #ro-w3-retdlg label.ro-w3-phadd[hidden]{display:none!important}
+#transaction #ro-w3-retdlg .ro-w3-phadd svg{width:20px;height:20px}
+#transaction #ro-w3-retdlg .ro-w3-phadd:hover{border-color:#7FB9C2;background:#F7FBFC}
+#transaction #ro-w3-retdlg .ro-w3-phadd:has(input:focus-visible){border-color:#006B79;box-shadow:inset 0 0 0 1px #006B79}
+#transaction #ro-w3-retdlg .ro-w3-phbox>.meta{margin:0;font-size:14px;line-height:21px;color:#566273}
+/* v3: заказ на телефоне – «Товары в заказе» в одну строку, число товаров под ним */
+@media (max-width:600px){html body .shop #transaction .ord-items>summary>span:first-child{display:grid!important;gap:2px!important;align-content:center;min-width:0}
+ html body .shop #transaction .ord-items>summary>span:first-child>b{white-space:nowrap}}
+/* v3: «Детали оплаты» (W3-11) на телефоне – во всю ширину (снять системный отступ окна) */
+@media (max-width:760px){html body .shop #transaction dialog.ro-w3-rcdlg{max-width:none!important;width:100%!important;margin:auto 0 0!important;border-radius:16px 16px 0 0!important;border-left:0!important;border-right:0!important;border-bottom:0!important}}
 #transaction .ord>.ro-w3-rc+.ro-w3-rc,#transaction .ord>.ro-w3-rc{margin-top:16px}
 #transaction .ord>.ro-w3-rc+.ord-grid{margin-top:16px}
 #transaction .ro-w3-rtag{margin:4px 0 0;font-size:14px;line-height:21px;font-weight:600;color:#006B79}
@@ -20178,7 +20209,6 @@ html body .shop #transaction #ro-w3-retdlg .ro-w3-rq .cart-stepper :is(button,in
 #transaction #ro-w3-retdlg .ro-w3-rstep{margin:-4px 0 12px;font-size:14px;line-height:21px;color:#566273}
 #transaction #ro-w3-retdlg .ro-w3-rerr{display:block;min-height:0;margin:8px 0 0;font-size:14px;line-height:21px;color:#A32637}
 #transaction #ro-w3-retdlg .ro-w3-rerr:empty{display:none}
-#transaction #ro-w3-retdlg .photo-up{margin-top:12px}
 #transaction #ro-w3-retdlg .ro-w3-dpdp{margin:16px 0 0}
 #transaction #ro-w3-retdlg .ro-w3-rnote{margin:12px 0 0;font-size:14px;line-height:21px;color:#566273}
 #transaction #ro-w3-retdlg .ro-w3-dpol{max-height:min(52vh,460px);overflow:auto}
@@ -20196,7 +20226,8 @@ html body .shop #transaction #ro-w3-retdlg .ro-w3-rq .cart-stepper :is(button,in
  #transaction #ro-w3-retdlg .ro-w3-rq{grid-template-columns:minmax(0,1fr);gap:12px;padding-left:0}
  #transaction #ro-w3-retdlg .ro-w3-rhint{margin-top:-8px}
  #transaction .ro-w3-rch h2{font-size:18px;line-height:26px}
- #transaction .ro-w3-rch{flex-direction:column;gap:8px}
+ #transaction .ro-w3-rc{gap:16px}
+ #transaction .ro-w3-rc .ro-w3-ract .button{flex:1 1 100%}
  #transaction #ro-w3-retdlg .ro-w3-dpdf{grid-template-columns:1fr}
 }
 </style>
@@ -20236,13 +20267,13 @@ html body .shop #transaction #ro-w3-retdlg .ro-w3-rq .cart-stepper :is(button,in
    :'Курьер заберёт товар '+esc((r.slot||deliveryWindows()[1]).toLowerCase())+' и позвонит за час. Подготовьте товар в упаковке. Деньги вернём после проверки товара.';
   return 'Ответим в течение 2 рабочих дней. '+(t?'После одобрения отнесите товар в '+where+' и назовите номер возврата – он появится здесь.'
    :'После одобрения курьер заберёт товар '+esc((r.slot||deliveryWindows()[1]).toLowerCase())+'.')}
- function card(o,c){var st=c.r.state||'review',idx=IDX[st],names=c.items.map(function(x){var l=lineOf(o,x[0]),f=fullItem({sku:x[0]});return esc(f.name)+', '+unitCount(f,x[1].quantity)}).join('; ');
-  return '<div class="ord-card ro-w3-rc" data-ret-claim="'+c.n+'" tabindex="-1"><div class="ro-w3-rch"><div><h2>Возврат '+cid(o,c.n)+'</h2><span class="meta">'+names+' – '+rub(sumOf(o,c.items))+'</span></div>'+
-   '<span class="row-badge ord-badge '+(st==='rejected'?'out':st==='review'?'':'in')+'">'+ST[st]+'</span></div>'+
-   '<ol class="ret-steps">'+STEPS.map(function(s,i){return '<li class="'+(i<idx?'done':i===idx?'now':'')+'">'+s+'</li>'}).join('')+'</ol>'+
-   '<p class="ret-copy">'+copy(o,c)+'</p>'+
-   (st==='review'?'<p><button class="link-button" type="button" data-ret-cancel="'+c.n+'">Отменить заявку</button></p>':'')+
-   (st==='rejected'?'<p><a class="link-button" href="mailto:help@remonline.ru">Написать на почту</a></p>':'')+'</div>'}
+ function card(o,c){var st=c.r.state||'review',idx=IDX[st],names=c.items.map(function(x){var f=fullItem({sku:x[0]});return esc(f.name)+', '+unitCount(f,x[1].quantity)}).join('; ');
+  var cap=st==='rejected'?'Решение: отказ':'Этап '+Math.min(idx+1,4)+' из 4, '+STEPS[Math.min(idx,3)];
+  var steps='<p class="ord-step-cap">'+cap+'</p><ol class="ord-steps" aria-label="Этапы возврата">'+STEPS.map(function(s,i){var cl=i<idx?'done':i===idx?'now':'';if(st==='refunded')cl='done';
+   return '<li class="'+cl+'"'+(i===idx?' aria-current="step"':'')+'><span class="ord-dot" aria-hidden="true">'+(cl==='done'?icon('check'):'')+'</span><span>'+s+'</span></li>'}).join('')+'</ol>';
+  var act=st==='review'?'<button class="button secondary" type="button" data-ret-cancel="'+c.n+'">Отменить заявку</button>':st==='rejected'?'<a class="button secondary" href="mailto:help@remonline.ru">Написать в поддержку</a>':'';
+  return '<div class="ord-card ro-w3-rc'+(st==='rejected'?' is-rejected':'')+'" data-ret-claim="'+c.n+'" tabindex="-1"><div class="ro-w3-rch"><h2>'+ST[st]+'</h2><span class="meta">Возврат '+cid(o,c.n)+': '+names+' – '+rub(sumOf(o,c.items))+'</span></div>'+
+   steps+'<p class="ro-w3-rmsg">'+copy(o,c)+'</p>'+(act?'<div class="ro-w3-ract">'+act+'</div>':'')+'</div>'}
  /* под товаром – только метка */
  orderReturnMarkup=function(o,sku){var r=o.returns.get(sku),l=lineOf(o,sku);if(!r||!l)return '';
   return '<p class="ro-w3-rtag">В возврате: '+r.quantity+' из '+l.quantity+'</p>'};
@@ -20290,8 +20321,8 @@ html body .shop #transaction #ro-w3-retdlg .ro-w3-rq .cart-stepper :is(button,in
      '<label class="ro-w3-rf"><span>Причина</span><select class="field" data-rr="'+esc(sku)+'"><option value="">Выберите причину</option>'+reasons.map(function(x){return '<option value="'+x[0]+'"'+(s&&s.reason===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label>'+
      '<p class="ro-w3-rhint" data-rhint="'+esc(sku)+'"'+(s&&QUAL[s.reason]?'':' hidden')+'>Принимаем в целой упаковке, без следов использования.</p></div>')+'</li>'}).join('');
   d.innerHTML=head('Вернуть товары')+'<p class="ro-w3-rstep">Заказ '+esc(o.id)+'. Шаг 1 из 2: что вернуть</p><ul class="ro-w3-rl">'+rows+'</ul>'+
-   '<div class="photo-up" id="ro-w3-rph"'+(needPhoto()?'':' hidden')+'><span class="photo-up-label">Фото <span class="meta">(обязательно)</span></span><ul class="photo-list" id="ro-w3-rphl" aria-label="Добавленные фото"></ul>'+
-    '<label class="button secondary photo-add" id="ro-w3-rpha">'+icon('camera')+'Добавить фото<input type="file" accept="image/*" multiple class="sr-only" data-rphoto></label><p class="meta">До 3 фото, JPG или PNG. Видно повреждение или брак и этикетку.</p></div>'+
+   '<div class="ro-w3-phbox" id="ro-w3-rph"'+(needPhoto()?'':' hidden')+'><span class="ro-w3-phlab">Фото <span class="meta">(обязательно)</span></span><div class="ro-w3-phrow"><ul class="ro-w3-phl" id="ro-w3-rphl" aria-label="Добавленные фото"></ul>'+
+    '<label class="ro-w3-phadd" id="ro-w3-rpha">'+icon('camera')+'Добавить<input type="file" accept="image/*" multiple class="sr-only" data-rphoto></label></div><p class="meta">До 3 фото, JPG или PNG. Видно повреждение или брак и этикетку.</p></div>'+
    '<span class="ro-w3-rerr" role="alert"></span>'+
    '<p class="ro-w3-dpdp"><span data-rsum>'+(chosen().length?'Вернём '+rub(total()):'Отметьте, что вернуть')+'</span><span>На карту, которой платили, после проверки товара</span></p>'+
    '<div class="ro-w3-dpdf"><button class="button" type="button" data-ret-next>Далее</button><button class="button secondary" type="button" data-ret-x>Отмена</button></div>';
@@ -20309,8 +20340,8 @@ html body .shop #transaction #ro-w3-retdlg .ro-w3-rq .cart-stepper :is(button,in
   d.querySelectorAll('[data-rsk="'+CSS.escape(sku)+'"]').forEach(function(b){b.setAttribute('aria-disabled',String(+b.dataset.rstep<0?q<=1:q>=l.quantity))});
   err('');refresh1()}
  function drawPhotos(){var d=dialog(),l=d&&d.querySelector('#ro-w3-rphl'),a=d&&d.querySelector('#ro-w3-rpha');if(!l)return;
-  l.innerHTML=S.photos.map(function(u,i){return '<li><img src="'+u+'" alt="Фото '+(i+1)+'"><button type="button" class="photo-del" data-rphdel="'+i+'" aria-label="Удалить фото '+(i+1)+'">'+icon('close')+'</button></li>'}).join('');
-  l.hidden=!S.photos.length;a.hidden=S.photos.length>=3;d.querySelector('#ro-w3-rph').hidden=!needPhoto()}
+  l.innerHTML=S.photos.map(function(u,i){return '<li><img src="'+u+'" alt="Фото '+(i+1)+'"><button type="button" class="ro-w3-phdel" data-rphdel="'+i+'" aria-label="Удалить фото '+(i+1)+'">'+icon('close')+'</button></li>'}).join('');
+  a.hidden=S.photos.length>=3;d.querySelector('#ro-w3-rph').hidden=!needPhoto()}
  function refresh1(){var d=dialog();d.querySelectorAll('[data-rs]').forEach(function(i){var sku=i.dataset.rs,s=S.sel[sku],q=d.querySelector('.ro-w3-rq [data-rq="'+CSS.escape(sku)+'"]');
    if(q){q.closest('.ro-w3-rq').hidden=!s;var st=i.closest('.ro-w3-rrow').querySelector('strong'),f=fullItem({sku:sku}),l=lineOf(S.o,sku);if(st)st.textContent=rub(f.price*(s?s.q:l.quantity))}});
   var sm=d.querySelector('[data-rsum]');if(sm)sm.textContent=chosen().length?'Вернём '+rub(total()):'Отметьте, что вернуть';drawPhotos()}
@@ -20334,8 +20365,11 @@ html body .shop #transaction #ro-w3-retdlg .ro-w3-rq .cart-stepper :is(button,in
   save(o);dialog().close();renderOrder();var c=document.querySelector('#transaction [data-ret-claim="'+n+'"]');if(c){c.scrollIntoView({block:'center'});c.focus({preventScroll:true})}}
  document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
   if(t.closest('[data-ret-open]')){var o=cur();if(o&&o.payment==='delivered')open(o);return}
-  var cn=t.closest('[data-ret-cancel]');if(cn){var o2=cur();if(!o2)return;var n=+cn.dataset.retCancel;[...o2.returns].forEach(function(x){if((x[1].claim||1)===n&&(x[1].state||'review')==='review')o2.returns.delete(x[0])});save(o2);renderOrder();
-   var b=document.querySelector('#transaction [data-ret-open]');if(b)b.focus();return}
+  var cn=t.closest('[data-ret-cancel]');if(cn){var o2=cur();if(!o2)return;var n=+cn.dataset.retCancel,c2=claims(o2).find(function(c){return c.n===n});if(!c2)return;
+   var d0=dialog();S={o:o2,sel:{},photos:[],cancel:n};
+   d0.innerHTML=head('Отменить заявку?')+'<p class="ro-w3-rcq">Заявка '+cid(o2,n)+' будет отменена.<span class="meta">'+c2.items.map(function(x){var f=fullItem({sku:x[0]});return esc(f.name)+', '+unitCount(f,x[1].quantity)}).join('; ')+'. Эти товары можно будет вернуть новой заявкой.</span></p>'+
+    '<div class="ro-w3-dpdf"><button class="button secondary ro-w3-danger" type="button" data-ret-cancel-ok>Отменить заявку</button><button class="button secondary" type="button" data-ret-x>Не отменять</button></div>';
+   document.documentElement.classList.add('ro-w3-lock');d0.showModal();var nb=d0.querySelector('[data-ret-x]:not([aria-label])');if(nb)nb.focus();return}
   var d=document.getElementById('ro-w3-retdlg');if(!d||!d.contains(t)||!S)return;
   var sp=t.closest('[data-rstep]');if(sp){if(sp.getAttribute('aria-disabled')==='true')return;var sk=sp.dataset.rsk,cq=S.sel[sk];if(cq)setQ(sk,cq.q+(+sp.dataset.rstep));return}
   if(t.closest('.ro-w3-rf .ro-w3-seldd')){place();return}
@@ -20348,7 +20382,9 @@ html body .shop #transaction #ro-w3-retdlg .ro-w3-rq .cart-stepper :is(button,in
     if(!s.reason){err('Выберите причину.');var r=d.querySelector('[data-rr="'+CSS.escape(ks[i])+'"]');if(r){r.setAttribute('aria-invalid','true');var bt=r.previousElementSibling&&r.previousElementSibling.querySelector('.room-trigger');(bt||r).focus()}return}}
    if(needPhoto()&&!S.photos.length){err('Добавьте фото – без него заявку не примут.');var pa=d.querySelector('#ro-w3-rpha');if(pa)pa.focus();return}
    step2();return}
-  if(t.closest('[data-ret-send]')){send();return}});
+  if(t.closest('[data-ret-send]')){send();return}
+  if(t.closest('[data-ret-cancel-ok]')){var o3=S.o,n3=S.cancel;[...o3.returns].forEach(function(x){if((x[1].claim||1)===n3&&(x[1].state||'review')==='review')o3.returns.delete(x[0])});save(o3);d.close();renderOrder();
+   var b3=document.querySelector('#transaction [data-ret-open]');if(b3)b3.focus();return}});
  document.addEventListener('change',function(e){var t=e.target,d=document.getElementById('ro-w3-retdlg');if(!d||!d.contains(t)||!S)return;
   if(t.dataset.rs){var sku=t.dataset.rs,l=lineOf(S.o,sku);S.sel[sku]=t.checked?{q:l.quantity<=1?1:1,reason:''}:null;if(t.checked){var sel=d.querySelector('[data-rr="'+CSS.escape(sku)+'"]');if(sel){sel.value=S.sel[sku].reason;sel.dispatchEvent(new Event('change',{bubbles:true}))}
     var q=d.querySelector('[data-rq="'+CSS.escape(sku)+'"]');if(q)q.value=1}err('');refresh1();return}

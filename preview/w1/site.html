@@ -30962,13 +30962,13 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   if(!t||t.version!==22||!t.picker||Date.now()-t.at>600000){clearPending();return null}
   return t;
  }
- function resume(){
+ function resume(viaRoute){
   var t=readPending();if(!t)return false;
-  guest();P=t.picker;P.err='';P.roomErr='';S.dd=null;
+  guest();P=t.picker;if(viaRoute)P.over=false;P.err='';P.roomErr='';S.dd=null;
   if(P.oi!=='new'&&!S.objs[P.oi]){P.oi=S.objs.length?0:'new';P.step=1;P.ri=null}
   S.page=P.originPage||S.page;
   window.__roGate=0;window.__roAI=0;window.__roAddRoom=0;S.roAI=0;
-  clearPending();render();draw(true);return true;
+  clearPending();if(P.over){document.documentElement.classList.add('ro-w1-ovm');parent.postMessage({ro:1,type:'w1:over',on:true},'*')}render();draw(true);return true;
  }
  function open(kind,sku,back){
   guest();if(S.page==='editor'&&S.E&&S.E.phase==='edit')syncRoom(S);
@@ -30979,11 +30979,12 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   window.__roAI=0;window.__roAddRoom=0;window.__roGate=0;S.roAI=0;S.dd=null;draw(true);
  }
  function cancel(){
-  var b=P&&P.back;close();
-  if(b)parent.postMessage({ro:1,type:'nav',path:'back'},'*');
+  var b=P&&P.back,o=P&&P.over;close();
+  if(o)parent.postMessage({ro:1,type:'w1:over',done:false},'*');
+  else if(b)parent.postMessage({ro:1,type:'nav',path:'back'},'*');
  }
  function close(){
-  clearPending();P=null;S.dd=null;draw();if(originFocus&&originFocus.isConnected)originFocus.focus();originFocus=null;
+  document.documentElement.classList.remove('ro-w1-ovm');clearPending();P=null;S.dd=null;draw();if(originFocus&&originFocus.isConnected)originFocus.focus();originFocus=null;
  }
  function rooms(){
   if(P.oi!=='new')return (S.objs[P.oi]||{}).rooms||[];
@@ -31028,6 +31029,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  function draw(focus){
   var old=document.getElementById('ro-w1-picker'),scroll=old&&old.querySelector('.ro-w1-body')?old.querySelector('.ro-w1-body').scrollTop:0;
   if(viewObserver){viewObserver.disconnect();viewObserver=null}
+  var oldH=old&&old.querySelector('.ro-w1-picker')?old.querySelector('.ro-w1-picker').getBoundingClientRect().height:0;
   if(old)old.remove();
   var ui=document.getElementById('ui');
   if(!P){if(lockOwned){ui.classList.remove('lock');lockOwned=false}return}
@@ -31058,7 +31060,14 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   }else h+=roomFields();
   h+='</form><div class="ro-w1-footer"><button type="submit" form="ro-w1-picker-form" class="btn pri">'+label()+'</button></div></div>';
   var box=document.createElement('div');box.id='ro-w1-picker';box.className='ovl';box.innerHTML=h;
-  ui.appendChild(box);box.style.top=ui.scrollTop+'px';box.style.height=ui.clientHeight+'px';box.querySelector('.ro-w1-body').scrollTop=scroll;
+  ui.appendChild(box);box.style.top=ui.scrollTop+'px';box.style.height=(ui.clientHeight||innerHeight)+'px';
+  /* W1-27: плавная смена высоты между шагами и при раскрытии списков. */
+  try{if(typeof dlgOpts==='function')dlgOpts()}catch(x){}
+  var dl=box.querySelector('.ro-w1-picker'),newH=dl.getBoundingClientRect().height;
+  if(oldH&&Math.abs(newH-oldH)>2&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   dl.style.height=oldH+'px';dl.getBoundingClientRect();dl.style.transition='height .2s ease';dl.style.height=newH+'px';
+   var done=function(){dl.style.height='';dl.style.transition=''};dl.addEventListener('transitionend',done,{once:true});setTimeout(done,260);
+  }box.querySelector('.ro-w1-body').scrollTop=scroll;
   if(focus){P.revealStep=P.step;box.querySelector('#ro-w1-picker-title').focus()}
   if(P.revealStep===P.step){
    var body=box.querySelector('.ro-w1-body');
@@ -31079,7 +31088,8 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  function login(){
   pendingLogin={version:22,at:Date.now(),picker:JSON.parse(JSON.stringify(P))};
   try{sessionStorage.setItem(RESUME_KEY,JSON.stringify(pendingLogin))}catch(x){}
-  P=null;S.dd=null;draw();
+  var wasOver=P.over;P=null;S.dd=null;document.documentElement.classList.remove('ro-w1-ovm');draw();
+  if(wasOver)parent.postMessage({ro:1,type:'w1:over',done:false},'*');
   /* Штатный вход сайта. После него восстанавливаем весь шаг, не только kind. */
   parent.postMessage({ro:1,type:'nav',path:'/login?back='+encodeURIComponent('/ctor?w1resume=1')},'*');
  }
@@ -31136,7 +31146,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  window.roW1Picker=function(t){if(!t||!t.kind)return false;open(t.kind,t.sku,t.back);return true};
  window.roW1Entry=function(path,q){
   var t=window.roW1Intent;window.roW1Intent=null;
-  if(q.get('w1resume')==='1'||t&&t.kind==='resume')return resume();
+  if(q.get('w1resume')==='1'||t&&t.kind==='resume')return resume(1);
   if(!t&&/^(catalog|estimate)$/.test(q.get('w1kind')||''))t={kind:q.get('w1kind')};
   if(!t&&q.get('new')==='room')t={kind:'new'};
   if(!t&&q.get('ai'))t={kind:'ai'};
@@ -31189,7 +31199,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   var k=ev.target.dataset.w1Field;
   if(k==='roomName'){P.roomName=ev.target.value;P.roomErr=''}else{P.draft[k]=ev.target.value;if(k==='name')P.err=''}
  },true);
- document.addEventListener('submit',function(ev){if(P&&ev.target.matches('#ro-w1-picker form')){ev.preventDefault();ev.stopImmediatePropagation();submit()}},true);
+ document.addEventListener('submit',function(ev){if(P&&ev.target.matches('#ro-w1-picker form')){ev.preventDefault();ev.stopImmediatePropagation();var o=P.over;submit();if(o&&!P&&!pendingLogin)setTimeout(function(){parent.postMessage({ro:1,type:'w1:over',done:true},'*')},0)}},true);
  document.addEventListener('keydown',function(ev){
   var box=document.getElementById('ro-w1-picker');if(!P||!box)return;
   if(ev.key==='Escape'){ev.preventDefault();ev.stopImmediatePropagation();if(S.dd){S.dd=null;draw()}else cancel();return}
@@ -31211,14 +31221,16 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
    if(!P||!ev.target.closest||!ev.target.closest('#ro-w1-picker .ro-w1-body'))return;
    delete P.revealStep;if(viewObserver){viewObserver.disconnect();viewObserver=null}
   }
+  addEventListener('resize',function(){if(P)draw()});
   ['wheel','touchmove','pointerdown'].forEach(function(type){document.addEventListener(type,manualScroll,{capture:true,passive:true})});
   addEventListener('message',function(ev){
    if(ev.source!==parent||!ev.data||!ev.data.ro)return;
+   if(ev.data.type==='w1:pick'&&ev.data.intent){var it=ev.data.intent;document.documentElement.classList.add('ro-w1-ovm');open(it.kind,it.sku,'');P.over=true;requestAnimationFrame(function(){requestAnimationFrame(function(){if(P&&P.over)draw()})});return}
    if(ev.data.type==='login:closed'&&readPending())requestAnimationFrame(function(){resume()});
    if(ev.data.type==='auth'&&ev.data.user){S.auth='user';S.anon=false}
   });
   setTimeout(function(){var t=window.roW1Intent;if(t){window.roW1Intent=null;
-   if(t.kind==='resume')resume();else open(t.kind,t.sku,t.back);
+   if(t.kind==='resume')resume(1);else open(t.kind,t.sku,t.back);
   }},0);
 })();
 <%/script>
@@ -31268,6 +31280,36 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
 </style><span id="ro-w1-23" hidden></span><style id="ro-w1-24-css">
 /* Окно как остальные .ovl: внутри #ui на видимой части (top/height ставит draw и pinOverlays). */
 #ui #ro-w1-picker{position:absolute!important;left:0!important;right:0!important;bottom:auto!important}
+</style><style id="ro-w1-25-css">
+/* Один размер окна на всех шагах; шапка как у окон входа и «Аналогов» – без линии. */
+#ui #ro-w1-picker .ro-w1-picker{height:auto;max-height:calc(100dvh - 48px)}
+/* W1-27: высота списка постоянная (dlgOpts меняла её по месту на экране – окно «доезжало» после анимации). */
+#ui #ro-w1-picker .ddsel>.room-options{max-height:240px!important}
+</style><span id="ro-w1-27" hidden></span><style id="ro-w1-26-css">
+/* Слой поверх другой страницы: виден только диалог и его затемнение, страница конструктора под ним скрыта. */
+html.ro-w1-ovm,html.ro-w1-ovm body,html.ro-w1-ovm #wrap,html.ro-w1-ovm #ui{background:transparent!important}
+html.ro-w1-ovm body *{visibility:hidden!important}
+html.ro-w1-ovm #ro-w1-picker,html.ro-w1-ovm #ro-w1-picker *{visibility:visible!important}
+</style><script id="ro-w1-28">
+(function(){
+ /* Раскрытый список в окне – целиком на виду (прокрутка тела окна до списка). */
+ addEventListener('click',function(e){var d=e.target.closest&&e.target.closest('#ro-w1-picker [data-act=dd]');if(!d)return;
+  [60,260].forEach(function(t){setTimeout(function(){var o=document.querySelector('#ro-w1-picker .ddsel>.room-options');if(o&&o.getBoundingClientRect().height)o.scrollIntoView({block:'nearest'})},t)})},true);
+ window.roW1RoomPreview=function(room,width,height){
+  if(!room)return '';
+  var w=Math.max(100,Math.min(2048,+width||300)),h=Math.max(80,Math.min(1536,+height||230));
+  function data(v,f){if(v==null)return f;if(typeof v==='string')try{return JSON.parse(v)}catch(e){return f}return v}
+  var def=ROOMS[room.key]||{},pts=data(room.pts,null);
+  if(!Array.isArray(pts)||pts.length<3){var W=+room.W||def.W,L=+room.L||def.L;if(!(W>0&&L>0))return '';pts=[[0,0],[W,0],[W,L],[0,L]]}
+  var ops=data(room.ops,null);if(!ops)ops=(def.ops||[]).map(function(o){return {kind:o[0],wall:o[1],off:o[2],w:o[3]}});
+  var k=2,X=w*k,Y=h*k,m=.16,svg=thumb(pts,X,Y,null,ops);
+  return svg.replace('viewBox="0 0 '+X+' '+Y+'"','viewBox="'+(-X*m)+' '+(-Y*m)+' '+X*(1+2*m)+' '+Y*(1+2*m)+'"')
+   .replace('width="'+X+'" height="'+Y+'"','width="'+w+'" height="'+h+'"');
+ };
+})();
+<%/script>
+<style id="ro-w1-28-css">
+@media(min-width:701px){#ui #ro-w1-picker{align-items:flex-start!important}#ui #ro-w1-picker .ro-w1-picker{margin-top:max(0px,min(12vh,112px));max-height:calc(100dvh - 32px - max(0px,min(12vh,112px)))!important}}
 </style><style id="ro-w8-css">
 /* W8 (01.12): страница «Создать свой интерьер» – по принятому макету preview/w8 (v12), стиль «Смесь 2» */
 #ui .ro-w8 .back-s:not([data-ro-back-ed]){display:none}
@@ -38734,6 +38776,40 @@ window.addEventListener('popstate',e=>{if(location.hash!==lastApplied)apply(loca
 window.addEventListener('hashchange',()=>{if(location.hash!==lastApplied)apply(location.hash)});
 
 
+
+/* W1-26 (C19, Алина 01.12): окно «Выберите объект / комнату» – поверх страницы, где нажали кнопку.
+   Конструктор показывается прозрачным слоем (ro-over), переход – только после итоговой кнопки окна. */
+let w1Over=null,w1Url=null;
+const w1Intent=h=>{const i=h.indexOf('?'),p=i<0?h:h.slice(0,i),q=new URLSearchParams(i<0?'':h.slice(i+1));
+ if(q.get('w1resume'))return null;
+ if(q.get('w1design'))return {kind:'design',sku:q.get('w1design')};
+ if(p==='/room'&&q.get('sku'))return {kind:'catalog',sku:q.get('sku')};
+ if(p==='/ctor'&&q.get('new')==='room')return {kind:'new'};
+ if(p==='/ctor'&&q.get('ai'))return {kind:'ai'};
+ if(/^(catalog|estimate)$/.test(q.get('w1kind')||''))return {kind:q.get('w1kind')};
+ return null};
+function w1Layer(){const f=frames.ctor;f.hidden=false;f.classList.add('ro-over');f.style.visibility='';setTimeout(()=>{try{f.focus()}catch(e){}},0)}
+function w1Show(t){
+ if(w1Over&&frames.ctor&&!frames.ctor.classList.contains('ro-over'))w1Over=null;
+ const go=()=>{if(!frames.ctor||!ready.ctor||!shown.ctor)return false;w1Over={from:curMod};w1Url=null;w1Layer();post('ctor',{type:'w1:pick',intent:t});return true};
+ if(go())return;
+ if(!frames.ctor){mount('ctor');if(frames.ctor)frames.ctor.hidden=true}
+ let n=0;const iv=setInterval(()=>{if(go()||++n>200)clearInterval(iv)},50)}
+function w1Hide(){const f=frames.ctor;w1Over=null;if(!f)return;f.classList.remove('ro-over');if(curMod!=='ctor')f.hidden=true}
+window.addEventListener('message',e=>{const d=e.data;if(!d||!d.ro)return;
+ const mod=Object.keys(frames).find(k=>frames[k].contentWindow===e.source);if(!mod)return;
+ if(mod==='ctor'&&d.type==='w1:over'){e.stopImmediatePropagation();
+  if(d.on){if(!w1Over&&curMod!=='ctor'){w1Over={from:curMod};w1Layer()}return}
+  const url=w1Url;w1Hide();setWhere(curMod);
+  if(d.done)nav('#'+(url||'/objects'),{fromModule:'ctor'});
+  return}
+ if(mod==='ctor'&&w1Over&&d.type==='url'){e.stopImmediatePropagation();w1Url=d.path;return}
+ if(d.type!=='nav'||mod==='ctor'||mod==='account'||curMod==='ctor')return;
+ const h=d.path?'#'+d.path:toPath(d.url,mod);if(!h)return;
+ const t=w1Intent(h.replace(/^#/,''));if(!t)return;
+ e.stopImmediatePropagation();w1Show(t)},true);
+/* конструктор заранее в фоне: окно открывается сразу */
+setTimeout(()=>{if(!frames.ctor&&curMod!=='ctor'){mount('ctor');if(frames.ctor&&curMod!=='ctor')frames.ctor.hidden=true}},2500);
 /* ---------- сообщения от частей ---------- */
 window.addEventListener('message',e=>{
   const mod=Object.keys(frames).find(k=>frames[k].contentWindow===e.source); if(!mod)return;
