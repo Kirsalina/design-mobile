@@ -20525,9 +20525,9 @@ html body #ui.ro-w5-est label.ro-w5-cmr.on>.s{color:#152A4B;font-weight:700}
 @media (max-width:700px){html body #ui.ro-w5-est .ro-w5-comph{padding:10px 12px;font-size:16px;line-height:24px}html body #ui.ro-w5-est label.ro-w5-cmr{grid-template-columns:22px minmax(0,1fr) 96px;column-gap:10px;padding:12px}html body #ui.ro-w5-est label.ro-w5-cmr>.t,html body #ui.ro-w5-est label.ro-w5-cmr>.s{font-size:15px;line-height:22px}}
 
 /* W5-35: рамка «Состав сметы» вокруг всех групп */
-html body #ui.ro-w5-est .estimate-list:has(>.ro-w5-comp):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border:1.5px solid #8CC4CC!important;border-radius:20px!important;background:#F4FAFB!important;padding:0 10px 10px!important;overflow:hidden}
-html body #ui.ro-w5-est .estimate-list>.ro-w5-comp:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin:0 -10px 10px!important;border:0!important;border-radius:0!important;border-bottom:1.5px solid #8CC4CC!important}
-html body #ui.ro-w5-est .ro-w5-comph{background:#D5ECEF!important;border-bottom:0!important;padding:12px 16px!important}
+
+
+html body #ui.ro-w5-est .ro-w5-comph{padding:12px 16px!important}
 html body #ui.ro-w5-est label.ro-w5-cmr{padding:14px 16px 4px!important}
 html body #ui.ro-w5-est label.ro-w5-cmr>.t{font-size:18px!important;line-height:26px!important}
 html body #ui.ro-w5-est label.ro-w5-cmr>.s{font-size:18px!important;line-height:26px!important}
@@ -20536,12 +20536,12 @@ html body #ui.ro-w5-est label.ro-w5-cmr.ro-w5-cmr2{grid-template-columns:20px mi
 html body #ui.ro-w5-est label.ro-w5-cmr.ro-w5-cmr2>input{grid-row:1;width:20px!important;height:20px!important}
 html body #ui.ro-w5-est label.ro-w5-cmr.ro-w5-cmr2>.t,html body #ui.ro-w5-est label.ro-w5-cmr.ro-w5-cmr2>.s{grid-row:1;font-size:15px!important;line-height:22px!important;font-weight:600!important}
 html body #ui.ro-w5-est label.ro-w5-cmr.ro-w5-cmr2:not(.on)>.s{font-weight:500!important}
-@media (max-width:700px){html body #ui.ro-w5-est .estimate-list:has(>.ro-w5-comp):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){padding:0 8px 8px!important;border-radius:18px!important}html body #ui.ro-w5-est .estimate-list>.ro-w5-comp:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){margin:0 -8px 8px!important}
+@media (max-width:700px){
 html body #ui.ro-w5-est label.ro-w5-cmr{padding:12px 12px 4px!important;grid-template-columns:22px minmax(0,1fr) 100px!important}html body #ui.ro-w5-est label.ro-w5-cmr>.t,html body #ui.ro-w5-est label.ro-w5-cmr>.s{font-size:16px!important;line-height:24px!important}
 html body #ui.ro-w5-est label.ro-w5-cmr.ro-w5-cmr2{grid-template-columns:20px minmax(0,1fr) 96px!important;padding:6px 12px 12px 22px!important}html body #ui.ro-w5-est label.ro-w5-cmr.ro-w5-cmr2>.t,html body #ui.ro-w5-est label.ro-w5-cmr.ro-w5-cmr2>.s{font-size:13px!important;white-space:nowrap}html body #ui.ro-w5-est .ro-w5-comph{padding:10px 12px!important}}
 
 /* W5-35: суммы «Состава» в одном столбце с суммами групп */
-@media (min-width:701px){html body #ui.ro-w5-est label.ro-w5-cmr:not(#z1):not(#z2):not(#z3){padding-right:77px!important}}
+@media (min-width:701px){html body #ui.ro-w5-est label.ro-w5-cmr:not(#z1):not(#z2):not(#z3){padding-right:66px!important}}
 @media (max-width:700px){html body #ui.ro-w5-est label.ro-w5-cmr:not(#z1):not(#z2):not(#z3){padding-right:52px!important;grid-template-columns:22px minmax(0,1fr) auto!important}html body #ui.ro-w5-est label.ro-w5-cmr.ro-w5-cmr2:not(#z1):not(#z2):not(#z3){grid-template-columns:20px minmax(0,1fr) auto!important}}
 </style>
 <script id="ro-w5-smeta">
@@ -20604,7 +20604,7 @@ document.addEventListener('DOMContentLoaded',function(){
  function row(l){var tg=l.swapped?'<span class="pbadge">Аналог</span>':'';
   return '<div class="ro-w5-r'+(l.on?'':' off')+'"><input type="checkbox" id="eon-'+l.id+'" data-m="eon" data-k="'+l.id+'"'+(l.on?' checked':'')+' aria-label="В смету: '+esc(l.name)+'">'+
    '<span class="ro-w5-th" aria-hidden="true">'+pthumb(l.eff,'w5'+sid(l.id),32)+'</span>'+
-   '<div class="ro-w5-t"><button type="button" class="ro-w5-n" data-act="ro-kit-det" data-id="'+l.id+'" title="'+esc(l.name)+'">'+pNb(esc(l.name))+'</button><span class="ro-w5-w">'+(l.swapped?'<span class="ro-w5-an">Аналог</span>':'')+kFor(l)+(l._gs&&l._gs.length>1?' · '+forWhom(l).toLowerCase():'')+(l.role!=='need'&&/^(mount|fin)$/.test(kCls(l.sku0||l.id))?' · по желанию':'')+'</span></div>'+
+   '<div class="ro-w5-t"><button type="button" class="ro-w5-n" data-act="ro-kit-det" data-id="'+l.id+'" title="'+esc(l.name)+'">'+pNb(esc(l.name))+'</button><span class="ro-w5-w">'+(l.swapped?'<span class="ro-w5-an">Аналог</span>':'')+kFor(l)+(l._gs&&l._gs.length>1?', '+forWhom(l).toLowerCase():'')+(l.role!=='need'&&/^(mount|fin)$/.test(kCls(l.sku0||l.id))?', по желанию':'')+'</span></div>'+
    '<span class="ro-w5-q">'+qtyH(l.buy)+'</span><b class="ro-w5-s"'+(l.on?'':' aria-label="Не в смете, добавит '+R0(l.sum)+'"')+'>'+(l.on?'':'+\u00a0')+R0(l.sum)+'</b></div>'}
  function grp(own,key,title,R){if(!R.length)return '';var on=R.filter(function(l){return l.on}).length,id='w5g-'+sid(own.id)+'-'+key;
   return '<div class="ro-w5-rh"><input type="checkbox" id="'+id+'" data-m="w5g" data-k="'+own.id+':'+key+'"'+(on===R.length?' checked':'')+' aria-label="'+title+': выбрать все"><span class="t">'+title+'</span></div>'+'<div class="ro-w5-gl">'+R.map(row).join('')+'</div>'}
@@ -20612,7 +20612,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var rows=C.lines.filter(function(l){return l.kit&&l.owner===own.id}).sort(function(a,b){return ROLE[a.role]-ROLE[b.role]});if(!rows.length)return '';
   var kd=roKit.kindOf(own.eff),k=sid(own.id),op=!!T.w5o[own.id],on=rows.filter(function(l){return l.on}),sm=on.reduce(function(x,l){return x+(l.sum||0)},0);
   var meta=on.length+' из '+rows.length;
-  var h='<div class="ro-w5-k" data-own="'+own.id+'"><button type="button" class="ro-w5-kh" data-act="ro-w5-kt" data-id="'+own.id+'" aria-expanded="'+op+'" aria-controls="w5b-'+k+'"><span class="t">Материалы к '+(KTO[kd]||'отделке')+'<span class="m"><span class="d"> · </span>'+meta+'</span></span><b class="s'+(on.length?'':' z')+'">'+R0(sm)+'</b>'+I('down')+'</button>';
+  var h='<div class="ro-w5-k" data-own="'+own.id+'"><button type="button" class="ro-w5-kh" data-act="ro-w5-kt" data-id="'+own.id+'" aria-expanded="'+op+'" aria-controls="w5b-'+k+'"><span class="t">Материалы к '+(KTO[kd]||'отделке')+'<span class="m"><span class="d">, </span>'+meta+'</span></span><b class="s'+(on.length?'':' z')+'">'+R0(sm)+'</b>'+I('down')+'</button>';
   if(op)h+='<div id="w5b-'+k+'">'+grp(own,'need',NEEDT[kd]||'Нужно для работы',rows.filter(function(l){return l.role==='need'}))+grp(own,'opt','Рекомендуем',rows.filter(function(l){return l.role!=='need'}))+'</div>';
   h+='</div>';
   return h}
@@ -20636,14 +20636,14 @@ document.addEventListener('DOMContentLoaded',function(){
   return '<div class="ro-w5-rh"><input type="checkbox" id="w5s-'+key+'" data-m="w5ids" data-k="'+R.map(function(l){return l.id}).join(',')+'" data-t="'+esc(title.toLowerCase())+'"'+(on===R.length?' checked':'')+' aria-label="'+esc(title)+': выбрать все"><span class="t">'+esc(title)+'</span></div><div class="ro-w5-gl">'+R.map(row).join('')+'</div>'}
  function box(key,title,R,inner,sel){if(!R.length)return '';var T=S.E.est;if(!T.w5o)T.w5o={};var op=!!T.w5o[key],on=R.filter(function(l){return l.on}),sm=on.reduce(function(x,l){return x+(l.sum||0)},0),k=sid(key);
   var cb=sel?'<input type="checkbox" class="ro-w5-kc" id="w5s-'+k+'" data-m="w5ids" data-k="'+R.map(function(l){return l.id}).join(',')+'" data-t="'+esc(String(title).toLowerCase())+'"'+(on.length===R.length?' checked':'')+(on.length&&on.length<R.length?' data-ind="1"':'')+' aria-label="'+esc(title)+': выбрать все">':'';
-  return '<div class="ro-w5-k'+(sel?' ro-w5-ksel':'')+'" data-own="'+esc(key)+'">'+cb+'<button type="button" class="ro-w5-kh" data-act="ro-w5-kt" data-id="'+esc(key)+'" aria-expanded="'+op+'" aria-controls="w5b-'+k+'"><span class="t">'+title+'<span class="m"><span class="d"> · </span>'+on.length+' из '+R.length+'</span></span><b class="s'+(on.length?'':' z')+'">'+R0(sm)+'</b>'+I('down')+'</button>'+(op?'<div id="w5b-'+k+'">'+inner()+'</div>':'')+'</div>'}
+  return '<div class="ro-w5-k'+(sel?' ro-w5-ksel':'')+'" data-own="'+esc(key)+'">'+cb+'<button type="button" class="ro-w5-kh" data-act="ro-w5-kt" data-id="'+esc(key)+'" aria-expanded="'+op+'" aria-controls="w5b-'+k+'"><span class="t">'+title+'<span class="m"><span class="d">, </span>'+on.length+' из '+R.length+'</span></span><b class="s'+(on.length?'':' z')+'">'+R0(sm)+'</b>'+I('down')+'</button>'+(op?'<div id="w5b-'+k+'">'+inner()+'</div>':'')+'</div>'}
  var KGEN={paper:'обоев',paint:'краски',tile:'плитки',gres:'керамогранита',lam:'ламината',lino:'линолеума',panel:'панелей'};
  /* W5-29: без «Рекомендуем» – подгруппа на покрытие «Для обоев / Для плитки…»; обязательное отмечено, остальное с подписью «по желанию» */
  function mountBox(g,R){return box(g+':mount','Для монтажа',R,function(){var by={},ord=[];R.forEach(function(l){var ks=kKinds(l,g),key=ks.join('+')||'x';if(!by[key]){by[key]={ks:ks,R:[]};ord.push(key)}by[key].R.push(l)});
    return ord.map(function(key){var b=by[key],t=b.ks.length?'Для '+andList2(b.ks.map(function(kd){return KGEN[kd]||'отделки'})):'Для монтажа';
     var Rs=b.R.filter(function(l){return l.role==='need'}).concat(b.R.filter(function(l){return l.role!=='need'}));
     return grp2(sid(g)+'-m-'+sid(key),t,Rs)}).join('')})}
- function prepBox(g,R){return box(g+':prep','Подготовка – черновые',R,function(){return '<div class="ro-w5-gl">'+R.map(row).join('')+'</div>'},1)}
+ function prepBox(g,R){return box(g+':prep','Черновые материалы',R,function(){return '<div class="ro-w5-gl">'+R.map(row).join('')+'</div>'},1)}
  function toolBox(R){return box('tools','Инструмент',R,function(){return grp2('tools-a','Выбрать все',R)})}
  function prepDesc(R){var nm=[],gs=[];R.forEach(function(l){var w=String(l.name||'').split(/[\s«]/)[0].toLowerCase();if(w&&nm.indexOf(w)<0)nm.push(w);(l._gs||[]).forEach(function(g){if(gs.indexOf(g)<0)gs.push(g)})});
   gs=GORD.filter(function(g){return gs.indexOf(g)>=0});var t=nm.join(', ');t=t.charAt(0).toUpperCase()+t.slice(1);return t+(gs.length?' – для '+andList2(gs.map(function(g){return GW[g]})):'')}
