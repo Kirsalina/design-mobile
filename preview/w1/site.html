@@ -28213,15 +28213,22 @@ html body #ui.dev-m section.sheet .pcard.cv .cv-a{margin-top:12px}
    (miss.length?'<p class="ro-w1-dnote" role="status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>'+'<span>Интерьер рассчитан на 4 стены, а в комнате их '+n+'. '+(miss.length>1?'Стены '+miss.join(', ')+' останутся':'Стена '+miss[0]+' останется')+' без покрытия – выберите для '+(miss.length>1?'них':'неё')+' покрытие после «Применить».</p>':'')+
    
    '<div class="pfoot"><button type="button" class="btn pri wide" data-ro-dsg="ok">Применить</button><div class="half"><button type="button" class="btn" data-ro-dsg="rot">'+I('rot')+'Повернуть</button><button type="button" class="btn" data-ro-dsg="x">Отменить</button></div></div>'}
- /* стены цветом покрытия (Алина 30.11 22:30): тонкая полоса вдоль внутренней стороны стены, углы встык (по смещённому контуру),
-    стена без покрытия – без заливки, только наш пунктирный контур выбора */
+ /* стены цветом покрытия (Алина 30.11–01.12): цвет – на самой стене (полоса толщиной со стену), углы встык по смещённому контуру, без швов;
+    снаружи и внутри – тонкий сплошной контур одной линией; стена без покрытия – как выбранная стена в «Планировке» (бирюзовая заливка и пунктир) */
  function bands(E){var sv=document.querySelector('#ui .ctr .plan svg');if(!sv||sv.querySelector('.ro-w1-band'))return;var n=E.pts.length;
-  var vb=sv.viewBox&&sv.viewBox.baseVal,pw=sv.getBoundingClientRect().width,k=vb&&vb.width&&pw?vb.width/pw:1,h0=WT/2*k,bw=6*k;
-  var A=insetPoly(E.pts,h0),B=insetPoly(E.pts,h0+bw),A2=insetPoly(E.pts,h0+.75*k),B2=insetPoly(E.pts,h0+bw-.75*k),P=function(L){return L.map(function(q){return q[0].toFixed(2)+','+q[1].toFixed(2)}).join(' ')};
+  /* масштаб – по толщине нарисованной стены (на телефоне план уменьшен трансформацией, размер на экране не годится) */
+  var k=0;[].forEach.call(sv.querySelectorAll('line[stroke="#152A4B"]'),function(l){k=Math.max(k,(parseFloat(l.getAttribute('stroke-width'))||0)/WT)});if(!k){var vb=sv.viewBox&&sv.viewBox.baseVal,pw=sv.getBoundingClientRect().width;k=vb&&vb.width&&pw?vb.width/pw:1}var h=WT/2*k;
+  var O=insetPoly(E.pts,-h),I=insetPoly(E.pts,h),O2=insetPoly(E.pts,-h+.75*k),I2=insetPoly(E.pts,h-.75*k),
+   P=function(L){return L.map(function(q){return q[0].toFixed(2)+','+q[1].toFixed(2)}).join(' ')};
   var g='<g class="ro-w1-band" pointer-events="none">';
-  for(var i=0;i<n;i++){var j=(i+1)%n,m=E.fin.mats['w'+i].base;
-   g+=m?'<polygon points="'+P([A[i],A[j],B[j],B[i]])+'" fill="'+MAT[m].c+'" stroke="#152A4B" stroke-opacity=".22" stroke-width="'+(.75*k).toFixed(2)+'" stroke-linejoin="miter"/>'
-    :'<polygon points="'+P([A2[i],A2[j],B2[j],B2[i]])+'" fill="none" stroke="'+SELC+'" stroke-width="'+(1.5*k).toFixed(2)+'" stroke-linejoin="miter" '+e1Dash(k)+'/>'}
+  for(var i=0;i<n;i++){var j=(i+1)%n,m=E.fin.mats['w'+i].base,c=m?MAT[m].c:SMID;
+   g+='<polygon points="'+P([O[i],O[j],I[j],I[i]])+'" fill="'+c+'" stroke="'+c+'" stroke-width="'+(.4*k).toFixed(2)+'" stroke-linejoin="miter"/>'}
+  /* пунктир – вдоль стены, двумя линиями; подряд идущие стены без покрытия – одной линией, без поперечных чёрточек на углах */
+  var no=function(x){return !E.fin.mats['w'+((x%n+n)%n)].base},ds='fill="none" stroke="'+SELC+'" stroke-width="'+(1.5*k).toFixed(2)+'" stroke-linejoin="miter" '+e1Dash(k);
+  if(E.pts.every(function(_,x){return no(x)}))g+='<polygon points="'+P(O2)+'" '+ds+'/><polygon points="'+P(I2)+'" '+ds+'/>';
+  else for(i=0;i<n;i++){if(!no(i)||no(i-1))continue;var r=[i];for(j=i+1;no(j)&&r.length<n;j++)r.push(j%n);var ix=r.concat([(r[r.length-1]+1)%n]);
+   g+='<polyline points="'+P(ix.map(function(x){return O2[x]}))+'" '+ds+'/><polyline points="'+P(ix.map(function(x){return I2[x]}))+'" '+ds+'/>'}
+  g+='<polygon points="'+P(O)+'" fill="none" stroke="#152A4B" stroke-width="'+k.toFixed(2)+'" stroke-linejoin="miter"/><polygon points="'+P(I)+'" fill="none" stroke="#152A4B" stroke-width="'+k.toFixed(2)+'" stroke-linejoin="miter"/>';
   sv.insertAdjacentHTML('beforeend',g+'</g>')}
  function place(){var E=S.E;if(!E||!E.dsgTry)return;if(E.stage!=='finish'||S.page!=='editor'){dsgEnd(E,false);return}
   var host=null;document.querySelectorAll('#ui .pan').forEach(function(p){if(p.querySelector(':scope>.tabs'))host=p});
