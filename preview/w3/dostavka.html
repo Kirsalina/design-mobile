@@ -28,18 +28,25 @@ iframe{border:0;background:#fff;display:block;transform-origin:top left;position
 /* Одна ссылка: все состояния доставки и заказа. Каждая кнопка заново готовит данные (корзина, город, заказ) и открывает нужный экран. */
 var USER={phone:'79001234567',name:'Анна',email:'',addresses:[{id:'a1',street:'ул. Юбилейная, д. 25',flat:'14',entrance:'2',floor:'5',liftType:'yes',main:true}]};
 var CART=[['SH-020',6,true],['OB-102',3,true]];
-var DPL={sku:'DP-OBJ',name:'Дизайн-проект',pack:'Квартира на улице Мира, 3 комнаты',price:2990,quantity:1};
+function key(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return 'DP-'+h.toString(36).toUpperCase()}
+var O1='Квартира на улице Мира',O2='Дача в Ягодном',K1=key(O1),K2=key(O2);
+var EM1={'SH-020':{objectName:O1,rooms:['Гостиная','Кухня','Санузел']},'OB-102':{objectName:O1,rooms:['Гостиная','Кухня','Санузел']}};
+var EM2={'SH-020':{objectName:O1,rooms:['Гостиная','Кухня','Санузел']},'OB-102':{objectName:O2,rooms:['Веранда']}};
+var DPL={sku:K1,name:'Дизайн-проект',pack:'Квартира на улице Мира, 3 комнаты',price:2990,quantity:1};
 var S=[
- {g:0,n:'Доставка: до бесплатной не хватает',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true]]},
- {g:0,n:'Доставка бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',16,true]]},
- {g:0,n:'Дизайн-проект не добавлен',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true]],scroll:'.ro-w3-dpsug'},
- {g:0,n:'Проект: до бесплатного не хватает',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true],['DP-OBJ',1,true]]},
- {g:0,n:'Проект и доставка бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',30,true],['DP-OBJ',1,true]]},
- {g:0,n:'Только проект',h:'#/cart',cart:[['DP-OBJ',1,true]]},
+ {g:0,n:'Доставка: до бесплатной не хватает',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true]],em:EM1},
+ {g:0,n:'Доставка бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',16,true]],em:EM1},
+ {g:0,n:'Проект не выбран',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true]],scroll:'.ro-w3-dpadd'},
+ {g:0,n:'Окно: выбор объектов',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true],[K1,1,true]],click:'[data-dp-open]'},
+ {g:0,n:'Окно: объектов нет',h:'#/cart',user:'guest',cart:[['SH-020',6,true],['OB-102',3,true]],click:'[data-dp-open]'},
+ {g:0,n:'Два проекта, один бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',30,true],[K1,1,true],[K2,1,true]],scroll:'.ro-w3-dpgh'},
+ {g:0,n:'Проект: до бесплатного не хватает',h:'#/cart',cart:[['SH-020',6,true],['OB-102',3,true],[K1,1,true]],em:EM1},
+ {g:0,n:'Проект и доставка бесплатно',h:'#/cart',cart:[['SH-020',6,true],['OB-102',30,true],[K1,1,true]],em:EM1},
+ {g:0,n:'Только проект',h:'#/cart',cart:[[K1,1,true]]},
  {g:3,n:'Смета: добавить проект',h:'#/room/0-0/est',cart:[['SH-020',6,true]],scroll:'.ro-w3-dpe'},
  {g:3,n:'Мои заказы: проект готов',h:'#/account/orders',order:'dpmat'},
- {g:3,n:'Оформление: только проект',h:'#/checkout',cart:[['DP-OBJ',1,true]],scroll:'.ro-w3-dponly'},
- {g:3,n:'Оформление: проект с материалами',h:'#/checkout',cart:[['SH-020',6,true],['OB-102',30,true],['DP-OBJ',1,true]],last:{how:'door'},scroll:'#ro-w3-dp-row'},
+ {g:3,n:'Оформление: только проект',h:'#/checkout',cart:[[K1,1,true]],scroll:'.ro-w3-dponly'},
+ {g:3,n:'Оформление: проект с материалами',h:'#/checkout',cart:[['SH-020',6,true],['OB-102',30,true],[K1,1,true]],last:{how:'door'},scroll:'#ro-w3-dp-row'},
  {g:3,n:'Ждёт оплаты',h:'#/order/RO-1001',order:'dp',pay:'waiting'},
  {g:3,n:'Файл собирается',h:'#/order/RO-1001?dps=building',order:'dp'},
  {g:3,n:'Файл готов',h:'#/order/RO-1001',order:'dp'},
@@ -73,11 +80,12 @@ try{W=+(localStorage.getItem('ro-pv-w')||1440)||1440;CUR=+(sessionStorage.getIte
 S.forEach(function(s,i){var b=document.createElement('button');b.textContent=s.n;b.dataset.s=i;document.getElementById('sc'+s.g).appendChild(b)});
 function ls(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(_){}}
 function prep(s){
- ['ro-user','remonline-catalog-demo-cart','ro-w3-last','remonline-catalog-demo-orders-v1','ro-w3-dest','ro-w3-tko','ro-w3-addr','ro-w3-dpdl','ro-w3-dp'].forEach(function(k){ls(k,null)});
+ ['ro-user','remonline-catalog-demo-cart','ro-w3-last','remonline-catalog-demo-orders-v1','ro-w3-dest','ro-w3-tko','ro-w3-addr','ro-w3-dpdl','ro-w3-dp','ro-est-meta'].forEach(function(k){ls(k,null)});
  ls('ro-pv-w',String(W));ls('ro-cookies','1');ls('remonline-cookies-ok','1');ls('ro-city',JSON.stringify(s.city||'Тольятти'));ls('ro-city-asked','1');
  if(s.user==='many'){var st=['ул. Юбилейная, д. 25','ул. Мира, д. 48','Ленинский пр-т, д. 10','ул. Свердлова, д. 22','ул. Революционная, д. 56','б-р Королёва, д. 8','ул. 40 лет Победы, д. 54','ул. Дзержинского, д. 38','Приморский б-р, д. 15','ул. Степана Разина, д. 36'];ls('ro-user',{phone:USER.phone,name:'Анна',email:'',addresses:st.map(function(x,i){return {id:'a'+i,street:x,flat:String(10+i),entrance:'1',floor:String(2+i),liftType:'yes',main:i===0}})})}
  else if(s.user!=='guest')ls('ro-user',USER);
  ls('remonline-catalog-demo-cart',s.cart||CART);
+ ls('ro-est-meta',s.em||null);ls('ro-w3-dp',(function(){var m={};m[K1]={obj:O1,rooms:['Гостиная','Кухня','Санузел'],manual:true};m[K2]={obj:O2,rooms:['Веранда'],manual:true};return m})());
  if(s.last)ls('ro-w3-last',Object.assign({city:s.city||'Тольятти',point:{}},s.last));
  if(s.order==='dp'||s.order==='dpmat'){var mat=s.order==='dpmat',ln=mat?[{sku:'SH-020',name:'Шпаклёвка «Гладь»',pack:'Коробка 5 кг',price:620,quantity:6},{sku:'OB-102',name:'Обои «Лён Песочный»',pack:'Рулон 1,06 × 10,05 м',price:1690,quantity:30},Object.assign({},DPL,{price:0})]:[DPL];
   ls('remonline-catalog-demo-orders-v1',[{id:'RO-1001',created:Date.now()-36e5,payment:s.pay||'paid',statusChecks:0,delivery:'Доставка',caseName:'',cost:mat?0:0,window:mat?'Через 1–2 дня':'Сразу после оплаты',lift:0,liftLabel:'',lines:ln,returns:[]}]);
