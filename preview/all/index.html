@@ -19803,7 +19803,7 @@ function openPick(k,onOk){var dlg=document.getElementById('ro-w3-ptdlg');if(!dlg
    dlg.querySelector('.ro-w3-pts').innerHTML=ls.length?ls.map(function(p){return '<label class="pay-option"><input type="radio" name="ro-pt" value="'+p.id+'"'+(p.id===cur?' checked':'')+'><span class="ro-w3-ot"><b>'+esc(p.a)+'</b><span>'+esc(p.h)+', '+esc(p.d)+'</span></span></label>'}).join(''):'<p class="meta">Ничего не нашли. Попробуйте другую улицу.</p>';var okb=dlg.querySelector('[data-pt-ok]');if(okb)okb.disabled=!ls.length;mark()}
   dlg.innerHTML='<div class="order-return-heading"><h2 id="ro-w3-pt-t">'+(k==='pek-p'?'Терминалы ПЭК':'Пункты СДЭК')+'</h2><button class="button secondary" type="button" data-pt-close aria-label="Закрыть">'+icon('close')+'</button></div>'+
    '<p class="ro-w3-ptsub">'+m.win+', '+m.keep.toLowerCase()+', '+price+(m.note?'. '+m.note:'')+'</p><input class="field ro-w3-ptsearch" type="search" placeholder="Поиск по улице" aria-label="Поиск по улице">'+
-   '<div class="ro-w3-ptg"><div class="ro-w3-pts" role="radiogroup" aria-label="Пункты"></div><div class="ro-w3-map">'+list.map(function(p){return '<button type="button" class="ro-w3-pin" data-pt="'+p.id+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="'+esc(p.a)+'">'+PIN+'</button>'}).join('')+'<p class="ro-w3-mapn">Схема. На сайте здесь будет карта</p></div></div>'+
+   '<div class="ro-w3-ptg"><div class="ro-w3-pts" role="radiogroup" aria-label="Пункты"></div><div class="ro-w3-map">'+list.map(function(p){return '<button type="button" class="ro-w3-pin" data-pt="'+p.id+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="'+esc(p.a)+'">'+PIN+'</button>'}).join('')+'</div></div>'+
    '<div class="ro-w3-ptact"><button class="button" type="button" data-pt-ok>Забрать здесь</button></div>';
   draw('');
   dlg.querySelector('.ro-w3-ptsearch').addEventListener('input',function(e){draw(e.target.value.trim())});
@@ -19884,7 +19884,7 @@ function openPick(k,onOk){var dlg=document.getElementById('ro-w3-ptdlg');if(!dlg
    if(stt==='paid'){a=(pick?'<button class="button secondary" type="button" data-tk-change>'+(k==='pek-p'?'Изменить терминал':'Изменить пункт')+'</button>':'')+'<button class="button secondary ro-w3-danger" type="button" data-order-cancel>Отменить заказ</button>'}
    else if(stt==='closed'){a='<button class="button" type="button" data-tk-change>'+(k==='pek-p'?'Выбрать другой терминал':'Выбрать другой пункт')+'</button>'}
    else if(stt==='delivered'||stt==='returning'){a='<button class="button secondary" type="button" data-reorder>Повторить заказ</button>'}
-   act.innerHTML=a;act.hidden=!a;if(stt==='closed'&&tx)tx.after(act);
+   var w3rb=act.querySelector('[data-ret-open]');act.innerHTML=a;if(w3rb&&stt==='delivered'&&cur.payment==='delivered')act.insertBefore(w3rb,act.firstChild);act.hidden=!act.children.length;if(stt==='closed'&&tx)tx.after(act);
    var cl=sec.querySelector('.ord-cancel');if(cl)cl.hidden=true;
   }
   if(stt==='returning'){var sm=sec.querySelector('.ord-sums');if(sm&&!sm.querySelector('.ro-w3-refrow')){var rr=document.createElement('div');rr.className='ro-w3-refrow';rr.innerHTML='<dt>К возврату за товары</dt><dd>'+rub(cur.subtotal)+'</dd>';sm.appendChild(rr)}}
@@ -20426,6 +20426,29 @@ html body .shop #transaction #ro-w3-retdlg .ro-w3-rq .cart-stepper :is(button,in
    var sm=d.querySelector('[data-rsum]');if(sm&&chosen().every(function(k){return Number.isSafeInteger(S.sel[k].q)}))sm.textContent='Вернём '+rub(total())}});
  /* первая отрисовка уже прошла */
  try{if(document.querySelector('#transaction .ord'))renderOrder()}catch(e){}
+})();
+<%/script>
+<style id="ro-w3-18-css">
+/* W3-18: «Забрать в пункте» – адрес доставки не нужен */
+#transaction #checkout-form.ro-w3-pk #address-fields,#transaction #checkout-form.ro-w3-pk #saved-addrs{display:none!important}
+</style>
+<script id="ro-w3-18">
+/* W3-18: адрес при «Забрать в пункте»; название вкладки у заказа */
+(function(){
+ function pk(form){var r=form&&form.querySelector('input[name=how][value=pick]');return !!(r&&r.checked&&!r.disabled)}
+ function syncPk(form){if(!form)return;var on=pk(form);form.classList.toggle('ro-w3-pk',on);
+  var a=form.elements.address;if(a){if(on){if(a.required){a.required=false;a.dataset.w3req='1'}}else if(a.dataset.w3req){a.required=true;delete a.dataset.w3req}}}
+ if(typeof syncDelivery==='function'){var _sd=syncDelivery;syncDelivery=function(form){var x=_sd.apply(this,arguments);try{syncPk(form)}catch(e){}return x}}
+ document.addEventListener('change',function(e){var t=e.target;if(t&&t.name==='how'&&t.form&&t.form.id==='checkout-form')syncPk(t.form)});
+ function title(){try{var tr=document.getElementById('transaction'),h=tr&&!tr.hidden&&tr.querySelector('h1');if(h&&tr.querySelector('.ord'))document.title=h.textContent.trim()+' – RemOnLine'}catch(e){}}
+ if(typeof renderOrder==='function'){var _ro=renderOrder;renderOrder=function(){var x=_ro.apply(this,arguments);title();return x}}
+ /* «Вернуть товары» у полученного заказа: если кнопки заказа перерисовал кто-то после W3-16 (Safari, hashchange) – вернуть */
+ var rq=0;function retBtn(){rq=0;try{var sec=document.querySelector('#transaction .ord'),act=sec&&sec.querySelector('.ord-status .ord-actions');if(!act||act.querySelector('[data-ret-open]'))return;
+  var o=listedOrder(new URLSearchParams(activeRoute));if(!o||o.payment!=='delivered'||!o.returns)return;
+  var left=o.lines.some(function(l){var r=o.returns.get(l.item.sku);return !r||(r.state||'review')==='rejected'});if(!left)return;
+  act.insertAdjacentHTML('afterbegin','<button class="button secondary" type="button" data-ret-open>Вернуть товары</button>');act.hidden=false}catch(e){}}
+ try{var tr=document.getElementById('transaction');if(tr)new MutationObserver(function(){if(!rq)rq=requestAnimationFrame(retBtn)}).observe(tr,{childList:true,subtree:true})}catch(e){}
+ try{syncPk(document.getElementById('checkout-form'));title()}catch(e){}
 })();
 <%/script>
 </body>
@@ -30467,7 +30490,47 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  function hook(){var t=document.querySelector('#ui #chat-in');halfCls();handleDom();errDom();fitTab();fitTabs();if(!t)return;grow(t);
   if(window.ResizeObserver&&seen!==t){seen=t;if(RO)RO.disconnect();var w0=-1;RO=new ResizeObserver(function(){var w=t.clientWidth;if(w===w0)return;w0=w;grow(t)});RO.observe(t)}}
  document.addEventListener('input',function(e){if(e.target&&e.target.id==='chat-in')grow(e.target)});
- function wrapRender(){try{if(render.__w6)return;var _r=render;render=function(){var r=_r.apply(this,arguments);try{hook()}catch(x){}return r};render.__w6=1}catch(e){}}
+ function wrapRender(){try{if(render.__w6)return;var _r=render;render=function(){try{dropStale()}catch(x){}var r=_r.apply(this,arguments);try{hook()}catch(x){}return r};render.__w6=1}catch(e){}}
+ /* W6-12 (PM 01.12): вариант из чата – только пока смотрят «Отделку» этой комнаты. Ушли на другой этап, в другую комнату или со страницы
+    без «Применить» – примерка снимается, план снова совпадает со сметой. Блок в чате остаётся: нажать на вариант – снова на плане. */
+ var W6E=null;
+ function w6Try(E){var F=E&&E.fin;return !!(F&&F.mode==='try'&&F.w6try&&F.tryMat===F.w6try)}
+ function dropOne(E){if(!w6Try(E))return;rejectTry(E);E.fin.w6try=null;E.status=''}
+ function onRoom(){try{return /^#\/room\//.test(window.parent.location.hash||location.hash||'')}catch(e){return true}}
+ function dropStale(){var E=S.E;if(W6E&&W6E!==E)dropOne(W6E);W6E=E;if(!E||!E.fin)return;if(E.fin.mode!=='try')E.fin.w6try=null;else if(E.stage!=='finish'||!onRoom())dropOne(E)}
+ function hookLeave(){if(hookLeave.on)return;hookLeave.on=1;var go=function(){try{if(S.E&&w6Try(S.E)&&!onRoom()){dropOne(S.E);if(typeof save==='function')save()}}catch(e){}};
+  try{window.parent.addEventListener('hashchange',go)}catch(e){}window.addEventListener('hashchange',go);window.addEventListener('pagehide',go)}
+ /* W6-12 (PM 01.12): «сделай стены потеплее», «пол темнее», «светлее» – по настоящему цвету образца (яркость и теплота),
+    а не по грубому полю lum: «темнее» – только заметно темнее и тёмное (раньше к «Дубу Дымчатому» шли светлые «Ясень» и «Ёлочка»). */
+ function rgbOf(M){var h=String(M&&M.c||'').replace('#','');if(!/^[0-9a-f]{6}$/i.test(h))return null;var r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return {y:.2126*r+.7152*g+.0722*b,w:r-b}}
+ function mWords(M){return ((M.v||'')+' '+M.name+' '+(M.cg||'')).toLowerCase()}
+ function isWarm(M){var w=mWords(M),q=rgbOf(M);if(/т[её]пл/.test(w))return true;if(/сер|бел|зел|голуб|син|шалф|мят|малах/.test(w))return false;return /беж|песоч|мокко|медов|орех|шокол|корич|дуб|рогож/.test(w)||!!(q&&q.w>=30)}
+ function isDark(M){var q=rgbOf(M),a=typeof aTone==='function'?aTone(M):M.lum;return a===1||!!(q&&q.y<=130&&a!==3)}
+ function isLight(M){var q=rgbOf(M),a=typeof aTone==='function'?aTone(M):M.lum;return a===3||!!(q&&q.y>=190&&a!==1)}
+ function finShade(E,raw,t,sf,cat){var F=E.fin;
+  /* v2 (PM 01.12): первое сообщение после «Начать с помощником» идёт мимо деления на дела – делим здесь, иначе «теплее» уходило в пол */
+  try{var SH=/теплее|потепл|темнее|потемн|светлее|посветл/,ps=aSplit(raw);if(ps.length>1&&ps.some(function(p){return SH.test(aiNorm(p))})&&ps.every(function(p){var n=aiNorm(p);return (SH.test(n)&&/стен|(^| )пол|потол/.test(n))||aStageOf(E,n)==='fin'})){aUser(E,raw);finishBatch(S,ps.map(function(p){return p.replace(/^(а|и)\s+/i,'')}));return true}}catch(x){}
+  var warm=/теплее|потепл|т[её]пл(ый|ые|ая|ое|ых|ую|ом|ого)?\s+(цвет|оттен|тон)|в т[её]пл/.test(t)&&!/т[её]пл[а-я]*\s+пол|подогрев|обогрев/.test(t),
+   dark=/темнее|потемн/.test(t),light=/светлее|посветл/.test(t);
+  if(!(warm||dark||light)||/убери|удали|сними|сколько|дешев|дорож|«/.test(t))return false;
+  var k=sf&&sf!=='bad'?sf:'';if(!k){if(/стен/.test(t)){if(F.surf&&F.surf[0]==='w')k=F.surf;else{aUser(E,raw);aSay(E,'ask','Для какой стены подобрать?',{o:E.pts.map(function(p,i){return ['Стена '+(i+1),'fgo:w'+i+':'+raw,sm(E,'w'+i).base?MAT[sm(E,'w'+i).base].name:'Без покрытия']})});return true}}else k=F.surf}
+  if(!k)return false;var kd=surfKind(k),cur=sm(E,k).base,C=cur&&MAT[cur],qc=C&&rgbOf(C);
+  var all=Object.keys(MAT).filter(function(id){var M=MAT[id];return id!==cur&&M.st&&M.ks.indexOf(kd)>=0&&(!cat||M.cat===cat)});
+  var ok=function(M){var q=rgbOf(M);if(!q)return false;
+   if(warm&&!(isWarm(M)&&(!qc||!C||!isWarm(C)||q.w>=qc.w+10)))return false;
+   if(warm&&!dark&&!light&&qc&&Math.abs(q.y-qc.y)>70)return false;
+   if(dark&&!(isDark(M)&&(!qc||q.y<=qc.y-30)))return false;
+   if(light&&!(isLight(M)&&(!qc||q.y>=qc.y+30)))return false;return true};
+  var ids=all.filter(function(id){return ok(MAT[id])}),same=C?ids.filter(function(id){return MAT[id].cat===C.cat}):[];
+  var wd=[warm?'теплее':'',dark?'темнее':light?'светлее':''].filter(Boolean).join(' и ');
+  if(sf&&sf!==F.surf){F.surf=sf;F.mode='view';F.zform=null}
+  aUser(E,raw);
+  if(!ids.length){aText(E,C?'Для '+surfGen(k)+' '+wd+' в каталоге ничего нет. Сейчас – '+aMN(cur)+'.':aCap(wd.replace('теплее','тёплых').replace('темнее','тёмных').replace('светлее','светлых'))+' вариантов для '+surfGen(k)+' в каталоге нет.',{o:[['Показать все варианты','fgo:'+k+':Покажи другие варианты']]});return true}
+  var cy=function(id){var q=rgbOf(MAT[id]);return q&&qc?Math.abs(q.y-qc.y)+(warm?0:Math.abs(q.w-qc.w)):0};
+  if(same.length)ids=same.concat(ids.filter(function(id){return same.indexOf(id)<0}));
+  ids.sort(function(a,b){var sa=C&&MAT[a].cat===C.cat?0:1,sb=C&&MAT[b].cat===C.cat?0:1;return sa-sb||(warm?cy(a)-cy(b):cost(E,a,k,'base').sum-cost(E,b,k,'base').sum)});
+  var say=C&&!same.length?'В категории «'+C.cat+'» '+wd+' ничего нет. '+aCap(wd)+' в других покрытиях для '+surfGen(k)+':':C?aCap(wd)+' для '+surfGen(k)+':':aCap(wd.replace('теплее','тёплые').replace('темнее','тёмные').replace('светлее','светлые'))+' варианты для '+surfGen(k)+':';
+  finOffer(E,ids,say,k);return true}
 
  /* вспомогательные: подписи кнопок и грамматика – меняем в данных, чтобы и ответ человека в чате был тем же словом */
  /* W6-8 (Алина 29.11 10:10, PM C7): материалы к покрытию – как в смете. «Нужно для укладки» в смете уже отмечено (идёт в корзину),
@@ -30507,6 +30570,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
      if(!ids.length){aSay(E,'no',aCap(tw)+'ых вариантов – '+cat.toLowerCase()+' для '+surfGen(tk)+' в каталоге нет.',{o:[['Показать все: '+cat.toLowerCase(),'say:покажи '+cat.toLowerCase()]]});return true}
      if(ids.length===1&&ids[0]===cb){aText(E,'На '+surfLoc(tk)+' уже '+aMN(cb)+' – других '+tw+'ых вариантов нет.');return true}
      finOffer(E,ids,(ids.length-(ids.indexOf(cb)>=0?1:0)===1?'Нашёлся один '+tw+'ый вариант.':aCap(tw)+'ые варианты для '+surfGen(tk)+'.'),tk);return true}}
+   if(finShade(E,raw,t,sf,cat))return true;
    if(!sf&&cat&&F.surf&&!fits(surfKind(F.surf))&&fits('wall')&&!/убери|удали|сними/.test(t)){aUser(E,raw);
     aSay(E,'ask',cat+' – для стен. Для какой стены подобрать?',{o:E.pts.map(function(p,i){return ['Стена '+(i+1),'fgo:w'+i+':'+raw,sm(E,'w'+i).base?MAT[sm(E,'w'+i).base].name:'Без покрытия']})});return true}}catch(x){}
    return f.apply(this,arguments)};finX.__w6=1}catch(e){}}
@@ -30524,7 +30588,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  var KTO={wall:'к стене',floor:'к полу',ceil:'к потолку'},KON={wall:'на стене',floor:'на полу',ceil:'на потолке'};
  var short=function(n){return String(n).replace(/^(Обои|Краска|Плитка|Ламинат|Керамогранит|Линолеум|Натяжной потолок)\s+/,'')};
  function lastW6(E){for(var i=E.chat.length-1;i>=0;i--){var m=E.chat[i];if(m.w==='a')return m.c&&m.c.w6?m:null}return null}
- function tryW6(E,k,id){var F=E.fin;if(F.surf!==k){F.surf=k;F.zform=null}F.target='base';F.mode='try';F.tryMat=id;F.tryDir=null;F.dirOpen=false;F.recBase=id;
+ function tryW6(E,k,id){var F=E.fin;if(F.surf!==k){F.surf=k;F.zform=null}F.target='base';F.mode='try';F.tryMat=id;F.w6try=id;F.tryDir=null;F.dirOpen=false;F.recBase=id;
   E.status='Примерка: '+MAT[id].name+'. Комната пока не изменена.';if(E.view==='3d'&&k[0]==='w'&&typeof faceWall==='function')faceWall(E,+k.slice(1))}
 
  /* ===== W6-8 (29.11, Алина 19:47 / 29.11 10:10; страница «Система помощника» §3, §5): примерка, замена и «дешевле» – один блок =====
@@ -30589,7 +30653,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  /* W6-11 (W8 29.11): тон «светлый/тёмный» – по варианту и названию (aTone), а не только по полю lum:
     «светлый ламинат на пол» не находил «Дуб Натур» (у него lum=2, вариант «Светлый дуб»). Одна правда для всего подбора. */
  function fixLum(){try{Object.keys(MAT).forEach(function(id){var M=MAT[id];if(M&&typeof aTone==='function'){var t=aTone(M);if(t!=null)M.lum=t}})}catch(e){}}
- function setup(){fixLum();wrapSplit();wrapBatchPlan();wrapBatch();wrapNote();wrapEstAlts();wrapF('ai');wrapF('aiOpt');wrapCard();wrapRender();wrapFin();wrapEst();wrapStage('planX');wrapStage('furX');wrapOffer();wrapAct();hook();setup10()}
+ function setup(){fixLum();hookLeave();wrapSplit();wrapBatchPlan();wrapBatch();wrapNote();wrapEstAlts();wrapF('ai');wrapF('aiOpt');wrapCard();wrapRender();wrapFin();wrapEst();wrapStage('planX');wrapStage('furX');wrapOffer();wrapAct();hook();setup10()}
 
  /* разметка карточки: «Примерить» – бирюзовая S 40; в подтверждении главная кнопка – бирюзовая */
  /* ===== W6-9 (29.11 19:01, Алина + аудит): помощник как продавец-консультант, а не форма =====
@@ -30764,7 +30828,11 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
    return '<div class="ro-w6-sum">'+r+'<div class="ro-w6-st"><span>Итого</span><b>'+rub(C.total)+'</b></div></div>'}catch(e){return ''}}
 
  /* несколько просьб в одном сообщении: без вопроса «Выполнить по порядку?» – обратимое делаем сразу, отменяется одной кнопкой «Отменить всё» */
- function wrapBatchPlan(){try{if(aBatchPlan.__w6)return;var f=aBatchPlan;aBatchPlan=function(s,raw){var r=f.apply(this,arguments);try{if(r&&s.E.aiBatch){var E=s.E,m=E.chat[E.chat.length-1];if(m&&m.o&&m.o.some(function(x){return x[1]==='batch'}))E.chat.pop();aBatchRun(s)}}catch(x){}return r};aBatchPlan.__w6=1}catch(e){}}
+ function wrapBatchPlan(){try{if(aBatchPlan.__w6)return;var f=aBatchPlan;aBatchPlan=function(s,raw){var r=f.apply(this,arguments);
+   /* W6-12: «сделай стены потеплее, а пол темнее» – два дела по отделке без слова-покрытия: раньше не делилось, отвечал только про пол */
+   try{if(!r&&s.E&&s.E.phase!=='create'){var SH=/теплее|потепл|темнее|потемн|светлее|посветл/,ps=aSplit(raw);
+    if(ps.length>1&&ps.some(function(p){return SH.test(aiNorm(p))})&&ps.every(function(p){var n=aiNorm(p);return (SH.test(n)&&/стен|(^| )пол|потол/.test(n))||aStageOf(s.E,n)==='fin'})){aUser(s.E,raw);finishBatch(s,ps.map(function(p){return p.replace(/^(а|и)\s+/i,'')}));return true}}}catch(x){}
+   try{if(r&&s.E.aiBatch){var E=s.E,m=E.chat[E.chat.length-1];if(m&&m.o&&m.o.some(function(x){return x[1]==='batch'}))E.chat.pop();aBatchRun(s)}}catch(x){}return r};aBatchPlan.__w6=1}catch(e){}}
  function batchTitles(E,n0){for(var i=Math.max(0,n0);i<E.chat.length;i++){var m=E.chat[i];if(m.w!=='a'||!m.c||!m.c.list)continue;var t=String(m.c.title||'');
    t=t.replace(/^Сделал всё, \d+ из \d+\.$/,'Сделал:').replace(/^Сделал 0 из \d+\. По одному пункту нужен ваш ответ, он ниже\.$/,'Сначала уточню одно.').replace(/^Сделал (\d+) из (\d+)\. По одному пункту нужен ваш ответ, он ниже\.$/,'Сделал $1 из $2, по одному нужен ваш ответ.');
    if(m.c.k!=='ok'&&/^Сначала уточню/.test(t))m.c.k='ask';m.c.title=m.t=t;
@@ -30777,9 +30845,9 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
     var out=E.chat.slice(n0),last=out[out.length-1];
     if(last&&(last.c&&last.c.w6||last.o&&last.o.length||last.c&&/^(ask|conf)$/.test(last.c.k))){
      E.w6rest=list.length?list:null;E.w6fresh=fresh?1:0;E.w6askI=E.chat.length-1;break}}
-   E.rtab='ai'}
+   E.rtab='ai';if(S.dev==='m')E.sheet='ai';try{cleanNames(E,0)}catch(x){}}
   function wrapBatch(){try{if(aBatchRun.__w6)return;var f=aBatchRun;aBatchRun=function(s){var E=s.E,list=(E.aiBatch||[]).slice(),n0=E.chat.length;
-    if(list.length&&list.every(function(p){return aStageOf(E,aiNorm(p))==='fin'}))return finishBatch(s,list);
+    if(list.length&&list.every(function(p){var n=aiNorm(p);return aStageOf(E,n)==='fin'||/теплее|потепл|темнее|потемн|светлее|посветл/.test(n)&&/стен|(^| )пол|потол/.test(n)}))return finishBatch(s,list);
     var r=f.apply(this,arguments);
    try{var ord={plan:0,fin:1,fur:2},srt=list.map(function(p){return [p,aStageOf(E,aiNorm(p))||'plan']}).sort(function(a,b){return ord[a[1]]-ord[b[1]]}).map(function(x){return x[0]});
     var sm2=null;for(var i=E.chat.length-1;i>=n0;i--){var m=E.chat[i];if(m.w==='a'&&m.c&&m.c.list){sm2=m;break}}
@@ -30800,7 +30868,10 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
 
  /* названия без цвета после запятой («Краска «Базис», белая» → «Краска «Базис»»): цвет – внутри карточки товара (Алина 29.11 20:01) */
  var NOCOL=/(«[^»]+»),\s+(?!дешевле|дороже|для |по |так |если |а |но |и |в |на |сейчас)[а-яё][а-яё\- ]*?(?=[.;:)]|,\s|\s(?:на|вместо|к|со|с|из|в|у)\s|$)/g;
- function noCol(x){return String(x==null?'':x).replace(NOCOL,'$1').replace(/ Могу поставить по-другому\.$/,' Куда поставить?')}
+ /* W6-12 (PM 01.12): цвет из названия убираем, только если товар с таким именем один. «Краска «Комфорт»» бывает светлый шалфей и белая –
+    в подборке было две одинаковые строки «Краска «Комфорт»». Теперь у таких – цвет в названии. */
+ var AMB=null;function ambQ(){if(AMB)return AMB;AMB={};var n={};try{Object.keys(MAT).forEach(function(id){var m=String(MAT[id].name).match(/«[^»]+»/);if(m)n[m[0]]=(n[m[0]]||0)+1})}catch(e){}Object.keys(n).forEach(function(q){if(n[q]>1)AMB[q]=1});return AMB}
+ function noCol(x){return String(x==null?'':x).replace(NOCOL,function(all,q){return ambQ()[q]?all:q}).replace(/ Могу поставить по-другому\.$/,' Куда поставить?')}
  function cleanNames(E,n0){for(var i=Math.max(0,n0);i<E.chat.length;i++){var m=E.chat[i];if(m.w!=='a')continue;if(m.c){if(m.c.k==='no'&&m.o&&m.o.length&&/\?\s*$/.test(noCol(m.c.title||'')))m.c.k='ask';if(m.c.note)m.c.note=NB(m.c.note)}if(m.c){m.c.title=noCol(m.c.title);if(m.c.rows)m.c.rows=m.c.rows.map(function(r){return [noCol(r[0]),r[1]]})}if(m.c)m.c.title=NB(m.c.title);m.t=NB(noCol(m.t));if(m.o)m.o.forEach(function(x){if(x[2])x[2]=noCol(x[2])})}}
  /* дизайн-проект (W3-14, образец 01.12): 2 990 ₽ за объект, один в заказе бесплатно к материалам от 50 000 ₽.
     Строка корзины – та же, что у W3-14: артикул DP-<код объекта>, ro-w3-dp {obj, rooms[]}; галочка – в «Составе сметы». */
@@ -36618,6 +36689,23 @@ html body footer.shop-footer.shop-footer .shop-footer-legal>*:not(#z1):not(#z2):
 html body footer.shop-footer.shop-footer .shop-footer-legal>a:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){display:inline-flex!important;align-items:center!important;min-height:44px!important;padding:0!important}
 }
 </style>
+<script id="ro-w3-18-acc">
+/* W3-18: вход из оформления заказа – без демо-профиля «Анна Соколова»: новый номер – пустой профиль,
+   имя и адрес оформление берёт из того, что ввёл гость, и сохраняет после заказа */
+(function(){
+ if(typeof loggedIn!=='function'||typeof L==='undefined')return;
+ var _li=loggedIn;
+ loggedIn=function(){
+  var fromCk=/checkout/.test(String(L.back||''))&&L.mode!=='change'&&L.via!=='mail';
+  var ph=String(L.phone||'').replace(/\D/g,'');if(ph.length===10)ph='7'+ph;
+  if(!fromCk||!ph||ph==='79271234567')return _li.apply(this,arguments);
+  var old=null;try{old=JSON.parse(localStorage.getItem('ro-user')||'null')}catch(e){}
+  var u=old&&String(old.phone)===ph?old:{phone:ph,name:'',email:'',addresses:[]};
+  setUser(u);send({type:'auth:login',user:u});
+  if(L.back){var b=L.back;L.back=null;if(!framed)nav(b);return}
+  route()};
+})();
+<%/script>
 </body>
 </html>
 </script>
@@ -37983,7 +38071,7 @@ const W7T = () => { const c = W7C(), R = c.rub, T = W7D().tk || {}, m = c.method
 const W7O = () => { const c = W7C(); let L = []; try { L = W7D().cities.map(x=>x.name).filter(n=>n !== c.name); } catch(_) {}
   if (!L.length) return '';
   const rows = L.map(n=>{ let t = []; try { t = parent.roW7Parts(n); } catch(_) {} return [n, String(t[0]||'').replace(/^Доставка /,''), W7NB(t[1])]; });
-  return W7CARD('d-other', 'Другие города', rows, 'Не нашли свой город? Напишите на '+MAIL+' – уточним, сможем ли доставить.'); };
+  return W7CARD('d-other', 'Другие города', rows, 'Не нашли свой город? Напишите на <a class="text-link inline" href="mailto:help@remonline.ru">help@remonline.ru</a> – уточним, сможем ли доставить.'); };
 const MAIL = 'example@mail.ru';
 const PRICE = 'N ₽', DAYS = 'N дней', REPLY = 'N часов';
 const inLink = (t,k) => `<a class="text-link inline" href="#/info/${k}" data-route>${t}</a>`;
@@ -38681,6 +38769,7 @@ var CSS='@font-face{font-family:Manrope;src:url("../../assets/7126dfc2280a.ttf")
 '@media (hover:hover){.ro-w7-op:hover{border-color:#7FB9C2}.ro-w7-op[aria-checked=true]:hover{border-color:#19CBD8}}'+
 '.ro-w7-op:focus-visible{outline:0;border-color:#006B79;box-shadow:inset 0 0 0 1px #006B79}'+
 '.ro-w7-nt{margin:16px 0 0;font:400 14px/21px Manrope,system-ui,sans-serif;color:#566273}'+
+'.ro-w7-nt a{color:#006B79;font-weight:600;text-decoration:none;border-radius:4px}.ro-w7-nt a:hover{text-decoration:underline;text-underline-offset:4px}.ro-w7-nt a:focus-visible{outline:2px solid #006B79;outline-offset:2px}'+
 '.ro-w7-sf{box-sizing:border-box;width:100%;height:52px;margin:0 0 12px;padding:0 16px;border:1px solid #BCDDE2;border-radius:10px;background:#fff;box-shadow:inset 0 1px 2px rgba(21,42,75,.05);font:400 16px/24px Manrope,system-ui,sans-serif;color:#152A4B}'+
 '.ro-w7-sf::placeholder{color:#566273}.ro-w7-sf:focus{outline:0;border-color:#006B79}'+
 '.ro-w7-ls{max-height:min(420px,60vh);overflow:auto}.ro-w7-no{margin:0;font:600 16px/24px Manrope,system-ui,sans-serif}'+
@@ -38694,7 +38783,7 @@ function build(){if(ov)return;var st=document.createElement('style');st.id='ro-w
   ov.innerHTML='<div class="ro-w7-dl" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ro-w7-h"><div class="ro-w7-hd"><h2 id="ro-w7-h">Ваш город</h2><button type="button" class="ro-w7-x" aria-label="Закрыть">'+X+'</button></div>'+
    (D.cities.length>8?'<input type="search" class="ro-w7-sf" placeholder="Найти город" aria-label="Найти город" autocomplete="off">':'')+
    '<div class="ro-w7-ls" role="radiogroup" aria-labelledby="ro-w7-h"></div>'+
-   '<p class="ro-w7-nt">Не нашли свой город? Напишите на example@mail.ru – уточним, сможем ли доставить.</p></div>';
+   '<p class="ro-w7-nt">Не нашли свой город? Напишите на <a class=\"text-link inline\" href=\"mailto:help@remonline.ru\">help@remonline.ru</a> – уточним, сможем ли доставить.</p></div>';
   document.body.appendChild(ov);
   ov.addEventListener('mousedown',function(e){if(e.target===ov)close()});
   ov.querySelector('.ro-w7-x').addEventListener('click',close);
