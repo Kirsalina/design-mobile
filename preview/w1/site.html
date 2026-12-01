@@ -30984,7 +30984,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   else if(b)parent.postMessage({ro:1,type:'nav',path:'back'},'*');
  }
  function close(){
-  document.documentElement.classList.remove('ro-w1-ovm');clearPending();P=null;S.dd=null;draw();if(originFocus&&originFocus.isConnected)originFocus.focus();originFocus=null;
+  /* PM-w1-no-jump-close */if(!(P&&P.over))document.documentElement.classList.remove('ro-w1-ovm');clearPending();P=null;S.dd=null;draw();if(originFocus&&originFocus.isConnected)originFocus.focus({preventScroll:true});originFocus=null;
  }
  function rooms(){
   if(P.oi!=='new')return (S.objs[P.oi]||{}).rooms||[];
@@ -31068,7 +31068,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
    dl.style.height=oldH+'px';dl.getBoundingClientRect();dl.style.transition='height .2s ease';dl.style.height=newH+'px';
    var done=function(){dl.style.height='';dl.style.transition=''};dl.addEventListener('transitionend',done,{once:true});setTimeout(done,260);
   }box.querySelector('.ro-w1-body').scrollTop=scroll;
-  if(focus){P.revealStep=P.step;box.querySelector('#ro-w1-picker-title').focus()}
+  if(focus){P.revealStep=P.step;box.querySelector('#ro-w1-picker-title').focus({preventScroll:true})}
   if(P.revealStep===P.step){
    var body=box.querySelector('.ro-w1-body');
    viewObserver=new ResizeObserver(function(){
@@ -31088,7 +31088,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  function login(){
   pendingLogin={version:22,at:Date.now(),picker:JSON.parse(JSON.stringify(P))};
   try{sessionStorage.setItem(RESUME_KEY,JSON.stringify(pendingLogin))}catch(x){}
-  var wasOver=P.over;P=null;S.dd=null;document.documentElement.classList.remove('ro-w1-ovm');draw();
+  var wasOver=P.over;P=null;S.dd=null;if(!wasOver)document.documentElement.classList.remove('ro-w1-ovm');draw();
   if(wasOver)parent.postMessage({ro:1,type:'w1:over',done:false},'*');
   /* Штатный вход сайта. После него восстанавливаем весь шаг, не только kind. */
   parent.postMessage({ro:1,type:'nav',path:'/login?back='+encodeURIComponent('/ctor?w1resume=1')},'*');
@@ -31225,7 +31225,8 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   ['wheel','touchmove','pointerdown'].forEach(function(type){document.addEventListener(type,manualScroll,{capture:true,passive:true})});
   addEventListener('message',function(ev){
    if(ev.source!==parent||!ev.data||!ev.data.ro)return;
-   if(ev.data.type==='w1:pick'&&ev.data.intent){var it=ev.data.intent;document.documentElement.classList.add('ro-w1-ovm');open(it.kind,it.sku,'');P.over=true;requestAnimationFrame(function(){requestAnimationFrame(function(){if(P&&P.over)draw()})});return}
+   if(ev.data.type==='w1:hidden'){document.documentElement.classList.remove('ro-w1-ovm');return}
+   if(ev.data.type==='w1:pick'&&ev.data.intent){var it=ev.data.intent;document.documentElement.classList.add('ro-w1-ovm');open(it.kind,it.sku,'');P.over=true;parent.postMessage({ro:1,type:'w1:over',on:true},'*');requestAnimationFrame(function(){requestAnimationFrame(function(){if(P&&P.over)draw()})});return}
    if(ev.data.type==='login:closed'&&readPending())requestAnimationFrame(function(){resume()});
    if(ev.data.type==='auth'&&ev.data.user){S.auth='user';S.anon=false}
   });
@@ -38788,18 +38789,19 @@ const w1Intent=h=>{const i=h.indexOf('?'),p=i<0?h:h.slice(0,i),q=new URLSearchPa
  if(p==='/ctor'&&q.get('ai'))return {kind:'ai'};
  if(/^(catalog|estimate)$/.test(q.get('w1kind')||''))return {kind:q.get('w1kind')};
  return null};
-function w1Layer(){const f=frames.ctor;f.hidden=false;f.classList.add('ro-over');f.style.visibility='';setTimeout(()=>{try{f.focus()}catch(e){}},0)}
+/* PM-w1-no-jump */
+function w1Layer(){const f=frames.ctor;f.classList.add('ro-over');f.hidden=false;f.style.visibility='';}
 function w1Show(t){
  if(w1Over&&frames.ctor&&!frames.ctor.classList.contains('ro-over'))w1Over=null;
- const go=()=>{if(!frames.ctor||!ready.ctor||!shown.ctor)return false;w1Over={from:curMod};w1Url=null;w1Layer();post('ctor',{type:'w1:pick',intent:t});return true};
+ const go=()=>{if(!frames.ctor||!ready.ctor||!shown.ctor)return false;w1Over={from:curMod};w1Url=null;post('ctor',{type:'w1:pick',intent:t});return true};
  if(go())return;
  if(!frames.ctor){mount('ctor');if(frames.ctor)frames.ctor.hidden=true}
  let n=0;const iv=setInterval(()=>{if(go()||++n>200)clearInterval(iv)},50)}
-function w1Hide(){const f=frames.ctor;w1Over=null;if(!f)return;f.classList.remove('ro-over');if(curMod!=='ctor')f.hidden=true}
+function w1Hide(){const f=frames.ctor;w1Over=null;if(!f)return;f.classList.remove('ro-over');if(curMod!=='ctor')f.hidden=true;post('ctor',{type:'w1:hidden'})}
 window.addEventListener('message',e=>{const d=e.data;if(!d||!d.ro)return;
  const mod=Object.keys(frames).find(k=>frames[k].contentWindow===e.source);if(!mod)return;
  if(mod==='ctor'&&d.type==='w1:over'){e.stopImmediatePropagation();
-  if(d.on){if(!w1Over&&curMod!=='ctor'){w1Over={from:curMod};w1Layer()}return}
+  if(d.on){if(curMod!=='ctor'){if(!w1Over)w1Over={from:curMod};w1Layer()}return}
   const url=w1Url;w1Hide();setWhere(curMod);
   if(d.done)nav('#'+(url||'/objects'),{fromModule:'ctor'});
   return}
