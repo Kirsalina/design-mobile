@@ -41,8 +41,10 @@ html body .hd nav:not(.mmenu) .nv,html body #ui header .nv,html body #design-app
 /* PM 01.12: в подвале «Ваш ремонт» – «Готовые интерьеры» первым пунктом, во всех частях (Алина 21:36) */
 (function(){if(window.__roPmFdes)return;window.__roPmFdes=1;
 function add(){document.querySelectorAll('footer nav[aria-label="Ваш ремонт"]').forEach(function(n){if(n.querySelector('.ro-pm-fdes'))return;var a0=n.querySelector('a');if(!a0)return;
- var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#ro-designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
- a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}});n.insertBefore(a,a0)})}
+ var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#/designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
+ n.insertBefore(a,a0)})}
+function go(e){var a=e.target&&e.target.closest&&e.target.closest('.ro-pm-fdes');if(!a)return;e.preventDefault();e.stopImmediatePropagation();if(e.type!=='click')return;try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}}
+['pointerdown','mousedown','touchstart','click'].forEach(function(t){window.addEventListener(t,function(e){var a=e.target&&e.target.closest&&e.target.closest('.ro-pm-fdes');if(!a)return;if(t==='click')go(e);else e.stopImmediatePropagation()},true)});
 add();document.addEventListener('DOMContentLoaded',add);try{new MutationObserver(function(){add()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
 <%/script><script id="ro-pm-logo-home">
 /* Capture before module-specific navigation: ctor brand previously pointed to ctor. */
@@ -9335,8 +9337,10 @@ html body .hd nav:not(.mmenu) .nv,html body #ui header .nv,html body #design-app
 /* PM 01.12: в подвале «Ваш ремонт» – «Готовые интерьеры» первым пунктом, во всех частях (Алина 21:36) */
 (function(){if(window.__roPmFdes)return;window.__roPmFdes=1;
 function add(){document.querySelectorAll('footer nav[aria-label="Ваш ремонт"]').forEach(function(n){if(n.querySelector('.ro-pm-fdes'))return;var a0=n.querySelector('a');if(!a0)return;
- var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#ro-designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
- a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}});n.insertBefore(a,a0)})}
+ var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#/designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
+ n.insertBefore(a,a0)})}
+function go(e){var a=e.target&&e.target.closest&&e.target.closest('.ro-pm-fdes');if(!a)return;e.preventDefault();e.stopImmediatePropagation();if(e.type!=='click')return;try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}}
+['pointerdown','mousedown','touchstart','click'].forEach(function(t){window.addEventListener(t,function(e){var a=e.target&&e.target.closest&&e.target.closest('.ro-pm-fdes');if(!a)return;if(t==='click')go(e);else e.stopImmediatePropagation()},true)});
 add();document.addEventListener('DOMContentLoaded',add);try{new MutationObserver(function(){add()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
 <%/script><script id="ro-pm-logo-home">
 /* Capture before module-specific navigation: ctor brand previously pointed to ctor. */
@@ -20523,8 +20527,10 @@ html body .hd nav:not(.mmenu) .nv,html body #ui header .nv,html body #design-app
 /* PM 01.12: в подвале «Ваш ремонт» – «Готовые интерьеры» первым пунктом, во всех частях (Алина 21:36) */
 (function(){if(window.__roPmFdes)return;window.__roPmFdes=1;
 function add(){document.querySelectorAll('footer nav[aria-label="Ваш ремонт"]').forEach(function(n){if(n.querySelector('.ro-pm-fdes'))return;var a0=n.querySelector('a');if(!a0)return;
- var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#ro-designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
- a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}});n.insertBefore(a,a0)})}
+ var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#/designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
+ n.insertBefore(a,a0)})}
+function go(e){var a=e.target&&e.target.closest&&e.target.closest('.ro-pm-fdes');if(!a)return;e.preventDefault();e.stopImmediatePropagation();if(e.type!=='click')return;try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}}
+['pointerdown','mousedown','touchstart','click'].forEach(function(t){window.addEventListener(t,function(e){var a=e.target&&e.target.closest&&e.target.closest('.ro-pm-fdes');if(!a)return;if(t==='click')go(e);else e.stopImmediatePropagation()},true)});
 add();document.addEventListener('DOMContentLoaded',add);try{new MutationObserver(function(){add()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
 <%/script><script id="ro-pm-logo-home">
 /* Capture before module-specific navigation: ctor brand previously pointed to ctor. */
@@ -31802,8 +31808,10 @@ html body .hd nav:not(.mmenu) .nv,html body #ui header .nv,html body #design-app
 /* PM 01.12: в подвале «Ваш ремонт» – «Готовые интерьеры» первым пунктом, во всех частях (Алина 21:36) */
 (function(){if(window.__roPmFdes)return;window.__roPmFdes=1;
 function add(){document.querySelectorAll('footer nav[aria-label="Ваш ремонт"]').forEach(function(n){if(n.querySelector('.ro-pm-fdes'))return;var a0=n.querySelector('a');if(!a0)return;
- var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#ro-designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
- a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}});n.insertBefore(a,a0)})}
+ var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#/designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
+ n.insertBefore(a,a0)})}
+function go(e){var a=e.target&&e.target.closest&&e.target.closest('.ro-pm-fdes');if(!a)return;e.preventDefault();e.stopImmediatePropagation();if(e.type!=='click')return;try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}}
+['pointerdown','mousedown','touchstart','click'].forEach(function(t){window.addEventListener(t,function(e){var a=e.target&&e.target.closest&&e.target.closest('.ro-pm-fdes');if(!a)return;if(t==='click')go(e);else e.stopImmediatePropagation()},true)});
 add();document.addEventListener('DOMContentLoaded',add);try{new MutationObserver(function(){add()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
 <%/script><script id="ro-pm-logo-home">
 /* Capture before module-specific navigation: ctor brand previously pointed to ctor. */
@@ -36814,8 +36822,10 @@ html body .hd nav:not(.mmenu) .nv,html body #ui header .nv,html body #design-app
 /* PM 01.12: в подвале «Ваш ремонт» – «Готовые интерьеры» первым пунктом, во всех частях (Алина 21:36) */
 (function(){if(window.__roPmFdes)return;window.__roPmFdes=1;
 function add(){document.querySelectorAll('footer nav[aria-label="Ваш ремонт"]').forEach(function(n){if(n.querySelector('.ro-pm-fdes'))return;var a0=n.querySelector('a');if(!a0)return;
- var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#ro-designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
- a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}});n.insertBefore(a,a0)})}
+ var a=document.createElement('a');a.className='ro-pm-fdes';a.href='#/designs';a.textContent='Готовые интерьеры';if(a0.className)a.className+=' '+a0.className;
+ n.insertBefore(a,a0)})}
+function go(e){var a=e.target&&e.target.closest&&e.target.closest('.ro-pm-fdes');if(!a)return;e.preventDefault();e.stopImmediatePropagation();if(e.type!=='click')return;try{parent.postMessage({ro:1,type:'nav',path:'/designs'},'*')}catch(x){}}
+['pointerdown','mousedown','touchstart','click'].forEach(function(t){window.addEventListener(t,function(e){var a=e.target&&e.target.closest&&e.target.closest('.ro-pm-fdes');if(!a)return;if(t==='click')go(e);else e.stopImmediatePropagation()},true)});
 add();document.addEventListener('DOMContentLoaded',add);try{new MutationObserver(function(){add()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
 <%/script><script id="ro-pm-logo-home">
 /* Capture before module-specific navigation: ctor brand previously pointed to ctor. */
