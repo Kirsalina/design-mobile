@@ -32047,18 +32047,23 @@ html.ro-w1-ovm #ro-w1-picker,html.ro-w1-ovm #ro-w1-picker *{visibility:visible!i
 #ui .rsw-sheet .ro-w1d-q:not(.ro-w1d-oh){display:none}
 #ui .rsw-it.ro-w1d-add .rsw-pic{display:grid;place-items:center;color:#006B79}
 #ui .rsw-it.ro-w1d-add .rsw-nt{color:#006B79}
-#ui .ro-w1d-f{position:relative;display:flex;flex-direction:column;gap:4px;margin:0 12px 12px}
-#ui .ro-w1d-f label{font:400 13px/18px Manrope,system-ui,sans-serif;color:#566273}
-#ui .ro-w1d-f input,#ui .ro-w1d-f select{width:100%;height:44px;padding:0 12px;border:1px solid #BCC6D2;border-radius:10px;background:#fff;font:400 15px/20px Manrope,system-ui,sans-serif;color:#152A4B}
-#ui .ro-w1d-f input:focus-visible,#ui .ro-w1d-f select:focus-visible{outline:2px solid #19CBD8;outline-offset:1px}
-#ui .ro-w1d-hint{font:400 12px/16px Manrope,system-ui,sans-serif;color:#566273}
-#ui .ro-w1d-sug{position:absolute;z-index:5;top:100%;left:0;right:0;margin-top:4px;max-height:220px;overflow:auto;background:#fff;border:1px solid #E3E6EA;border-radius:10px;box-shadow:0 8px 24px rgba(21,42,75,.12)}
-#ui .ro-w1d-sug button{display:block;width:100%;padding:10px 12px;border:0;background:none;text-align:left;font:400 14px/20px Manrope,system-ui,sans-serif;color:#152A4B;cursor:pointer}
-#ui .ro-w1d-sug button:hover{background:#EEF5F6}
+#ui .rsw-pop{max-height:calc(100vh - 150px);overflow-y:auto;overscroll-behavior:contain}
+#ui .ro-w1d-fld{margin:0 12px 12px!important}
+/* списки раскрываются внутри меню (не обрезаются краем меню) */
+#ui .ro-w1d-fld .addr-list,#ui .ro-w1d-fld .room-options{position:static!important;inset:auto!important;margin-top:4px!important;max-height:none!important;width:auto!important;box-shadow:none!important}
+#ui .ro-w1d-found{display:flex;gap:6px;align-items:flex-start;margin:-4px 12px 12px;font:400 13px/18px Manrope,system-ui,sans-serif;color:#006B79}
+#ui .ro-w1d-found svg{flex:none;width:16px;height:16px;margin-top:1px}
+#ui .ro-w1d-found.no{color:#566273}
 #ui .ro-w1d-sch{margin:0 12px 12px;display:flex;justify-content:center}
 #ui .ro-w1d-sch .aptsch{margin:0;width:100%}
 #ui .ro-w1d-sch svg{max-height:160px;width:100%}
 #ui .ro-w1d-go{margin:0 12px 8px}#ui .ro-w1d-go .btn{width:100%}
+#ui .ro-w1d-2{display:flex;gap:8px}#ui .ro-w1d-2 .btn{flex:1}
+#ui .ro-w1d-oh2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-right:8px}
+#ui .ro-w1d-oh2 .ro-w1d-q{display:block!important;min-width:0;overflow-wrap:anywhere}
+#ui .ro-w1d-ren{flex:none;display:flex;align-items:center;gap:4px;padding:6px 8px;border:0;border-radius:8px;background:none;color:#006B79;font:600 13px/18px Manrope,system-ui,sans-serif;cursor:pointer}
+#ui .ro-w1d-ren:hover{background:#EEF5F6}#ui .ro-w1d-ren svg{width:16px;height:16px}
+#ui .rsw-sheet .ro-w1d-oh2 .ro-w1d-q{font-size:15px}
 #ui .ro-w1d-note{margin:4px 12px 8px;font:400 13px/18px Manrope,system-ui,sans-serif;color:#566273}
 #ui .rsw-it.ro-w1d-apt{flex-wrap:wrap;align-items:flex-start}
 #ui .rsw-it.ro-w1d-apt .aptsch{flex:1 0 100%;margin:8px 0 0;max-height:120px;display:flex;justify-content:center}
@@ -32076,12 +32081,76 @@ html.ro-w1-ovm #ro-w1-picker,html.ro-w1-ovm #ro-w1-picker *{visibility:visible!i
 </style>
 <script id="ro-w1-31-demo">
 /* ДЕМО W1-31: вход без окна. Не в основу. */
+var APTF=[
+ ['stm','Старая московская','Панельные дома 1970–1985 годов',250,[
+  ['1','1-комнатная, без балкона',[['Комната','living',18.6,0,0,1],['Кухня','kitchen',6.4,0,0,1],['Прихожая','entry',4.2,0,0,0],['Санузел','combo',2.8,0,0,0]]],
+  ['2s','2-комнатная «самолёт»',[['Комната','living',17.0,3.05,5.58,1],['Комната','bed',12.7,3.07,4.14,1],['Кухня','kitchen',6.1,2.28,2.67,1],['Прихожая','entry',7.4,4.15,0,0],['Кладовая','store',1.9,1.41,1.36,0],['Ванная','bath',2.3,0,0,0],['Туалет','wc',1.2,0,0,0],['Балкон','balcony',1.4,0,0,0]]],
+  ['1k','1-комнатная, с балконом',[['Комната','living',17.1,3.08,5.56,1],['Кухня','kitchen',6.0,2.27,0,1],['Прихожая','entry',4.1,0,0,0],['Санузел','combo',2.8,0,0,0,1],['Балкон','balcony',1.7,0,0,0]]],
+  ['2t','2-комнатная «трамвай»',[['Комната','living',17.2,3.07,5.59,1],['Комната','bed',11.6,2.47,4.70,1],['Кухня','kitchen',6.3,2.32,2.71,1],['Прихожая','entry',5.3,2.45,0,0],['Ванная','bath',2.3,1.55,0,0],['Туалет','wc',0.9,0,0,0,1],['Кладовая','store',1.0,0,0,0],['Кладовая','store',1.0,0,0,0],['Балкон','balcony',1.2,0,0,0]]],
+  ['2b','2-комнатная, без балкона',[['Комната','living',18.2,0,0,1],['Комната','bed',10.5,0,0,1],['Кухня','kitchen',6.6,0,0,1],['Прихожая','entry',6.0,0,0,0],['Ванная','bath',2.1,0,0,0],['Туалет','wc',0.8,0,0,0]]],
+  ['3','3-комнатная, девятиэтажка',[['Комната','living',19.0,0,0,1],['Комната','bed',11.3,0,0,1],['Комната','kids',8.3,0,0,1],['Кухня','kitchen',5.9,0,0,1],['Прихожая','entry',9.3,0,0,0],['Ванная','bath',2.1,0,0,0],['Туалет','wc',0.8,0,0,0],['Балкон','balcony',1.0,0,0,0]]],
+  ['3f','3-комнатная, пятиэтажка',[['Комната','living',17.1,3.05,5.58,1],['Комната','bed',17.0,3.05,5.58,1],['Комната','kids',10.3,2.47,4.17,1],['Кухня','kitchen',6.0,2.28,2.63,1],['Прихожая','entry',9.0,0,0,0],['Ванная','bath',2.3,0,0,0],['Туалет','wc',1.2,0,0,0],['Балкон','balcony',1.4,0,0,0]]],
+  ['3p','3-комнатная с проходной комнатой',[['Комната','living',20.4,3.20,0,1],['Комната','bed',12.9,2.60,4.96,1],['Комната','kids',11.7,2.57,4.57,1],['Кухня','kitchen',6.0,2.57,2.32,1],['Прихожая','entry',4.7,0,0,0],['Ванная','bath',2.1,1.52,1.37,0],['Туалет','wc',0.8,1.12,0.72,0],['Балкон','balcony',1.3,0,0,0]]],
+  ['3b','3-комнатная, без балкона',[['Комната','living',16.3,3.79,4.31,1],['Комната','bed',11.2,0,3.10,1],['Комната','kids',8.1,3.22,2.52,1],['Кухня','kitchen',6.1,2.63,0,1],['Прихожая','entry',8.1,0,0,0],['Кладовая','store',0.7,0,0,0],['Ванная','bath',2.1,0,0,0],['Туалет','wc',0.8,0,0,0]]],
+  ['3l','3-комнатная с лоджией',[['Комната','living',17.3,3.09,5.60,1],['Комната','bed',10.3,2.47,4.18,1],['Комната','kids',9.3,3.07,3.03,1],['Кухня','kitchen',7.1,2.28,3.10,1],['Прихожая','entry',7.2,2.16,0,0],['Ванная','bath',2.3,1.50,1.50,0],['Туалет','wc',1.2,0,0,0]]],
+  ['3t','3-комнатная «трапеция»',[['Комната','living',19.4,0,5.60,1],['Комната','bed',14.2,0,4.20,1],['Комната','kids',14.0,2.48,5.63,1],['Кухня','kitchen',6.1,2.28,2.65,1],['Прихожая','entry',9.6,0,0,0],['Кладовая','store',1.1,0,0,0],['Ванная','bath',2.4,1.55,1.55,0],['Туалет','wc',1.2,0,0,0]],255],
+  ['4','4-комнатная',[['Комната','living',17.3,3.09,5.60,1],['Комната','bed',14.8,0,5.60,1],['Комната','kids',12.9,3.10,4.15,1],['Комната','office',10.3,2.48,4.15,1],['Кухня','kitchen',6.1,2.28,2.67,1],['Прихожая','entry',10.5,0,0,0],['Кладовая','store',2.0,1.46,1.35,0],['Ванная','bath',2.3,1.50,1.54,0],['Туалет','wc',1.2,0,0,0]],255]]],
+ ['msk','Московская','Панельные девятиэтажки серии 121Т, комнаты изолированные',264,[
+  ['1','1-комнатная',[['Комната','living',17.1,3.06,5.60,1],['Кухня','kitchen',7.7,2.80,2.75,1],['Прихожая','entry',4.6,0,2.80,0],['Санузел','combo',2.3,0,0,0],['Кладовая','store',0.9,0,0,0],['Балкон','balcony',1.0,0,0,0]]],
+  ['2l','2-комнатная с лоджией',[['Комната','living',17.1,3.05,5.60,1],['Комната','bed',12.1,3.09,3.92,1],['Кухня','kitchen',8.7,2.80,3.10,1],['Прихожая','entry',8.5,3.08,0,0],['Ванная','bath',2.3,0,0,0],['Туалет','wc',1.2,1.44,0,0],['Лоджия','balcony',1.8,0,0,0]]],
+  ['2m','2-комнатная малометражка',[['Комната','living',12.2,3.10,3.93,1],['Комната','bed',8.6,3.07,2.79,1],['Кухня','kitchen',8.4,0,3.05,1],['Прихожая','entry',9.2,3.11,0,0],['Ванная','bath',2.3,0,0,0],['Туалет','wc',1.2,0,0,0]]],
+  ['3','3-комнатная',[['Комната','living',17.6,3.11,5.66,1],['Комната','bed',13.2,3.07,0,1],['Комната','kids',12.7,3.09,4.13,1],['Кухня','kitchen',7.6,2.48,3.00,1],['Прихожая','entry',10.5,0,0,0],['Кладовая','store',1.3,0,0,0],['Ванная','bath',2.3,0,0,0],['Туалет','wc',1.2,0,0,0],['Балкон','balcony',2.1,0,0,0]]],
+  ['4t','4-комнатная «трапеция»',[['Комната','living',18.9,0,5.60,1],['Комната','bed',14.1,0,4.20,1],['Комната','kids',10.4,2.47,4.22,1],['Комната','office',8.1,2.80,0,1],['Кухня','kitchen',7.6,2.46,0,1],['Прихожая','entry',12.3,0,0,0],['Кладовая','store',2.8,0,0,0],['Кладовая','store',1.3,0,0,0],['Ванная','bath',2.3,0,0,0],['Туалет','wc',1.2,0,0,0],['Балкон','balcony',1.5,0,0,0]],256]]],
+ ['tash','Ташкентская','Серия II-60, дома 12 и 16 этажей',264,[
+  ['1','1-комнатная',[['Комната','living',17.2,3.36,0,1],['Кухня','kitchen',8.1,2.40,0,1],['Прихожая','entry',4.2,2.03,0,0],['Санузел','combo',3.0,0,0,0]]],
+  ['2','2-комнатная',[['Комната','living',16.9,3.44,0,1],['Комната','bed',8.9,2.80,3.19,1],['Кухня','kitchen',6.9,2.28,0,1],['Прихожая','entry',6.6,2.28,0,0],['Ванная','bath',2.3,0,0,0],['Туалет','wc',1.6,0,0,0],['Балкон','balcony',2.9,0,0,0]]],
+  ['3','3-комнатная',[['Комната','living',16.1,3.48,4.62,1],['Комната','bed',8.9,2.84,3.14,1],['Комната','kids',7.1,3.48,2.07,1],['Кухня','kitchen',7.7,2.20,3.52,1],['Прихожая','entry',7.4,2.28,0,0],['Ванная','bath',2.3,0,0,0],['Туалет','wc',0.9,0,0,0]],260],
+  ['3c','3-комнатная с большим коридором',[['Комната','living',17.2,0,4.95,1],['Комната','bed',12.3,2.93,4.20,1],['Комната','kids',8.7,2.82,3.10,1],['Кухня','kitchen',7.1,2.31,0,1],['Прихожая','entry',11.6,4.15,0,0],['Ванная','bath',2.3,0,0,0],['Туалет','wc',0.9,0,0,0],['Балкон','balcony',3.1,0,0,0]]]]],
+ ['uly','Ульяновская','Панельные дома с 1990-х годов',263,[
+  ['1','1-комнатная',[['Комната','living',13.8,3.46,3.99,1],['Кухня','kitchen',8.1,2.88,2.80,1],['Прихожая','entry',3.3,0,0,0],['Ванная','bath',2.6,1.50,0,0],['Туалет','wc',1.0,1.22,0,0],['Лоджия','balcony',1.8,0,0,0]]],
+  ['1m','1-комнатная малометражка',[['Комната','living',14.3,3.60,0,1],['Кухня','kitchen',5.3,2.56,2.15,1],['Прихожая','entry',2.9,1.44,2.08,0],['Санузел','combo',3.1,0,0,0],['Лоджия','balcony',7.6,0,0,0]],260],
+  ['2','2-комнатная',[['Комната','living',19.1,3.56,0,1],['Комната','bed',13.0,3.49,3.72,1],['Кухня','kitchen',7.7,2.85,2.72,1],['Прихожая','entry',9.3,3.49,0,0],['Ванная','bath',2.6,0,0,0],['Туалет','wc',1.0,0,0,0],['Балкон','balcony',0.9,0,0,0]]],
+  ['2m','2-комнатная малометражка',[['Комната','living',13.8,0,0,1],['Комната','bed',8.8,0,0,1],['Кухня','kitchen',8.1,0,0,1],['Прихожая','entry',8.4,0,0,0],['Ванная','bath',2.7,0,0,0],['Туалет','wc',1.0,0,0,0],['Балкон','balcony',3.5,0,0,0]]],
+  ['3','3-комнатная',[['Комната','living',17.2,3.08,5.59,1],['Комната','bed',13.9,2.48,5.60,1],['Комната','kids',11.8,3.10,3.66,1],['Кухня','kitchen',8.7,3.08,2.81,1],['Прихожая','entry',12.7,5.12,0,0],['Кладовая','store',0.9,1.50,0.60,0],['Ванная','bath',2.6,1.51,1.75,0],['Туалет','wc',1.2,0,0,0],['Балкон','balcony',2.8,0,0,0]],253],
+  ['4','4-комнатная',[['Комната','living',22.6,6.24,0,1],['Комната','bed',18.3,3.07,5.95,1],['Комната','kids',12.7,3.05,4.18,1],['Комната','office',11.4,3.08,3.70,1],['Кухня','kitchen',7.2,3.11,2.30,1],['Прихожая','entry',17.0,0,0,0],['Коридор','hall',6.8,0,0,0],['Ванная','bath',2.6,0,0,0],['Туалет','wc',1.0,0,0,0],['Санузел','combo',3.5,0,0,0],['Лоджия','balcony',7.6,0,0,0],['Лоджия','balcony',7.6,0,0,0]]]]],
+ ['hru','Хрущёвская','Пятиэтажки, кухня до 6 м²',250,[
+  ['2','2-комнатная, проходная',[['Комната','living',19.0,0,0,1],['Комната','bed',13.9,0,0,1],['Кухня','kitchen',5.5,0,0,1],['Прихожая','entry',4.6,0,0,0],['Санузел','combo',2.9,0,0,0],['Балкон','balcony',0.9,0,0,0]]],
+  ['2s','2-комнатная «самолёт»',[['Комната','living',17.5,0,0,1],['Комната','bed',14.3,0,0,1],['Кухня','kitchen',5.7,0,0,1],['Коридор','hall',4.7,0,0,0],['Ванная','bath',2.1,0,0,0],['Туалет','wc',1.0,0,0,0]]],
+  ['1','1-комнатная',[['Комната','living',17.6,0,0,1],['Кухня','kitchen',5.5,0,0,1],['Прихожая','entry',3.5,0,0,0,1],['Санузел','combo',2.9,0,0,0,1]]],
+  ['3','3-комнатная',[['Комната','living',16.8,0,0,1],['Комната','bed',14.0,0,0,1],['Комната','kids',12.5,0,0,1],['Кухня','kitchen',6.1,0,0,1],['Коридор','hall',6.0,0,0,0,1],['Санузел','combo',2.9,0,0,0,1]]],
+  ['4','4-комнатная, торцевая',[['Комната','living',17.5,0,0,1],['Комната','bed',11.1,0,0,1],['Комната','kids',8.4,0,0,1],['Комната','office',8.3,0,0,1],['Кухня','kitchen',6.2,0,0,1],['Прихожая','entry',4.9,0,0,0],['Санузел','combo',3.0,0,0,0,1]]],
+  ['4b','4-комнатная, большая',[['Комната','living',18.5,0,0,1],['Комната','bed',10.8,0,0,1],['Комната','kids',10.2,0,0,1],['Комната','office',9.4,0,0,1],['Кухня','kitchen',5.6,0,0,1],['Прихожая','entry',11.8,0,0,0,1],['Ванная','bath',2.0,0,0,0,1],['Туалет','wc',1.0,0,0,0,1]]]]],
+ ['mak','Макаровская','Панельные девятиэтажки с конца 1990-х годов',270,[
+  ['4','4-комнатная',[['Комната','living',21.8,5.81,3.75,1],['Комната','bed',16.4,2.82,5.82,1],['Комната','kids',16.3,2.80,5.83,1],['Комната','office',13.1,2.84,4.60,1],['Кухня','kitchen',11.7,3.14,0,1],['Прихожая','entry',18.0,0,0,0],['Кладовая','store',2.3,0,0,0],['Ванная','bath',2.3,0,0,0,1],['Туалет','wc',1.2,0,0,0,1],['Лоджия','balcony',4.1,0,0,0],['Лоджия','balcony',2.1,0,0,0],['Лоджия','balcony',1.9,0,0,0]]]]],
+ ['ulu','Улучшенная','Кирпичные дома 1970–1980-х годов',255,[
+  ['4','4-комнатная',[['Комната','living',16.6,0,0,1],['Комната','bed',9.4,0,0,1],['Комната','kids',8.2,0,0,1],['Комната','office',8.1,0,0,1],['Кухня','kitchen',5.7,0,0,1],['Прихожая','entry',5.8,0,0,0],['Ванная','bath',2.0,0,0,0,1],['Туалет','wc',1.0,0,0,0,1]]],
+  ['4s','4-комнатная, окна на две стороны',[['Комната','living',16.6,2.98,5.62,1],['Комната','bed',13.9,2.47,5.63,1],['Комната','kids',13.4,2.96,4.53,1],['Комната','office',12.4,2.37,0,1],['Кухня','kitchen',7.1,2.50,2.83,1],['Прихожая','entry',8.0,0,0,0,1],['Ванная','bath',2.1,1.53,1.38,0],['Туалет','wc',1.2,1.55,0.80,0],['Кладовая','store',0.9,1.44,0.61,0]]]]],
+ ['len','Ленинградская','Панельные шестнадцатиэтажки 1970–1980-х годов',260,[
+  ['1','1-комнатная',[['Комната','living',20.0,0,0,1],['Кухня','kitchen',10.0,0,0,1],['Прихожая','entry',4.2,0,0,0,1],['Ванная','bath',2.6,0,0,0,1],['Туалет','wc',1.2,0,0,0,1]]],
+  ['2','2-комнатная',[['Комната','living',16.2,0,0,1,1],['Комната','bed',11.8,0,0,1,1],['Кухня','kitchen',12.0,0,0,1],['Прихожая','entry',6.2,0,0,0,1],['Ванная','bath',2.6,0,0,0,1],['Туалет','wc',1.2,0,0,0,1]]],
+  ['3','3-комнатная',[['Комната','living',18.9,0,0,1,1],['Комната','bed',14.4,0,0,1,1],['Комната','kids',11.7,0,0,1,1],['Кухня','kitchen',8.0,0,0,1],['Прихожая','entry',7.2,0,0,0,1],['Ванная','bath',2.6,0,0,0,1],['Туалет','wc',1.2,0,0,0,1]]]]],
+ ['oli','Олимпийская','Панельные дома 1980 года, большая кухня',260,[
+  ['1','1-комнатная',[['Комната','living',20.0,0,0,1],['Кухня','kitchen',10.0,0,0,1],['Прихожая','entry',7.2,0,0,0,1],['Ванная','bath',2.6,0,0,0,1],['Туалет','wc',1.2,0,0,0,1]]],
+  ['2','2-комнатная',[['Комната','living',18.0,0,0,1,1],['Комната','bed',13.0,0,0,1,1],['Кухня','kitchen',9.0,0,0,1],['Прихожая','entry',9.2,0,0,0,1],['Ванная','bath',2.6,0,0,0,1],['Туалет','wc',1.2,0,0,0,1]]],
+  ['3','3-комнатная',[['Комната','living',16.8,0,0,1,1],['Комната','bed',12.8,0,0,1,1],['Комната','kids',10.4,0,0,1,1],['Кухня','kitchen',9.0,0,0,1],['Прихожая','entry',12.2,0,0,0,1],['Ванная','bath',2.6,0,0,0,1],['Туалет','wc',1.2,0,0,0,1]]]]],
+ ['mon','Монолитная','Одноподъездные дома до 17 этажей, с 1990-х годов',255,[
+  ['3','3-комнатная, 62 м²',[['Комната','living',14.3,0,0,1,1],['Комната','bed',10.9,0,0,1,1],['Комната','kids',8.8,0,0,1,1],['Кухня','kitchen',10.5,0,0,1],['Прихожая','entry',13.7,0,0,0,1],['Ванная','bath',2.6,0,0,0,1],['Туалет','wc',1.2,0,0,0,1]]],
+  ['3g','3-комнатная, 75 м²',[['Комната','living',18.4,0,0,1,1],['Комната','bed',14.0,0,0,1,1],['Комната','kids',11.4,0,0,1,1],['Кухня','kitchen',8.6,0,0,1],['Прихожая','entry',18.4,0,0,0,1],['Ванная','bath',3.0,0,0,0,1],['Туалет','wc',1.5,0,0,0,1]]]]],
+ ['sam','Самарская','Панельные дома, Автозаводский район',260,[
+  ['1','1-комнатная',[['Комната','living',19.1,0,0,1],['Кухня','kitchen',9.6,0,0,1],['Прихожая','entry',4.3,0,0,0,1],['Санузел','combo',3.5,0,0,0,1]]],
+  ['2','2-комнатная',[['Комната','living',19.4,0,0,1,1],['Комната','bed',14.1,0,0,1,1],['Кухня','kitchen',8.0,0,0,1],['Прихожая','entry',8.4,0,0,0,1],['Ванная','bath',2.6,0,0,0,1],['Туалет','wc',1.2,0,0,0,1]]]]],
+ ['gos','Гостиничная','Малометражные квартиры коридорного типа',250,[
+  ['1','1-комнатная малометражка',[['Комната','living',10.0,0,0,1],['Кухня','kitchen',2.5,0,0,1],['Прихожая','entry',2.5,0,0,0,1],['Санузел','combo',2.0,0,0,0,1]]],
+  ['2','2-комнатная',[['Комната','living',18.7,0,0,1],['Комната','bed',12.9,0,0,1],['Кухня','kitchen',1.5,0,0,1],['Прихожая','entry',3.0,0,0,0,1],['Санузел','combo',2.0,0,0,0,1]]]]],
+ ['sta','Сталинская','Кирпичные дома 1930–1950-х годов, высокие потолки',300,[
+  ['3','3-комнатная',[['Комната','living',21.8,0,0,1,1],['Комната','bed',16.6,0,0,1,1],['Комната','kids',13.6,0,0,1,1],['Кухня','kitchen',8.0,0,0,1],['Прихожая','entry',18.0,0,0,0,1],['Ванная','bath',3.5,0,0,0,1],['Туалет','wc',1.5,0,0,0,1]]]]]];
 (function(){
  var LIMIT=10,KV='ro-w1-demo-v',KTIP='ro-w1-demo-tip',prevAct=act;
  function V(){try{return localStorage.getItem(KV)||'a'}catch(e){return 'a'}}
  function esc2(v){return String(v==null?'':v).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})}
- var DN={'liv-mocha':'Мокко','oak-graphite':'Эспрессо','bed-cocoon':'Кокон','bath-malachite':'Малахит'};
+ var DN={'liv-mocha':'Мокко','kit-oak-graphite':'Эспрессо','bed-cocoon':'Кокон','bath-malachite':'Малахит'};
  function dname(id){return DN[id]||''}
+ var DT={'liv-mocha':['living'],'kit-oak-graphite':['kitchen'],'bed-cocoon':['bed','kids'],'bath-malachite':['bath','combo']};
  function isSample(o){return !!(o&&o.name==='Квартира на улице Мира'&&Array.isArray(o.rooms)&&o.rooms.length===3&&o.rooms.every(function(r){return r&&Object.keys(r).every(function(k){return ['name','key','area','st'].indexOf(k)>=0})}))}
  function guest(){var u=null,d=null;try{u=JSON.parse(localStorage.getItem('ro-user')||'null');d=JSON.parse(localStorage.getItem('remonline-site-v1')||'null')}catch(x){}
   if(u&&u.phone){S.auth='user';S.anon=false;return}
@@ -32091,7 +32160,7 @@ html.ro-w1-ovm #ro-w1-picker,html.ro-w1-ovm #ro-w1-picker *{visibility:visible!i
  function roomsTotal(){return S.objs.reduce(function(n,o){return n+(o.rooms||[]).length},0)}
  /* объект, куда идёт новая комната: последний открытый, иначе первый; нет объектов – «Моя квартира» */
  function tObj(){if(S.objs.length){var i=S.E&&S.E.ref?S.E.ref[0]:S.activeRef?S.activeRef[0]:S.cur;return S.objs[i]?i:0}
-  S.objs.push({name:'Моя квартира',rooms:[]});return S.objs.length-1}
+  S.objs.push({name:'Моя квартира',rooms:[],w1auto:true});return S.objs.length-1}
  function uniq(o,n){var nm=n,c=2;while(o.rooms.some(function(r){return r.name===nm}))nm=n+' '+(c++);return nm}
  function toLogin(){parent.postMessage({ro:1,type:'nav',path:'/login?back='+encodeURIComponent('/objects')},'*')}
  function leaveEditor(){if(S.page==='editor'&&S.E&&S.E.phase==='edit')syncRoom(S)}
@@ -32103,6 +32172,9 @@ html.ro-w1-ovm #ro-w1-picker,html.ro-w1-ovm #ro-w1-picker *{visibility:visible!i
    /* повторное «Применить» того же интерьера – та же комната, без дублей */
    var ri=o.rooms.findIndex(function(r){return r.design===t.sku});
    if(ri>=0){openRoom(oi,ri);if(S.E.stage!=='finish')prevAct('stage',{dataset:{s:'1'}});S.E.status='Интерьер «'+dname(t.sku)+'» уже примерен в этой комнате – открыли её.';tipLater();render();return true}
+   /* в объекте есть такая же комната без отделки (например, из «Найти свой дом») – примеряем на неё, а не создаём «Спальню 2» */
+   var ty=DT[t.sku],ei=o.rooms.findIndex(function(r){return !r.design&&(r.st||0)<1&&ty.indexOf(r.type)>=0});
+   if(ei>=0){S.page='objects';window.roW1Design(new URLSearchParams({design:t.sku,obj:o.name,mode:'apply',room:o.rooms[ei].name}));render();return true}
    if(S.anon&&o.rooms.length>=LIMIT){toLogin();return true}
    window.roW1Design(new URLSearchParams({design:t.sku,obj:o.name,mode:'new'}));
    tipLater();
@@ -32126,87 +32198,127 @@ html.ro-w1-ovm #ro-w1-picker,html.ro-w1-ovm #ro-w1-picker *{visibility:visible!i
  /* «из окна W2» (слой над страницей интерьера) – тоже без окна */
  addEventListener('message',function(ev){if(ev.source!==parent||!ev.data||!ev.data.ro||ev.data.type!=='w1:pick')return;ev.stopImmediatePropagation()},true);
 
- /* ===== меню комнаты: шаги «Комнаты» → «Найти свой дом» → «Какую комнату открыть» и «Другие объекты» → объект ===== */
+ /* ===== меню комнаты: «Комнаты» → «Найти свой дом» → «Какую комнату открыть»; «Другие объекты» → объект / новый объект ===== */
+ /* ДЕМО: все серии из данных конструктора (в основе пока показаны 2 со схемами) */
+ try{APTF.forEach(function(a){a[4].sort(function(x,y){return parseInt(x[1])-parseInt(y[1])});var ex=APT.find(function(x){return x[0]===a[0]});
+  if(!ex)APT.push(a);else a[4].forEach(function(v){if(!ex[4].some(function(x){return x[0]===v[0]}))ex[4].push(v)});if(ex)ex[4].sort(function(x,y){return parseInt(x[1])-parseInt(y[1])})})}catch(e){console.error(e)}
  function pic(r){try{var p=JSON.parse(r.pts||'null');if(p&&p.length>2)return thumb(p,36,36)}catch(e){}return ''}
  function item(attrs,name,sub,p,cls){return '<button type="button" class="rsw-it '+(cls||'')+'" '+attrs+'><span class="rsw-pic">'+(p||'')+'</span><span class="rsw-tx"><span class="rsw-n"><span class="rsw-nt">'+esc2(name)+'</span></span><span class="rsw-s">'+sub+'</span></span></button>'}
  function stN(r){var m={plan:'Планировка',finish:'Отделка',fur:'Обстановка',est:'Смета'};return r.stage&&m[r.stage]?m[r.stage]:(r.st||0)>=1?'Отделка':'Планировка'}
  function sq(v){return String(v).replace('.',',')}
  function rN(n){return n+' '+(n%10===1&&n%100!==11?'комната':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'комнаты':'комнат')}
+ function uName(n){var nm=n,c=2;while(S.objs.some(function(o){return o.name===nm}))nm=n+' '+(c++);return nm}
  var STUB='<span class="ro-rhd ro-radd" hidden></span>';/* чтобы общий скрипт меню не дописывал сюда шапку объекта и «Добавить комнату» */
  function back(to,txt){return '<button type="button" class="ro-w1d-back" data-w1d="lv" data-v="'+to+'">'+I('back')+esc2(txt)+'</button>'}
- function F(){var f=S.w1F;if(!f){var a=APT[0];f=S.w1F={addr:'',a:a[0],v:a[4][0][0]}}return f}
+ /* выпадающий список – та же разметка и классы, что у полей конструктора (sel) */
+ function dd(id,label,val,opts){var open=S.w1dd===id,is=function(o){return String(o[0])===String(val)},cur=opts.find(is)||opts[0];
+  return '<div class="fld ro-w1d-fld"><label id="'+id+'-l">'+esc2(label)+'</label><div class="room-filter ddsel"><button type="button" id="'+id+'" class="room-trigger" data-w1d="dd" data-id="'+id+'" aria-haspopup="listbox" aria-expanded="'+open+'" aria-labelledby="'+id+'-l '+id+'"><span class="dl">'+esc2(cur[1])+(cur[2]&&cur[3]==='r'?'<span class="dm">'+esc2(cur[2])+'</span>':'')+'</span>'+I('down')+'</button>'+
+  (open?'<div class="room-options'+(opts.some(function(o){return o[2]&&o[3]!=='r'})?' two':'')+'" role="listbox" aria-labelledby="'+id+'-l">'+opts.map(function(o){return '<button type="button" class="room-option" role="option" data-w1d="ddp" data-k="'+id+'" data-v="'+esc2(o[0])+'" aria-selected="'+is(o)+'"><span class="dl'+(o[2]?(o[3]==='r'?' row':' col'):'')+'"><span class="dt">'+esc2(o[1])+'</span>'+(o[2]?'<span class="'+(o[3]==='r'?'dm':'ds')+'">'+esc2(o[2])+'</span>':'')+'</span>'+(is(o)?I('check'):'<span class="ck"></span>')+'</button>'}).join('')+'</div>':'')+'</div></div>'}
+ function F(){var f=S.w1F;if(!f){var a=APT[0];f=S.w1F={addr:'',found:null,a:a[0],v:a[4][0][0],sug:false,name:''}}return f}
+ /* ДЕМО: серия дома «по паспорту дома». На сайте – сервис данных о доме (ГИС ЖКХ / «Реформа ЖКХ»: серия, год, материал стен). У части домов серии нет. */
+ function seriesBy(addr){var h=0;for(var i=0;i<addr.length;i++)h=(h*31+addr.charCodeAt(i))>>>0;if(h%6===0)return null;return APT[h%APT.length][0]}
  function sugHtml(q){var L=q?addrSug(q):[];return L.map(function(a){return '<button type="button" role="option" data-w1d="sug" data-v="'+esc2(a)+'">'+esc2(a)+'</button>'}).join('')}
  function homeView(){var f=F(),a=APT.find(function(x){return x[0]===f.a})||APT[0],vs=a[4];if(!vs.some(function(x){return x[0]===f.v}))f.v=vs[0][0];
+  var sl=sugHtml(f.sug?f.addr:''),fa=f.found&&APT.find(function(x){return x[0]===f.found}),sch=aptScheme(a[0],f.v);
   return STUB+back('main','Комнаты')+'<p class="ro-w1d-q">Найти свой дом</p>'+
-  '<div class="ro-w1d-f"><label for="w1d-addr">Адрес, можно не заполнять</label><input id="w1d-addr" data-w1in="addr" autocomplete="off" placeholder="Улица, дом" value="'+esc2(f.addr)+'"><div class="ro-w1d-sug" role="listbox"'+(f.sug?'':' hidden')+'>'+sugHtml(f.sug?f.addr:'')+'</div></div>'+
-  '<div class="ro-w1d-f"><label for="w1d-a">Серия дома</label><select id="w1d-a" data-w1in="a">'+APT.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===f.a?' selected':'')+'>'+esc2(x[1])+'</option>'}).join('')+'</select><span class="ro-w1d-hint">'+esc2(a[2])+'</span></div>'+
-  '<div class="ro-w1d-f"><label for="w1d-v">Планировка</label><select id="w1d-v" data-w1in="v">'+vs.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===f.v?' selected':'')+'>'+esc2(x[1].charAt(0).toUpperCase()+x[1].slice(1))+', '+sq(aptTot(x))+' м²</option>'}).join('')+'</select></div>'+
-  '<div class="ro-w1d-sch">'+aptScheme(a[0],f.v)+'</div>'+
+  '<div class="fld addr ro-w1d-fld"><label for="w1d-addr">Найти серию по адресу</label><input id="w1d-addr" data-w1in="addr" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="w1d-al" aria-expanded="'+!!sl+'" placeholder="Улица, дом" value="'+esc2(f.addr)+'"><div class="addr-list" id="w1d-al" role="listbox"'+(sl?'':' hidden')+'>'+sl+'</div></div>'+
+  (f.found===false?'<p class="ro-w1d-found no">Серию этого дома не нашли – выберите её ниже.</p>':fa?'<p class="ro-w1d-found">'+I('check')+'<span>По данным о доме: серия «'+esc2(fa[1])+'»</span></p>':'<p class="ro-w1d-note">Или выберите серию сами.</p>')+
+  dd('w1d-a','Серия дома',f.a,APT.map(function(x){return [x[0],x[1],x[2]]}))+
+  dd('w1d-v','Планировка',f.v,vs.map(function(x){return [x[0],x[1].charAt(0).toUpperCase()+x[1].slice(1),sq(aptTot(x))+' м²','r']}))+
+  (sch?'<div class="ro-w1d-sch">'+sch+'</div>':'<p class="ro-w1d-note">Схемы этой планировки пока нет – комнаты создадим по площадям из паспорта.</p>')+
   '<div class="ro-w1d-go"><button type="button" class="btn pri" data-w1d="lv" data-v="hrooms">Дальше: выбрать комнату</button></div>'}
- function objName(){var f=F(),a=APT.find(function(x){return x[0]===f.a}),v=aptVar(f.a,f.v),n=f.addr.trim()||(a[1]+', '+v[1].split(',')[0]),nm=n,c=2;while(S.objs.some(function(o){return o.name===nm}))nm=n+' '+(c++);return nm}
- function hroomsView(){var f=F(),rs=aptRooms(f.a,f.v);
-  return STUB+back('home','Найти свой дом')+'<p class="ro-w1d-q">Какую комнату открыть?</p><p class="ro-w1d-note">Создадим объект «'+esc2(objName())+'» – '+rN(rs.length)+' этой квартиры.'+(curDesign()?' Интерьер «'+esc2(dname(curDesign()))+'» примерим на выбранную комнату.':'')+'</p>'+
+ function defName(){var f=F(),a=APT.find(function(x){return x[0]===f.a}),v=aptVar(f.a,f.v);return f.addr.trim()||('Квартира, '+v[1].split(',')[0]+', '+a[1].toLowerCase()+' серия')}
+ function curObj(){var i=S.E&&S.E.ref?S.E.ref[0]:S.cur;return S.objs[i]?i:-1}
+ function autoObj(){var i=curObj(),o=S.objs[i];return o&&o.w1auto?i:-1}
+ function hroomsView(){var f=F(),rs=aptRooms(f.a,f.v),au=autoObj(),dsg=curDesign();if(!f.name)f.name=defName();
+  return STUB+back('home','Найти свой дом')+'<p class="ro-w1d-q">Какую комнату открыть?</p>'+
+  '<div class="fld ro-w1d-fld"><label for="w1d-name">Название объекта</label><input id="w1d-name" data-w1in="name" autocomplete="off" value="'+esc2(f.name)+'"></div>'+
+  '<p class="ro-w1d-note">'+(au>=0?'Комнаты квартиры ('+rN(rs.length)+') появятся в объекте вместо «'+esc2(S.objs[au].name)+'».':'Создадим новый объект: '+rN(rs.length)+' этой квартиры.')+(dsg?' Интерьер «'+esc2(dname(dsg))+'» примерим на выбранную комнату.':'')+'</p>'+
   rs.map(function(r,i){return item('data-w1d="hroom" data-i="'+i+'"',r.name,sq(r.area)+' м²',pic(r))}).join('')}
- function objsView(){var cur=S.E&&S.E.ref?S.E.ref[0]:S.cur;
-  return STUB+back('main','Комнаты')+'<p class="ro-w1d-q">Объекты</p>'+S.objs.map(function(o,oi){return item('data-w1d="obj" data-o="'+oi+'"',o.name,rN((o.rooms||[]).length)+(oi===cur?' · сейчас открыт':''),I('folder'))}).join('')+
-  '<div class="ro-radd-sep" aria-hidden="true"></div>'+item('data-w1d="onew"','Создать объект','Квартира, дом или дача',I('plus'),'ro-w1d-add')}
+ function objsView(){var cur=curObj();
+  return STUB+back('main','Комнаты')+'<p class="ro-w1d-q">Объекты</p>'+S.objs.map(function(o,oi){return item('data-w1d="obj" data-o="'+oi+'"',o.name,(o.rooms.length?rN(o.rooms.length):'Комнат пока нет')+(oi===cur?' · открыт сейчас':''),I('folder'))}).join('')+
+  '<div class="ro-radd-sep" aria-hidden="true"></div>'+item('data-w1d="lv" data-v="onew"','Создать объект','Квартира, дом, дача или офис',I('plus'),'ro-w1d-add')}
  function objView(){var oi=S.w1Obj,o=S.objs[oi];if(!o){S.w1Lv='objs';return objsView()}
-  return STUB+back('objs','Объекты')+'<p class="ro-w1d-q">'+esc2(o.name)+'</p>'+item('data-w1d="oadd" data-o="'+oi+'"','Добавить комнату','В этот объект',I('plus'),'ro-w1d-add')+
+  return STUB+back('objs','Объекты')+(S.w1ren?'<div class="fld ro-w1d-fld"><label for="w1d-ren">Название объекта</label><input id="w1d-ren" data-w1in="ren" autocomplete="off" value="'+esc2(o.name)+'"></div><div class="ro-w1d-go ro-w1d-2"><button type="button" class="btn pri" data-w1d="rensave">Сохранить</button><button type="button" class="btn" data-w1d="rencancel">Отмена</button></div>'
+   :'<div class="ro-w1d-oh2"><p class="ro-w1d-q">'+esc2(o.name)+'</p><button type="button" class="ro-w1d-ren" data-w1d="ren">'+I('pen')+'Переименовать</button></div>')+
+  item('data-w1d="oadd" data-o="'+oi+'"','Добавить комнату','В этот объект',I('plus'),'ro-w1d-add')+
   o.rooms.map(function(r,ri){return item('data-w1d="go" data-o="'+oi+'" data-r="'+ri+'"',r.name,stN(r)+(r.area?', '+sq(r.area)+' м²':''),pic(r))}).join('')}
- var VIEWS={home:homeView,hrooms:hroomsView,objs:objsView,obj:objView},TITLES={home:'Найти свой дом',hrooms:'Какую комнату открыть',objs:'Объекты'};
+ function onewView(){if(S.anon&&S.objs.length)return STUB+back('objs','Объекты')+'<p class="ro-w1d-q">Создать объект</p><p class="ro-w1d-note">Без входа можно вести один объект. Войдите – и создавайте сколько нужно, проекты сохранятся.</p><div class="ro-w1d-go"><button type="button" class="btn pri" data-w1d="login">Войти</button></div>';
+  var nm=S.w1On!=null?S.w1On:uName('Квартира');
+  return STUB+back('objs','Объекты')+'<p class="ro-w1d-q">Создать объект</p><div class="fld ro-w1d-fld"><label for="w1d-on">Название объекта</label><input id="w1d-on" data-w1in="on" autocomplete="off" value="'+esc2(nm)+'" placeholder="Например, дача"></div><p class="ro-w1d-note">Потом добавите комнаты или найдёте свой дом.</p><div class="ro-w1d-go"><button type="button" class="btn pri" data-w1d="onew">Создать и добавить комнату</button></div>'}
+ var VIEWS={home:homeView,hrooms:hroomsView,objs:objsView,obj:objView,onew:onewView},TITLES={home:'Найти свой дом',hrooms:'Какую комнату открыть',objs:'Объекты',onew:'Создать объект'};
  function curDesign(){var E=S.E;if(!E||!E.ref)return null;var r=S.objs[E.ref[0]]&&S.objs[E.ref[0]].rooms[E.ref[1]];return r&&r.design||null}
- function fill(l,lv){l.innerHTML=VIEWS[lv]();l.setAttribute('data-w1m',lv)}
+ function fill(l,lv){var st=l.scrollTop;l.innerHTML=VIEWS[lv]();l.setAttribute('data-w1m',lv+':'+(S.w1dd||'')+(S.w1ren?':r':''));l.scrollTop=st}
+ function mark(lv){return lv+':'+(S.w1dd||'')+(S.w1ren?':r':'')}
  function decorate(){try{if(S.page!=='editor'||!S.E||S.E.phase!=='edit')return;var E=S.E;
-  if(!S.rmenu){S.w1Lv=null;if(S.w1F)S.w1F.sug=false}
+  if(!S.rmenu){S.w1Lv=null;S.w1dd=null;S.w1ren=false;if(S.w1F)S.w1F.sug=false}
   var lv=S.w1Lv||'main',L=document.querySelectorAll('#ui .rsw-pop,#ui .rsw-sheet .rsw-list');
   for(var i=0;i<L.length;i++){var l=L[i];if(E.stage==='est')continue;
-   if(lv!=='main'){if(l.getAttribute('data-w1m')!==lv)fill(l,lv);continue}
+   if(lv!=='main'){if(l.getAttribute('data-w1m')!==mark(lv))fill(l,lv);continue}
    if(l.querySelector('[data-w1d="lv"][data-v="home"]')||!l.querySelector('.ro-radd'))continue;
-   /* «Добавить комнату» – первой строкой после шапки объекта */
    var add=l.querySelector('.rsw-it.ro-radd'),hd=l.querySelector('.ro-rhd'),sp=l.querySelector('.ro-radd-sep');
    if(add){if(hd)hd.after(add);else l.prepend(add);if(sp)sp.remove()}
    var others=S.objs.length-1;
    l.insertAdjacentHTML('beforeend','<div class="ro-radd-sep" aria-hidden="true"></div>'+item('data-w1d="lv" data-v="home"','Найти свой дом','Планировка типовой квартиры',I('house'),'ro-w1d-add')+item('data-w1d="lv" data-v="objs"','Другие объекты',others>0?'Ещё '+others+' · открыть или создать':'Создать новый объект',I('folder'),'ro-w1d-add'))}
   var h3=document.getElementById('rs-t');if(h3&&E.stage!=='est')h3.textContent=lv==='obj'&&S.objs[S.w1Obj]?S.objs[S.w1Obj].name:TITLES[lv]||'Комнаты объекта';
-  /* подсказка – один раз, маленькая, у кнопки комнаты */
   var tip=document.querySelector('#ui .ro-w1d-tip'),rb=document.querySelector('#ui .rsw');
   if(S.w1Tip&&!S.rmenu&&rb&&!tip){var d=document.createElement('div');d.className='ro-w1d-tip';d.setAttribute('role','note');d.innerHTML='<span>Дом типовой? <a data-w1d="tiphome">Найдите свой дом</a> – планировка квартиры откроется здесь.</span><button type="button" data-w1d="tipx" aria-label="Закрыть подсказку">×</button>';rb.appendChild(d)}
   else if(tip&&(!S.w1Tip||S.rmenu))tip.remove();
  }catch(e){console.error(e)}}
  function tipDone(){S.w1Tip=0;try{localStorage.setItem(KTIP,'1')}catch(e){}}
- function lvl(v){S.w1Lv=v==='main'?null:v;S.rmenu=true;render()}
+ function lvl(v){S.w1Lv=v==='main'?null:v;S.w1dd=null;S.w1ren=false;if(v==='onew')S.w1On=null;S.rmenu=true;render()}
  function homeRoom(i){var f=F(),rs=aptRooms(f.a,f.v),dsg=curDesign();if(!rs[i])return;
+  var name=(f.name||defName()).trim()||defName(),au=autoObj();
+  if(au<0&&S.anon&&S.objs.length){toLogin();return}
   if(S.E&&S.E.phase==='edit')syncRoom(S);
-  var name=objName();S.objs.push({name:name,addr:f.addr.trim(),apt:f.a,rooms:rs});var oi=S.objs.length-1,rn=rs[i].name;
-  S.w1Lv=null;S.rmenu=false;S.w1F=null;
-  if(dsg){S.page='objects';window.roW1Design(new URLSearchParams({design:dsg,obj:name,mode:'apply',room:rn}))}
-  else openRoom(oi,i);
-  if(S.E)S.E.status='Объект «'+name+'» создан: '+rN(rs.length)+'. Открыта «'+rn+'».';render()}
- function newObj(){if(S.E&&S.E.phase==='edit')syncRoom(S);var n='Новый объект',nm=n,c=2;while(S.objs.some(function(o){return o.name===nm}))nm=n+' '+(c++);
-  S.objs.push({name:nm,rooms:[]});S.cur=S.objs.length-1;S.activeRef=null;S.w1Lv=null;S.rmenu=false;S.page='editor';S.E=newE();S.E.type='living';S.E.name='Комната';S.E.nameSet=true;render()}
+  var oi,rn=rs[i].name;
+  if(au>=0){var o=S.objs[au];o.name=S.objs.some(function(x,k){return k!==au&&x.name===name})?uName(name):name;o.addr=f.addr.trim();o.apt=f.a;
+   /* комнату, созданную входом (с примеркой), заменяют комнаты квартиры; интерьер переедет на выбранную */
+   if(S.E&&S.E.ref&&S.E.ref[0]===au)o.rooms.splice(S.E.ref[1],1);
+   rs.forEach(function(r){if(o.rooms.some(function(x){return x.name===r.name}))r.name=uniq(o,r.name);o.rooms.push(r)});delete o.w1auto;oi=au;rn=rs[i].name}
+  else{S.objs.push({name:uName(name),addr:f.addr.trim(),apt:f.a,rooms:rs});oi=S.objs.length-1}
+  S.w1Lv=null;S.rmenu=false;S.w1F=null;S.activeRef=null;
+  if(dsg){S.page='objects';window.roW1Design(new URLSearchParams({design:dsg,obj:S.objs[oi].name,mode:'apply',room:rn}))}
+  else openRoom(oi,S.objs[oi].rooms.findIndex(function(r){return r.name===rn}));
+  if(S.E)S.E.status='Объект «'+S.objs[oi].name+'»: '+rN(rs.length)+' квартиры. Открыта «'+rn+'».';render()}
+ function newObj(){var inp=document.getElementById('w1d-on'),n=(inp&&inp.value.trim())||uName('Квартира');if(S.anon&&S.objs.length){toLogin();return}
+  if(S.E&&S.E.phase==='edit')syncRoom(S);S.objs.push({name:uName(n),rooms:[]});S.cur=S.objs.length-1;S.activeRef=null;S.w1Lv=null;S.rmenu=false;S.page='editor';S.E=newE();S.E.type='living';S.E.name='Комната';S.E.nameSet=true;render()}
  function addIn(oi){if(S.E&&S.E.phase==='edit')syncRoom(S);var o=S.objs[oi];if(S.anon&&o.rooms.length>=LIMIT){toLogin();return}
   S.cur=oi;S.activeRef=null;S.w1Lv=null;S.rmenu=false;S.page='editor';S.E=newE();S.E.type='living';S.E.name=uniq(o,'Комната');S.E.nameSet=true;render()}
- addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-w1d]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();var k=b.dataset.w1d;
+ function refill(){var l=document.querySelector('#ui .rsw-pop,#ui .rsw-sheet .rsw-list');if(l&&S.w1Lv)fill(l,S.w1Lv)}
+ addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-w1d]');
+  if(!b){if(S.w1dd&&!(ev.target.closest&&ev.target.closest('.ddsel'))){S.w1dd=null;refill()}if(S.w1F&&S.w1F.sug&&!(ev.target.closest&&ev.target.closest('.addr'))){S.w1F.sug=false;var al=document.getElementById('w1d-al');if(al)al.hidden=true}return}
+  ev.preventDefault();ev.stopImmediatePropagation();var k=b.dataset.w1d,f;
   if(k==='tipx'){tipDone();render();return}
   if(k==='tiphome'){tipDone();lvl('home');return}
-  if(k==='lv'){if(b.dataset.v==='home')tipDone();lvl(b.dataset.v);return}
-  if(k==='sug'){var f=F();f.addr=b.dataset.v;f.sug=false;var inp=document.getElementById('w1d-addr');if(inp)inp.value=f.addr;var sg=document.querySelector('#ui .ro-w1d-sug');if(sg){sg.hidden=true;sg.innerHTML=''}return}
+  if(k==='lv'){if(b.dataset.v==='home')tipDone();if(b.dataset.v==='hrooms'&&S.w1F)S.w1F.name='';lvl(b.dataset.v);return}
+  if(k==='dd'){S.w1dd=S.w1dd===b.dataset.id?null:b.dataset.id;refill();var t=document.getElementById(b.dataset.id);if(t)t.focus();return}
+  if(k==='ddp'){f=F();if(b.dataset.k==='w1d-a'){f.a=b.dataset.v;f.v=APT.find(function(x){return x[0]===f.a})[4][0][0];if(f.found&&f.found!==f.a)f.found=null}else f.v=b.dataset.v;S.w1dd=null;refill();var t2=document.getElementById(b.dataset.k);if(t2)t2.focus();return}
+  if(k==='sug'){f=F();f.addr=b.dataset.v;f.sug=false;var se=seriesBy(f.addr);f.found=se||false;if(se){f.a=se;f.v=APT.find(function(x){return x[0]===se})[4][0][0]}refill();return}
   if(k==='hroom'){homeRoom(+b.dataset.i);return}
   if(k==='obj'){S.w1Obj=+b.dataset.o;lvl('obj');return}
   if(k==='onew'){newObj();return}
+  if(k==='login'){S.rmenu=false;render();toLogin();return}
   if(k==='oadd'){addIn(+b.dataset.o);return}
+  if(k==='ren'){S.w1ren=true;refill();var r=document.getElementById('w1d-ren');if(r){r.focus();r.select()}return}
+  if(k==='rencancel'){S.w1ren=false;refill();return}
+  if(k==='rensave'){var ri=document.getElementById('w1d-ren'),o=S.objs[S.w1Obj],v=ri&&ri.value.trim();if(o&&v){o.name=S.objs.some(function(x,j){return j!==S.w1Obj&&x.name===v})?uName(v):v;delete o.w1auto}S.w1ren=false;if(S.E&&S.E.phase==='edit'&&window.autosave)try{autosave(S.E)}catch(x){}render();return}
   if(k==='go'){if(S.E&&S.E.phase==='edit')syncRoom(S);openRoom(+b.dataset.o,+b.dataset.r);render();return}},true);
- /* поля шага «Найти свой дом»: без общей перерисовки, чтобы не терять фокус */
- addEventListener('input',function(ev){var t=ev.target;if(!t.closest||!t.closest('[data-w1in="addr"]'))return;var f=F();f.addr=t.value;f.sug=!!t.value.trim();var sg=t.parentNode.querySelector('.ro-w1d-sug');if(sg){sg.innerHTML=sugHtml(f.addr);sg.hidden=!sg.innerHTML}},true);
- addEventListener('change',function(ev){var t=ev.target;if(!t.dataset||!t.dataset.w1in||t.dataset.w1in==='addr')return;ev.stopImmediatePropagation();var f=F();f[t.dataset.w1in]=t.value;
-  if(t.dataset.w1in==='a'){var a=APT.find(function(x){return x[0]===t.value});f.v=a[4][0][0]}
-  var l=t.closest('.rsw-pop,.rsw-list');if(l)fill(l,'home');var nx=document.getElementById(t.id);if(nx)nx.focus()},true);
- addEventListener('keydown',function(ev){var t=ev.target;if(t.closest&&t.closest('#ui [data-w1in]')&&ev.key!=='Escape')ev.stopImmediatePropagation()},true);
+ /* поля: без общей перерисовки, чтобы не терять фокус */
+ addEventListener('input',function(ev){var t=ev.target;if(!t.dataset||!t.dataset.w1in)return;var f=F(),k=t.dataset.w1in;
+  if(k==='addr'){f.addr=t.value;f.sug=!!t.value.trim();f.found=null;var sg=document.getElementById('w1d-al');if(sg){sg.innerHTML=sugHtml(f.addr);sg.hidden=!sg.innerHTML;t.setAttribute('aria-expanded',String(!sg.hidden))}}
+  if(k==='name')f.name=t.value;if(k==='on')S.w1On=t.value},true);
+ addEventListener('keydown',function(ev){var t=ev.target;if(!(t.closest&&t.closest('#ui [data-w1in]')))return;
+  if(ev.key==='Enter'){ev.preventDefault();var k=t.dataset.w1in;if(k==='ren')document.querySelector('#ui [data-w1d="rensave"]').click();if(k==='on')newObj()}
+  if(ev.key!=='Escape')ev.stopImmediatePropagation()},true);
  /* открыл меню комнаты – подсказка больше не нужна; закрыл – меню снова с первого шага */
- act=function(a,el,ev){if(a==='room-menu'){if(S.w1Tip)tipDone();S.w1Lv=null}return prevAct.apply(this,arguments)};
- var _r=render;render=function(){var x=_r.apply(this,arguments);decorate();return x};
+ act=function(a,el,ev){if(a==='room-menu'){if(S.w1Tip)tipDone();S.w1Lv=null;S.w1dd=null}return prevAct.apply(this,arguments)};
+ /* «Применить» в примерке интерьера – запоминаем интерьер на комнате, чтобы повторное «Примерить у себя» открыло её */
+ function trackTry(){var E=S.E;if(!E)return;if(E.dsgTry&&E.ref){S.w1Try={ref:E.ref.slice(),id:E.dsgTry.id};return}
+  if(S.w1Try){var t=S.w1Try;S.w1Try=null;if(E.ref&&E.ref[0]===t.ref[0]&&E.ref[1]===t.ref[1]&&/^Интерьер применён/.test(E.status||'')){var r=S.objs[t.ref[0]]&&S.objs[t.ref[0]].rooms[t.ref[1]];if(r)r.design=t.id}}}
+ var _r=render;render=function(){var x=_r.apply(this,arguments);trackTry();decorate();return x};
  new MutationObserver(function(){var l=document.querySelector('#ui .rsw-pop,#ui .rsw-sheet .rsw-list');if(!l||!S.E)return;var lv=S.w1Lv||'main';
-  if(lv!=='main'?l.getAttribute('data-w1m')!==lv:(l.querySelector('.ro-radd')&&!l.querySelector('[data-w1d="lv"][data-v="home"]')))decorate()}).observe(document.body,{childList:true,subtree:true});
+  if(lv!=='main'?l.getAttribute('data-w1m')!==mark(lv):(l.querySelector('.ro-radd')&&!l.querySelector('[data-w1d="lv"][data-v="home"]')))decorate()}).observe(document.body,{childList:true,subtree:true});
 })();
 <%/script>
 </body></html></script>
