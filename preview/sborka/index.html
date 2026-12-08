@@ -9463,6 +9463,31 @@ html body .unpaid-strip .button:not(#z1):not(#z2):not(#z3):not(#z4){min-height:4
 html body .hd .icb.header-menu svg:not(#z1),html body .hd .header-menu svg:not(#z1){display:block!important}
 @media (min-width:1101px) and (max-width:1380px){html body #design-app .header nav:not(.mmenu):not(#z1):not(#z2):not(#z3){gap:24px!important}html body #design-app .header nav .nav-link:not(#z1):not(#z2):not(#z3){padding-left:8px!important;padding-right:8px!important}}
 </style>
+<style id="ro-w4-11">
+/* W4-11 (08.12) – замечания Алины по сборке: шапка, меню, подвал. Только вид. */
+/* 1. Тень шапки – одна во всех частях: появляется при прокрутке, как в каталоге (линия + мягкая тень) */
+html body :is(#design-app .header,#ui header.hd).ro-w4-stuck:not(#z1):not(#z2):not(#z3){box-shadow:0 1px 0 #E3E6EA,0 6px 16px rgba(21,42,75,.06)!important;transition:box-shadow .15s ease}
+/* 2. Меню на телефоне (главная) – как в версии для ребят: без рамки и скругления, пункты 56, 16/600 (откат части W4-10 C24 только для этого меню) */
+html body .header-menu-overlay>.v-list:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 16px 16px!important}
+html body .header-menu-overlay>.v-list>.v-list-item:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){min-height:56px!important;padding:0 12px!important;border-radius:12px!important;font-size:16px!important;line-height:24px!important;font-weight:600!important}
+/* 3. Подвал на телефоне: «© RemOnLine», «Публичная оферта», «Политика…» – тот же шаг строк, что у ссылок выше; цвет как у остальных ссылок */
+@media (max-width:767px){
+html body .shop-footer-legal:not(#z1):not(#z2){gap:0!important;row-gap:0!important}
+html body .shop-footer-legal>*:not(#z1):not(#z2):not(#z3){padding:6px 0!important;margin:0!important;line-height:24px!important;min-height:36px!important;box-sizing:border-box!important}
+}
+html body .shop-footer-legal a:not(:hover):not(:focus-visible):not(#z1):not(#z2):not(#z3){color:#566273!important}
+/* 4. Логотип в подвале – как в шапке: знак 44 с той же тенью, «RemOnLine» 24/800, тёмный */
+html body .shop-footer .footer-name:not(#z1):not(#z2){display:flex!important;align-items:center!important;gap:10px!important}
+html body .shop-footer .footer-name img:not(#z1):not(#z2){width:44px!important;height:44px!important;filter:drop-shadow(0 2px 3px rgba(21,42,75,.2))!important}
+html body .shop-footer .footer-name span:not(#z1):not(#z2){font-size:24px!important;line-height:29px!important;font-weight:800!important;letter-spacing:-.36px!important;color:#152A4B!important}
+</style>
+<script id="ro-w4-11js">
+/* W4-11: шапка главной и конструктора получает тень при прокрутке – как шапка каталога */
+(function(){if(window.__roW411)return;window.__roW411=1;
+function hd(){return document.querySelector('#design-app .header')||document.querySelector('#ui header.hd')}
+function upd(){var h=hd();if(!h)return;var u=document.getElementById('ui');var y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,u?u.scrollTop:0);var r=h.getBoundingClientRect();h.classList.toggle('ro-w4-stuck',y>2||r.top<0)}
+addEventListener('scroll',upd,{passive:true,capture:true});addEventListener('resize',upd);setInterval(upd,600);upd()})();
+<%/script>
 </body></html>
 </script>
 <script type="text/x-ro-module" id="mod-catalog"><!doctype html>
@@ -20800,6 +20825,31 @@ html body .unpaid-strip .button:not(#z1):not(#z2):not(#z3):not(#z4){min-height:4
 html body .hd .icb.header-menu svg:not(#z1),html body .hd .header-menu svg:not(#z1){display:block!important}
 @media (min-width:1101px) and (max-width:1380px){html body #design-app .header nav:not(.mmenu):not(#z1):not(#z2):not(#z3){gap:24px!important}html body #design-app .header nav .nav-link:not(#z1):not(#z2):not(#z3){padding-left:8px!important;padding-right:8px!important}}
 </style>
+<style id="ro-w4-11">
+/* W4-11 (08.12) – замечания Алины по сборке: шапка, меню, подвал. Только вид. */
+/* 1. Тень шапки – одна во всех частях: появляется при прокрутке, как в каталоге (линия + мягкая тень) */
+html body :is(#design-app .header,#ui header.hd).ro-w4-stuck:not(#z1):not(#z2):not(#z3){box-shadow:0 1px 0 #E3E6EA,0 6px 16px rgba(21,42,75,.06)!important;transition:box-shadow .15s ease}
+/* 2. Меню на телефоне (главная) – как в версии для ребят: без рамки и скругления, пункты 56, 16/600 (откат части W4-10 C24 только для этого меню) */
+html body .header-menu-overlay>.v-list:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 16px 16px!important}
+html body .header-menu-overlay>.v-list>.v-list-item:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){min-height:56px!important;padding:0 12px!important;border-radius:12px!important;font-size:16px!important;line-height:24px!important;font-weight:600!important}
+/* 3. Подвал на телефоне: «© RemOnLine», «Публичная оферта», «Политика…» – тот же шаг строк, что у ссылок выше; цвет как у остальных ссылок */
+@media (max-width:767px){
+html body .shop-footer-legal:not(#z1):not(#z2){gap:0!important;row-gap:0!important}
+html body .shop-footer-legal>*:not(#z1):not(#z2):not(#z3){padding:6px 0!important;margin:0!important;line-height:24px!important;min-height:36px!important;box-sizing:border-box!important}
+}
+html body .shop-footer-legal a:not(:hover):not(:focus-visible):not(#z1):not(#z2):not(#z3){color:#566273!important}
+/* 4. Логотип в подвале – как в шапке: знак 44 с той же тенью, «RemOnLine» 24/800, тёмный */
+html body .shop-footer .footer-name:not(#z1):not(#z2){display:flex!important;align-items:center!important;gap:10px!important}
+html body .shop-footer .footer-name img:not(#z1):not(#z2){width:44px!important;height:44px!important;filter:drop-shadow(0 2px 3px rgba(21,42,75,.2))!important}
+html body .shop-footer .footer-name span:not(#z1):not(#z2){font-size:24px!important;line-height:29px!important;font-weight:800!important;letter-spacing:-.36px!important;color:#152A4B!important}
+</style>
+<script id="ro-w4-11js">
+/* W4-11: шапка главной и конструктора получает тень при прокрутке – как шапка каталога */
+(function(){if(window.__roW411)return;window.__roW411=1;
+function hd(){return document.querySelector('#design-app .header')||document.querySelector('#ui header.hd')}
+function upd(){var h=hd();if(!h)return;var u=document.getElementById('ui');var y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,u?u.scrollTop:0);var r=h.getBoundingClientRect();h.classList.toggle('ro-w4-stuck',y>2||r.top<0)}
+addEventListener('scroll',upd,{passive:true,capture:true});addEventListener('resize',upd);setInterval(upd,600);upd()})();
+<%/script>
 </body>
 </html>
 </script>
@@ -32297,6 +32347,31 @@ html body .hd .icb.header-menu svg:not(#z1),html body .hd .header-menu svg:not(#
  Object.keys(DX).forEach(function(k){if(D[k])return;var d=DX[k];if(d.mats.concat([d.floor,d.ceil]).every(function(m){return !!MAT[m]}))D[k]=d});
 }catch(e){console.error('W1-32',e)}})();
 <%/script>
+<style id="ro-w4-11">
+/* W4-11 (08.12) – замечания Алины по сборке: шапка, меню, подвал. Только вид. */
+/* 1. Тень шапки – одна во всех частях: появляется при прокрутке, как в каталоге (линия + мягкая тень) */
+html body :is(#design-app .header,#ui header.hd).ro-w4-stuck:not(#z1):not(#z2):not(#z3){box-shadow:0 1px 0 #E3E6EA,0 6px 16px rgba(21,42,75,.06)!important;transition:box-shadow .15s ease}
+/* 2. Меню на телефоне (главная) – как в версии для ребят: без рамки и скругления, пункты 56, 16/600 (откат части W4-10 C24 только для этого меню) */
+html body .header-menu-overlay>.v-list:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 16px 16px!important}
+html body .header-menu-overlay>.v-list>.v-list-item:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){min-height:56px!important;padding:0 12px!important;border-radius:12px!important;font-size:16px!important;line-height:24px!important;font-weight:600!important}
+/* 3. Подвал на телефоне: «© RemOnLine», «Публичная оферта», «Политика…» – тот же шаг строк, что у ссылок выше; цвет как у остальных ссылок */
+@media (max-width:767px){
+html body .shop-footer-legal:not(#z1):not(#z2){gap:0!important;row-gap:0!important}
+html body .shop-footer-legal>*:not(#z1):not(#z2):not(#z3){padding:6px 0!important;margin:0!important;line-height:24px!important;min-height:36px!important;box-sizing:border-box!important}
+}
+html body .shop-footer-legal a:not(:hover):not(:focus-visible):not(#z1):not(#z2):not(#z3){color:#566273!important}
+/* 4. Логотип в подвале – как в шапке: знак 44 с той же тенью, «RemOnLine» 24/800, тёмный */
+html body .shop-footer .footer-name:not(#z1):not(#z2){display:flex!important;align-items:center!important;gap:10px!important}
+html body .shop-footer .footer-name img:not(#z1):not(#z2){width:44px!important;height:44px!important;filter:drop-shadow(0 2px 3px rgba(21,42,75,.2))!important}
+html body .shop-footer .footer-name span:not(#z1):not(#z2){font-size:24px!important;line-height:29px!important;font-weight:800!important;letter-spacing:-.36px!important;color:#152A4B!important}
+</style>
+<script id="ro-w4-11js">
+/* W4-11: шапка главной и конструктора получает тень при прокрутке – как шапка каталога */
+(function(){if(window.__roW411)return;window.__roW411=1;
+function hd(){return document.querySelector('#design-app .header')||document.querySelector('#ui header.hd')}
+function upd(){var h=hd();if(!h)return;var u=document.getElementById('ui');var y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,u?u.scrollTop:0);var r=h.getBoundingClientRect();h.classList.toggle('ro-w4-stuck',y>2||r.top<0)}
+addEventListener('scroll',upd,{passive:true,capture:true});addEventListener('resize',upd);setInterval(upd,600);upd()})();
+<%/script>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
@@ -37441,6 +37516,31 @@ html body .unpaid-strip .button:not(#z1):not(#z2):not(#z3):not(#z4){min-height:4
 html body .hd .icb.header-menu svg:not(#z1),html body .hd .header-menu svg:not(#z1){display:block!important}
 @media (min-width:1101px) and (max-width:1380px){html body #design-app .header nav:not(.mmenu):not(#z1):not(#z2):not(#z3){gap:24px!important}html body #design-app .header nav .nav-link:not(#z1):not(#z2):not(#z3){padding-left:8px!important;padding-right:8px!important}}
 </style>
+<style id="ro-w4-11">
+/* W4-11 (08.12) – замечания Алины по сборке: шапка, меню, подвал. Только вид. */
+/* 1. Тень шапки – одна во всех частях: появляется при прокрутке, как в каталоге (линия + мягкая тень) */
+html body :is(#design-app .header,#ui header.hd).ro-w4-stuck:not(#z1):not(#z2):not(#z3){box-shadow:0 1px 0 #E3E6EA,0 6px 16px rgba(21,42,75,.06)!important;transition:box-shadow .15s ease}
+/* 2. Меню на телефоне (главная) – как в версии для ребят: без рамки и скругления, пункты 56, 16/600 (откат части W4-10 C24 только для этого меню) */
+html body .header-menu-overlay>.v-list:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 16px 16px!important}
+html body .header-menu-overlay>.v-list>.v-list-item:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){min-height:56px!important;padding:0 12px!important;border-radius:12px!important;font-size:16px!important;line-height:24px!important;font-weight:600!important}
+/* 3. Подвал на телефоне: «© RemOnLine», «Публичная оферта», «Политика…» – тот же шаг строк, что у ссылок выше; цвет как у остальных ссылок */
+@media (max-width:767px){
+html body .shop-footer-legal:not(#z1):not(#z2){gap:0!important;row-gap:0!important}
+html body .shop-footer-legal>*:not(#z1):not(#z2):not(#z3){padding:6px 0!important;margin:0!important;line-height:24px!important;min-height:36px!important;box-sizing:border-box!important}
+}
+html body .shop-footer-legal a:not(:hover):not(:focus-visible):not(#z1):not(#z2):not(#z3){color:#566273!important}
+/* 4. Логотип в подвале – как в шапке: знак 44 с той же тенью, «RemOnLine» 24/800, тёмный */
+html body .shop-footer .footer-name:not(#z1):not(#z2){display:flex!important;align-items:center!important;gap:10px!important}
+html body .shop-footer .footer-name img:not(#z1):not(#z2){width:44px!important;height:44px!important;filter:drop-shadow(0 2px 3px rgba(21,42,75,.2))!important}
+html body .shop-footer .footer-name span:not(#z1):not(#z2){font-size:24px!important;line-height:29px!important;font-weight:800!important;letter-spacing:-.36px!important;color:#152A4B!important}
+</style>
+<script id="ro-w4-11js">
+/* W4-11: шапка главной и конструктора получает тень при прокрутке – как шапка каталога */
+(function(){if(window.__roW411)return;window.__roW411=1;
+function hd(){return document.querySelector('#design-app .header')||document.querySelector('#ui header.hd')}
+function upd(){var h=hd();if(!h)return;var u=document.getElementById('ui');var y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,u?u.scrollTop:0);var r=h.getBoundingClientRect();h.classList.toggle('ro-w4-stuck',y>2||r.top<0)}
+addEventListener('scroll',upd,{passive:true,capture:true});addEventListener('resize',upd);setInterval(upd,600);upd()})();
+<%/script>
 </body>
 </html>
 </script>
@@ -39576,6 +39676,31 @@ html body .unpaid-strip .button:not(#z1):not(#z2):not(#z3):not(#z4){min-height:4
 html body .hd .icb.header-menu svg:not(#z1),html body .hd .header-menu svg:not(#z1){display:block!important}
 @media (min-width:1101px) and (max-width:1380px){html body #design-app .header nav:not(.mmenu):not(#z1):not(#z2):not(#z3){gap:24px!important}html body #design-app .header nav .nav-link:not(#z1):not(#z2):not(#z3){padding-left:8px!important;padding-right:8px!important}}
 </style>
+<style id="ro-w4-11">
+/* W4-11 (08.12) – замечания Алины по сборке: шапка, меню, подвал. Только вид. */
+/* 1. Тень шапки – одна во всех частях: появляется при прокрутке, как в каталоге (линия + мягкая тень) */
+html body :is(#design-app .header,#ui header.hd).ro-w4-stuck:not(#z1):not(#z2):not(#z3){box-shadow:0 1px 0 #E3E6EA,0 6px 16px rgba(21,42,75,.06)!important;transition:box-shadow .15s ease}
+/* 2. Меню на телефоне (главная) – как в версии для ребят: без рамки и скругления, пункты 56, 16/600 (откат части W4-10 C24 только для этого меню) */
+html body .header-menu-overlay>.v-list:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 16px 16px!important}
+html body .header-menu-overlay>.v-list>.v-list-item:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){min-height:56px!important;padding:0 12px!important;border-radius:12px!important;font-size:16px!important;line-height:24px!important;font-weight:600!important}
+/* 3. Подвал на телефоне: «© RemOnLine», «Публичная оферта», «Политика…» – тот же шаг строк, что у ссылок выше; цвет как у остальных ссылок */
+@media (max-width:767px){
+html body .shop-footer-legal:not(#z1):not(#z2){gap:0!important;row-gap:0!important}
+html body .shop-footer-legal>*:not(#z1):not(#z2):not(#z3){padding:6px 0!important;margin:0!important;line-height:24px!important;min-height:36px!important;box-sizing:border-box!important}
+}
+html body .shop-footer-legal a:not(:hover):not(:focus-visible):not(#z1):not(#z2):not(#z3){color:#566273!important}
+/* 4. Логотип в подвале – как в шапке: знак 44 с той же тенью, «RemOnLine» 24/800, тёмный */
+html body .shop-footer .footer-name:not(#z1):not(#z2){display:flex!important;align-items:center!important;gap:10px!important}
+html body .shop-footer .footer-name img:not(#z1):not(#z2){width:44px!important;height:44px!important;filter:drop-shadow(0 2px 3px rgba(21,42,75,.2))!important}
+html body .shop-footer .footer-name span:not(#z1):not(#z2){font-size:24px!important;line-height:29px!important;font-weight:800!important;letter-spacing:-.36px!important;color:#152A4B!important}
+</style>
+<script id="ro-w4-11js">
+/* W4-11: шапка главной и конструктора получает тень при прокрутке – как шапка каталога */
+(function(){if(window.__roW411)return;window.__roW411=1;
+function hd(){return document.querySelector('#design-app .header')||document.querySelector('#ui header.hd')}
+function upd(){var h=hd();if(!h)return;var u=document.getElementById('ui');var y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,u?u.scrollTop:0);var r=h.getBoundingClientRect();h.classList.toggle('ro-w4-stuck',y>2||r.top<0)}
+addEventListener('scroll',upd,{passive:true,capture:true});addEventListener('resize',upd);setInterval(upd,600);upd()})();
+<%/script>
 </body></html></script>
 
 <script id="ro-w7-city">
