@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>W6 Помощник – W6-12 v2, 01.12</title>
+<title>W6 Помощник – W6-13, 08.12</title>
 <style>
 html,body{margin:0;height:100%;background:#EEF1F3;font:600 14px/20px Manrope,system-ui,sans-serif;color:#152A4B;overflow:hidden}
 .bar{position:fixed;top:0;left:0;right:0;height:48px;z-index:10;display:flex;align-items:center;gap:4px;padding:0 12px;background:#152A4B;color:#fff;overflow-x:auto}
@@ -30,13 +30,16 @@ iframe{border:0;background:#fff;display:block;transform-origin:top left;position
 #dp li b{font-weight:600;color:#152A4B}
 #dp .st{margin-top:6px;color:#566273}
 </style></head><body>
-<div class="bar"><b>W6 Помощник – 01.12</b><button data-w="0">Компьютер</button><button data-w="768">Планшет</button><button data-w="390">Телефон</button><a class="sy" href="system.html" target="_blank" rel="noopener">Система помощника</a><button class="dm" id="dmb" type="button">Демо помощника</button></div>
+<div class="bar"><b>W6 Помощник – 08.12</b><button data-w="0">Компьютер</button><button data-w="768">Планшет</button><button data-w="390">Телефон</button><a class="sy" href="system.html" target="_blank" rel="noopener">Система помощника</a><button class="dm" id="dmb" type="button">Демо помощника</button></div>
 <div id="dp" role="dialog" aria-label="Сквозной диалог"><h4>Сквозной диалог: все виды ответов</h4><div>Нажмите «Проиграть всё» или любой шаг. Работает на всех трёх ширинах.</div><div class="row"><button class="go" id="dpgo" type="button">Проиграть всё</button><button id="dpst" type="button">Стоп</button></div><ol id="dpl"></ol><div class="st" id="dps"></div></div>
 <div class="stage" id="st"><div class="box" id="bx"><iframe id="fr" title="Сайт"></iframe></div></div>
 <script>
 var fr=document.getElementById('fr'),st=document.getElementById('st'),bx=document.getElementById('bx'),W=0;
 try{W=+(localStorage.getItem('ro-pv-w6')||0)}catch(_){}
+var Q=new URLSearchParams(location.search);if(Q.has('w'))W=+Q.get('w');
 if([0,768,390].indexOf(W)<0)W=0;
+/* ?ai=1 – сразу открыть шторку помощника в комнате (для ссылки Алине) */
+if(Q.get('ai')==='1')fr.addEventListener('load',function once(){fr.removeEventListener('load',once);var n=0,t=setInterval(function(){try{var f=fr.contentWindow,ok=false;[f].concat([].slice.call(f.frames)).forEach(function(w){try{if(ok||typeof w.S!=='object'||!w.S.E)return;var d=w.document,L=[].slice.call(d.querySelectorAll('#ui button,#ui [role=tab]')).filter(function(e){return e.offsetParent&&(e.innerText||'').trim()==='ИИ-помощник'});if(L.length){if(!d.querySelector('#ui section.sheet[aria-label="ИИ-помощник"]')&&!(w.S.E.rtab==='ai'&&!d.getElementById('ui').classList.contains('dev-m')))L[L.length-1].click();ok=true}}catch(_){}});if(ok||++n>300)clearInterval(t)}catch(_){}},400)});
 fr.src='site.html'+location.hash;
 function fit(){document.querySelectorAll('.bar button[data-w]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.w===W))});
  st.classList.toggle('full',!W);if(!W)return;
@@ -69,7 +72,7 @@ async function say(t){await aiOpen();var w=cw(),i=w.document.querySelector('#ui 
 async function ev(code,ms){var w=cw();try{w.eval(code)}catch(e){note('Ошибка шага: '+e.message)}await sleep(ms||1200)}
 async function openRoom(){location.hash='';fr.contentWindow.location.hash='#/objects';await sleep(2500);allText('Принять');var w=await waitCw(8000);if(!w)return note('Конструктор не открылся');
  var pr=[].slice.call(w.document.querySelectorAll('button')).filter(function(b){return String(b.innerText||'').trim()==='Принять'&&b.offsetParent})[0];if(pr){pr.click();await sleep(400)}
- var e=[].slice.call(w.document.querySelectorAll('button,a,[role=button]')).filter(function(b){return /Открыть комнату/.test(String(b.innerText||''))&&b.offsetParent})[0];if(!e){note('Нет кнопки «Открыть комнату»');return}e.click();await sleep(1800);await stage('Планировка')}
+ var e=[].slice.call(w.document.querySelectorAll('button,a,[role=button]')).filter(function(b){return /Открыть комнату|Продолжить (отделку|планировку|обстановку|работу)|^Продолжить/.test(String(b.innerText||'').trim())&&b.offsetParent})[0];if(!e){fr.contentWindow.location.hash='#/room/0-1/plan';await sleep(2500);var w2=await waitCw(8000);if(!w2||!w2.eval('S').E){note('Нет кнопки «Открыть комнату»');return}await stage('Планировка');return}e.click();await sleep(1800);await stage('Планировка')}
 async function sw(n){var w=cw(),L=w.document.querySelectorAll('#ui .ro-w6-r[data-act="w6-try"]');if(L[n]){L[n].scrollIntoView({block:'nearest'});L[n].click();await sleep(1300)}else note('Нет строки товара '+(n+1))}
 async function half(){var w=cw(),h=w.document.querySelector('#ui .ro-w6-hdl');if(h){h.click();await sleep(1200)}}
 async function act(a){var w=cw(),b=[].slice.call(w.document.querySelectorAll('#ui [data-act="'+a+'"]')).pop();if(b){b.scrollIntoView({block:'nearest'});b.click();await sleep(1300)}else note('Нет кнопки '+a)}

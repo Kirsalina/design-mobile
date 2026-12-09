@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W10 UX – скелет</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font:14px/1.35 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#2b2b2b;background:#ececec}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #9a9a9a;background:#fff;border-radius:8px;padding:9px 14px;white-space:nowrap}
+button:hover{border-color:#333}
+button.p{background:#4a4a4a;border-color:#4a4a4a;color:#fff}
+button.p:hover{background:#222}
+button.g{border-color:transparent;background:transparent}
+button.g:hover{background:#e2e2e2}
+button.sm{padding:6px 10px;font-size:13px}
+button.on{background:#d6d6d6;border-color:#333;font-weight:600}
+button.w{width:100%}
+input{font:inherit;border:1px solid #9a9a9a;border-radius:8px;padding:9px 12px;width:100%;background:#fff}
+input.err{border-color:#b33}
+.errt{color:#b33;font-size:12px;margin-top:4px}
+.muted{color:#777;font-size:12px}
+.h1{font-size:28px;font-weight:700;line-height:1.15}
+.h2{font-size:18px;font-weight:700}
+.h3{font-size:15px;font-weight:700}
+.row{display:flex;gap:8px;align-items:center}
+.col{display:flex;flex-direction:column;gap:8px}
+.wrap{flex-wrap:wrap}
+.sp{flex:1}
+.box{background:#fff;border:1px solid #c4c4c4;border-radius:12px}
+.phd{background:repeating-linear-gradient(45deg,#d9d9d9 0 8px,#e6e6e6 8px 16px);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#666;font-size:12px;text-align:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #b5b5b5;border-radius:8px;padding:6px 10px;background:#fff;cursor:pointer;font-size:13px}
+.chip.on{border-color:#333;background:#dcdcdc;font-weight:600}
+.lbl{display:inline-block;border:1px solid #888;border-radius:6px;padding:1px 6px;font-size:11px;color:#555}
+.tag{position:absolute;background:#ffef9a;border:1px solid #c9b23a;color:#5a4a00;font-size:11px;padding:2px 6px;border-radius:5px;pointer-events:none;z-index:50;white-space:nowrap}
+/* app frame */
+#app{height:100%;display:flex;flex-direction:column}
+.sitehdr{height:60px;flex:none;display:flex;align-items:center;gap:22px;padding:0 24px;background:#fff;border-bottom:1px solid #d0d0d0}
+.logo{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:50%;background:#9a9a9a;display:inline-block}
+.nav{display:flex;gap:18px;font-size:14px;color:#444}
+.nav span{cursor:pointer;padding:6px 10px;border-radius:8px}
+.nav span.on{background:#e0e0e0;color:#111}
+.ctor{flex:1;min-height:0;display:flex;position:relative}
+.scene{flex:1;min-width:0;position:relative;background:#f7f7f7;overflow:hidden}
+.scene svg{width:100%;height:100%;display:block}
+.ov{position:absolute;z-index:5}
+.panel{width:380px;flex:none;background:#fff;border-left:1px solid #cfcfcf;display:flex;flex-direction:column;min-height:0}
+.panel .ph-h{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #e1e1e1}
+.panel .pb{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.panel .pf{padding:12px 16px;border-top:1px solid #e1e1e1;display:flex;flex-direction:column;gap:8px;background:#fafafa}
+.rail{width:260px;flex:none;background:#fff;border-right:1px solid #cfcfcf;display:flex;flex-direction:column;min-height:0;overflow:auto}
+.vrow{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid #d2d2d2;border-radius:10px;cursor:pointer;background:#fff}
+.vrow:hover{border-color:#555}
+.vrow.on{border:2px solid #333;padding:7px;background:#f1f1f1}
+.sw{width:44px;height:44px;border-radius:8px;flex:none;border:1px solid #bbb}
+.toast{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;background:#333;color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.2);max-width:92%}
+.toast button{background:transparent;border-color:#999;color:#fff;padding:5px 10px}
+.toast.bad{background:#fff;color:#2b2b2b;border:1px solid #b33}
+.toast.bad button{color:#2b2b2b}
+.bar{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;display:flex;gap:6px;background:#fff;border:1px solid #bdbdbd;border-radius:14px;padding:6px;z-index:6;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar button{border-color:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 14px;font-size:12px}
+.bar button.on{background:#dcdcdc;border-color:#555}
+.ic{width:20px;height:20px;border-radius:5px;border:1.5px solid currentColor;display:inline-block;opacity:.7}
+.modalbg{position:absolute;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:60}
+.modal{width:420px;max-width:94%;background:#fff;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.seg{display:inline-flex;background:#e4e4e4;border-radius:10px;padding:3px;gap:2px}
+.seg button{border:none;background:transparent;padding:7px 14px;border-radius:8px}
+.seg button.on{background:#fff;font-weight:600;box-shadow:0 0 0 1px #555}
+.plan rect.rm{fill:#fff;stroke:#555;stroke-width:1.5;cursor:pointer}
+.plan rect.rm:hover{fill:#eee}
+.plan rect.rm.on{fill:#cfcfcf;stroke:#111;stroke-width:2.5}
+.plan text{font-size:10px;fill:#333;pointer-events:none}
+.ghost{border:1.5px dashed #999;border-radius:10px;padding:12px;background:#fafafa}
+.stepper{display:flex;gap:4px;align-items:center}
+.stepper .st{display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:8px;cursor:pointer;color:#666}
+.stepper .st b{width:22px;height:22px;border-radius:50%;border:1.5px solid #888;display:flex;align-items:center;justify-content:center;font-size:12px}
+.stepper .st.on{color:#111;background:#dedede;font-weight:600}
+.stepper .st.on b{background:#4a4a4a;color:#fff;border-color:#4a4a4a}
+.stepper .st.done b{background:#aaa;color:#fff;border-color:#aaa}
+.stepper .ar{color:#aaa}
+/* phone */
+.ph .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.15);z-index:20;display:flex;flex-direction:column;min-height:0}
+.ph .sheet .grab{width:40px;height:4px;border-radius:2px;background:#bbb;margin:8px auto 2px}
+.ph .sheet .sh-h{display:flex;align-items:center;gap:8px;padding:6px 14px 10px;border-bottom:1px solid #e3e3e3}
+.ph .sheet .sb{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.ph .sheet .sf{padding:10px 14px;border-top:1px solid #e3e3e3;display:flex;gap:8px;flex-wrap:wrap}
+.ph .tbar{height:60px;flex:none;display:flex;justify-content:space-around;align-items:center;background:#fff;border-top:1px solid #cfcfcf;z-index:25;position:relative}
+.ph .tbar button{border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:4px 6px;border-radius:8px;min-width:60px}
+.ph .tbar button.on{background:#dcdcdc;font-weight:600}
+.ph .chdr{height:52px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;background:#fff;border-bottom:1px solid #d0d0d0}
+.page{flex:1;overflow:auto;padding:24px;background:#f4f4f4}
+.ph .page{padding:14px}
+.inner{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ph .grid4{grid-template-columns:1fr 1fr}
+table.est{width:100%;border-collapse:collapse;background:#fff}
+table.est td{padding:10px;border-top:1px solid #e3e3e3;vertical-align:top}
+.note{background:#fff7cc;border:1px solid #e0cf6a;border-radius:10px;padding:10px 12px;font-size:12px;color:#5a4a00}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== Данные-примеры (правдоподобные, считаются) ===== */
+const Q=new URLSearchParams(location.search);
+const S={c:Q.get('c')||'B',d:Q.get('d')||'pc',s:Q.get('s')||'first',typed:'',sel:'floor',trying:1,flat:2,room:'g',walls:0};
+const FIN={
+ floor:[{id:'f1',n:'Ламинат «Дуб Белёный»',pk:'2 640 ₽ за упаковку 2,2 м²',m2:1200,c:'#e2dccd',pat:'lam'},
+        {id:'f2',n:'Ламинат «Дуб Песочный»',pk:'2 750 ₽ за упаковку 2,2 м²',m2:1250,c:'#cfc4ad',pat:'lam'},
+        {id:'f3',n:'Ламинат «Дуб Натур»',pk:'2 860 ₽ за упаковку 2,2 м²',m2:1300,c:'#bfb39a',pat:'lam'},
+        {id:'f4',n:'Ламинат «Орех»',pk:'3 300 ₽ за упаковку 2,2 м²',m2:1500,c:'#8e8577',pat:'lam'},
+        {id:'f5',n:'Керамогранит «Бетон светлый»',pk:'1 890 ₽ за упаковку 1,44 м²',m2:1313,c:'#d4d4d4',pat:'tile'}],
+ wall:[{id:'w1',n:'Краска «Базис»',pk:'1 050 ₽ за ведро 2,5 л',m2:46,c:'#efefef',pat:'flat'},
+       {id:'w2',n:'Обои «Лён»',pk:'1 790 ₽ за рулон 5,3 м²',m2:338,c:'#ddd6c8',pat:'dots'},
+       {id:'w3',n:'Обои «Графит»',pk:'2 190 ₽ за рулон 5,3 м²',m2:413,c:'#8f8f8f',pat:'dots'},
+       {id:'w4',n:'Краска «Шалфей»',pk:'1 290 ₽ за ведро 2,5 л',m2:57,c:'#b9c0b4',pat:'flat'}],
+ ceil:[{id:'c1',n:'Краска потолочная «Белая»',pk:'890 ₽ за ведро 2,5 л',m2:38,c:'#f6f6f6',pat:'flat'}]
+};
+const SURF={floor:{n:'Пол',a:'14 м²',k:'floor'},ceil:{n:'Потолок',a:'14 м²',k:'ceil'},
+ wwin:{n:'Стена с окном',a:'8,5 м²',k:'wall'},wright:{n:'Стена справа',a:'8,8 м²',k:'wall'},
+ wdoor:{n:'Стена с дверью',a:'8,1 м²',k:'wall'},wleft:{n:'Стена слева',a:'8,8 м²',k:'wall'}};
+const ROOMS=[{id:'g',n:'Гостиная',a:'17,1 м²',x:170,y:10,w:130,h:80},{id:'s',n:'Спальня',a:'17 м²',x:40,y:10,w:130,h:80},
+ {id:'d',n:'Детская',a:'10,3 м²',x:200,y:90,w:100,h:70},{id:'k',n:'Кухня',a:'6 м²',x:10,y:90,w:70,h:70},
+ {id:'p',n:'Прихожая',a:'9 м²',x:120,y:90,w:80,h:70},{id:'v',n:'Ванная',a:'2,3 м²',x:100,y:90,w:20,h:70},
+ {id:'t',n:'Туалет',a:'1,2 м²',x:80,y:90,w:20,h:70},{id:'b',n:'Балкон',a:'1,4 м²',x:10,y:10,w:30,h:80}];
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₽';
+
+/* ===== Пресеты состояний ===== */
+const P={
+ hub:{page:'hub'}, 'hub-ret':{page:'hub',ret:1},
+ first:{mode:'finish'}, surf:{mode:'finish',panel:'surf',fin:{}},
+ replace:{mode:'finish',panel:'replace',cur:'f1'}, try:{mode:'finish',panel:'replace',cur:'f1',tryId:'f2'},
+ applied:{mode:'finish',panel:'surf',cur:'f2',toast:'applied'},
+ roommenu:{mode:'finish',menu:1,cur:'f2'},
+ passport:{mode:'finish',pass:'search',cur:'f2'}, 'passport-flat':{mode:'finish',pass:'flat',cur:'f2'},
+ 'passport-rooms':{mode:'finish',pass:'rooms',cur:'f2'}, 'passport-none':{mode:'finish',pass:'none',cur:'f2'},
+ 'passport-done':{mode:'finish',pass:'done',cur:'f2',toast:'passdone'},
+ size:{mode:'size',cur:'f2'}, 'size-err':{mode:'size',cur:'f2',err:1},
+ furn:{mode:'furn',cur:'f2',item:1}, ai:{mode:'finish',panel:'ai',cur:'f2'},
+ est:{page:'est',cur:'f2'},
+ interior:{page:'interior'}, 'interior-repeat':{page:'interior',rep:1},
+ 'interior-in':{mode:'finish',intr:1,toast:'intr'}, 'interior-mine':{mode:'finish',panel:'rotate',intr:1},
+ 'interior-6':{mode:'finish',panel:'rotate',intr:1,six:1},
+ limit:{mode:'finish',cur:'f2',modal:'limit'}, offline:{mode:'finish',cur:'f2',toast:'offline'},
+ stock:{mode:'finish',panel:'surf',cur:'f4',oos:1}, card:{page:'card'}, cardph:{page:'card'}
+};
+let st;
+function load(name){S.s=name;st=Object.assign({},P[name]||P.first);
+ if(st.cur===undefined) st.cur=null;
+ S.sel= st.mode==='furn'?'sofa':'floor';
+ try{parent.postMessage({w10:name},'*')}catch(e){}
+ render();}
+function go(n){load(n)}
+const PH=()=>S.d!=='pc';
+const C=()=>S.c;
+
+/* ===== Сцена: изометрия / план ===== */
+function finFor(sk){
+ if(st.intr){return {floor:FIN.floor[1],wwin:FIN.wall[1],wright:FIN.wall[2],ceil:FIN.ceil[0],wdoor:FIN.wall[1],wleft:FIN.wall[1]}[sk]}
+ if(sk==='floor'){const id=st.tryId||st.cur;return id?FIN.floor.find(f=>f.id===id):null}
+ return null;}
+function patDefs(){return `<defs>
+ <pattern id="lam" width="40" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><rect width="40" height="10" fill="none"/><line x1="0" y1="10" x2="40" y2="10" stroke="#0002"/><line x1="20" y1="0" x2="20" y2="10" stroke="#0001"/></pattern>
+ <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.2" fill="#0002"/></pattern>
+ <pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="none" stroke="#0002"/></pattern></defs>`}
+function poly(id,pts,f,lab,lx,ly){
+ const on=S.sel===id&&(st.panel||st.mode==='finish'&&st.panel);const fill=f?f.c:'#fbfbfb';
+ return `<g class="sf" data-s="${id}" style="cursor:pointer"><polygon points="${pts}" fill="${fill}" stroke="#333" stroke-width="${on?2.5:1.4}" ${on?'stroke-dasharray="7 5"':''}/>
+ ${f&&f.pat!=='flat'?`<polygon points="${pts}" fill="url(#${f.pat})" pointer-events="none"/>`:''}
+ ${lab?`<text x="${lx}" y="${ly}" font-size="17" fill="#555" text-anchor="middle" pointer-events="none">${lab}</text>`:''}</g>`}
+function iso(){
+ const fl=finFor('floor'),ww=finFor('wwin'),wr=finFor('wright');
+ const sofa=st.mode==='furn'?`<g data-s="sofa" class="sf" style="cursor:pointer"><polygon points="300,330 400,380 440,360 340,310" fill="#bdbdbd" stroke="#333" stroke-width="${S.sel==='sofa'?2.5:1.2}" ${S.sel==='sofa'?'stroke-dasharray="6 4"':''}/><polygon points="300,330 300,300 340,280 340,310" fill="#a9a9a9" stroke="#333"/><polygon points="300,300 400,350 440,330 340,280" fill="#cfcfcf" stroke="#333"/><text x="370" y="400" font-size="12" fill="#555" text-anchor="middle">Диван</text></g>`:'';
+ const intrF=st.intr?`<polygon points="330,250 420,295 470,270 380,225" fill="#c9c9c9" stroke="#555"/><text x="400" y="320" font-size="11" fill="#666" text-anchor="middle">мебель интерьера</text>`:'';
+ return `<svg viewBox="0 0 700 520" preserveAspectRatio="xMidYMid meet">${patDefs()}
+ ${poly('wwin','120,130 350,20 350,250 120,360',ww,'Стена с окном',250,290)}
+ <polygon points="170,156 270,108 270,208 170,256" fill="#fff" stroke="#555" pointer-events="none"/><text x="220" y="185" font-size="11" fill="#888" text-anchor="middle" pointer-events="none">окно</text>
+ ${poly('wright','350,20 600,140 600,370 350,250',wr,'Стена справа',480,130)}
+ ${poly('floor','120,360 350,250 600,370 370,490',fl,'Пол',360,375)}
+ ${intrF}${sofa}
+ <text x="20" y="505" font-size="11" fill="#999">3D: вращение пальцем или мышью, нажатие на поверхность – её окно</text></svg>`}
+function plan2d(){
+ const fl=finFor('floor'),err=st.err;
+ return `<svg viewBox="0 0 700 520" preserveAspectRatio="xMidYMid meet">${patDefs()}
+ <g opacity=".5">${Array.from({length:30},(_,i)=>`<line x1="${i*25}" y1="0" x2="${i*25}" y2="520" stroke="#e3e3e3"/>`).join('')}</g>
+ <rect x="170" y="110" width="360" height="300" fill="${fl?fl.c:'#fff'}" stroke="#222" stroke-width="8"/>
+ ${fl&&fl.pat!=='flat'?`<rect x="170" y="110" width="360" height="300" fill="url(#${fl.pat})"/>`:''}
+ <rect x="270" y="104" width="${err?200:120}" height="12" fill="#fff" stroke="${err?'#b33':'#222'}" stroke-width="2"/>
+ <text x="350" y="95" text-anchor="middle" font-size="13" fill="#333">400 см, стена с окном</text>
+ <text x="350" y="440" text-anchor="middle" font-size="13" fill="#333">400 см, стена с дверью</text>
+ <text x="150" y="265" text-anchor="end" font-size="13" fill="#333">350 см</text><text x="550" y="265" font-size="13" fill="#333">350 см</text>
+ <path d="M420 410 a50 50 0 0 1 50 -50" fill="none" stroke="#222"/><text x="350" y="265" text-anchor="middle" font-size="16" font-weight="700">14 м²</text>
+ ${[[170,110],[530,110],[530,410],[170,410]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#fff" stroke="#222" stroke-width="2"/>`).join('')}</svg>`}
+function planMini(sel,click){ // план квартиры из паспорта
+ return `<svg class="plan" viewBox="0 0 310 170" style="width:100%;height:auto">${ROOMS.map(r=>`<rect class="rm ${sel===r.id?'on':''}" data-room="${r.id}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/><text x="${r.x+r.w/2}" y="${r.y+r.h/2}" text-anchor="middle" ${r.w<30?`transform="rotate(-90 ${r.x+r.w/2} ${r.y+r.h/2})"`:''}>${r.w<30?r.n:r.n}</text>${r.w>=60?`<text x="${r.x+r.w/2}" y="${r.y+r.h/2+12}" text-anchor="middle">${r.a}</text>`:''}`).join('')}</svg>`}
+
+/* ===== Общие блоки ===== */
+function siteHdr(on){
+ if(PH()) return `<div class="chdr"><span class="ic"></span><span class="logo"><i></i>RemOnLine</span><span class="sp"></span><span class="ic"></span><span class="ic"></span></div>`;
+ return `<div class="sitehdr"><span class="logo"><i></i>RemOnLine</span><div class="nav">${['Главная','Каталог материалов','Готовые интерьеры','Создать свой интерьер'].map(n=>`<span class="${n===on?'on':''}" ${n==='Готовые интерьеры'?'onclick="go(\'interior\')"':n==='Создать свой интерьер'?'onclick="go(\'hub\')"':''}>${n}</span>`).join('')}</div><span class="sp"></span><span>Войти</span><span>Корзина</span></div>`}
+function saveState(){return st.toast==='offline'?'<span class="muted" style="color:#b33">Не сохранено</span>':'<span class="muted">Сохранено на этом устройстве</span>'}
+function roomName(){return st.intr?'Гостиная «Мокко»':(st.pass==='done'||S.s==='passport-done')?'Гостиная, 17,1 м²':'Гостиная'}
+function objName(){return (st.pass==='done'||S.s==='passport-done')?'ул. Мира, 12, кв.':'Моя квартира'}
+
+/* панель поверхности (общая для всех концепций) */
+function surfBody(){
+ const s=SURF[S.sel]||SURF.floor;const f=S.sel==='floor'?(st.cur?FIN.floor.find(x=>x.id===st.cur):null):(st.intr?FIN.wall[1]:null);
+ const list=FIN[s.k].slice(0,4);
+ let h='';
+ if(f){h+=`<div class="box" style="padding:12px;display:flex;gap:12px"><div class="sw" style="background:${f.c};width:72px;height:72px"></div><div class="col" style="gap:4px;flex:1"><b>${f.n}</b><span>${f.pk}</span><span class="muted">≈ ${fmt(f.m2)} за м²</span>${st.oos?'<span><span class="lbl">Нет в наличии</span></span>':''}<a style="font-size:12px;color:#333;cursor:pointer" onclick="go('card')">О товаре</a></div></div>
+ <div class="row">${st.oos?'<button class="p" onclick="go(\'replace\')">Аналоги</button>':'<button onclick="go(\'replace\')">Заменить</button><button class="p">В корзину</button>'}</div>
+ ${s.k==='wall'?'<button class="g sm" style="align-self:flex-start">На другие стены</button>':'<div class="muted">Плинтус и подложка посчитаются в смете.</div>'}`}
+ else{h+=`<div class="muted">Покрытия пока нет. Нажмите на вариант – он сразу появится в комнате.</div><div class="col">${list.map(v=>vrow(v,null)).join('')}</div><button onclick="go('replace')">Весь каталог для пола</button>`}
+ return h}
+function vrow(v,cur){const c=cur?FIN.floor.find(x=>x.id===cur):null;const d=c?v.m2-c.m2:0;
+ return `<div class="vrow ${st.tryId===v.id?'on':''} ${cur===v.id?'on':''}" onclick="st.tryId='${v.id}';st.panel='replace';if(!st.cur)st.cur=null;render()"><div class="sw" style="background:${v.c}"></div><div class="col" style="gap:2px;flex:1;min-width:0"><span style="font-weight:600">${v.n}</span><span class="muted">${v.pk.split(' за ')[0]} за ${v.pk.split(' за ')[1].split(' ')[0]}, ≈ ${fmt(v.m2)} за м²</span></div>${c&&v.id!==cur?`<span class="muted" style="white-space:nowrap">${d>0?'+':'−'}${fmt(Math.abs(d))} за м²</span>`:cur===v.id?'<span class="lbl">Сейчас</span>':''}</div>`}
+function replaceBody(){
+ return `<div class="row"><div class="h2">Пол</div><span class="muted">14 м²</span></div>
+ <div class="row"><input placeholder="Название или артикул"><button class="sm">Фильтры</button></div>
+ <div class="row wrap">${['Ламинат','Керамогранит','Линолеум','Паркет'].map((n,i)=>`<span class="chip ${i==0?'on':''}">${n}</span>`).join('')}</div>
+ <div class="col">${FIN.floor.map(v=>vrow(v,st.cur)).join('')}</div>`}
+function replaceFoot(){const t=st.tryId&&FIN.floor.find(x=>x.id===st.tryId);const c=st.cur&&FIN.floor.find(x=>x.id===st.cur);
+ if(!t) return `<div class="muted">Нажмите на вариант – комната покажет его сразу. Ничего не меняется, пока не нажмёте «Применить».</div>`;
+ const d=c?t.m2-c.m2:0;
+ return `<div class="row"><div class="col" style="gap:2px;flex:1"><b>Примерка: ${t.n.replace('Ламинат ','')}</b><span class="muted">≈ ${fmt(t.m2)} за м²${c&&d?`, ${d>0?'дороже':'дешевле'} на ${fmt(Math.abs(d))} за м²`:''}</span></div></div>
+ <div class="row"><button class="p" onclick="st.cur=st.tryId;st.tryId=null;st.panel='surf';st.toast='applied';render()">Применить к полу</button><button onclick="st.tryId=null;st.panel=st.cur?'surf':'surf';render()">Отменить</button></div>`}
+function aiBody(){return `<div class="box" style="padding:10px 12px">Опишите комнату или что поменять – голосом или текстом. Я построю, подберу и посчитаю, а вы решите, применять ли.</div>
+ <div class="row wrap"><span class="chip">Найди мой дом по адресу</span><span class="chip">Гостиная 4 на 5, светлый пол</span></div>
+ <div class="sp"></div>`}
+function aiFoot(){return `<div class="row"><input placeholder="Напишите или скажите"><button class="sm">Микрофон</button><button class="p sm">Отправить</button></div>`}
+function rotateBody(){return `<div class="h2">Отделка «Мокко» в вашей комнате</div>
+ <div class="muted">Стены интерьера можно повернуть по кругу, чтобы акцент встал на нужную стену. Мебель интерьера сюда не переносится.</div>
+ <svg viewBox="0 0 220 160" style="width:100%;max-width:300px;align-self:center"><rect x="50" y="30" width="120" height="100" fill="#fff" stroke="#333" stroke-width="2"/>
+ <line x1="50" y1="30" x2="170" y2="30" stroke="#8f8f8f" stroke-width="10"/><line x1="170" y1="30" x2="170" y2="130" stroke="#ddd6c8" stroke-width="10"/><line x1="50" y1="130" x2="170" y2="130" stroke="#ddd6c8" stroke-width="10"/><line x1="50" y1="30" x2="50" y2="130" stroke="#ddd6c8" stroke-width="10"/>
+ <text x="110" y="20" font-size="10" text-anchor="middle">Обои «Графит» (акцент)</text><text x="110" y="85" font-size="10" text-anchor="middle">Гостиная</text></svg>
+ <button onclick="this.textContent='Повернуть ещё раз'">Повернуть стены по кругу</button>
+ ${st.six?'<div class="note">В вашей комнате 6 стен, интерьер рассчитан на 4. Стены 5 и 6 останутся без покрытия, выберите его сами.</div>':''}`}
+function passBody(){
+ const p=st.pass;
+ if(p==='search'||p===true) return `<div class="h2">Найдите свой дом</div><div class="muted">По адресу покажем планировку квартиры: все комнаты с размерами, ничего мерить не нужно.</div>
+ <input value="Мира 12" oninput=""><div class="col">${['ул. Мира, 12, Тольятти|Старая московская, 1972','ул. Мира, 12а, Тольятти|Ульяновская, 1994','ул. Мира, 120, Самара|нет в базе'].map((t,i)=>{const [a,b]=t.split('|');return `<div class="vrow" onclick="go('${i<2?'passport-flat':'passport-none'}')"><div class="col" style="gap:2px"><b>${a}</b><span class="muted">${b}</span></div></div>`}).join('')}</div>`;
+ if(p==='flat') return `<div class="h2">ул. Мира, 12</div><div class="muted">Старая московская. Какая у вас квартира?</div><div class="col">${[['1-комнатная','31 м²'],['2-комнатная','44,6 м²'],['3-комнатная','62,9 м²']].map((r,i)=>`<div class="vrow" onclick="go('passport-rooms')"><div class="phd" style="width:64px;height:44px">план</div><div class="col" style="gap:2px"><b>${r[0]}</b><span class="muted">${r[1]}</span></div></div>`).join('')}</div>`;
+ if(p==='rooms') return `<div class="h2">3-комнатная, 62,9 м²</div><div class="muted">Нажмите комнату, с которой начнём. Остальные уже в объекте – переходите между ними в любой момент.</div>${planMini('g')}<div class="note">Вашу уже начатую «Гостиную» (пол «Дуб Песочный») перенесём в комнату, которую выберете. Если начатого нет – просто заменим.</div>`;
+ if(p==='none') return `<div class="h2">ул. Мира, 120</div><div class="muted">Этого дома пока нет в базе. Задайте размеры комнаты сами – это 3 числа.</div><button class="p" onclick="go('size')">Задать размеры</button><button onclick="go('passport')">Другой адрес</button>`;
+ return ''}
+function panelFor(kind){ // {t,b,f}
+ if(kind==='surf'){const z=SURF[S.sel]||SURF.floor;return {t:z.n+', '+z.a,b:surfBody(),f:''}}
+ if(kind==='replace') return {t:'Выбор покрытия',b:replaceBody(),f:replaceFoot()};
+ if(kind==='ai') return {t:'Помощник',b:aiBody(),f:aiFoot()};
+ if(kind==='rotate') return {t:'Интерьер в моей комнате',b:rotateBody(),f:`<div class="row"><button class="p" onclick="st.panel=null;st.toast='intr';render()">Применить</button><button onclick="st.panel=null;render()">Отменить</button></div>`};
+ if(kind==='pass') return {t:'Мой дом',b:passBody(),f:st.pass==='rooms'?`<button class="p" onclick="go('passport-done')">Открыть гостиную</button>`:''};
+ if(kind==='size') return {t:'Размеры',b:sizeBody(),f:`<button class="p" onclick="st.mode='finish';render()">Готово</button>`};
+ if(kind==='furn') return {t:'Диван',b:`<div class="muted">Предметы – для примерки, не продаются.</div><div class="row"><div class="col" style="flex:1"><span class="muted">Ширина, см</span><input value="210"></div><div class="col" style="flex:1"><span class="muted">Глубина, см</span><input value="95"></div></div><div class="row wrap">${['#eee','#888','#333','#c9b79c','#9aa','#b98'].map(c=>`<span class="sw" style="width:28px;height:28px;background:${c}"></span>`).join('')}</div><div class="row"><button>Повернуть</button><button>Копия</button><button>Удалить</button></div>`,f:`<button onclick="">Добавить предмет</button>`};
+ if(kind==='menu') return {t:'Комнаты',b:menuBody(),f:''};
+ return {t:'',b:'',f:''}}
+function sizeBody(){return `<div class="muted">Тип и размеры комнаты. Сложная форма – тяните точки на плане.</div>
+ <div class="col"><span class="muted">Тип комнаты</span><input value="Гостиная"></div>
+ <div class="row"><div class="col" style="flex:1"><span class="muted">Длина, см</span><input value="400"></div><div class="col" style="flex:1"><span class="muted">Ширина, см</span><input value="350"></div><div class="col" style="flex:1"><span class="muted">Высота, см</span><input value="270"></div></div>
+ <div class="h3">Окна и двери</div>
+ <div class="vrow"><div class="col" style="gap:2px;flex:1"><b>Окно</b><span class="muted">на стене с окном</span></div><input style="width:80px" class="${st.err?'err':''}" value="${st.err?'420':'150'}"><span class="muted">см</span></div>
+ ${st.err?'<div class="errt">Окно 420 см не помещается в стену 400 см. Можно до 400 см.</div>':''}
+ <div class="vrow"><div class="col" style="gap:2px;flex:1"><b>Дверь</b><span class="muted">на стене с дверью</span></div><input style="width:80px" value="80"><span class="muted">см</span></div>
+ <div class="row"><button class="sm">+ Окно</button><button class="sm">+ Дверь</button><button class="sm">+ Ниша</button></div>
+ ${C()!=='C'?'<div class="ghost"><b>Ваш дом типовой?</b><div class="muted">Найдите по адресу – размеры всех комнат уже есть.</div><button class="sm" style="margin-top:8px" onclick="go(\'passport\')">Найти по адресу</button></div>':''}`}
+function menuBody(){return `<div class="row"><b>${objName()}</b><button class="g sm">Переименовать</button></div>
+ <div class="col">${['Гостиная|Отделка: пол','Спальня|пусто'].map((r,i)=>{const [a,b]=r.split('|');return `<div class="vrow ${i==0?'on':''}"><div class="col" style="gap:2px;flex:1"><b>${a}</b><span class="muted">${b}</span></div></div>`}).join('')}</div>
+ <button>+ Добавить комнату</button><button onclick="go('passport')">Найти свой дом по адресу</button><button class="g">Мои объекты</button>
+ <div class="muted">Без входа: 1 объект и до 10 комнат.</div>`}
+
+/* ===== Тосты и окна ===== */
+function toastH(){const t=st.toast;if(!t)return'';
+ if(t==='applied') return `<div class="toast"><span>Пол: «${(FIN.floor.find(x=>x.id===st.cur)||FIN.floor[1]).n.split('«')[1].replace('»','')}». ${C()==='C'?'':'Дальше – нажмите на стену.'}</span><button onclick="st.cur='f1';st.toast=null;render()">Отменить</button></div>`;
+ if(t==='intr') return `<div class="toast"><span>«Мокко» открыт новой комнатой в «Моя квартира»</span><button onclick="st.toast=null;render()">ОК</button></div>`;
+ if(t==='passdone') return `<div class="toast"><span>Квартира на ул. Мира, 12: 8 комнат с размерами</span><button onclick="st.toast=null;render()">ОК</button></div>`;
+ if(t==='offline') return `<div class="toast bad"><span>Нет связи: изменения сохранены на устройстве, отправим сами.</span><button onclick="st.toast=null;render()">Повторить</button></div>`;
+ return ''}
+function modalH(){if(st.modal!=='limit')return'';
+ return `<div class="modalbg"><div class="modal"><div class="row"><div class="h2">Вход</div><span class="sp"></span><button class="g sm" onclick="st.modal=null;render()">✕</button></div>
+ <div>Без входа можно до 10 комнат. Войдите – добавим 11-ю, а все ваши комнаты сохранятся.</div>
+ <input placeholder="+7 (___) ___-__-__"><button class="p w">Получить код</button></div></div>`}
+
+/* ===== КОНСТРУКТОР ===== */
+function ctorBarItems(){ // нижняя панель (A и телефон B)
+ const m=st.mode;
+ if(C()==='A') return [['size','Размеры'],['furn','Мебель'],['ai','Помощник'],['est','Смета']];
+ return [['size','Размеры'],['finish','Отделка'],['furn','Мебель'],['ai','Помощник'],['est','Смета']]}
+function clickBar(k){
+ if(k==='est'){go('est');return}
+ if(k==='ai'){st.panel=st.panel==='ai'?null:'ai';st.menu=0;st.pass=null;render();return}
+ if(C()==='A'&&st.mode===k){st.mode='finish';render();return}
+ st.mode=k;st.panel=null;st.pass=null;st.menu=0;S.sel=k==='furn'?'sofa':'floor';if(k==='furn')st.item=1;render()}
+function stepper(){const steps=[['size','Комната'],['finish','Отделка'],['furn','Мебель'],['est','Смета']];const cur=st.page==='est'?'est':st.mode;const ci=steps.findIndex(s=>s[0]===cur);
+ if(PH()) return `<div class="row" style="padding:6px 10px;background:#fff;border-bottom:1px solid #ddd"><b>Шаг ${ci+1} из 4: ${steps[ci][1]}</b><span class="sp"></span>${steps.map((s,i)=>`<span style="width:26px;height:4px;border-radius:2px;background:${i<=ci?'#555':'#ccc'}" onclick="clickBar('${s[0]}')"></span>`).join('')}</div>`;
+ return `<div class="stepper">${steps.map((s,i)=>`${i?'<span class="ar">›</span>':''}<span class="st ${i===ci?'on':i<ci?'done':''}" onclick="clickBar('${s[0]}')"><b>${i+1}</b>${s[1]}</span>`).join('')}</div>`}
+function nextBtn(){const m={size:['finish','Далее: отделка'],finish:['furn','Далее: мебель'],furn:['est','Далее: смета']}[st.mode];return m?`<button class="p" onclick="clickBar('${m[0]}')">${m[1]}</button>`:''}
+
+function sceneSVG(){return st.mode==='size'||st.view==='2d'?plan2d():iso()}
+function railB(){ // концепция B: план квартиры слева
+ const done=st.pass==='done'||S.s==='passport-done';
+ let h=`<div style="padding:14px;display:flex;flex-direction:column;gap:10px"><div class="row"><b>${objName()}</b><span class="sp"></span><button class="g sm">Изменить</button></div>`;
+ if(done) h+=planMini('g')+`<div class="muted">8 комнат. Нажмите комнату – откроется она.</div>`;
+ else h+=`<div class="col"><div class="vrow on"><div class="phd" style="width:44px;height:34px">план</div><div class="col" style="gap:2px"><b>${roomName()}</b><span class="muted">14 м²</span></div></div>
+ <button class="sm">+ Комната</button></div>
+ <div class="ghost"><b>Ваша квартира целиком</b><div class="muted" style="margin:4px 0 8px">Введите адрес – здесь появится план квартиры со всеми комнатами и размерами.</div><input placeholder="Улица и дом" onfocus="go('passport')" ${st.pass?'value="Мира 12"':''}></div>`;
+ h+=`<span class="sp"></span><div class="muted">${saveState()}</div><button class="g sm" style="align-self:flex-start">Мои объекты</button></div>`;
+ return `<div class="rail">${h}</div>`}
+
+function renderCtorPC(){
+ const c=C();
+ let topL='',topR='';
+ const seg=`<div class="seg">${[['size','Размеры'],['finish','Отделка'],['furn','Мебель']].map(m=>`<button class="${st.mode===m[0]?'on':''}" onclick="clickBar('${m[0]}')">${m[1]}</button>`).join('')}</div>`;
+ const view=st.mode==='size'?'':`<div class="seg"><button class="${st.view!=='2d'?'on':''}" onclick="st.view='3d';render()">3D</button><button class="${st.view==='2d'?'on':''}" onclick="st.view='2d';render()">План</button></div>`;
+ const undo=`<button class="g sm" title="Отменить">↶</button><button class="g sm" title="Повторить">↷</button>`;
+ if(c==='A'){topL=`<button onclick="st.menu=!st.menu;st.panel=st.menu?'menu':null;render()">${roomName()} ▾</button>`;topR=view+undo;}
+ if(c==='B'){topL=seg;topR=view+undo+`<button onclick="clickBar('ai')" class="${st.panel==='ai'?'on':''}">Помощник</button><button onclick="go('est')">Смета</button>`;}
+ if(c==='C'){topL=stepper();topR=`<button onclick="st.menu=!st.menu;render()">${roomName()} ▾</button>`+view+undo+`<button onclick="clickBar('ai')" class="${st.panel==='ai'?'on':''}">Помощник</button>`;}
+ // какая панель справа
+ let pk=st.panel; if(st.pass) pk='pass'; if((c==='A'||c==='C')&&st.menu) pk='menu';
+ if(st.mode==='size'&&!st.pass) pk='size'; if(st.mode==='furn'&&st.item&&!pk) pk='furn';
+ if(c==='C'&&!pk) pk='cstep';
+ let panel='';
+ if(pk==='cstep'){panel=cStepPanel()}
+ else if(pk){const p=panelFor(pk);panel=`<div class="panel"><div class="ph-h"><b>${p.t||''}</b><span class="sp"></span>${pk==='size'&&c==='C'?'':`<button class="g sm" onclick="st.panel=null;st.pass=null;st.menu=0;${pk==='size'?"st.mode='finish';":''}render()">✕</button>`}</div><div class="pb">${p.b}</div>${p.f?`<div class="pf">${p.f}${c==='C'&&pk!=='replace'&&pk!=='pass'&&pk!=='ai'?nextBtn():''}</div>`:''}</div>`}
+ // подсказка паспорта для A
+ const hintA= c==='A'&&S.s==='first'?`<div class="ov box" style="left:16px;bottom:16px;padding:12px;width:300px"><b>Ваша квартира уже может быть у нас</b><div class="muted" style="margin:4px 0 8px">Введите адрес – получите все комнаты с размерами.</div><div class="row"><button class="p sm" onclick="go('passport')">Найти по адресу</button><button class="g sm">Не сейчас</button></div></div>`:'';
+ const hintFirst=S.s==='first'&&c!=='C'?`<div class="ov" style="left:50%;top:46%;transform:translateX(-50%);background:#fff;border:1px solid #999;border-radius:10px;padding:8px 12px;pointer-events:none">Нажмите на пол или стену</div>`:'';
+ const bar=c==='A'?`<div class="bar">${ctorBarItems().map(([k,n])=>`<button class="${(st.mode===k||(k==='ai'&&st.panel==='ai'))?'on':''}" onclick="clickBar('${k}')"><span class="ic"></span>${n}</button>`).join('')}</div>`:'';
+ const saveA=c!=='B'?`<div class="ov muted" style="right:16px;bottom:20px">${saveState()}</div>`:'';
+ return `${siteHdr('Создать свой интерьер')}<div class="ctor">${c==='B'?railB():''}<div class="scene"><div class="ov row" style="left:16px;top:14px">${topL}</div><div class="ov row" style="right:16px;top:14px">${topR}</div>${sceneSVG()}${hintFirst}${hintA}${bar}${saveA}${toastH()}</div>${panel}</div>${modalH()}`}
+
+function cStepPanel(){ // концепция C: шаговая панель всегда открыта
+ const m=st.mode;let b='',t='';
+ if(m==='size'){t='1. Комната';b=`<div class="ghost" style="background:#fff;border-style:solid"><b>Мой дом по адресу</b><div class="muted" style="margin:4px 0 8px">Планировка квартиры со всеми комнатами – ничего мерить не нужно.</div><input placeholder="Улица и дом" onfocus="go('passport')"></div><div class="muted" style="text-align:center">или</div>`+sizeBody()}
+ else if(m==='finish'){t='2. Отделка';b=`<div class="muted">Выберите поверхность на картинке или здесь.</div><div class="col">${Object.entries(SURF).map(([k,v])=>`<div class="vrow ${S.sel===k?'on':''}" onclick="S.sel='${k}';st.panel='surf';render()"><div class="col" style="gap:2px;flex:1"><b>${v.n}</b><span class="muted">${k==='floor'&&st.cur?FIN.floor.find(x=>x.id===st.cur).n:'Без покрытия'}</span></div></div>`).join('')}</div>`}
+ else if(m==='furn'){t='3. Мебель';b=`<div class="muted">Необязательно. Мебель – только для примерки.</div><button>+ Добавить предмет</button><div class="vrow on"><b>Диван</b></div>`}
+ return `<div class="panel"><div class="ph-h"><b>${t}</b></div><div class="pb">${b}</div><div class="pf">${nextBtn()}</div></div>`}
+
+function renderCtorPhone(){
+ const c=C();
+ const view=st.mode==='size'?'':`<div class="seg"><button class="${st.view!=='2d'?'on':''}" onclick="st.view='3d';render()">3D</button><button class="${st.view==='2d'?'on':''}" onclick="st.view='2d';render()">План</button></div>`;
+ let hdr=`<div class="chdr"><button class="g sm" title="На сайт">←</button>`;
+ if(c==='B') hdr+=`<button onclick="st.pass=st.pass?null:'roomsheet';st.panel=null;render()" style="flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis"><span class="lbl">план</span> ${roomName()} ▾</button>`;
+ else hdr+=`<button onclick="st.menu=!st.menu;render()" style="flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis">${roomName()} ▾</button>`;
+ hdr+=`${view}</div>`;
+ const stp=c==='C'?stepper():'';
+ // шторка
+ let sk=st.panel, half=false;
+ if(st.pass==='roomsheet') sk='roomsheet';
+ else if(st.pass) sk='pass';
+ if(st.menu) sk='menu';
+ if(st.mode==='size'&&!sk) sk='size';
+ if(st.mode==='furn'&&st.item&&!sk) sk='furn';
+ if(c==='C'&&!sk&&st.mode==='finish') sk='cfin';
+ let sheet='';
+ if(sk){let t,b,f='';
+  if(sk==='roomsheet'){t=objName();b=(S.s==='passport-done'?planMini('g'):`<div class="vrow on"><b>${roomName()}</b><span class="muted">14 м²</span></div><button class="sm">+ Комната</button><div class="ghost"><b>Ваша квартира целиком</b><div class="muted" style="margin:4px 0 8px">Введите адрес – появится план квартиры со всеми комнатами.</div><input placeholder="Улица и дом" onfocus="go('passport')"></div>`)+`<div class="muted">${saveState()}</div>`;half=true}
+  else if(sk==='cfin'){t='2. Отделка';b=`<div class="row wrap">${Object.entries(SURF).map(([k,v])=>`<span class="chip ${S.sel===k?'on':''}" onclick="S.sel='${k}';st.panel='surf';render()">${v.n}</span>`).join('')}</div>`;f=nextBtn()}
+  else {const p=panelFor(sk);t=p.t;b=p.b;f=p.f;if(c==='C'&&['size','furn','surf'].includes(sk))f=(f||'')+nextBtn()}
+  half= half||['replace','ai','pass','rotate','menu','size'].includes(sk);
+  const hgt= half?'56%':(sk==='surf'?'auto':'auto');
+  sheet=`<div class="sheet" style="${half?'height:56%;max-width:620px;margin:0 auto':'max-height:46%;max-width:620px;margin:0 auto'};bottom:0"><div class="grab"></div><div class="sh-h"><b>${t||''}</b><span class="sp"></span><button class="g sm" onclick="st.panel=null;st.pass=null;st.menu=0;${sk==='size'||sk==='furn'?"st.mode='finish';":''}render()">✕</button></div><div class="sb">${b}</div>${f?`<div class="sf">${f}</div>`:''}</div>`}
+ const hintA=c==='A'&&S.s==='first'?`<div class="ov box" style="left:10px;right:10px;top:10px;padding:10px"><b>Ваша квартира уже может быть у нас</b><div class="row" style="margin-top:6px"><button class="p sm" onclick="go('passport')">Найти по адресу</button><button class="g sm">Не сейчас</button></div></div>`:'';
+ const hintFirst=S.s==='first'&&c!=='C'?`<div class="ov" style="left:50%;top:50%;transform:translateX(-50%);background:#fff;border:1px solid #999;border-radius:10px;padding:6px 10px;pointer-events:none;font-size:13px">Нажмите на пол или стену</div>`:'';
+ const items=c==='C'?[]:ctorBarItems();
+ const tb=items.length?`<div class="tbar">${items.map(([k,n])=>`<button class="${(st.mode===k&&k!=='finish'||k==='finish'&&st.mode==='finish'&&st.panel!=='ai')||(k==='ai'&&st.panel==='ai')?'on':''}" onclick="clickBar('${k}')"><span class="ic"></span>${n}</button>`).join('')}</div>`:`<div class="tbar"><button onclick="clickBar('ai')" class="${st.panel==='ai'?'on':''}"><span class="ic"></span>Помощник</button><button onclick="go('est')"><span class="ic"></span>Смета</button></div>`;
+ const top= sheet?(half?'44%':'52%'):'100%';
+ return `${hdr}${stp}<div class="ctor"><div class="scene"><div style="height:${top};transition:height .2s">${sceneSVG()}</div>${hintFirst}${hintA}${sheet}${toastH().replace('bottom:84px','bottom:12px')}</div></div>${tb}${modalH()}`}
+
+/* ===== Страницы сайта: хаб, интерьер, смета, карточка ===== */
+function hub(){const ret=st.ret;
+ return `${siteHdr('Создать свой интерьер')}<div class="page"><div class="inner">
+ ${ret?`<div class="box" style="padding:20px;display:flex;gap:20px;${PH()?'flex-direction:column':''}"><div class="col" style="flex:1"><span class="muted">Продолжить</span><div class="h1">Гостиная</div><div class="muted">Моя квартира, 14 м², пол «Дуб Песочный»</div><div class="row"><button class="p" onclick="go('applied')">Открыть комнату</button><button>+ Комната</button></div></div><div class="phd" style="flex:1;min-height:160px">картинка комнаты</div></div>`:''}
+ <div class="box" style="padding:${PH()?16:28}px;display:flex;gap:24px;${PH()?'flex-direction:column':''}"><div class="col" style="flex:1;gap:14px"><div class="h1">Создать свой интерьер</div><div class="muted">Подберите отделку в своей комнате и получите точную смету.</div>
+ <div class="row wrap"><button class="p" onclick="go('first')">${ret?'Новая комната':'Создать комнату'}</button><button onclick="go('ai')">Начать с помощником</button></div>
+ <div class="muted">Откроется сразу комната – без анкет. Размеры и свой дом по адресу можно задать в любой момент.</div></div><div class="phd" style="flex:1;min-height:200px">картинка</div></div>
+ <div class="box" style="padding:20px"><div class="h2">Нет идей? Начните с готового</div><div class="grid4" style="margin-top:12px">${['Мокко','Эспрессо','Кокон','Малахит'].map(n=>`<div class="col"><div class="phd" style="height:110px">фото</div><b>«${n}»</b><button class="sm" onclick="go('interior')">Примерить</button></div>`).join('')}</div></div>
+ </div></div>`}
+function interiorPage(){const rep=st.rep;const has=1;
+ return `${siteHdr('Готовые интерьеры')}<div class="page"><div class="inner"><div class="box" style="padding:${PH()?14:24}px;display:flex;gap:24px;${PH()?'flex-direction:column':''}"><div class="phd" style="flex:1.3;min-height:${PH()?200:340}px">фото интерьера</div>
+ <div class="col" style="flex:1;gap:12px"><div class="h1">Гостиная «Мокко»</div><div class="muted">18 м², стены «Лён», акцент «Графит», пол «Дуб Песочный»</div><div class="h2">66 520 ₽ <span class="muted" style="font-weight:400">за все материалы</span></div>
+ ${rep?`<button class="p" onclick="go('interior-in')">Открыть мою «Мокко»</button><button onclick="go('interior-in')">Ещё одна комната с «Мокко»</button><div class="muted">«Мокко» уже есть в «Моя квартира». Можно открыть её или сделать ещё одну.</div>`
+ :`<button class="p" onclick="go('interior-in')">Примерить в новой комнате</button>
+ ${has?`<div class="col" style="gap:4px"><button onclick="this.nextElementSibling.style.display='flex'">В мою комнату ▾</button><div class="col box" style="display:none;padding:8px;gap:6px">${['Гостиная, Моя квартира','Спальня, Моя квартира'].map(r=>`<div class="vrow" onclick="go('interior-mine')">${r}</div>`).join('')}</div><span class="muted">Только отделка стен, пола и потолка. Интерьер целиком, с мебелью, как на фото – в новой комнате.</span></div>`:''}`}
+ </div></div></div></div>`}
+function estPage(){
+ const rows=[['Ламинат «Дуб Песочный»','7 упаковок','19 250 ₽'],['Подложка 3 мм','2 рулона','1 180 ₽'],['Плинтус напольный','7 планок','2 730 ₽']];
+ const body=`<div class="row wrap"><div class="h1">Смета</div><span class="sp"></span><span class="muted">Моя квартира</span></div>
+ <div class="row wrap">${['Все комнаты','Гостиная','Спальня'].map((n,i)=>`<span class="chip ${i==0?'on':''}">${n}</span>`).join('')}</div>
+ <div class="box" style="overflow:hidden"><div style="padding:12px 14px;background:#eee"><b>Гостиная, пол</b></div><table class="est">${rows.map(r=>`<tr><td><input type="checkbox" checked></td><td style="width:100%"><b>${r[0]}</b></td><td style="white-space:nowrap">${r[1]}</td><td style="white-space:nowrap;text-align:right"><b>${r[2]}</b></td></tr>`).join('')}</table></div>
+ <div class="box" style="padding:12px 14px"><b>Без покрытия</b><div class="muted">Гостиная: стены, потолок. Спальня: всё.</div><button class="sm" style="margin-top:8px" onclick="go('surf')">Выбрать</button></div>
+ <div class="box" style="padding:12px 14px"><div class="row"><b>Дизайн-проект</b><span class="sp"></span><b>2 990 ₽</b></div><div class="muted">Бесплатно при заказе материалов от 50 000 ₽</div></div>`;
+ const tot=`<div class="row"><div class="col" style="gap:0"><span class="muted">Итого</span><span class="h2">23 160 ₽</span></div><span class="sp"></span><button class="p">В корзину</button></div>`;
+ if(PH()){const back=`<div class="chdr"><button class="g sm" onclick="go('applied')">← К комнате</button><span class="sp"></span></div>`;
+  return `${back}${C()==='C'?stepper():''}<div class="page"><div class="inner">${body}</div></div><div style="padding:10px 14px;background:#fff;border-top:1px solid #ccc">${tot}</div>${C()==='C'?'':`<div class="tbar">${ctorBarItems().map(([k,n])=>`<button class="${k==='est'?'on':''}" onclick="${k==='est'?'':`go('first');clickBar('${k}')`}"><span class="ic"></span>${n}</button>`).join('')}</div>`}`}
+ const top=`<div class="row" style="padding:10px 24px;background:#fff;border-bottom:1px solid #ddd"><button class="g" onclick="go('applied')">← К комнате</button>${C()==='C'?stepper():C()==='B'?`<div class="seg"><button onclick="go('size')">Размеры</button><button onclick="go('applied')">Отделка</button><button onclick="go('furn')">Мебель</button></div>`:''}<span class="sp"></span></div>`;
+ return `${siteHdr('Создать свой интерьер')}${top}<div class="page"><div class="inner" style="flex-direction:row;align-items:flex-start;gap:20px"><div class="col" style="flex:1;gap:14px">${body}</div><div class="box" style="width:320px;padding:16px;position:sticky;top:0">${tot}<div class="muted" style="margin-top:8px">Выбрано 3 из 3 позиций</div></div></div></div>`}
+function cardPage(){
+ const btns=`<div class="row wrap"><button class="p">Примерить в моей комнате</button><button>В корзину</button></div>`;
+ const head=`<div class="col" style="gap:8px"><span class="muted">Ламинат, LM-D06</span><div class="h1">Ламинат «Дуб Песочный»</div><div class="row"><span class="h2">2 750 ₽</span><span class="muted">за упаковку 2,2 м², ≈ 1 250 ₽ за м²</span></div>${btns}<span class="muted">В наличии</span></div>`;
+ const desc=`<div class="box" style="padding:14px"><b>Описание</b><div class="muted" style="margin-top:6px">Тёплый светлый дуб с мягкой фаской, 33 класс, подходит для гостиной и спальни.</div></div>`;
+ const chars=`<div class="box" style="padding:14px"><b>Характеристики</b>${['Толщина|8 мм','Класс|33','Фаска|4V','Упаковка|8 досок, 2,2 м²'].map(r=>`<div class="row" style="border-top:1px solid #eee;padding:6px 0;margin-top:6px"><span class="muted" style="flex:1">${r.split('|')[0]}</span><span>${r.split('|')[1]}</span></div>`).join('')}</div>`;
+ const also=`<div class="box" style="padding:14px"><b>Нужно для укладки</b><div class="muted">Подложка, плинтус – строки как в смете</div></div>`;
+ if(PH()) return `${siteHdr()}<div class="page"><div class="inner"><div class="phd" style="height:300px">фото, листается</div>${head}${also}${desc}${chars}</div></div>`;
+ return `${siteHdr('Каталог материалов')}<div class="page"><div class="inner"><div class="row" style="align-items:flex-start;gap:28px"><div class="phd" style="flex:1;height:460px">фото, зум, миниатюры</div><div style="flex:1">${head}</div></div>${also}${desc}${chars}</div></div>`}
+
+/* ===== render ===== */
+function render(){
+ const app=document.getElementById('app');document.body.className=PH()?'ph':'';
+ let h='';
+ if(st.page==='hub') h=hub(); else if(st.page==='interior') h=interiorPage(); else if(st.page==='est') h=estPage(); else if(st.page==='card') h=cardPage();
+ else h=PH()?renderCtorPhone():renderCtorPC();
+ app.innerHTML=h;
+ app.querySelectorAll('.sf').forEach(g=>g.addEventListener('click',()=>{const id=g.dataset.s;S.sel=id;
+  if(id==='sofa'){st.item=1;st.panel=null;render();return}
+  st.panel='surf';st.pass=null;st.menu=0;st.tryId=null;if(st.mode!=='finish')st.mode='finish';
+  if(S.s==='first')S.s='surf';render()}));
+ app.querySelectorAll('[data-room]').forEach(r=>r.addEventListener('click',()=>go('passport-done')));
+}
+window.addEventListener('message',e=>{if(e.data&&e.data.go)go(e.data.go)});
+load(S.s);
+</script>
+</body>
+</html>
