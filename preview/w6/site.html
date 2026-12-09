@@ -9478,7 +9478,7 @@ window.addEventListener('keydown',function(e){if(e.key!=='Escape'&&e.key!=='Esc'
 /* C16: затемнение на всю ширину окна, даже если справа зарезервировано место под полосу прокрутки */
 function ovl(){var w=innerWidth;[].slice.call(document.querySelectorAll('body *')).forEach(function(e){if(e.dataset.roW49)return;var c=getComputedStyle(e);if(c.position!=='fixed')return;if(c.left!=='0px'||c.top!=='0px')return;var r=e.getBoundingClientRect();if(r.height<innerHeight*0.9||r.width<w-24||r.width>=w)return;if(c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.backdropFilter==='none'&&!e.matches(OPEN))return;e.style.setProperty('right','auto','important');e.style.setProperty('width','100vw','important');e.dataset.roW49='1'})}
 /* C22: подвал прижат к низу экрана на короткой странице */
-function foot(){var f=[].slice.call(document.querySelectorAll('footer,.site-footer,.foot')).filter(vis).pop();if(!f)return;f.style.marginTop='';var gap=innerHeight-(f.getBoundingClientRect().bottom+scrollY);if(gap>1){var m=parseFloat(getComputedStyle(f).marginTop)||0;f.style.setProperty('margin-top',(m+gap)+'px','important')}}
+function foot(){if(document.getElementById('ui'))return;var f=[].slice.call(document.querySelectorAll('footer.shop-footer,footer.site-footer')).filter(vis).pop();if(!f)return;f.style.marginTop='';var gap=innerHeight-(f.getBoundingClientRect().bottom+scrollY);if(gap>1){var m=parseFloat(getComputedStyle(f).marginTop)||0;f.style.setProperty('margin-top',(m+gap)+'px','important')}}
 var q=0;function run(){if(q)return;q=setTimeout(function(){q=0;try{ovl()}catch(_){}try{foot()}catch(_){}},120)}
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open','style','aria-hidden']});
 addEventListener('resize',run);setInterval(run,1500);run()})();
@@ -20847,7 +20847,7 @@ window.addEventListener('keydown',function(e){if(e.key!=='Escape'&&e.key!=='Esc'
 /* C16: затемнение на всю ширину окна, даже если справа зарезервировано место под полосу прокрутки */
 function ovl(){var w=innerWidth;[].slice.call(document.querySelectorAll('body *')).forEach(function(e){if(e.dataset.roW49)return;var c=getComputedStyle(e);if(c.position!=='fixed')return;if(c.left!=='0px'||c.top!=='0px')return;var r=e.getBoundingClientRect();if(r.height<innerHeight*0.9||r.width<w-24||r.width>=w)return;if(c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.backdropFilter==='none'&&!e.matches(OPEN))return;e.style.setProperty('right','auto','important');e.style.setProperty('width','100vw','important');e.dataset.roW49='1'})}
 /* C22: подвал прижат к низу экрана на короткой странице */
-function foot(){var f=[].slice.call(document.querySelectorAll('footer,.site-footer,.foot')).filter(vis).pop();if(!f)return;f.style.marginTop='';var gap=innerHeight-(f.getBoundingClientRect().bottom+scrollY);if(gap>1){var m=parseFloat(getComputedStyle(f).marginTop)||0;f.style.setProperty('margin-top',(m+gap)+'px','important')}}
+function foot(){if(document.getElementById('ui'))return;var f=[].slice.call(document.querySelectorAll('footer.shop-footer,footer.site-footer')).filter(vis).pop();if(!f)return;f.style.marginTop='';var gap=innerHeight-(f.getBoundingClientRect().bottom+scrollY);if(gap>1){var m=parseFloat(getComputedStyle(f).marginTop)||0;f.style.setProperty('margin-top',(m+gap)+'px','important')}}
 var q=0;function run(){if(q)return;q=setTimeout(function(){q=0;try{ovl()}catch(_){}try{foot()}catch(_){}},120)}
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open','style','aria-hidden']});
 addEventListener('resize',run);setInterval(run,1500);run()})();
@@ -31190,7 +31190,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  /* ===== W6-8: телефон – окно помощника на весь экран или на полэкрана (план виден сверху). Выбирает человек: ручка сверху
     (тап или потянуть вниз/вверх). Сам помощник опускает окно до половины только при первой примерке, если человек ещё не выбирал. ===== */
  function w6Half(E,v,user){if(!E)return;if(!user&&E.w6halfU)return;E.w6half=!!v;if(user)E.w6halfU=1;halfCls()}
- function halfCls(){try{var ui=document.getElementById('ui'),E=S.E;if(!ui)return;if(E&&!E.w6halfU&&E.w6half==null)E.w6half=true;ui.classList.toggle('ro-w6-half',!!(E&&E.w6half&&ui.classList.contains('dev-m')&&!ui.classList.contains('dev-t')))}catch(e){}}
+ function halfCls(){try{var ui=document.getElementById('ui'),E=S.E;if(!ui)return;var op=!!(E&&E.sheet==='ai');if(E&&op&&!window.__w6op&&!E.w6halfU)E.w6half=false;window.__w6op=op;if(E&&!E.w6halfU&&E.w6half==null)E.w6half=false;ui.classList.toggle('ro-w6-half',!!(E&&E.w6half&&ui.classList.contains('dev-m')&&!ui.classList.contains('dev-t')))}catch(e){}}
  function handleDom(){try{var ui=document.getElementById('ui');if(!ui||!ui.classList.contains('dev-m')||ui.classList.contains('dev-t'))return;var sh=document.querySelector('#ui .sheet[aria-label="ИИ-помощник"]');if(!sh||sh.querySelector('.ro-w6-hdl'))return;
    var E=S.E,b=document.createElement('button');b.type='button';b.className='ro-w6-hdl';b.setAttribute('data-act','w6-half');b.setAttribute('aria-label',E&&E.w6half?'Развернуть помощника на весь экран':'Помощник на полэкрана');b.innerHTML='<i></i>';sh.insertBefore(b,sh.firstChild);
    var y0=null;b.addEventListener('pointerdown',function(e){y0=e.clientY});b.addEventListener('pointerup',function(e){if(y0==null)return;var dy=e.clientY-y0;y0=null;if(Math.abs(dy)>24){e.preventDefault();e.stopPropagation();b.__drag=1;w6Half(S.E,dy>0,1);render()}});
@@ -32301,7 +32301,7 @@ window.addEventListener('keydown',function(e){if(e.key!=='Escape'&&e.key!=='Esc'
 /* C16: затемнение на всю ширину окна, даже если справа зарезервировано место под полосу прокрутки */
 function ovl(){var w=innerWidth;[].slice.call(document.querySelectorAll('body *')).forEach(function(e){if(e.dataset.roW49)return;var c=getComputedStyle(e);if(c.position!=='fixed')return;if(c.left!=='0px'||c.top!=='0px')return;var r=e.getBoundingClientRect();if(r.height<innerHeight*0.9||r.width<w-24||r.width>=w)return;if(c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.backdropFilter==='none'&&!e.matches(OPEN))return;e.style.setProperty('right','auto','important');e.style.setProperty('width','100vw','important');e.dataset.roW49='1'})}
 /* C22: подвал прижат к низу экрана на короткой странице */
-function foot(){var f=[].slice.call(document.querySelectorAll('footer,.site-footer,.foot')).filter(vis).pop();if(!f)return;f.style.marginTop='';var gap=innerHeight-(f.getBoundingClientRect().bottom+scrollY);if(gap>1){var m=parseFloat(getComputedStyle(f).marginTop)||0;f.style.setProperty('margin-top',(m+gap)+'px','important')}}
+function foot(){if(document.getElementById('ui'))return;var f=[].slice.call(document.querySelectorAll('footer.shop-footer,footer.site-footer')).filter(vis).pop();if(!f)return;f.style.marginTop='';var gap=innerHeight-(f.getBoundingClientRect().bottom+scrollY);if(gap>1){var m=parseFloat(getComputedStyle(f).marginTop)||0;f.style.setProperty('margin-top',(m+gap)+'px','important')}}
 var q=0;function run(){if(q)return;q=setTimeout(function(){q=0;try{ovl()}catch(_){}try{foot()}catch(_){}},120)}
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open','style','aria-hidden']});
 addEventListener('resize',run);setInterval(run,1500);run()})();
@@ -32451,14 +32451,11 @@ html body #ui#ui.dev-m:not(.dev-t) section.sheet.ro-w1-try:not(.ro-w1-tryf) .ro-
  mark();
 })();
 <%/script>
-<style id="ro-w6-13-css">
-/* W6-13: шторка помощника на телефоне – ручка как у примерки, заголовок и ✕ компактной строкой 40 px */
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.ro-w6-hdl{height:20px!important;margin:-8px -16px 0!important;width:calc(100% + 32px)!important;flex:none!important}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.ro-w6-hdl>i{width:40px!important;height:4px!important;margin:8px auto!important;border-radius:2px!important;background:#BCDDE2!important}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.sh{height:41px!important;min-height:41px!important;box-sizing:border-box!important;margin:-16px -16px 0!important;padding:0 16px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.sh>h3{margin:0!important;line-height:24px!important}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.sh>.icb{width:44px!important;height:44px!important;min-height:44px!important;margin:-2px -12px -2px 0!important;flex:none!important}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.chat{margin-top:-8px!important}
+<style id="ro-w6-14-css">
+/* W6-14: шапка помощника на телефоне = шапка «Параметров»/«Инструментов»; ручка поверх верхнего поля, ничего не сдвигает */
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.ro-w6-hdl{position:absolute!important;top:0!important;left:50%!important;transform:translateX(-50%)!important;width:96px!important;height:20px!important;margin:0!important;padding:0!important;z-index:40!important;background:none!important;border:0!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.ro-w6-hdl>i{display:block!important;width:40px!important;height:4px!important;margin:8px auto!important;border-radius:2px!important;background:#BCDDE2!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.sh{height:auto!important;min-height:0!important;padding:12px 16px 10px!important}
 </style>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
@@ -37578,7 +37575,7 @@ window.addEventListener('keydown',function(e){if(e.key!=='Escape'&&e.key!=='Esc'
 /* C16: затемнение на всю ширину окна, даже если справа зарезервировано место под полосу прокрутки */
 function ovl(){var w=innerWidth;[].slice.call(document.querySelectorAll('body *')).forEach(function(e){if(e.dataset.roW49)return;var c=getComputedStyle(e);if(c.position!=='fixed')return;if(c.left!=='0px'||c.top!=='0px')return;var r=e.getBoundingClientRect();if(r.height<innerHeight*0.9||r.width<w-24||r.width>=w)return;if(c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.backdropFilter==='none'&&!e.matches(OPEN))return;e.style.setProperty('right','auto','important');e.style.setProperty('width','100vw','important');e.dataset.roW49='1'})}
 /* C22: подвал прижат к низу экрана на короткой странице */
-function foot(){var f=[].slice.call(document.querySelectorAll('footer,.site-footer,.foot')).filter(vis).pop();if(!f)return;f.style.marginTop='';var gap=innerHeight-(f.getBoundingClientRect().bottom+scrollY);if(gap>1){var m=parseFloat(getComputedStyle(f).marginTop)||0;f.style.setProperty('margin-top',(m+gap)+'px','important')}}
+function foot(){if(document.getElementById('ui'))return;var f=[].slice.call(document.querySelectorAll('footer.shop-footer,footer.site-footer')).filter(vis).pop();if(!f)return;f.style.marginTop='';var gap=innerHeight-(f.getBoundingClientRect().bottom+scrollY);if(gap>1){var m=parseFloat(getComputedStyle(f).marginTop)||0;f.style.setProperty('margin-top',(m+gap)+'px','important')}}
 var q=0;function run(){if(q)return;q=setTimeout(function(){q=0;try{ovl()}catch(_){}try{foot()}catch(_){}},120)}
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open','style','aria-hidden']});
 addEventListener('resize',run);setInterval(run,1500);run()})();
@@ -39738,7 +39735,7 @@ window.addEventListener('keydown',function(e){if(e.key!=='Escape'&&e.key!=='Esc'
 /* C16: затемнение на всю ширину окна, даже если справа зарезервировано место под полосу прокрутки */
 function ovl(){var w=innerWidth;[].slice.call(document.querySelectorAll('body *')).forEach(function(e){if(e.dataset.roW49)return;var c=getComputedStyle(e);if(c.position!=='fixed')return;if(c.left!=='0px'||c.top!=='0px')return;var r=e.getBoundingClientRect();if(r.height<innerHeight*0.9||r.width<w-24||r.width>=w)return;if(c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.backdropFilter==='none'&&!e.matches(OPEN))return;e.style.setProperty('right','auto','important');e.style.setProperty('width','100vw','important');e.dataset.roW49='1'})}
 /* C22: подвал прижат к низу экрана на короткой странице */
-function foot(){var f=[].slice.call(document.querySelectorAll('footer,.site-footer,.foot')).filter(vis).pop();if(!f)return;f.style.marginTop='';var gap=innerHeight-(f.getBoundingClientRect().bottom+scrollY);if(gap>1){var m=parseFloat(getComputedStyle(f).marginTop)||0;f.style.setProperty('margin-top',(m+gap)+'px','important')}}
+function foot(){if(document.getElementById('ui'))return;var f=[].slice.call(document.querySelectorAll('footer.shop-footer,footer.site-footer')).filter(vis).pop();if(!f)return;f.style.marginTop='';var gap=innerHeight-(f.getBoundingClientRect().bottom+scrollY);if(gap>1){var m=parseFloat(getComputedStyle(f).marginTop)||0;f.style.setProperty('margin-top',(m+gap)+'px','important')}}
 var q=0;function run(){if(q)return;q=setTimeout(function(){q=0;try{ovl()}catch(_){}try{foot()}catch(_){}},120)}
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open','style','aria-hidden']});
 addEventListener('resize',run);setInterval(run,1500);run()})();
