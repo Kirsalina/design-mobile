@@ -24994,7 +24994,8 @@ function editorPage(){
  const rname=E.phase==='create'?String(E.nameDraft??'').trim():E.name;
  const rlist=E.phase==='edit'&&E.ref&&o&&o.rooms.length>0?o.rooms:null,stN={plan:'Планировка',finish:'Отделка',fur:'Обстановка',est:'Смета'},isEst=E.stage==='est',eAll=isEst&&E.est.room==null,curI=isEst&&E.est.room!=null?E.est.room:(E.ref?E.ref[1]:-1),rlab=eAll?'Все комнаты':(rlist&&rlist[curI]?rlist[curI].name:rname);
  const crumb=rlist?`<div class="crumbs"><div class="rsw"><button type="button" class="rsw-b" data-act="room-menu" aria-haspopup="listbox" aria-expanded="${!!S.rmenu}" aria-label="${isEst?'Смета':'Комната'}: ${esc(rlab)}. Выбрать"><span class="croom">${esc(rlab)}</span>${I('down')}</button>${S.rmenu&&!(mob&&!window.__tab)?`<div class="rsw-pop" role="listbox" aria-label="Комнаты объекта">${rmItems(E,o,isEst,eAll,curI)}</div>`:''}</div></div>`:`<div class="crumbs"><span class="croom">${esc(rname||'Новая комната')}</span></div>`;
- const top=`<div class="sub"><div class="in">${mob?crumb+stages:stages+crumb}</div></div>`;
+ const bk=window.roW1Back&&S.page==='editor'?`<button type="button" class="ro-w1-bk" aria-label="Назад к ${window.roW1Back.kind==='design'?'интерьеру':'товару'}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Назад</span></button>`:'';
+ const top=`<div class="sub${bk?' ro-w1-hasbk':''}"><div class="in">${mob?(bk?`<div class="ro-w1-bkrow">${bk}${crumb}</div>`:crumb)+stages:bk+stages+crumb}</div></div>`;
  if(!mob)return `${top}<div class="ed"><div class="grid-c"><aside class="pan" aria-label="Инструменты"><p class="ptitle">${I('tools')}Инструменты</p>${toolsHTML()}</aside><section class="ctr">${centerHTML()}</section><aside class="pan">${tabs}${E.rtab==='ai'?chatHTML():paramsHTML()}</aside></div></div>`;
  const sh=E.sheet,title={tools:'Инструменты',params:'Параметры',ai:'ИИ-помощник',hist:'История изменений',filters:'Категории и фильтры'}[sh];
  return `${top}<div class="ed"><section class="ctr">${centerHTML()}</section></div>
@@ -31792,7 +31793,25 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   window.__roGate=0;window.__roAI=0;window.__roAddRoom=0;S.roAI=0;
   clearPending();if(P.over){document.documentElement.classList.add('ro-w1-ovm');parent.postMessage({ro:1,type:'w1:over',on:true},'*')}render();draw(true);return true;
  }
- function open(kind,sku,back){
+ function roW1Direct(kind,sku,back){
+  if(!(kind==='catalog'&&sku&&MAT[sku]||kind==='design'&&sku&&window.RO_W1_DSG&&RO_W1_DSG[sku]))return false;
+  guest();if(S.page==='editor'&&S.E&&S.E.phase==='edit')syncRoom(S);
+  window.__roAI=0;window.__roAddRoom=0;window.__roGate=0;S.roAI=0;S.dd=null;S.login=null;S.newObj=null;S.menu=false;
+  var t={kind:kind,sku:sku,back:back||''};window.roW1Back={kind:kind,sku:sku};
+  if(!S.objs.length){S.objs.push({name:'Моя квартира',rooms:[]});S.cur=0;S.activeRef=null}
+  var oi=S.activeRef&&S.objs[S.activeRef[0]]?S.activeRef[0]:S.objs[S.cur]?S.cur:S.objs.length-1;S.cur=oi;
+  if(kind==='design'){
+   var q=new URLSearchParams({design:sku,obj:S.objs[oi].name,mode:'new'});
+   if(!window.roW1Design(q))return false;
+   if(S.E&&S.E.phase==='edit'){setEditorStage('fin');S.E.view='3d'}
+   render();return true}
+  var o=S.objs[oi],ri=S.activeRef&&S.activeRef[0]===oi&&o.rooms[S.activeRef[1]]?S.activeRef[1]:o.rooms.length-1;
+  if(ri>=0){baseAct('room-open',{dataset:{i:String(ri)}});if(S.E&&S.E.phase==='edit'&&S.E.closed!==false){next(t);render();return true}}
+  S.cur=oi;baseAct('room-add',{dataset:{}});S.E.type='living';S.E.name='Гостиная';S.E.nameSet=true;S.E.w1Entry=t;act('create',{dataset:{}});
+  if(S.E&&S.E.w1Entry&&S.E.phase==='edit'){delete S.E.w1Entry;next(t)}
+  render();return true;
+ }
+ function open(kind,sku,back){if(roW1Direct(kind,sku,back))return;
   guest();if(S.page==='editor'&&S.E&&S.E.phase==='edit')syncRoom(S);
   originFocus=document.activeElement;
   var oi=S.objs[S.cur]?S.cur:0,ri=S.activeRef&&S.activeRef[0]===oi?S.activeRef[1]:null;
@@ -32048,7 +32067,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   addEventListener('message',function(ev){
    if(ev.source!==parent||!ev.data||!ev.data.ro)return;
    if(ev.data.type==='w1:hidden'){document.documentElement.classList.remove('ro-w1-ovm');return}
-   if(ev.data.type==='w1:pick'&&ev.data.intent){var it=ev.data.intent;document.documentElement.classList.add('ro-w1-ovm');open(it.kind,it.sku,'');P.over=true;parent.postMessage({ro:1,type:'w1:over',on:true},'*');requestAnimationFrame(function(){requestAnimationFrame(function(){if(P&&P.over)draw()})});return}
+   if(ev.data.type==='w1:pick'&&ev.data.intent){var it=ev.data.intent;document.documentElement.classList.add('ro-w1-ovm');open(it.kind,it.sku,'1');if(!P){document.documentElement.classList.remove('ro-w1-ovm');try{fit()}catch(x){}setTimeout(function(){parent.postMessage({ro:1,type:'w1:over',done:true},'*')},0);return}P.over=true;parent.postMessage({ro:1,type:'w1:over',on:true},'*');requestAnimationFrame(function(){requestAnimationFrame(function(){if(P&&P.over)draw()})});return}
    if(ev.data.type==='login:closed'&&readPending())requestAnimationFrame(function(){resume()});
    if(ev.data.type==='auth'&&ev.data.user){S.auth='user';S.anon=false}
   });
@@ -32595,6 +32614,29 @@ function upd(){[].slice.call(document.querySelectorAll('button')).forEach(functi
 var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;upd()})}
 document.addEventListener('input',upd,true);document.addEventListener('change',upd,true);
 new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});upd()})();
+<%/script>
+<style id="ro-w1-36-css">
+/* W1-36: «‹ Назад» слева от этапов – 44 px, r10, контур как у кнопок сайта; на телефоне только стрелка */
+html body #ui#ui .ro-w1-bk{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:44px;min-width:44px;padding:0 14px 0 10px;border:1px solid #CFE3E6;border-radius:10px;background:#fff;color:#152A4B;font:inherit;font-weight:600;font-size:15px;cursor:pointer;margin-right:8px}
+html body #ui#ui .ro-w1-bk .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){html body #ui#ui .ro-w1-bk:hover{border-color:#19CBD8;color:#006B79}}
+html body #ui#ui .ro-w1-bk:focus-visible{outline:2px solid #19CBD8;outline-offset:2px}
+html body #ui#ui.dev-m .ro-w1-bk{width:44px;padding:0;margin:0}
+html body #ui#ui.dev-m .ro-w1-bk span{display:none}
+html body #ui#ui .ro-w1-bkrow{display:flex;align-items:center;gap:8px;min-width:0}
+html body #ui#ui .ro-w1-bkrow>.crumbs{flex:1 1 auto;min-width:0}
+/* телефон: с «Назад» в ряду меньше места – комната не сжимается в одну букву, подсказка входа переносится на 2 строки */
+html body #ui#ui .ro-w1-bkrow .rsw{flex:0 1 auto;min-width:136px}
+html body #ui#ui .ro-w1-bkrow .ro-gsv-b{min-width:0!important;flex:0 1 auto;white-space:normal!important;text-align:left;line-height:16px!important;height:auto!important;min-height:44px;padding-top:4px!important;padding-bottom:4px!important}
+</style>
+<script id="ro-w1-36">
+/* «Назад» – к товару или интерьеру, откуда пришли; ушли из конструктора – кнопки больше нет */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ro-w1-bk');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ if(S.page==='editor'&&S.E&&S.E.phase==='edit')try{syncRoom(S)}catch(x){}
+ window.roW1Back=null;parent.postMessage({ro:1,type:'nav',path:'back'},'*')},true);
+/* вход без окна: конструктор собирается, пока его рамка скрыта, – ширина артборда 0; пересчитать, когда рамку показали */
+(function(){var w=document.getElementById('wrap');if(w&&window.ResizeObserver)new ResizeObserver(function(){var u=document.getElementById('ui');if(u&&w.clientWidth&&parseFloat(u.style.width)!==w.clientWidth)try{fit()}catch(x){}}).observe(w)})();
+(function(){var r=render;render=function(){if(S.page!=='editor')window.roW1Back=null;return r.apply(this,arguments)}})();
 <%/script>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
