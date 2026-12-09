@@ -8957,7 +8957,7 @@ html body :is(.brand,.brand>span,.brand .wordmark):not(#ro-w4-a):not(#ro-w4-b):n
 @media (prefers-reduced-motion:reduce){html body :is(.button,.btn,.v-btn,.icon-button,.cart-stepper):not(#ro-w4-a):not(#ro-w4-b):not(#ro-w4-c){transition:none!important}}
 </style>
 <style id="ro-w2-home-css">
-/* W2 v45 (09.12 10:30): после ручного листания снова само через 5 с; плашка «Популярное»; вид A; цена = смета у всех 19 (кухни тоже). W2 v44 (08.12 17:00): автопрокрутка возобновляется через 8 с после ручного листания; карточка главной – виды A/B. W2 v43 (05.12 12:00): автопрокрутка карусели главной и раздела; главная – под фото только название. W2 v40 (01.12 12:00): данные каталога (KL-01 в наличии, обои OB-120…124, панели DM-107…110 в «Стеновые панели»), группы материалов по словарю W5. W2 v39 (30.11 22:00): окно «Выберите комнату» – «Назад» плоской кнопкой, как крестик, с ровным отступом; у своих комнат только площадь, про мебель – в предупреждении. W2 v38 (30.11 21:40): Кухня «Эспрессо» первой в «Популярном» раздела и на главной. W2 v37 (30.11 20:25): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
+/* W2 v46 (09.12 17:30): плашка «Популярное» в стиле меток сайта. W2 v45 (09.12 10:30): после ручного листания снова само через 5 с; плашка «Популярное»; вид A; цена = смета у всех 19 (кухни тоже). W2 v44 (08.12 17:00): автопрокрутка возобновляется через 8 с после ручного листания; карточка главной – виды A/B. W2 v43 (05.12 12:00): автопрокрутка карусели главной и раздела; главная – под фото только название. W2 v40 (01.12 12:00): данные каталога (KL-01 в наличии, обои OB-120…124, панели DM-107…110 в «Стеновые панели»), группы материалов по словарю W5. W2 v39 (30.11 22:00): окно «Выберите комнату» – «Назад» плоской кнопкой, как крестик, с ровным отступом; у своих комнат только площадь, про мебель – в предупреждении. W2 v38 (30.11 21:40): Кухня «Эспрессо» первой в «Популярном» раздела и на главной. W2 v37 (30.11 20:25): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
    сетка 45/55, метка-строка 12 caps, заголовок 32 (тел. 28), описание 16/24, пункты с контурными иконками 24, кнопка 52. Справа – карусель популярных. */
 #design-app .ro-w2-banner{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);column-gap:32px;align-items:start;margin:24px 0 0;padding:48px;border-radius:16px;background:#EEF5F6;color:#152A4B}
 #design-app .ro-w2-hhead{grid-column:1;grid-row:1}
@@ -9074,12 +9074,13 @@ html body :is(.brand,.brand>span,.brand .wordmark):not(#ro-w4-a):not(#ro-w4-b):n
 #design-app .ro-w2-hinfo{position:absolute!important;inset:0!important;max-width:none!important;z-index:2;pointer-events:none}
 #design-app .ro-w2-hinfo .ro-w2-hcard{position:absolute;inset:0;display:block;padding:0!important;border:0!important;border-radius:0;background:none!important;min-height:0}
 #design-app .ro-w2-hinfo .ro-w2-htag{display:none}
-#design-app .ro-w2-hinfo .ro-w2-hchip{display:inline-flex;align-items:center;position:absolute;left:16px;top:16px;height:28px;padding:0 12px;border-radius:8px;background:rgba(255,255,255,.92);color:#152A4B;font-size:14px;line-height:20px;font-weight:700}
+/* 09.12 17:20 (Алина): плашка «Популярное» – как все метки сайта (DS §10, W4-6): белая, контур #BCDDE2, r8, текст #006B79 12/16 600, отступ 3/8 */
+#design-app .ro-w2-hinfo .ro-w2-hchip{display:inline-flex;align-items:center;position:absolute;left:16px;top:16px;height:auto;padding:3px 8px;border:1px solid #BCDDE2;border-radius:8px;background:#fff;box-shadow:none;color:#006B79;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0;text-transform:none}
 #design-app .ro-w2-hinfo .ro-w2-hcard b{position:absolute;left:24px;bottom:22px;right:200px;color:#fff;font-size:26px;line-height:32px;font-weight:700;text-shadow:0 1px 12px rgba(0,0,0,.25)}
 #design-app .ro-w2-hnav{z-index:3}
 @media (max-width:700px){
  #design-app .ro-w2-hshow>img{aspect-ratio:4/3!important}
- #design-app .ro-w2-hinfo .ro-w2-hchip{left:12px;top:12px;height:26px;font-size:13px;padding:0 10px}
+ #design-app .ro-w2-hinfo .ro-w2-hchip{left:12px;top:12px}
  #design-app .ro-w2-hinfo .ro-w2-hcard b{left:16px;right:16px;bottom:16px;font-size:22px;line-height:28px}
  #design-app .ro-w2-hnav{top:12px!important;bottom:auto!important;right:12px!important;height:40px}}
 @media (prefers-reduced-motion:reduce){#design-app .ro-w2-hshow>img{transition:none!important}}

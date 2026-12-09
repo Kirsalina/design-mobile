@@ -8959,7 +8959,7 @@ html body :is(.brand,.brand>span,.brand .wordmark):not(#ro-w4-a):not(#ro-w4-b):n
 @media (prefers-reduced-motion:reduce){html body :is(.button,.btn,.v-btn,.icon-button,.cart-stepper):not(#ro-w4-a):not(#ro-w4-b):not(#ro-w4-c){transition:none!important}}
 </style>
 <style id="ro-w2-home-css">
-/* W2 v45 (09.12 10:30): после ручного листания снова само через 5 с; плашка «Популярное»; вид A; цена = смета у всех 19 (кухни тоже). W2 v44 (08.12 17:00): автопрокрутка возобновляется через 8 с после ручного листания; карточка главной – виды A/B. W2 v43 (05.12 12:00): автопрокрутка карусели главной и раздела; главная – под фото только название. W2 v40 (01.12 12:00): данные каталога (KL-01 в наличии, обои OB-120…124, панели DM-107…110 в «Стеновые панели»), группы материалов по словарю W5. W2 v39 (30.11 22:00): окно «Выберите комнату» – «Назад» плоской кнопкой, как крестик, с ровным отступом; у своих комнат только площадь, про мебель – в предупреждении. W2 v38 (30.11 21:40): Кухня «Эспрессо» первой в «Популярном» раздела и на главной. W2 v37 (30.11 20:25): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
+/* W2 v46 (09.12 17:30): плашка «Популярное» в стиле меток сайта. W2 v45 (09.12 10:30): после ручного листания снова само через 5 с; плашка «Популярное»; вид A; цена = смета у всех 19 (кухни тоже). W2 v44 (08.12 17:00): автопрокрутка возобновляется через 8 с после ручного листания; карточка главной – виды A/B. W2 v43 (05.12 12:00): автопрокрутка карусели главной и раздела; главная – под фото только название. W2 v40 (01.12 12:00): данные каталога (KL-01 в наличии, обои OB-120…124, панели DM-107…110 в «Стеновые панели»), группы материалов по словарю W5. W2 v39 (30.11 22:00): окно «Выберите комнату» – «Назад» плоской кнопкой, как крестик, с ровным отступом; у своих комнат только площадь, про мебель – в предупреждении. W2 v38 (30.11 21:40): Кухня «Эспрессо» первой в «Популярном» раздела и на главной. W2 v37 (30.11 20:25): блок «Готовые интерьеры» на главной – в одном варианте с блоком «ИИ-помощник» (.ai-section): фон #EEF5F6, r16, отступ 48 (тел. 24),
    сетка 45/55, метка-строка 12 caps, заголовок 32 (тел. 28), описание 16/24, пункты с контурными иконками 24, кнопка 52. Справа – карусель популярных. */
 #design-app .ro-w2-banner{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);column-gap:32px;align-items:start;margin:24px 0 0;padding:48px;border-radius:16px;background:#EEF5F6;color:#152A4B}
 #design-app .ro-w2-hhead{grid-column:1;grid-row:1}
@@ -9076,12 +9076,13 @@ html body :is(.brand,.brand>span,.brand .wordmark):not(#ro-w4-a):not(#ro-w4-b):n
 #design-app .ro-w2-hinfo{position:absolute!important;inset:0!important;max-width:none!important;z-index:2;pointer-events:none}
 #design-app .ro-w2-hinfo .ro-w2-hcard{position:absolute;inset:0;display:block;padding:0!important;border:0!important;border-radius:0;background:none!important;min-height:0}
 #design-app .ro-w2-hinfo .ro-w2-htag{display:none}
-#design-app .ro-w2-hinfo .ro-w2-hchip{display:inline-flex;align-items:center;position:absolute;left:16px;top:16px;height:28px;padding:0 12px;border-radius:8px;background:rgba(255,255,255,.92);color:#152A4B;font-size:14px;line-height:20px;font-weight:700}
+/* 09.12 17:20 (Алина): плашка «Популярное» – как все метки сайта (DS §10, W4-6): белая, контур #BCDDE2, r8, текст #006B79 12/16 600, отступ 3/8 */
+#design-app .ro-w2-hinfo .ro-w2-hchip{display:inline-flex;align-items:center;position:absolute;left:16px;top:16px;height:auto;padding:3px 8px;border:1px solid #BCDDE2;border-radius:8px;background:#fff;box-shadow:none;color:#006B79;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0;text-transform:none}
 #design-app .ro-w2-hinfo .ro-w2-hcard b{position:absolute;left:24px;bottom:22px;right:200px;color:#fff;font-size:26px;line-height:32px;font-weight:700;text-shadow:0 1px 12px rgba(0,0,0,.25)}
 #design-app .ro-w2-hnav{z-index:3}
 @media (max-width:700px){
  #design-app .ro-w2-hshow>img{aspect-ratio:4/3!important}
- #design-app .ro-w2-hinfo .ro-w2-hchip{left:12px;top:12px;height:26px;font-size:13px;padding:0 10px}
+ #design-app .ro-w2-hinfo .ro-w2-hchip{left:12px;top:12px}
  #design-app .ro-w2-hinfo .ro-w2-hcard b{left:16px;right:16px;bottom:16px;font-size:22px;line-height:28px}
  #design-app .ro-w2-hnav{top:12px!important;bottom:auto!important;right:12px!important;height:40px}}
 @media (prefers-reduced-motion:reduce){#design-app .ro-w2-hshow>img{transition:none!important}}
@@ -9448,16 +9449,16 @@ function z(e){var v=0;for(var p=e;p&&p!==document;p=p.parentElement){var c=getCo
 function top(l){return l.sort(function(a,b){return z(a)-z(b)||(a.compareDocumentPosition(b)&4?-1:1)})[l.length-1]}
 /* C19 */
 var before=null;
-window.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc')before=openList()},true);
+var roH0=null;window.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc'){before=openList();try{roH0=top.location.href}catch(_){roH0=null}}},true);
 window.addEventListener('keydown',function(e){if(e.key!=='Escape'&&e.key!=='Esc')return;var was=before;before=null;if(!was||!was.length)return;
- setTimeout(function(){var still=was.filter(vis);if(still.length<was.length)return;/* кто-то уже закрыл */
+ setTimeout(function(){try{if(roH0!==null&&top.location.href!==roH0)return;var fe=window.frameElement;if(fe&&(getComputedStyle(fe).display==='none'||fe.getBoundingClientRect().width<2))return}catch(_){}var still=was.filter(vis);if(still.length<was.length)return;/* кто-то уже закрыл */
   var t=top(still);if(!t)return;
   if(t.tagName==='DIALOG'&&t.open){try{t.close()}catch(_){}return}
   var scope=t.closest('.acc-ovl')||t;var x=[].slice.call(scope.querySelectorAll(CLOSE)).filter(vis)[0];
   if(!x){x=[].slice.call(scope.querySelectorAll('button')).filter(function(b){return vis(b)&&/^(Закрыть|Отмена|Отменить|Назад)$/.test((b.textContent||'').trim())})[0]}
   if(x){x.click();return}
   var ex=document.querySelector('[aria-expanded=true]');if(ex&&vis(ex)){ex.click();return}
-  if(t.matches('.mmenu,.hmenu,[role=menu]')){var bg=[].slice.call(document.querySelectorAll('button')).filter(function(b){return vis(b)&&/меню/i.test(b.getAttribute('aria-label')||'')})[0];if(bg)bg.click()}},0)},false);
+  if(t.matches('.mmenu,.hmenu,[role=menu]')){var bg=[].slice.call(document.querySelectorAll('button')).filter(function(b){return vis(b)&&/меню/i.test(b.getAttribute('aria-label')||'')})[0];if(bg)bg.click()}},200)},false);
 /* C16: затемнение на всю ширину окна, даже если справа зарезервировано место под полосу прокрутки */
 function ovl(){var w=innerWidth;[].slice.call(document.querySelectorAll('body *')).forEach(function(e){if(e.dataset.roW49)return;var c=getComputedStyle(e);if(c.position!=='fixed')return;if(c.left!=='0px'||c.top!=='0px')return;var r=e.getBoundingClientRect();if(r.height<innerHeight*0.9||r.width<w-24||r.width>=w)return;if(c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.backdropFilter==='none'&&!e.matches(OPEN))return;e.style.setProperty('right','auto','important');e.style.setProperty('width','100vw','important');e.dataset.roW49='1'})}
 /* C22: подвал прижат к низу экрана на короткой странице */
@@ -9511,6 +9512,50 @@ html body .shop-footer .footer-name span:not(#z1):not(#z2){font-size:24px!import
 function hd(){return document.querySelector('#design-app .header')||document.querySelector('#ui header.hd')}
 function upd(){var h=hd();if(!h)return;var u=document.getElementById('ui');var y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,u?u.scrollTop:0);var r=h.getBoundingClientRect();h.classList.toggle('ro-w4-stuck',y>2||r.top<0)}
 addEventListener('scroll',upd,{passive:true,capture:true});addEventListener('resize',upd);setInterval(upd,600);upd()})();
+<%/script>
+<style id="ro-w4-13">
+/* W4-13 (09.12): на телефоне и планшете (без мыши) кнопки шапки не остаются подсвеченными после касания – подсветка только у текущей страницы */
+@media (hover:none){
+html body .hd .nv:hover:not([aria-current=page]):not(#z1):not(#z2),html body .hd .ut:hover:not([aria-current=page]):not(#z1):not(#z2){background:transparent!important}
+}
+/* W4-13: шторки «Параметры» и «Инструменты» (W1-34) – ✕ стоит так же, как в шторке помощника и в окнах: значок по краю содержимого (16 от края) */
+html body #ui .sheet.ro-w1-full>.sh>.icb[aria-label^="Закрыть"]:not(#z1):not(#z2){margin-right:-12px!important}
+</style>
+<script id="ro-w4-13js">
+/* W4-13 (09.12): пока открыто окно – место под полосу прокрутки не остаётся белым; страница не сдвигается */
+(function(){if(window.__roW413)return;window.__roW413=1;
+var h=document.documentElement,on=false,prevG='',prevP='',G=null;
+function gut(){if(G!==null)return G;var t=document.createElement('div');t.style.cssText='position:absolute;top:-300px;left:0;width:100px;height:100px;overflow:hidden;scrollbar-gutter:stable;visibility:hidden';t.innerHTML='<div style="height:300px"></div>';document.body.appendChild(t);var v=t.offsetWidth-t.clientWidth;t.remove();G=v;return v}
+function chk(){var b=document.body;if(!b)return;var ch=getComputedStyle(h),cb=getComputedStyle(b);
+ var lock=ch.overflowY==='hidden'||ch.overflowY==='clip'||cb.overflowY==='hidden'||cb.overflowY==='clip';
+ if(lock&&!on){if((ch.scrollbarGutter||'').indexOf('stable')<0)return;var g=gut();if(!g)return;
+  prevG=h.style.getPropertyValue('scrollbar-gutter');prevP=h.style.getPropertyValue('padding-right');var base=parseFloat(ch.paddingRight)||0;
+  on=true;h.style.setProperty('scrollbar-gutter','auto','important');h.style.setProperty('padding-right',(base+g)+'px','important')}
+ else if(!lock&&on){on=false;if(prevG)h.style.setProperty('scrollbar-gutter',prevG);else h.style.removeProperty('scrollbar-gutter');if(prevP)h.style.setProperty('padding-right',prevP);else h.style.removeProperty('padding-right')}}
+new MutationObserver(chk).observe(h,{attributes:true,childList:true,subtree:true,attributeFilter:['class','style','open','hidden']});
+addEventListener('resize',function(){G=null;chk()});chk()})();
+<%/script>
+<script id="ro-w8-6-home">/* W8-6 (09.12): «Мои объекты» из любого места – сразу на список */
+(function(){function m(e){var a=e.target&&e.target.closest&&e.target.closest('a,button');if(a&&(a.textContent||'').replace(/\s+/g,' ').trim()==='Мои объекты'){try{localStorage.setItem('ro-w8-goobj','1')}catch(_){}}}addEventListener('pointerdown',m,true);addEventListener('click',m,true)})();<%/script>
+<style id="ro-w4-14">
+/* W4-14 (09.12) – замечания Алины по сборке. Только вид. */
+/* 1. Поля: в фокусе одна обводка – своя бирюзовая у поля; тёмное кольцо фокуса (W4-9 C25) у полей не рисуем */
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea):is(:focus,:focus-visible):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){outline:none!important;outline-offset:0!important}
+/* 2. «Получить код» неактивна, пока номер/почта не введены – вид неактивной кнопки по дизайн-системе */
+html body button[data-ro-w414]:disabled:not(#z1):not(#z2):not(#z3){background:#EEF5F6!important;background-image:none!important;color:#7D8996!important;box-shadow:none!important;border-color:transparent!important;cursor:default!important;opacity:1!important}
+/* 3. Главная: фото и видео внутри баннера – r12 (как видео в первом баннере и у помощника), сам баннер и карточки – r16 */
+html body .ro-w2-banner .ro-w2-hframe:not(#z1):not(#z2),html body .ro-w2-banner .ro-w2-hslide:not(#z1):not(#z2){border-radius:12px!important}
+</style>
+<script id="ro-w4-14js">
+/* W4-14: «Получить код» неактивна, пока телефон не введён полностью (11 цифр) или почта некорректна */
+(function(){if(window.__roW414)return;window.__roW414=1;
+function ok(i){var v=i.value||'',k=(i.type+' '+i.id+' '+i.name).toLowerCase();if(/tel|phone/.test(k))return v.replace(/\D/g,'').length>=11;if(/mail/.test(k))return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());return true}
+function inp(b){var sc=b.parentElement;for(var n=0;n<4&&sc;n++){var i=sc.querySelector('input[type=tel],input[type=email],input[name*=phone],input[name*=mail],input[id*=phone],input[id*=mail]');if(i&&i.offsetParent!==null)return i;sc=sc.parentElement}return null}
+function upd(){[].slice.call(document.querySelectorAll('button')).forEach(function(b){if((b.textContent||'').trim()!=='Получить код')return;var i=inp(b);if(!i)return;var g=ok(i);
+ if(!g&&!b.disabled){b.disabled=true;b.setAttribute('data-ro-w414','')}else if(g&&b.hasAttribute('data-ro-w414')){b.disabled=false;b.removeAttribute('data-ro-w414')}})}
+var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;upd()})}
+document.addEventListener('input',upd,true);document.addEventListener('change',upd,true);
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});upd()})();
 <%/script>
 </body></html>
 </script>
@@ -20817,16 +20862,16 @@ function z(e){var v=0;for(var p=e;p&&p!==document;p=p.parentElement){var c=getCo
 function top(l){return l.sort(function(a,b){return z(a)-z(b)||(a.compareDocumentPosition(b)&4?-1:1)})[l.length-1]}
 /* C19 */
 var before=null;
-window.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc')before=openList()},true);
+var roH0=null;window.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc'){before=openList();try{roH0=top.location.href}catch(_){roH0=null}}},true);
 window.addEventListener('keydown',function(e){if(e.key!=='Escape'&&e.key!=='Esc')return;var was=before;before=null;if(!was||!was.length)return;
- setTimeout(function(){var still=was.filter(vis);if(still.length<was.length)return;/* кто-то уже закрыл */
+ setTimeout(function(){try{if(roH0!==null&&top.location.href!==roH0)return;var fe=window.frameElement;if(fe&&(getComputedStyle(fe).display==='none'||fe.getBoundingClientRect().width<2))return}catch(_){}var still=was.filter(vis);if(still.length<was.length)return;/* кто-то уже закрыл */
   var t=top(still);if(!t)return;
   if(t.tagName==='DIALOG'&&t.open){try{t.close()}catch(_){}return}
   var scope=t.closest('.acc-ovl')||t;var x=[].slice.call(scope.querySelectorAll(CLOSE)).filter(vis)[0];
   if(!x){x=[].slice.call(scope.querySelectorAll('button')).filter(function(b){return vis(b)&&/^(Закрыть|Отмена|Отменить|Назад)$/.test((b.textContent||'').trim())})[0]}
   if(x){x.click();return}
   var ex=document.querySelector('[aria-expanded=true]');if(ex&&vis(ex)){ex.click();return}
-  if(t.matches('.mmenu,.hmenu,[role=menu]')){var bg=[].slice.call(document.querySelectorAll('button')).filter(function(b){return vis(b)&&/меню/i.test(b.getAttribute('aria-label')||'')})[0];if(bg)bg.click()}},0)},false);
+  if(t.matches('.mmenu,.hmenu,[role=menu]')){var bg=[].slice.call(document.querySelectorAll('button')).filter(function(b){return vis(b)&&/меню/i.test(b.getAttribute('aria-label')||'')})[0];if(bg)bg.click()}},200)},false);
 /* C16: затемнение на всю ширину окна, даже если справа зарезервировано место под полосу прокрутки */
 function ovl(){var w=innerWidth;[].slice.call(document.querySelectorAll('body *')).forEach(function(e){if(e.dataset.roW49)return;var c=getComputedStyle(e);if(c.position!=='fixed')return;if(c.left!=='0px'||c.top!=='0px')return;var r=e.getBoundingClientRect();if(r.height<innerHeight*0.9||r.width<w-24||r.width>=w)return;if(c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.backdropFilter==='none'&&!e.matches(OPEN))return;e.style.setProperty('right','auto','important');e.style.setProperty('width','100vw','important');e.dataset.roW49='1'})}
 /* C22: подвал прижат к низу экрана на короткой странице */
@@ -20881,10 +20926,54 @@ function hd(){return document.querySelector('#design-app .header')||document.que
 function upd(){var h=hd();if(!h)return;var u=document.getElementById('ui');var y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,u?u.scrollTop:0);var r=h.getBoundingClientRect();h.classList.toggle('ro-w4-stuck',y>2||r.top<0)}
 addEventListener('scroll',upd,{passive:true,capture:true});addEventListener('resize',upd);setInterval(upd,600);upd()})();
 <%/script>
+<style id="ro-w4-13">
+/* W4-13 (09.12): на телефоне и планшете (без мыши) кнопки шапки не остаются подсвеченными после касания – подсветка только у текущей страницы */
+@media (hover:none){
+html body .hd .nv:hover:not([aria-current=page]):not(#z1):not(#z2),html body .hd .ut:hover:not([aria-current=page]):not(#z1):not(#z2){background:transparent!important}
+}
+/* W4-13: шторки «Параметры» и «Инструменты» (W1-34) – ✕ стоит так же, как в шторке помощника и в окнах: значок по краю содержимого (16 от края) */
+html body #ui .sheet.ro-w1-full>.sh>.icb[aria-label^="Закрыть"]:not(#z1):not(#z2){margin-right:-12px!important}
+</style>
+<script id="ro-w4-13js">
+/* W4-13 (09.12): пока открыто окно – место под полосу прокрутки не остаётся белым; страница не сдвигается */
+(function(){if(window.__roW413)return;window.__roW413=1;
+var h=document.documentElement,on=false,prevG='',prevP='',G=null;
+function gut(){if(G!==null)return G;var t=document.createElement('div');t.style.cssText='position:absolute;top:-300px;left:0;width:100px;height:100px;overflow:hidden;scrollbar-gutter:stable;visibility:hidden';t.innerHTML='<div style="height:300px"></div>';document.body.appendChild(t);var v=t.offsetWidth-t.clientWidth;t.remove();G=v;return v}
+function chk(){var b=document.body;if(!b)return;var ch=getComputedStyle(h),cb=getComputedStyle(b);
+ var lock=ch.overflowY==='hidden'||ch.overflowY==='clip'||cb.overflowY==='hidden'||cb.overflowY==='clip';
+ if(lock&&!on){if((ch.scrollbarGutter||'').indexOf('stable')<0)return;var g=gut();if(!g)return;
+  prevG=h.style.getPropertyValue('scrollbar-gutter');prevP=h.style.getPropertyValue('padding-right');var base=parseFloat(ch.paddingRight)||0;
+  on=true;h.style.setProperty('scrollbar-gutter','auto','important');h.style.setProperty('padding-right',(base+g)+'px','important')}
+ else if(!lock&&on){on=false;if(prevG)h.style.setProperty('scrollbar-gutter',prevG);else h.style.removeProperty('scrollbar-gutter');if(prevP)h.style.setProperty('padding-right',prevP);else h.style.removeProperty('padding-right')}}
+new MutationObserver(chk).observe(h,{attributes:true,childList:true,subtree:true,attributeFilter:['class','style','open','hidden']});
+addEventListener('resize',function(){G=null;chk()});chk()})();
+<%/script>
+<script id="ro-w8-6-catalog">/* W8-6 (09.12): «Мои объекты» из любого места – сразу на список */
+(function(){function m(e){var a=e.target&&e.target.closest&&e.target.closest('a,button');if(a&&(a.textContent||'').replace(/\s+/g,' ').trim()==='Мои объекты'){try{localStorage.setItem('ro-w8-goobj','1')}catch(_){}}}addEventListener('pointerdown',m,true);addEventListener('click',m,true)})();<%/script>
+<style id="ro-w4-14">
+/* W4-14 (09.12) – замечания Алины по сборке. Только вид. */
+/* 1. Поля: в фокусе одна обводка – своя бирюзовая у поля; тёмное кольцо фокуса (W4-9 C25) у полей не рисуем */
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea):is(:focus,:focus-visible):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){outline:none!important;outline-offset:0!important}
+/* 2. «Получить код» неактивна, пока номер/почта не введены – вид неактивной кнопки по дизайн-системе */
+html body button[data-ro-w414]:disabled:not(#z1):not(#z2):not(#z3){background:#EEF5F6!important;background-image:none!important;color:#7D8996!important;box-shadow:none!important;border-color:transparent!important;cursor:default!important;opacity:1!important}
+/* 3. Главная: фото и видео внутри баннера – r12 (как видео в первом баннере и у помощника), сам баннер и карточки – r16 */
+html body .ro-w2-banner .ro-w2-hframe:not(#z1):not(#z2),html body .ro-w2-banner .ro-w2-hslide:not(#z1):not(#z2){border-radius:12px!important}
+</style>
+<script id="ro-w4-14js">
+/* W4-14: «Получить код» неактивна, пока телефон не введён полностью (11 цифр) или почта некорректна */
+(function(){if(window.__roW414)return;window.__roW414=1;
+function ok(i){var v=i.value||'',k=(i.type+' '+i.id+' '+i.name).toLowerCase();if(/tel|phone/.test(k))return v.replace(/\D/g,'').length>=11;if(/mail/.test(k))return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());return true}
+function inp(b){var sc=b.parentElement;for(var n=0;n<4&&sc;n++){var i=sc.querySelector('input[type=tel],input[type=email],input[name*=phone],input[name*=mail],input[id*=phone],input[id*=mail]');if(i&&i.offsetParent!==null)return i;sc=sc.parentElement}return null}
+function upd(){[].slice.call(document.querySelectorAll('button')).forEach(function(b){if((b.textContent||'').trim()!=='Получить код')return;var i=inp(b);if(!i)return;var g=ok(i);
+ if(!g&&!b.disabled){b.disabled=true;b.setAttribute('data-ro-w414','')}else if(g&&b.hasAttribute('data-ro-w414')){b.disabled=false;b.removeAttribute('data-ro-w414')}})}
+var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;upd()})}
+document.addEventListener('input',upd,true);document.addEventListener('change',upd,true);
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});upd()})();
+<%/script>
 </body>
 </html>
 </script>
-<script type="text/x-ro-module" id="mod-ctor"><!doctype html><html><head><style id="ro-pm5-css">html.ro-pm5-ptr .ro-pm5-nofv{outline:none!important}</style><script id="ro-pm5-js">
+<script type="text/x-ro-module" id="mod-ctor"><!doctype html><html><head><style id="ro-w8-6-wait">html.ro-w8-wait #ui{visibility:hidden!important}</style><script id="ro-w8-6-wait-js">(function(){try{if(localStorage.getItem('ro-w8-goobj')==='1'&&/^#\/objects/.test(top.location.hash||'')){document.documentElement.classList.add('ro-w8-wait');setTimeout(function(){document.documentElement.classList.remove('ro-w8-wait')},1500)}}catch(e){}})();<%/script><style id="ro-pm5-css">html.ro-pm5-ptr .ro-pm5-nofv{outline:none!important}</style><script id="ro-pm5-js">
 /* PM-5: фокус после мыши/пальца без обводки; короткая подсказка поиска на телефоне; пустая отправка помощника */
 (function(){if(window.__roPm5)return;window.__roPm5=1;var H=document.documentElement;
 function ptr(){H.classList.add('ro-pm5-ptr')}function kb(e){if(e.key==='Tab'||e.key.indexOf('Arrow')===0){H.classList.remove('ro-pm5-ptr');document.querySelectorAll('.ro-pm5-nofv').forEach(function(x){x.classList.remove('ro-pm5-nofv')})}}
@@ -25167,7 +25256,7 @@ function detailHTML(){
 }
 /* Мини-план в развёртке стены: видно, какая стена открыта; нажатие на другую стену или на пол сразу открывает её. */
 function miniPlan(E,k){const b=bbox(E.pts),W=40,Hh=28,s=Math.min((W-6)/b.w,(Hh-6)/b.h),X=q=>((W-b.w*s)/2+(q[0]-b.x)*s).toFixed(1),Y=q=>((Hh-b.h*s)/2+(q[1]-b.y)*s).toFixed(1),cur=+k.slice(1),n=E.pts.length,a=E.pts[cur],c=E.pts[(cur+1)%n];
- return `<button type="button" class="btn mini" data-act="f-surf" data-k="floor" data-from="back">${I('back')}К плану</button>`}
+ return `<button type="button" class="btn mini" data-act="f-surf" data-k="floor" data-from="back">${I('back')}Вид сверху</button>`}
 function finCenter(){
  const E=S.E,F=E.fin;
  if(F.mode==='detail'&&MAT[F.det])return detailHTML();
@@ -31173,7 +31262,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
  /* ===== W6-8: телефон – окно помощника на весь экран или на полэкрана (план виден сверху). Выбирает человек: ручка сверху
     (тап или потянуть вниз/вверх). Сам помощник опускает окно до половины только при первой примерке, если человек ещё не выбирал. ===== */
  function w6Half(E,v,user){if(!E)return;if(!user&&E.w6halfU)return;E.w6half=!!v;if(user)E.w6halfU=1;halfCls()}
- function halfCls(){try{var ui=document.getElementById('ui'),E=S.E;if(!ui)return;if(E&&!E.w6halfU&&E.w6half==null)E.w6half=true;ui.classList.toggle('ro-w6-half',!!(E&&E.w6half&&ui.classList.contains('dev-m')&&!ui.classList.contains('dev-t')))}catch(e){}}
+ function halfCls(){try{var ui=document.getElementById('ui'),E=S.E;if(!ui)return;var op=!!(E&&E.sheet==='ai');if(E&&op&&!window.__w6op&&!E.w6halfU)E.w6half=false;window.__w6op=op;if(E&&!E.w6halfU&&E.w6half==null)E.w6half=false;ui.classList.toggle('ro-w6-half',!!(E&&E.w6half&&ui.classList.contains('dev-m')&&!ui.classList.contains('dev-t')))}catch(e){}}
  function handleDom(){try{var ui=document.getElementById('ui');if(!ui||!ui.classList.contains('dev-m')||ui.classList.contains('dev-t'))return;var sh=document.querySelector('#ui .sheet[aria-label="ИИ-помощник"]');if(!sh||sh.querySelector('.ro-w6-hdl'))return;
    var E=S.E,b=document.createElement('button');b.type='button';b.className='ro-w6-hdl';b.setAttribute('data-act','w6-half');b.setAttribute('aria-label',E&&E.w6half?'Развернуть помощника на весь экран':'Помощник на полэкрана');b.innerHTML='<i></i>';sh.insertBefore(b,sh.firstChild);
    var y0=null;b.addEventListener('pointerdown',function(e){y0=e.clientY});b.addEventListener('pointerup',function(e){if(y0==null)return;var dy=e.clientY-y0;y0=null;if(Math.abs(dy)>24){e.preventDefault();e.stopPropagation();b.__drag=1;w6Half(S.E,dy>0,1);render()}});
@@ -32271,16 +32360,16 @@ function z(e){var v=0;for(var p=e;p&&p!==document;p=p.parentElement){var c=getCo
 function top(l){return l.sort(function(a,b){return z(a)-z(b)||(a.compareDocumentPosition(b)&4?-1:1)})[l.length-1]}
 /* C19 */
 var before=null;
-window.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc')before=openList()},true);
+var roH0=null;window.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc'){before=openList();try{roH0=top.location.href}catch(_){roH0=null}}},true);
 window.addEventListener('keydown',function(e){if(e.key!=='Escape'&&e.key!=='Esc')return;var was=before;before=null;if(!was||!was.length)return;
- setTimeout(function(){var still=was.filter(vis);if(still.length<was.length)return;/* кто-то уже закрыл */
+ setTimeout(function(){try{if(roH0!==null&&top.location.href!==roH0)return;var fe=window.frameElement;if(fe&&(getComputedStyle(fe).display==='none'||fe.getBoundingClientRect().width<2))return}catch(_){}var still=was.filter(vis);if(still.length<was.length)return;/* кто-то уже закрыл */
   var t=top(still);if(!t)return;
   if(t.tagName==='DIALOG'&&t.open){try{t.close()}catch(_){}return}
   var scope=t.closest('.acc-ovl')||t;var x=[].slice.call(scope.querySelectorAll(CLOSE)).filter(vis)[0];
   if(!x){x=[].slice.call(scope.querySelectorAll('button')).filter(function(b){return vis(b)&&/^(Закрыть|Отмена|Отменить|Назад)$/.test((b.textContent||'').trim())})[0]}
   if(x){x.click();return}
   var ex=document.querySelector('[aria-expanded=true]');if(ex&&vis(ex)){ex.click();return}
-  if(t.matches('.mmenu,.hmenu,[role=menu]')){var bg=[].slice.call(document.querySelectorAll('button')).filter(function(b){return vis(b)&&/меню/i.test(b.getAttribute('aria-label')||'')})[0];if(bg)bg.click()}},0)},false);
+  if(t.matches('.mmenu,.hmenu,[role=menu]')){var bg=[].slice.call(document.querySelectorAll('button')).filter(function(b){return vis(b)&&/меню/i.test(b.getAttribute('aria-label')||'')})[0];if(bg)bg.click()}},200)},false);
 /* C16: затемнение на всю ширину окна, даже если справа зарезервировано место под полосу прокрутки */
 function ovl(){var w=innerWidth;[].slice.call(document.querySelectorAll('body *')).forEach(function(e){if(e.dataset.roW49)return;var c=getComputedStyle(e);if(c.position!=='fixed')return;if(c.left!=='0px'||c.top!=='0px')return;var r=e.getBoundingClientRect();if(r.height<innerHeight*0.9||r.width<w-24||r.width>=w)return;if(c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.backdropFilter==='none'&&!e.matches(OPEN))return;e.style.setProperty('right','auto','important');e.style.setProperty('width','100vw','important');e.dataset.roW49='1'})}
 /* C22: подвал прижат к низу экрана на короткой странице */
@@ -32434,15 +32523,81 @@ html body #ui#ui.dev-m:not(.dev-t) section.sheet.ro-w1-try:not(.ro-w1-tryf) .ro-
  mark();
 })();
 <%/script>
-<style id="ro-w6-13-css">
-/* W6-13: шторка помощника на телефоне – ручка как у примерки, заголовок и ✕ компактной строкой 40 px */
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.ro-w6-hdl{height:20px!important;margin:-8px -16px 0!important;width:calc(100% + 32px)!important;flex:none!important}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.ro-w6-hdl>i{width:40px!important;height:4px!important;margin:8px auto!important;border-radius:2px!important;background:#BCDDE2!important}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.sh{height:41px!important;min-height:41px!important;box-sizing:border-box!important;margin:-16px -16px 0!important;padding:0 16px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.sh>h3{margin:0!important;line-height:24px!important}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.sh>.icb{width:44px!important;height:44px!important;min-height:44px!important;margin:-2px -12px -2px 0!important;flex:none!important}
-html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.chat{margin-top:-8px!important}
+<style id="ro-w4-13">
+/* W4-13 (09.12): на телефоне и планшете (без мыши) кнопки шапки не остаются подсвеченными после касания – подсветка только у текущей страницы */
+@media (hover:none){
+html body .hd .nv:hover:not([aria-current=page]):not(#z1):not(#z2),html body .hd .ut:hover:not([aria-current=page]):not(#z1):not(#z2){background:transparent!important}
+}
+/* W4-13: шторки «Параметры» и «Инструменты» (W1-34) – ✕ стоит так же, как в шторке помощника и в окнах: значок по краю содержимого (16 от края) */
+html body #ui .sheet.ro-w1-full>.sh>.icb[aria-label^="Закрыть"]:not(#z1):not(#z2){margin-right:-12px!important}
 </style>
+<script id="ro-w4-13js">
+/* W4-13 (09.12): пока открыто окно – место под полосу прокрутки не остаётся белым; страница не сдвигается */
+(function(){if(window.__roW413)return;window.__roW413=1;
+var h=document.documentElement,on=false,prevG='',prevP='',G=null;
+function gut(){if(G!==null)return G;var t=document.createElement('div');t.style.cssText='position:absolute;top:-300px;left:0;width:100px;height:100px;overflow:hidden;scrollbar-gutter:stable;visibility:hidden';t.innerHTML='<div style="height:300px"></div>';document.body.appendChild(t);var v=t.offsetWidth-t.clientWidth;t.remove();G=v;return v}
+function chk(){var b=document.body;if(!b)return;var ch=getComputedStyle(h),cb=getComputedStyle(b);
+ var lock=ch.overflowY==='hidden'||ch.overflowY==='clip'||cb.overflowY==='hidden'||cb.overflowY==='clip';
+ if(lock&&!on){if((ch.scrollbarGutter||'').indexOf('stable')<0)return;var g=gut();if(!g)return;
+  prevG=h.style.getPropertyValue('scrollbar-gutter');prevP=h.style.getPropertyValue('padding-right');var base=parseFloat(ch.paddingRight)||0;
+  on=true;h.style.setProperty('scrollbar-gutter','auto','important');h.style.setProperty('padding-right',(base+g)+'px','important')}
+ else if(!lock&&on){on=false;if(prevG)h.style.setProperty('scrollbar-gutter',prevG);else h.style.removeProperty('scrollbar-gutter');if(prevP)h.style.setProperty('padding-right',prevP);else h.style.removeProperty('padding-right')}}
+new MutationObserver(chk).observe(h,{attributes:true,childList:true,subtree:true,attributeFilter:['class','style','open','hidden']});
+addEventListener('resize',function(){G=null;chk()});chk()})();
+<%/script>
+<style id="ro-w6-14-css">
+/* W6-14: шапка помощника на телефоне = шапка «Параметров»/«Инструментов»; ручка поверх верхнего поля, ничего не сдвигает */
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.ro-w6-hdl{position:absolute!important;top:0!important;left:50%!important;transform:translateX(-50%)!important;width:96px!important;height:20px!important;margin:0!important;padding:0!important;z-index:40!important;background:none!important;border:0!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.ro-w6-hdl>i{display:block!important;width:40px!important;height:4px!important;margin:8px auto!important;border-radius:2px!important;background:#BCDDE2!important}
+html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"]>.sh{height:auto!important;min-height:0!important;padding:12px 16px 10px!important}
+</style>
+<script id="ro-w8-6-ctor">/* W8-6 (09.12): «Мои объекты» из любого места – сразу на список */
+(function(){function m(e){var a=e.target&&e.target.closest&&e.target.closest('a,button');if(a&&(a.textContent||'').replace(/\s+/g,' ').trim()==='Мои объекты'){try{localStorage.setItem('ro-w8-goobj','1')}catch(_){}}}addEventListener('pointerdown',m,true);addEventListener('click',m,true)})();<%/script>
+<script id="ro-w8-6-jump">/* W8-6 (09.12): прокрутка к «Мои объекты» сразу, без кадра с баннером */
+(function(){
+ var done=0;function clear(){try{localStorage.removeItem('ro-w8-goobj')}catch(_){}done=0}
+ ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){addEventListener(ev,function(){if(done){clearTimeout(done);clear()}},true)});
+ function want(){try{return localStorage.getItem('ro-w8-goobj')==='1'}catch(_){return false}}
+ function jump(){if(!want())return false;try{if(window.frameElement&&window.frameElement.hidden)return false}catch(_){}if(!innerHeight)return false;var h=[].slice.call(document.querySelectorAll('#ui h2')).filter(function(x){return x.getBoundingClientRect().height>0&&(x.textContent||'').trim()==='Мои объекты'})[0];if(!h)return false;
+  var sc=h.parentElement;while(sc&&sc!==document.body){var cs=getComputedStyle(sc);if(/(auto|scroll)/.test(cs.overflowY)&&sc.scrollHeight>sc.clientHeight)break;sc=sc.parentElement}
+  if(sc&&sc!==document.body&&!sc.clientHeight)return false;
+  /* метку держим ещё чуть-чуть: часть может перерисоваться ещё раз (адрес, размер окна) */
+  if(!done)done=setTimeout(clear,1200);
+  document.documentElement.classList.remove('ro-w8-wait');
+  var hd=document.querySelector('header'),r=hd&&hd.getBoundingClientRect(),top=(r&&r.bottom>0&&r.top<=1?r.bottom:0)+24,d=h.getBoundingClientRect().top-top;
+  if(sc&&sc!==document.body)sc.scrollTop+=d;else window.scrollBy(0,d);return true}
+ window.__roW8jump=jump;
+ /* метку поставили в другой части – ловим каждый кадр до показа (до 2 с) */
+ var until=0;function tick(){if(!want()||performance.now()>until)return;try{jump()}catch(e){}requestAnimationFrame(tick)}
+ function start(){until=performance.now()+2000;requestAnimationFrame(tick)}
+ addEventListener('storage',function(e){if(e.key==='ro-w8-goobj'&&e.newValue==='1')start()});
+ addEventListener('message',function(){if(want())start()});
+ function wrap(){if(!window.__roW8||typeof render!=='function')return setTimeout(wrap,50);if(window.__roW86)return;window.__roW86=1;
+  var _r=render;render=function(){var x=_r.apply(this,arguments);try{jump()}catch(e){}return x};try{jump()}catch(e){}}
+ wrap();
+ /* часть показывают (снимают hidden) – прокрутить до того, как браузер нарисует кадр */
+ try{var fe=window.frameElement;if(fe)new MutationObserver(function(){if(!fe.hidden)try{jump()}catch(e){}}).observe(fe,{attributes:true,attributeFilter:['hidden','style','class']})}catch(e){}
+})();<%/script>
+<style id="ro-w4-14">
+/* W4-14 (09.12) – замечания Алины по сборке. Только вид. */
+/* 1. Поля: в фокусе одна обводка – своя бирюзовая у поля; тёмное кольцо фокуса (W4-9 C25) у полей не рисуем */
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea):is(:focus,:focus-visible):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){outline:none!important;outline-offset:0!important}
+/* 2. «Получить код» неактивна, пока номер/почта не введены – вид неактивной кнопки по дизайн-системе */
+html body button[data-ro-w414]:disabled:not(#z1):not(#z2):not(#z3){background:#EEF5F6!important;background-image:none!important;color:#7D8996!important;box-shadow:none!important;border-color:transparent!important;cursor:default!important;opacity:1!important}
+/* 3. Главная: фото и видео внутри баннера – r12 (как видео в первом баннере и у помощника), сам баннер и карточки – r16 */
+html body .ro-w2-banner .ro-w2-hframe:not(#z1):not(#z2),html body .ro-w2-banner .ro-w2-hslide:not(#z1):not(#z2){border-radius:12px!important}
+</style>
+<script id="ro-w4-14js">
+/* W4-14: «Получить код» неактивна, пока телефон не введён полностью (11 цифр) или почта некорректна */
+(function(){if(window.__roW414)return;window.__roW414=1;
+function ok(i){var v=i.value||'',k=(i.type+' '+i.id+' '+i.name).toLowerCase();if(/tel|phone/.test(k))return v.replace(/\D/g,'').length>=11;if(/mail/.test(k))return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());return true}
+function inp(b){var sc=b.parentElement;for(var n=0;n<4&&sc;n++){var i=sc.querySelector('input[type=tel],input[type=email],input[name*=phone],input[name*=mail],input[id*=phone],input[id*=mail]');if(i&&i.offsetParent!==null)return i;sc=sc.parentElement}return null}
+function upd(){[].slice.call(document.querySelectorAll('button')).forEach(function(b){if((b.textContent||'').trim()!=='Получить код')return;var i=inp(b);if(!i)return;var g=ok(i);
+ if(!g&&!b.disabled){b.disabled=true;b.setAttribute('data-ro-w414','')}else if(g&&b.hasAttribute('data-ro-w414')){b.disabled=false;b.removeAttribute('data-ro-w414')}})}
+var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;upd()})}
+document.addEventListener('input',upd,true);document.addEventListener('change',upd,true);
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});upd()})();
+<%/script>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
@@ -37548,16 +37703,16 @@ function z(e){var v=0;for(var p=e;p&&p!==document;p=p.parentElement){var c=getCo
 function top(l){return l.sort(function(a,b){return z(a)-z(b)||(a.compareDocumentPosition(b)&4?-1:1)})[l.length-1]}
 /* C19 */
 var before=null;
-window.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc')before=openList()},true);
+var roH0=null;window.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc'){before=openList();try{roH0=top.location.href}catch(_){roH0=null}}},true);
 window.addEventListener('keydown',function(e){if(e.key!=='Escape'&&e.key!=='Esc')return;var was=before;before=null;if(!was||!was.length)return;
- setTimeout(function(){var still=was.filter(vis);if(still.length<was.length)return;/* кто-то уже закрыл */
+ setTimeout(function(){try{if(roH0!==null&&top.location.href!==roH0)return;var fe=window.frameElement;if(fe&&(getComputedStyle(fe).display==='none'||fe.getBoundingClientRect().width<2))return}catch(_){}var still=was.filter(vis);if(still.length<was.length)return;/* кто-то уже закрыл */
   var t=top(still);if(!t)return;
   if(t.tagName==='DIALOG'&&t.open){try{t.close()}catch(_){}return}
   var scope=t.closest('.acc-ovl')||t;var x=[].slice.call(scope.querySelectorAll(CLOSE)).filter(vis)[0];
   if(!x){x=[].slice.call(scope.querySelectorAll('button')).filter(function(b){return vis(b)&&/^(Закрыть|Отмена|Отменить|Назад)$/.test((b.textContent||'').trim())})[0]}
   if(x){x.click();return}
   var ex=document.querySelector('[aria-expanded=true]');if(ex&&vis(ex)){ex.click();return}
-  if(t.matches('.mmenu,.hmenu,[role=menu]')){var bg=[].slice.call(document.querySelectorAll('button')).filter(function(b){return vis(b)&&/меню/i.test(b.getAttribute('aria-label')||'')})[0];if(bg)bg.click()}},0)},false);
+  if(t.matches('.mmenu,.hmenu,[role=menu]')){var bg=[].slice.call(document.querySelectorAll('button')).filter(function(b){return vis(b)&&/меню/i.test(b.getAttribute('aria-label')||'')})[0];if(bg)bg.click()}},200)},false);
 /* C16: затемнение на всю ширину окна, даже если справа зарезервировано место под полосу прокрутки */
 function ovl(){var w=innerWidth;[].slice.call(document.querySelectorAll('body *')).forEach(function(e){if(e.dataset.roW49)return;var c=getComputedStyle(e);if(c.position!=='fixed')return;if(c.left!=='0px'||c.top!=='0px')return;var r=e.getBoundingClientRect();if(r.height<innerHeight*0.9||r.width<w-24||r.width>=w)return;if(c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.backdropFilter==='none'&&!e.matches(OPEN))return;e.style.setProperty('right','auto','important');e.style.setProperty('width','100vw','important');e.dataset.roW49='1'})}
 /* C22: подвал прижат к низу экрана на короткой странице */
@@ -37611,6 +37766,50 @@ html body .shop-footer .footer-name span:not(#z1):not(#z2){font-size:24px!import
 function hd(){return document.querySelector('#design-app .header')||document.querySelector('#ui header.hd')}
 function upd(){var h=hd();if(!h)return;var u=document.getElementById('ui');var y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,u?u.scrollTop:0);var r=h.getBoundingClientRect();h.classList.toggle('ro-w4-stuck',y>2||r.top<0)}
 addEventListener('scroll',upd,{passive:true,capture:true});addEventListener('resize',upd);setInterval(upd,600);upd()})();
+<%/script>
+<style id="ro-w4-13">
+/* W4-13 (09.12): на телефоне и планшете (без мыши) кнопки шапки не остаются подсвеченными после касания – подсветка только у текущей страницы */
+@media (hover:none){
+html body .hd .nv:hover:not([aria-current=page]):not(#z1):not(#z2),html body .hd .ut:hover:not([aria-current=page]):not(#z1):not(#z2){background:transparent!important}
+}
+/* W4-13: шторки «Параметры» и «Инструменты» (W1-34) – ✕ стоит так же, как в шторке помощника и в окнах: значок по краю содержимого (16 от края) */
+html body #ui .sheet.ro-w1-full>.sh>.icb[aria-label^="Закрыть"]:not(#z1):not(#z2){margin-right:-12px!important}
+</style>
+<script id="ro-w4-13js">
+/* W4-13 (09.12): пока открыто окно – место под полосу прокрутки не остаётся белым; страница не сдвигается */
+(function(){if(window.__roW413)return;window.__roW413=1;
+var h=document.documentElement,on=false,prevG='',prevP='',G=null;
+function gut(){if(G!==null)return G;var t=document.createElement('div');t.style.cssText='position:absolute;top:-300px;left:0;width:100px;height:100px;overflow:hidden;scrollbar-gutter:stable;visibility:hidden';t.innerHTML='<div style="height:300px"></div>';document.body.appendChild(t);var v=t.offsetWidth-t.clientWidth;t.remove();G=v;return v}
+function chk(){var b=document.body;if(!b)return;var ch=getComputedStyle(h),cb=getComputedStyle(b);
+ var lock=ch.overflowY==='hidden'||ch.overflowY==='clip'||cb.overflowY==='hidden'||cb.overflowY==='clip';
+ if(lock&&!on){if((ch.scrollbarGutter||'').indexOf('stable')<0)return;var g=gut();if(!g)return;
+  prevG=h.style.getPropertyValue('scrollbar-gutter');prevP=h.style.getPropertyValue('padding-right');var base=parseFloat(ch.paddingRight)||0;
+  on=true;h.style.setProperty('scrollbar-gutter','auto','important');h.style.setProperty('padding-right',(base+g)+'px','important')}
+ else if(!lock&&on){on=false;if(prevG)h.style.setProperty('scrollbar-gutter',prevG);else h.style.removeProperty('scrollbar-gutter');if(prevP)h.style.setProperty('padding-right',prevP);else h.style.removeProperty('padding-right')}}
+new MutationObserver(chk).observe(h,{attributes:true,childList:true,subtree:true,attributeFilter:['class','style','open','hidden']});
+addEventListener('resize',function(){G=null;chk()});chk()})();
+<%/script>
+<script id="ro-w8-6-account">/* W8-6 (09.12): «Мои объекты» из любого места – сразу на список */
+(function(){function m(e){var a=e.target&&e.target.closest&&e.target.closest('a,button');if(a&&(a.textContent||'').replace(/\s+/g,' ').trim()==='Мои объекты'){try{localStorage.setItem('ro-w8-goobj','1')}catch(_){}}}addEventListener('pointerdown',m,true);addEventListener('click',m,true)})();<%/script>
+<style id="ro-w4-14">
+/* W4-14 (09.12) – замечания Алины по сборке. Только вид. */
+/* 1. Поля: в фокусе одна обводка – своя бирюзовая у поля; тёмное кольцо фокуса (W4-9 C25) у полей не рисуем */
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea):is(:focus,:focus-visible):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){outline:none!important;outline-offset:0!important}
+/* 2. «Получить код» неактивна, пока номер/почта не введены – вид неактивной кнопки по дизайн-системе */
+html body button[data-ro-w414]:disabled:not(#z1):not(#z2):not(#z3){background:#EEF5F6!important;background-image:none!important;color:#7D8996!important;box-shadow:none!important;border-color:transparent!important;cursor:default!important;opacity:1!important}
+/* 3. Главная: фото и видео внутри баннера – r12 (как видео в первом баннере и у помощника), сам баннер и карточки – r16 */
+html body .ro-w2-banner .ro-w2-hframe:not(#z1):not(#z2),html body .ro-w2-banner .ro-w2-hslide:not(#z1):not(#z2){border-radius:12px!important}
+</style>
+<script id="ro-w4-14js">
+/* W4-14: «Получить код» неактивна, пока телефон не введён полностью (11 цифр) или почта некорректна */
+(function(){if(window.__roW414)return;window.__roW414=1;
+function ok(i){var v=i.value||'',k=(i.type+' '+i.id+' '+i.name).toLowerCase();if(/tel|phone/.test(k))return v.replace(/\D/g,'').length>=11;if(/mail/.test(k))return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());return true}
+function inp(b){var sc=b.parentElement;for(var n=0;n<4&&sc;n++){var i=sc.querySelector('input[type=tel],input[type=email],input[name*=phone],input[name*=mail],input[id*=phone],input[id*=mail]');if(i&&i.offsetParent!==null)return i;sc=sc.parentElement}return null}
+function upd(){[].slice.call(document.querySelectorAll('button')).forEach(function(b){if((b.textContent||'').trim()!=='Получить код')return;var i=inp(b);if(!i)return;var g=ok(i);
+ if(!g&&!b.disabled){b.disabled=true;b.setAttribute('data-ro-w414','')}else if(g&&b.hasAttribute('data-ro-w414')){b.disabled=false;b.removeAttribute('data-ro-w414')}})}
+var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;upd()})}
+document.addEventListener('input',upd,true);document.addEventListener('change',upd,true);
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});upd()})();
 <%/script>
 </body>
 </html>
@@ -39708,16 +39907,16 @@ function z(e){var v=0;for(var p=e;p&&p!==document;p=p.parentElement){var c=getCo
 function top(l){return l.sort(function(a,b){return z(a)-z(b)||(a.compareDocumentPosition(b)&4?-1:1)})[l.length-1]}
 /* C19 */
 var before=null;
-window.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc')before=openList()},true);
+var roH0=null;window.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc'){before=openList();try{roH0=top.location.href}catch(_){roH0=null}}},true);
 window.addEventListener('keydown',function(e){if(e.key!=='Escape'&&e.key!=='Esc')return;var was=before;before=null;if(!was||!was.length)return;
- setTimeout(function(){var still=was.filter(vis);if(still.length<was.length)return;/* кто-то уже закрыл */
+ setTimeout(function(){try{if(roH0!==null&&top.location.href!==roH0)return;var fe=window.frameElement;if(fe&&(getComputedStyle(fe).display==='none'||fe.getBoundingClientRect().width<2))return}catch(_){}var still=was.filter(vis);if(still.length<was.length)return;/* кто-то уже закрыл */
   var t=top(still);if(!t)return;
   if(t.tagName==='DIALOG'&&t.open){try{t.close()}catch(_){}return}
   var scope=t.closest('.acc-ovl')||t;var x=[].slice.call(scope.querySelectorAll(CLOSE)).filter(vis)[0];
   if(!x){x=[].slice.call(scope.querySelectorAll('button')).filter(function(b){return vis(b)&&/^(Закрыть|Отмена|Отменить|Назад)$/.test((b.textContent||'').trim())})[0]}
   if(x){x.click();return}
   var ex=document.querySelector('[aria-expanded=true]');if(ex&&vis(ex)){ex.click();return}
-  if(t.matches('.mmenu,.hmenu,[role=menu]')){var bg=[].slice.call(document.querySelectorAll('button')).filter(function(b){return vis(b)&&/меню/i.test(b.getAttribute('aria-label')||'')})[0];if(bg)bg.click()}},0)},false);
+  if(t.matches('.mmenu,.hmenu,[role=menu]')){var bg=[].slice.call(document.querySelectorAll('button')).filter(function(b){return vis(b)&&/меню/i.test(b.getAttribute('aria-label')||'')})[0];if(bg)bg.click()}},200)},false);
 /* C16: затемнение на всю ширину окна, даже если справа зарезервировано место под полосу прокрутки */
 function ovl(){var w=innerWidth;[].slice.call(document.querySelectorAll('body *')).forEach(function(e){if(e.dataset.roW49)return;var c=getComputedStyle(e);if(c.position!=='fixed')return;if(c.left!=='0px'||c.top!=='0px')return;var r=e.getBoundingClientRect();if(r.height<innerHeight*0.9||r.width<w-24||r.width>=w)return;if(c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.backdropFilter==='none'&&!e.matches(OPEN))return;e.style.setProperty('right','auto','important');e.style.setProperty('width','100vw','important');e.dataset.roW49='1'})}
 /* C22: подвал прижат к низу экрана на короткой странице */
@@ -39771,6 +39970,50 @@ html body .shop-footer .footer-name span:not(#z1):not(#z2){font-size:24px!import
 function hd(){return document.querySelector('#design-app .header')||document.querySelector('#ui header.hd')}
 function upd(){var h=hd();if(!h)return;var u=document.getElementById('ui');var y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,u?u.scrollTop:0);var r=h.getBoundingClientRect();h.classList.toggle('ro-w4-stuck',y>2||r.top<0)}
 addEventListener('scroll',upd,{passive:true,capture:true});addEventListener('resize',upd);setInterval(upd,600);upd()})();
+<%/script>
+<style id="ro-w4-13">
+/* W4-13 (09.12): на телефоне и планшете (без мыши) кнопки шапки не остаются подсвеченными после касания – подсветка только у текущей страницы */
+@media (hover:none){
+html body .hd .nv:hover:not([aria-current=page]):not(#z1):not(#z2),html body .hd .ut:hover:not([aria-current=page]):not(#z1):not(#z2){background:transparent!important}
+}
+/* W4-13: шторки «Параметры» и «Инструменты» (W1-34) – ✕ стоит так же, как в шторке помощника и в окнах: значок по краю содержимого (16 от края) */
+html body #ui .sheet.ro-w1-full>.sh>.icb[aria-label^="Закрыть"]:not(#z1):not(#z2){margin-right:-12px!important}
+</style>
+<script id="ro-w4-13js">
+/* W4-13 (09.12): пока открыто окно – место под полосу прокрутки не остаётся белым; страница не сдвигается */
+(function(){if(window.__roW413)return;window.__roW413=1;
+var h=document.documentElement,on=false,prevG='',prevP='',G=null;
+function gut(){if(G!==null)return G;var t=document.createElement('div');t.style.cssText='position:absolute;top:-300px;left:0;width:100px;height:100px;overflow:hidden;scrollbar-gutter:stable;visibility:hidden';t.innerHTML='<div style="height:300px"></div>';document.body.appendChild(t);var v=t.offsetWidth-t.clientWidth;t.remove();G=v;return v}
+function chk(){var b=document.body;if(!b)return;var ch=getComputedStyle(h),cb=getComputedStyle(b);
+ var lock=ch.overflowY==='hidden'||ch.overflowY==='clip'||cb.overflowY==='hidden'||cb.overflowY==='clip';
+ if(lock&&!on){if((ch.scrollbarGutter||'').indexOf('stable')<0)return;var g=gut();if(!g)return;
+  prevG=h.style.getPropertyValue('scrollbar-gutter');prevP=h.style.getPropertyValue('padding-right');var base=parseFloat(ch.paddingRight)||0;
+  on=true;h.style.setProperty('scrollbar-gutter','auto','important');h.style.setProperty('padding-right',(base+g)+'px','important')}
+ else if(!lock&&on){on=false;if(prevG)h.style.setProperty('scrollbar-gutter',prevG);else h.style.removeProperty('scrollbar-gutter');if(prevP)h.style.setProperty('padding-right',prevP);else h.style.removeProperty('padding-right')}}
+new MutationObserver(chk).observe(h,{attributes:true,childList:true,subtree:true,attributeFilter:['class','style','open','hidden']});
+addEventListener('resize',function(){G=null;chk()});chk()})();
+<%/script>
+<script id="ro-w8-6-info">/* W8-6 (09.12): «Мои объекты» из любого места – сразу на список */
+(function(){function m(e){var a=e.target&&e.target.closest&&e.target.closest('a,button');if(a&&(a.textContent||'').replace(/\s+/g,' ').trim()==='Мои объекты'){try{localStorage.setItem('ro-w8-goobj','1')}catch(_){}}}addEventListener('pointerdown',m,true);addEventListener('click',m,true)})();<%/script>
+<style id="ro-w4-14">
+/* W4-14 (09.12) – замечания Алины по сборке. Только вид. */
+/* 1. Поля: в фокусе одна обводка – своя бирюзовая у поля; тёмное кольцо фокуса (W4-9 C25) у полей не рисуем */
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),select,textarea):is(:focus,:focus-visible):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){outline:none!important;outline-offset:0!important}
+/* 2. «Получить код» неактивна, пока номер/почта не введены – вид неактивной кнопки по дизайн-системе */
+html body button[data-ro-w414]:disabled:not(#z1):not(#z2):not(#z3){background:#EEF5F6!important;background-image:none!important;color:#7D8996!important;box-shadow:none!important;border-color:transparent!important;cursor:default!important;opacity:1!important}
+/* 3. Главная: фото и видео внутри баннера – r12 (как видео в первом баннере и у помощника), сам баннер и карточки – r16 */
+html body .ro-w2-banner .ro-w2-hframe:not(#z1):not(#z2),html body .ro-w2-banner .ro-w2-hslide:not(#z1):not(#z2){border-radius:12px!important}
+</style>
+<script id="ro-w4-14js">
+/* W4-14: «Получить код» неактивна, пока телефон не введён полностью (11 цифр) или почта некорректна */
+(function(){if(window.__roW414)return;window.__roW414=1;
+function ok(i){var v=i.value||'',k=(i.type+' '+i.id+' '+i.name).toLowerCase();if(/tel|phone/.test(k))return v.replace(/\D/g,'').length>=11;if(/mail/.test(k))return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());return true}
+function inp(b){var sc=b.parentElement;for(var n=0;n<4&&sc;n++){var i=sc.querySelector('input[type=tel],input[type=email],input[name*=phone],input[name*=mail],input[id*=phone],input[id*=mail]');if(i&&i.offsetParent!==null)return i;sc=sc.parentElement}return null}
+function upd(){[].slice.call(document.querySelectorAll('button')).forEach(function(b){if((b.textContent||'').trim()!=='Получить код')return;var i=inp(b);if(!i)return;var g=ok(i);
+ if(!g&&!b.disabled){b.disabled=true;b.setAttribute('data-ro-w414','')}else if(g&&b.hasAttribute('data-ro-w414')){b.disabled=false;b.removeAttribute('data-ro-w414')}})}
+var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;upd()})}
+document.addEventListener('input',upd,true);document.addEventListener('change',upd,true);
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});upd()})();
 <%/script>
 </body></html></script>
 
