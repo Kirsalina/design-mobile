@@ -19144,6 +19144,8 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
   IMG['kitchen-demo']='../../assets/kitchen-demo.webp';IMG['bed-demo']='../../assets/bed-demo.webp';
   var SET={living:['liv1'],kitchen:['kitchen-demo'],bed:['bed-demo'],kids:['kids-demo-1'],bath:['bath1'],entry:['ent1']};
   var cnt={};D.forEach(function(d){var L=SET[d.folder];if(NEW.indexOf(d.id)<0&&L){var k=(cnt[d.folder]=(cnt[d.folder]||0)+1)%L.length;d.img=L.slice(k).concat(L.slice(0,k))}})})();
+ /*W2-12 свои фото*/ (function(){var OWN=['liv-olive','liv-light','liv-oak','liv-graphite','kit-white','kit-sage','kit-stone','bed-calm','bed-canvas','kid-mint','kid-sky','bath-stone','bath-sand','ent-light','ent-oak'];
+  D.forEach(function(d){if(OWN.indexOf(d.id)<0)return;var k=d.id+'-own';IMG[k]='../../assets/new/interiors/'+d.id+'.webp';d.img=[k]})})();
  /* Описание интерьера (Алина 26.11 15:53: «продать» интерьер; источник – админка, поле «Описание», D7) */
  var DESC={"liv-olive": "Глубокий оливковый на стенах и тёплый светлый дуб – природная палитра, которая сейчас в тренде. Днём комната полна мягкого света, вечером уютна, как загородный дом.", "liv-light": "Молочные обои с лёгким шёлковым блеском и белёный дуб – максимум света и воздуха. Даже небольшая комната выглядит просторной, а мебель подойдёт любая.", "liv-oak": "Спокойный серый на стенах и глубокий дымчатый дуб – приём современной классики. Светлый верх и тёмный низ делают гостиную собранной и уютной.", "liv-graphite": "Графитовые стены и тёплый орех – смелый контраст для солнечной стороны. Тёмный цвет делает комнату камерной, а светлый потолок оставляет её лёгкой.", "kit-white": "Белая плитка с белой затиркой и пол под светлый известняк – кухня в духе скандинавского минимализма. Светлые поверхности отражают свет и легко моются.", "kit-sage": "Стены целиком в плитке цвета шалфея – один из самых модных оттенков сезона. Пол под светлый бетон добавляет современности, зелёный успокаивает.", "kit-stone": "Стены целиком в плитке под песчаник и пол под серый сланец – кухня с фактурой натурального камня, которую легко мыть.", "bed-calm": "Песочные обои и тёплый дуб – мягкая палитра, где глазу не за что зацепиться перед сном. Спальня в духе японди: тихо, тепло, ничего лишнего.", "bed-canvas": "Обои с фактурой холста и светлый ясень – лёгкая спальня в скандинавском духе. Фактура видна при боковом свете и добавляет уюта без рисунка.", "kid-mint": "Мятные стены успокаивают, а практичный пол под дерево не боится игр и машинок. Детская, которая будет нравиться и в 5, и в 12 лет.", "kid-sky": "Небесно-синие стены и светлый дуб – яркая, но не утомляющая детская. Жемчужный потолок мягко рассеивает свет, и комната кажется выше.", "bath-stone": "Светлая плитка «Соль» и пол под сланец – ванная в светлом камне, где не видны капли и разводы. Сдержанная палитра, которая не надоест.", "bath-sand": "Тёплый песчаник на стенах и известняк на полу – ванная, похожая на спа. Бежевые тона делают маленькую комнату уютной, а не тесной.", "ent-light": "Белые стены и медовый дуб – прихожая, которая встречает теплом и кажется больше. Светлый пол пачкается заметно меньше, чем кажется.", "ent-oak": "Льняные обои и натуральный дуб – уютная прихожая с природной фактурой. Лён прощает мелкие следы, а дуб не выйдет из моды.", "liv-mocha": "Тёплый беж на стенах, шоколадная стена за диваном и пол «ёлочкой» под медовый дуб. Цвета мокко сейчас на пике моды, а гостиная выглядит дорого и по-домашнему.", "kit-oak-graphite": "Глубокий цвет эспрессо наверху, светлый дуб внизу и белый фартук из узкой глянцевой плитки. Строгая кухня без ручек на фасадах выглядит дорого и легко держит порядок.", "bed-cocoon": "Вся стена за кроватью в дубовых рейках, на остальных стенах обои под лён, пол под тёплый ясень. Спальня окутывает теплом и тишиной, а рейки на войлоке ещё и приглушают звук.", "bath-malachite": "Малахитовая стена у ванны, светлые стены вокруг и пол под терраццо. Сочный зелёный оживляет маленькую ванную, а светлый фон делает её просторнее и легче."};
  function sum(d){var s=0;d.groups.forEach(function(g){g[2].forEach(function(x){var p=P(x[0]);if(p)s+=Math.round(p.price*x[1]+1e-6)})});return s}
@@ -30783,7 +30785,7 @@ html body #ui.dev-m section.sheet .pcard.cv .cv-a{margin-top:12px}
    g+='<polyline points="'+P(ix.map(function(x){return O2[x]}))+'" '+ds+'/><polyline points="'+P(ix.map(function(x){return I2[x]}))+'" '+ds+'/>'}
   g+='<polygon points="'+P(O)+'" fill="none" stroke="#152A4B" stroke-width="'+k.toFixed(2)+'" stroke-linejoin="miter"/><polygon points="'+P(I)+'" fill="none" stroke="#152A4B" stroke-width="'+k.toFixed(2)+'" stroke-linejoin="miter"/>';
   sv.insertAdjacentHTML('beforeend',g+'</g>')}
- function place(){var E=S.E;if(!E||!E.dsgTry||E.dsgTry.int)return;if(E.stage!=='finish'||S.page!=='editor'){dsgEnd(E,false);return}
+ function place(){var E=S.E;/* W1-43: интерьер на комнате (примерка или применён) – стены на плане цветом покрытия */if(E&&S.page==='editor'&&E.phase==='edit'&&E.stage==='finish'&&E.view!=='3d'&&!(E.fin.surf&&E.fin.surf[0]==='w')&&((E.dsgTry&&E.dsgTry.int)||(!E.dsgTry&&E.fin&&E.fin.dsg))){try{bands(E)}catch(e){console.error(e)}return}if(!E||!E.dsgTry||E.dsgTry.int)return;if(E.stage!=='finish'||S.page!=='editor'){dsgEnd(E,false);return}
   var host=null;document.querySelectorAll('#ui .pan').forEach(function(p){if(p.querySelector(':scope>.tabs'))host=p});
   if(S.dev==='m')host=E.sheet==='params'?document.querySelector('#ui section.sheet'):null;
   if(host&&E.rtab!=='ai'){var head=host.querySelector(':scope>.tabs, :scope>.sh');var keep=[];if(head)keep.push(head);var cue=host.querySelector(':scope>.scue');
@@ -32917,10 +32919,10 @@ html body #ui#ui .w10warn{margin:-4px 0 8px;color:#566273;font-size:13px;line-he
   return '<svg class="w10shp" viewBox="0 0 28 22" aria-hidden="true"><polygon points="'+P.map(function(p){return (ox+p[0]*k).toFixed(1)+','+(oy+p[1]*k).toFixed(1)}).join(' ')+'" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>'}
  var _rp=roomParams;roomParams=function(E){var h=_rp.apply(this,arguments);try{
   if(S.page!=='editor'||!E||E.stage!=='plan')return h;
-  var nm=E.phase==='create'?'Комната':(E.name||'Комната'),ar=E.closed&&E.pts.length>2?fmtA(area(E)):'';
+  var nv=E.nameDraft!=null?E.nameDraft:(E.name==='Новая комната'?'':E.name),nm=String(nv||'').trim()||'Комната',ar=E.closed&&E.pts.length>2?fmtA(area(E)):'';
   h=h.replace('<h3>Комната</h3>','<h3 class="w10rh"><span>'+esc(nm)+'</span>'+(ar?'<span class="w10ra">'+ar+'</span>':'')+'</h3>');
   var nf=nameField(E);if(h.indexOf(nf)>=0)h=h.replace(nf,'<div class="w10two">'+nf+'</div>');
-  if(E.phase==='edit'&&E.closed){
+  if(E.closed&&E.pts.length>2){
    var P='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
    var add='<div class="w10add">'+[['win','Окно'],['door','Дверь'],['niche','Ниша']].map(function(k){return '<button type="button" class="btn" data-act="add-k" data-k="'+k[0]+'" aria-pressed="'+(E.add===k[0])+'">'+P+k[1]+'</button>'}).join('')+'</div>';
    var opts=[['','Свой контур']].concat(TPL.map(function(t){return [t.id,t.name]})),cur=E.mode==='tpl'?(E.tpl||''):'';
@@ -33393,6 +33395,86 @@ html body #ui .ro-ttot.ro-w11-pm b{font-size:20px;line-height:28px}
  var _d=window.roW1Design;if(typeof _d==='function')window.roW1Design=function(q){var r=_d.apply(this,arguments);try{if(r&&q&&q.get&&q.get('mode')==='new')S.w11pick=1}catch(e){}return r};
 }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',W114);else W114();
+})();
+<%/script>
+<style id="ro-w11-5-css">
+/* W11-5: карточка выбранного покрытия / интерьера – как карточка товара (доска W11, «Принято») */
+html body #ui .ro-w11-card{display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid #BCDDE2;border-radius:16px;background:#fff}
+html body #ui .ro-w11-card .top{display:flex;gap:12px;align-items:center;min-width:0}
+html body #ui .ro-w11-card .th{flex:none;width:64px;height:64px;border-radius:10px;overflow:hidden;background:#EEF5F6;cursor:pointer}
+html body #ui .ro-w11-card .th>img,html body #ui .ro-w11-card .th>svg,html body #ui .ro-w11-card .th .ro-w11-sw{display:block;width:100%;height:100%;object-fit:cover}
+html body #ui .ro-w11-card .th .ro-w11-sw{display:grid;grid-template-columns:1fr 1fr}
+html body #ui .ro-w11-card .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body #ui .ro-w11-card .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0;padding:0;border:0;background:none;text-align:left;font:600 16px/22px Manrope,system-ui,sans-serif;color:#152A4B;cursor:pointer}
+html body #ui .ro-w11-card p.nm{cursor:default}
+@media (hover:hover){html body #ui .ro-w11-card button.nm:hover{color:#006B79}}
+html body #ui .ro-w11-card .pr{margin:0;font:700 16px/22px Manrope,system-ui,sans-serif;color:#152A4B;white-space:nowrap}
+html body #ui .ro-w11-card .pr small{font:400 12px/16px Manrope,system-ui,sans-serif;color:#566273}
+html body #ui .ro-w11-card .ro-w11-cm,html body #ui .ro-w11-card .ro-w11-ch{margin:0;font:400 13px/18px Manrope,system-ui,sans-serif;color:#566273}
+html body #ui .ro-w11-card .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body #ui .ro-w11-card .two.one{grid-template-columns:1fr}
+html body #ui#ui .ro-w11-card .two .btn{width:100%;height:40px;min-height:40px;padding:0 8px;border-radius:10px;font-size:14px;line-height:20px;white-space:nowrap}
+html body #ui .ro-w11-prm{display:flex;flex-direction:column;gap:6px}
+html body #ui .ro-w11-prm>label,html body #ui .ro-w11-prm>span{font:600 14px/20px Manrope,system-ui,sans-serif;color:#152A4B}
+html body #ui .ro-w11-prm .btn{width:100%}
+html body #ui .ro-w11-prm .btn .ic,html body #ui .ro-w11-prm .btn svg{width:20px;height:20px}
+html body #ui .ro-w11-fold{border-top:1px solid #E3EEF0}
+html body #ui .ro-w11-fold>button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;font:600 16px/24px Manrope,system-ui,sans-serif;color:#152A4B;cursor:pointer;text-align:left}
+html body #ui .ro-w11-fold>button svg{width:20px;height:20px;transition:transform .2s}
+html body #ui .ro-w11-fold>button[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media (hover:hover){html body #ui .ro-w11-fold>button:hover{color:#006B79}}
+html body #ui .ro-w11-fold dl{margin:0 0 8px;display:flex;flex-direction:column;gap:6px}
+html body #ui .ro-w11-fold dl>div{display:grid;grid-template-columns:110px 1fr;gap:8px}
+html body #ui .ro-w11-fold dt{margin:0;font:400 14px/20px Manrope,system-ui,sans-serif;color:#566273}
+html body #ui .ro-w11-fold dd{margin:0;font:500 14px/20px Manrope,system-ui,sans-serif;color:#152A4B}
+html body #ui#ui .ro-w11-red{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;font:600 16px/24px Manrope,system-ui,sans-serif;color:#A32637;cursor:pointer}
+@media (hover:hover){html body #ui#ui .ro-w11-red:hover{text-decoration:underline}}
+html body #ui section.sheet .ro-w11-red{margin-bottom:48px}
+html body #ui .ro-w11-card~.ro-w1-all,html body #ui .ro-w11-rc .ro-w1-all{display:none!important}
+</style>
+<script id="ro-w11-5">
+/* W11-5 (10.12): карточка выбранного – как карточка товара, одинаково для покрытия и интерьера */
+(function(){function W115(){
+ var pu=function(M){var per=M.calc==='paper'?1.06*10.05:M.calc==='paint'?parseFloat((String(M.pack).match(/[\d,]+/)||['5'])[0].replace(',','.')):M.calc==='area'?M.pa:M.calc==='lin'?2:null;return per?Math.round(M.price/per):M.price};
+ var un=function(M){return M.calc==='paint'?'за л':'за м²'};
+ var cap=function(t){t=String(t||'');return t.charAt(0).toUpperCase()+t.slice(1)};
+ var CH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+ var OPEN={};
+ function fold(key,rows){var o=!!OPEN[key];return '<div class="ro-w11-fold"><button type="button" data-w11-fold="'+esc(key)+'" aria-expanded="'+o+'">Подробнее'+CH+'</button>'+(o?'<dl>'+rows.filter(function(r){return r[1]}).map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'</dl>':'')+'</div>'}
+ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-w11-fold]');if(!t)return;e.preventDefault();e.stopPropagation();var k=t.getAttribute('data-w11-fold');OPEN[k]=!OPEN[k];render()},true);
+ function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+ /* 1. карточка покрытия: перестраиваем карточку сайта после отрисовки */
+ function surfCard(){var E=S.E,F=E&&E.fin;if(!F||E.stage!=='finish'||F.mode!=='view'||!F.surf||F.target!=='base'||F.zform)return;
+  var id=sm(E,F.surf).base,M=id&&MAT[id];if(!M)return;
+  [].slice.call(document.querySelectorAll('#ui .pan .pcard.cv, #ui section.sheet .pcard.cv')).forEach(function(card){
+   if(card.closest('.ro-w11-rc')||card.classList.contains('ro-w2-ir'))return;
+   var rep=card.querySelector('[data-act="f-cat-open"][data-t="base"]');if(!rep)return;
+   var host=card.parentElement,cp=host.querySelector('[data-act="f-cp-dlg"]'),dir=card.querySelector('.dirfld'),clr=card.querySelector('[data-act="f-clear"]');
+   var c=el('<div class="ro-w11-card" data-id="'+esc(id)+'"><div class="top"><span class="th" data-act="ro-cv-open" data-id="'+esc(id)+'" data-t="base" aria-hidden="true">'+pthumb(id,'w11c'+id.replace(/\W/g,''),64)+'</span>'+
+    '<div class="tx"><button type="button" class="nm" data-act="ro-cv-open" data-id="'+esc(id)+'" data-t="base" title="'+esc(M.name)+'">'+esc(M.name)+'</button><p class="pr">'+rub(pu(M))+' <small>'+un(M)+'</small></p></div></div><div class="two'+(cp?'':' one')+'"></div></div>');
+   var two=c.querySelector('.two');rep.className='btn';two.appendChild(rep);if(cp){cp.className='btn';two.appendChild(cp)}
+   host.insertBefore(c,card);var after=c;
+   if(dir){var w=el('<div class="ro-w11-prm"></div>');w.appendChild(dir);after.insertAdjacentElement('afterend',w);after=w}
+   var z=host.querySelector(':scope>.ro-w1-zadd');if(z){after.insertAdjacentElement('afterend',z);after=z}
+   var fd=el(fold(F.surf+'|'+id,[['Артикул',id],['Упаковка',cap(M.pack)],['Описание',M.v||M.d]]));after.insertAdjacentElement('afterend',fd);after=fd;
+   var red=el('<button type="button" class="ro-w11-red" data-act="f-clear">Убрать покрытие</button>');after.insertAdjacentElement('afterend',red);
+   card.remove();host.querySelectorAll(':scope>.ro-w1-all').forEach(function(x){x.remove()})})}
+ /* 2. «Вся комната» с интерьером – та же карточка */
+ function photoOf(id){try{var x=window.RO_W2_INT&&RO_W2_INT.info(id);if(x&&x.photo)return '<img src="'+esc(x.photo)+'" alt="">'}catch(e){}var d=(window.RO_W1_DSG||{})[id]||{mats:[]};
+  return '<span class="ro-w11-sw">'+[d.mats[0],d.mats[1],d.floor,d.ceil].map(function(m){return '<i style="background:'+esc((MAT[m]||{}).c||'#EEF5F6')+'"></i>'}).join('')+'</span>'}
+ function intCard(E,st){var id=st.applied,x={};try{x=RO_W2_INT.info(id)||{}}catch(e){}var nm=x.short||st.name||'',g=targetGeo(E,'floor','base');
+  return '<div class="ro-w11-cat ro-w11-rc"><h3 class="ro-w11-h">Вся комната<span>'+fmtN(g.area)+' м²</span></h3>'+
+   '<div class="ro-w11-card" data-id="'+esc(id)+'"><div class="top"><span class="th" aria-hidden="true">'+photoOf(id)+'</span><div class="tx"><p class="nm" title="'+esc(x.name||nm)+'">Интерьер «'+esc(nm)+'»</p>'+
+   (x.sostav?'<p class="ro-w11-cm">'+esc(x.sostav)+'</p>':'')+((st.changed||[]).length?'<p class="ro-w11-ch">изменено: '+esc(st.changed.join(', '))+'</p>':'')+'</div></div>'+
+   '<div class="two one"><button type="button" class="btn" data-ro-int="swap">Заменить</button></div></div>'+
+   '<div class="ro-w11-prm"><span>Расположение стен</span><button type="button" class="btn" data-ro-int="rot">'+I('rot')+'Повернуть на одну стену</button></div>'+
+   '<button type="button" class="ro-w11-red" data-ro-int="clear">Убрать отделку</button></div>'}
+ var _fp=finParams;finParams=function(){var E=S.E,F=E&&E.fin;if(F&&F.w11room&&!F.surf&&!F.w11swap&&window.roW1Int){var st=roW1Int.state(E)||{};if(st.applied&&!st.trying)return intCard(E,st)}return _fp.apply(this,arguments)};
+ /* 3. слева: при «Вся комната» – поверхности не подсвечены */
+ var _ft=finTools;finTools=function(){var h=_ft.apply(this,arguments),F=S.E&&S.E.fin;if(F&&F.w11room&&!F.surf)h=h.replace(/(<button type="button" class="tl(?! ro-w11-room)[^"]*"[^>]*?)aria-current="true"/g,'$1aria-current="false"');return h};
+ var _r=render;render=function(){var x=_r.apply(this,arguments);try{surfCard()}catch(e){console.error(e)}return x};
+}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',W115);else W115();
 })();
 <%/script>
 </body></html></script>

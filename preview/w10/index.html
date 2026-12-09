@@ -19142,6 +19142,8 @@ html body #ro-w2-dlg .ro-w2-warn{border:1px solid #BCDDE2;box-shadow:0 1px 2px r
   IMG['kitchen-demo']='../../assets/kitchen-demo.webp';IMG['bed-demo']='../../assets/bed-demo.webp';
   var SET={living:['liv1'],kitchen:['kitchen-demo'],bed:['bed-demo'],kids:['kids-demo-1'],bath:['bath1'],entry:['ent1']};
   var cnt={};D.forEach(function(d){var L=SET[d.folder];if(NEW.indexOf(d.id)<0&&L){var k=(cnt[d.folder]=(cnt[d.folder]||0)+1)%L.length;d.img=L.slice(k).concat(L.slice(0,k))}})})();
+ /*W2-12 свои фото*/ (function(){var OWN=['liv-olive','liv-light','liv-oak','liv-graphite','kit-white','kit-sage','kit-stone','bed-calm','bed-canvas','kid-mint','kid-sky','bath-stone','bath-sand','ent-light','ent-oak'];
+  D.forEach(function(d){if(OWN.indexOf(d.id)<0)return;var k=d.id+'-own';IMG[k]='../../assets/new/interiors/'+d.id+'.webp';d.img=[k]})})();
  /* Описание интерьера (Алина 26.11 15:53: «продать» интерьер; источник – админка, поле «Описание», D7) */
  var DESC={"liv-olive": "Глубокий оливковый на стенах и тёплый светлый дуб – природная палитра, которая сейчас в тренде. Днём комната полна мягкого света, вечером уютна, как загородный дом.", "liv-light": "Молочные обои с лёгким шёлковым блеском и белёный дуб – максимум света и воздуха. Даже небольшая комната выглядит просторной, а мебель подойдёт любая.", "liv-oak": "Спокойный серый на стенах и глубокий дымчатый дуб – приём современной классики. Светлый верх и тёмный низ делают гостиную собранной и уютной.", "liv-graphite": "Графитовые стены и тёплый орех – смелый контраст для солнечной стороны. Тёмный цвет делает комнату камерной, а светлый потолок оставляет её лёгкой.", "kit-white": "Белая плитка с белой затиркой и пол под светлый известняк – кухня в духе скандинавского минимализма. Светлые поверхности отражают свет и легко моются.", "kit-sage": "Стены целиком в плитке цвета шалфея – один из самых модных оттенков сезона. Пол под светлый бетон добавляет современности, зелёный успокаивает.", "kit-stone": "Стены целиком в плитке под песчаник и пол под серый сланец – кухня с фактурой натурального камня, которую легко мыть.", "bed-calm": "Песочные обои и тёплый дуб – мягкая палитра, где глазу не за что зацепиться перед сном. Спальня в духе японди: тихо, тепло, ничего лишнего.", "bed-canvas": "Обои с фактурой холста и светлый ясень – лёгкая спальня в скандинавском духе. Фактура видна при боковом свете и добавляет уюта без рисунка.", "kid-mint": "Мятные стены успокаивают, а практичный пол под дерево не боится игр и машинок. Детская, которая будет нравиться и в 5, и в 12 лет.", "kid-sky": "Небесно-синие стены и светлый дуб – яркая, но не утомляющая детская. Жемчужный потолок мягко рассеивает свет, и комната кажется выше.", "bath-stone": "Светлая плитка «Соль» и пол под сланец – ванная в светлом камне, где не видны капли и разводы. Сдержанная палитра, которая не надоест.", "bath-sand": "Тёплый песчаник на стенах и известняк на полу – ванная, похожая на спа. Бежевые тона делают маленькую комнату уютной, а не тесной.", "ent-light": "Белые стены и медовый дуб – прихожая, которая встречает теплом и кажется больше. Светлый пол пачкается заметно меньше, чем кажется.", "ent-oak": "Льняные обои и натуральный дуб – уютная прихожая с природной фактурой. Лён прощает мелкие следы, а дуб не выйдет из моды.", "liv-mocha": "Тёплый беж на стенах, шоколадная стена за диваном и пол «ёлочкой» под медовый дуб. Цвета мокко сейчас на пике моды, а гостиная выглядит дорого и по-домашнему.", "kit-oak-graphite": "Глубокий цвет эспрессо наверху, светлый дуб внизу и белый фартук из узкой глянцевой плитки. Строгая кухня без ручек на фасадах выглядит дорого и легко держит порядок.", "bed-cocoon": "Вся стена за кроватью в дубовых рейках, на остальных стенах обои под лён, пол под тёплый ясень. Спальня окутывает теплом и тишиной, а рейки на войлоке ещё и приглушают звук.", "bath-malachite": "Малахитовая стена у ванны, светлые стены вокруг и пол под терраццо. Сочный зелёный оживляет маленькую ванную, а светлый фон делает её просторнее и легче."};
  function sum(d){var s=0;d.groups.forEach(function(g){g[2].forEach(function(x){var p=P(x[0]);if(p)s+=Math.round(p.price*x[1]+1e-6)})});return s}
@@ -30781,7 +30783,7 @@ html body #ui.dev-m section.sheet .pcard.cv .cv-a{margin-top:12px}
    g+='<polyline points="'+P(ix.map(function(x){return O2[x]}))+'" '+ds+'/><polyline points="'+P(ix.map(function(x){return I2[x]}))+'" '+ds+'/>'}
   g+='<polygon points="'+P(O)+'" fill="none" stroke="#152A4B" stroke-width="'+k.toFixed(2)+'" stroke-linejoin="miter"/><polygon points="'+P(I)+'" fill="none" stroke="#152A4B" stroke-width="'+k.toFixed(2)+'" stroke-linejoin="miter"/>';
   sv.insertAdjacentHTML('beforeend',g+'</g>')}
- function place(){var E=S.E;if(!E||!E.dsgTry||E.dsgTry.int)return;if(E.stage!=='finish'||S.page!=='editor'){dsgEnd(E,false);return}
+ function place(){var E=S.E;/* W1-43: интерьер на комнате (примерка или применён) – стены на плане цветом покрытия */if(E&&S.page==='editor'&&E.phase==='edit'&&E.stage==='finish'&&E.view!=='3d'&&!(E.fin.surf&&E.fin.surf[0]==='w')&&((E.dsgTry&&E.dsgTry.int)||(!E.dsgTry&&E.fin&&E.fin.dsg))){try{bands(E)}catch(e){console.error(e)}return}if(!E||!E.dsgTry||E.dsgTry.int)return;if(E.stage!=='finish'||S.page!=='editor'){dsgEnd(E,false);return}
   var host=null;document.querySelectorAll('#ui .pan').forEach(function(p){if(p.querySelector(':scope>.tabs'))host=p});
   if(S.dev==='m')host=E.sheet==='params'?document.querySelector('#ui section.sheet'):null;
   if(host&&E.rtab!=='ai'){var head=host.querySelector(':scope>.tabs, :scope>.sh');var keep=[];if(head)keep.push(head);var cue=host.querySelector(':scope>.scue');
@@ -32813,6 +32815,29 @@ html body #ui#ui .w10ft .aptsch,html body #ui#ui .w10ft figure{margin:0;max-heig
 html body #ui#ui .w10ft svg{display:block;width:100%;max-height:160px}
 html body #ui#ui .w10ft .btn{width:100%}
 html body #ui#ui .w10ar{margin-left:auto;flex:none;width:20px;height:20px;color:#566273}
+/* W10-4: ПК – кнопка комнаты над левой панелью: ширина = панель, справа тот же зазор, что между панелью и планом; высота и радиус – как у вкладок этапов */
+html body #ui#ui:not(.dev-m) .sub .in{gap:0}
+html body #ui#ui:not(.dev-m) .sub .in>.ro-w1-bk{margin-right:8px}
+html body #ui#ui:not(.dev-m) .sub .in>.crumbs.w10al{flex:none;margin:0!important}
+html body #ui#ui:not(.dev-m) .crumbs.w10al>.rsw{width:100%}
+html body #ui#ui:not(.dev-m) .crumbs.w10al .rsw-b.w10rb{width:100%;height:40px;min-height:40px;border-radius:10px;padding:0 10px 0 12px}
+html body #ui#ui:not(.dev-m) .crumbs.w10al .rsw-b.w10rb .w10t{max-width:none;flex:1 1 auto}
+html body #ui#ui:not(.dev-m) .crumbs.w10al .rsw-b.w10rb .w10t small{font-size:11px;line-height:13px}
+html body #ui#ui:not(.dev-m) .crumbs.w10al .rsw-b.w10rb .w10t .croom{font-size:15px;line-height:17px}
+html body #ui#ui:not(.dev-m) .crumbs.w10al .rsw-pop{width:100%;min-width:0;max-width:none}
+/* W10-4: «Поверхности» слева – название поверхности основной строкой, покрытие второй строкой серым мельче, без обрезки; зоны вровень */
+html body #ui#ui .tl[data-act="f-surf"],html body #ui#ui .tl.ro-w1-zr,html body #ui#ui .tl.ro-w11-room{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:auto;min-height:48px;padding-top:6px;padding-bottom:6px;text-align:left;font-size:15px;font-weight:600;line-height:20px;border-radius:10px}
+html body #ui#ui .tl[data-act="f-surf"]>.mut,html body #ui#ui .tl.ro-w1-zr>.mut,html body #ui#ui .tl.ro-w11-room>.mut{max-width:100%;margin:0;font-size:13px;line-height:18px!important;color:#566273;white-space:normal;overflow:visible;text-overflow:clip;text-align:left;overflow-wrap:anywhere}
+html body #ui#ui .tl.ro-w1-zr{margin-left:0;width:100%;display:grid;grid-template-columns:16px 1fr;column-gap:6px;row-gap:2px;align-items:center}
+html body #ui#ui .tl.ro-w1-zr>.w10zi{grid-row:1;grid-column:1;width:16px;height:16px;color:#7D8996}
+html body #ui#ui .tl.ro-w1-zr>.mut{grid-column:2}
+/* аудит 02:45: мелкий текст кнопки комнаты не меньше 12 px; поля и кнопки Планировки 44 px, радиус 10 */
+html body #ui#ui .rsw-b.w10rb .w10t small,html body #ui#ui:not(.dev-m) .crumbs.w10al .rsw-b.w10rb .w10t small{font-size:12px;line-height:14px}
+html body #ui#ui.w10plan .pan .fld input,html body #ui#ui.w10plan .pan .room-trigger,html body #ui#ui.w10plan .sheet .fld input,html body #ui#ui.w10plan .sheet .room-trigger,html body #ui#ui.w10plan .wrow input{height:44px;min-height:44px;border-radius:10px}
+html body #ui#ui.w10plan .w10add .btn{height:44px;border-radius:10px}
+/* поправка 02:30: всё управляющее в панелях конструктора – 44 px; панель инструментов над планом (2D/3D, отменить, вернуть, история, «Удалить», «Добавить», «Сохранено») */
+html body #ui#ui .ctr .tb button{height:44px;min-height:44px;border-radius:10px}
+html body #ui#ui .ctr .tb .icb{width:44px;min-width:44px}
 </style>
 <script id="ro-w10-1">
 (function(){if(window.__roW10a)return;window.__roW10a=1;var ui=document.getElementById('ui');if(!ui)return;
@@ -32867,7 +32892,33 @@ html body #ui#ui .w10ar{margin-left:auto;flex:none;width:20px;height:20px;color:
  /* W8-7 «Найти свой дом»: конструктор открыт с меткой – сразу выпадашка на шаге «Типовая планировка» (выбор серии), метку стираем */
  function typical(){try{if(localStorage.getItem('ro-open-typical')!=='1')return;if(S.page!=='editor'||!S.E||document.getElementById('ro-w1-picker'))return;var nw=S.E.phase==='create';if(!nw&&(S.E.phase!=='edit'||!ui.querySelector('.rsw-b')))return;if(nw&&!ui.querySelector('.sub .crumbs'))return;
   localStorage.removeItem('ro-open-typical');W.step=1;W.a=null;W.v=null;W.err='';W.pend=1;if(nw){W.own=true;setTimeout(redrawNb,0)}else{S.rmenu=true;setTimeout(function(){try{render()}catch(e){console.error(e)}},0)}}catch(e){}}
- var busy=0;function run(){if(busy)return;busy=1;try{nb();btn();menu();labels();typical()}catch(e){console.error(e)}busy=0}
+ /* W10-4: кнопка комнаты по сетке левой панели (ПК) */
+ function align(){var c=ui.querySelector('.sub .in>.crumbs'),p=ui.querySelector('aside.pan');if(!c)return;
+  if(S.dev==='m'||!p||!p.offsetWidth){if(c.classList.contains('w10al')){c.classList.remove('w10al');c.style.width='';c.style.marginRight='';c.style.marginLeft=''}return}
+  var r=p.getBoundingClientRect(),n=p.nextElementSibling,g=16;if(n&&n.getBoundingClientRect){var nl=n.getBoundingClientRect().left;if(nl>r.right&&nl-r.right<64)g=Math.round(nl-r.right)}
+  var w=Math.round(r.width)+'px',m=g+'px';c.classList.add('w10al');if(c.style.width!==w)c.style.width=w;if(c.style.marginRight!==m)c.style.setProperty('margin-right',m,'important');
+  /* широкий экран: шапка этапов в узком контейнере, а панели – во всю ширину; сдвигаем кнопку к левому краю панели */
+  var base=c.getBoundingClientRect().left-(parseFloat(c.style.marginLeft)||0),ml=Math.round(r.left-base)+'px';if(c.style.marginLeft!==ml)c.style.setProperty('margin-left',ml,'important')}
+ window.addEventListener('resize',function(){try{align()}catch(e){}});
+ /* аудит 02:45: «Зона 1» – серый значок зоны слева; Планировка – метка для полей 44 px */
+ var ZI='<svg class="w10zi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/></svg>';
+ function audit(){ui.querySelectorAll('.tl.ro-w1-zr:not(.w10z)').forEach(function(b){b.classList.add('w10z');b.insertAdjacentHTML('afterbegin',ZI)});
+  var pl=false;try{pl=S.page==='editor'&&S.E&&S.E.stage==='plan'}catch(e){}if(ui.classList.contains('w10plan')!==pl)ui.classList.toggle('w10plan',pl);
+  cues();fitPlan();requestAnimationFrame(function(){requestAnimationFrame(fitPlan)});setTimeout(fitPlan,160)}
+ /* телефон: подсказка «есть ещё ниже» (белый градиент внизу шторки) – только если список правда прокручивается; иначе последняя строка выглядела бледной */
+ function cues(){ui.querySelectorAll('.scue').forEach(function(q){var sc=null;for(var e=q.parentElement;e&&e!==ui;e=e.parentElement){var o=getComputedStyle(e).overflowY;if(o==='auto'||o==='scroll'){sc=e;break}}
+  var more=!!sc&&sc.scrollHeight-sc.clientHeight-sc.scrollTop>q.offsetHeight+2,v=more?'':'hidden';if(q.style.visibility!==v)q.style.visibility=v})}
+ document.addEventListener('scroll',function(e){if(e.target&&e.target.nodeType===1&&ui.contains(e.target))try{cues()}catch(x){}},true);
+ /* телефон: шторка открыта – план комнаты вписывается в оставшуюся над ней часть экрана (по контуру комнаты, а не по всей сетке) */
+ var fitBusy=0;function fitPlan(){if(fitBusy)return;try{if(S.dev!=='m'||window.__tab)return;var pl=ui.querySelector('.ctr .plan'),sv=pl&&pl.querySelector('svg'),sh=ui.querySelector('section.sheet');if(!sv||!sh||!sv.style.transform||sv.dataset.w10f===sv.style.transform)return;
+  fitBusy=1;var keep=sv.style.overflow;sv.style.transform='';sv.style.transformOrigin='';
+  var L=[].slice.call(sv.querySelectorAll('line[stroke="#152A4B"],polygon,text')).filter(function(x){var r=x.getBoundingClientRect();return r.width||r.height});
+  if(!L.length){fitBusy=0;return}var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;L.forEach(function(x){var r=x.getBoundingClientRect();x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});
+  var R=sv.getBoundingClientRect(),P=pl.getBoundingClientRect(),top=P.top+8,bot=Math.min(P.bottom,sh.getBoundingClientRect().top)-8,lft=P.left+8,rgt=P.right-8;
+  var k=Math.min((bot-top)/(y1-y0),(rgt-lft)/(x1-x0),1.6);if(!(k>0)){fitBusy=0;return}
+  var tx=(lft+rgt)/2-R.left-k*((x0+x1)/2-R.left),ty=(top+bot)/2-R.top-k*((y0+y1)/2-R.top);
+  sv.style.transformOrigin='0 0';sv.style.transform='translate('+Math.round(tx)+'px,'+Math.round(ty)+'px) scale('+k.toFixed(3)+')';sv.style.overflow=keep||'visible';sv.dataset.w10f=sv.style.transform}catch(e){console.error(e)}fitBusy=0}
+ var busy=0;function run(){if(busy)return;busy=1;try{nb();btn();menu();labels();typical();align();audit()}catch(e){console.error(e)}busy=0}
  new MutationObserver(run).observe(ui,{childList:true,subtree:true,characterData:true});run();
  /* действия меню */
  window.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#ui [data-w10]'),add=e.target.closest&&e.target.closest('#ui .ro-radd.w10off');
@@ -33362,6 +33413,35 @@ html body #ui .ro-tryp .ro-pt.ro-w11-pm b small{font:400 12px/16px Manrope,syste
  var _r=render;render=function(){var x=_r.apply(this,arguments);try{noSums()}catch(e){console.error(e)}return x};
 }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',W113);else W113();
+})();
+<%/script>
+<style id="ro-w11-4-css">
+/* W11-4: ПК-примерка материала – цена за м², без сумм */
+html body #ui .ro-try .ro-tr .ro-tp.ro-w11-pm{white-space:nowrap;font-weight:700}
+html body #ui .ro-try .ro-tr .ro-tp.ro-w11-pm small,html body #ui .ro-ttot.ro-w11-pm b small{font:400 12px/16px Manrope,system-ui,sans-serif;color:#566273}
+html body #ui .ro-ttot.ro-w11-pm b{font-size:20px;line-height:28px}
+</style>
+<script id="ro-w11-4">
+/* W11-4 (10.12): ПК-примерка материала без сумм; вход гостя с интерьером – «Вся комната» */
+(function(){function W114(){
+ var pu=function(M){var per=M.calc==='paper'?1.06*10.05:M.calc==='paint'?parseFloat((String(M.pack).match(/[\d,]+/)||['5'])[0].replace(',','.')):M.calc==='area'?M.pa:M.calc==='lin'?2:null;return per?Math.round(M.price/per):M.price};
+ var un=function(M){return M.calc==='paint'?'за л':'за м²'};
+ function pcTry(){var tp=document.querySelector('#ui .ro-try:not(.ro-tryp)');if(!tp)return;var E=S.E,F=E&&E.fin,k=F&&F.surf;if(!k)return;
+  var kind=surfKind(k),cur=F.target==='base'?sm(E,k).base:null,ON={wall:'на стене',floor:'на полу',ceil:'на потолке'};
+  tp.querySelectorAll('.ro-tr[data-id]').forEach(function(r){var M=MAT[r.dataset.id];if(!M||r.dataset.w11)return;r.dataset.w11=1;
+   var q=r.querySelector('.ro-tq'),p=r.querySelector('.ro-tp');if(q){if(r.dataset.id===cur)q.textContent=ON[kind]||'сейчас';else q.remove()}
+   if(p){p.classList.add('ro-w11-pm');p.innerHTML=rub(pu(M))+' <small>'+un(M)+'</small>'}});
+  tp.querySelectorAll('.ro-tk .ro-tkp').forEach(function(x){x.remove()});
+  var t=tp.querySelector('.ro-ttot');if(t&&!t.dataset.w11){var M=MAT[F.tryMat];if(!M)return;t.dataset.w11=1;t.classList.add('ro-w11-pm');
+   var sm0=t.querySelector('small'),txt=sm0?sm0.textContent:'',keep=/^(Сейчас покрытия нет|Это покрытие уже)/.test(txt);
+   t.innerHTML='<p><span>Цена</span><b>'+rub(pu(M))+' <small>'+un(M)+'</small></b></p>'+(keep?'<small>'+esc(txt)+'</small>':'')}}
+ var _r=render;render=function(){
+  try{var E=S.E;if(S.w11pick&&E&&S.page==='editor'&&E.phase==='edit'&&E.stage==='finish'&&E.fin){S.w11pick=0;var F=E.fin;F.w11room=true;F.surf=null;F.mode='view';F.zform=null;F.w11f=false;F.w11swap=false;E.rtab='params'}}catch(e){console.error(e)}
+  var x=_r.apply(this,arguments);try{pcTry()}catch(e){console.error(e)}return x};
+ /* вход с сайта: новая комната по интерьеру (roW1Design mode=new) – после открытия выбрать «Вся комната» */
+ var _d=window.roW1Design;if(typeof _d==='function')window.roW1Design=function(q){var r=_d.apply(this,arguments);try{if(r&&q&&q.get&&q.get('mode')==='new')S.w11pick=1}catch(e){}return r};
+}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',W114);else W114();
 })();
 <%/script>
 </body></html></script>
