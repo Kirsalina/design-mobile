@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>W10-11 – шапка при перетаскивании</title>
+<style>body{font:16px/24px Manrope,Arial,sans-serif;color:#152A4B;background:#F7FAFB;margin:0;padding:24px}h2{font-size:28px;line-height:34px;margin:0 0 8px}.c{background:#fff;border:1px solid #BCDDE2;border-radius:16px;padding:24px;margin-bottom:20px;max-width:1100px}table{border-collapse:collapse}td,th{border:1px solid #BCDDE2;padding:6px 10px;text-align:left}code{font-size:13px;word-break:break-all}</style></head><body>
+<h2>W10-11: шапка дёргалась при перетаскивании окна</h2>
+<div class="c"><b>Причина.</b> Во время перетаскивания конструктор перерисовывает весь экран на каждом движении мыши, вместе с шапкой сайта. Замену W4-7 («Мои объекты» → «Готовые интерьеры» и порядок пунктов) W4 делает только в следующем кадре. Поэтому через кадр показывалась старая шапка, и меню прыгало на 24 px влево-вправо.<br><b>Что сделано.</b> Ту же замену делаю сразу после перерисовки, до показа кадра. W4-7 потом видит готовую шапку и ничего не меняет.</div>
+<div class="c"><b>Замер кадр за кадром</b>, 1440, левый край меню шапки «Главная…» за 2 перетаскивания окна (≈4,5 с):
+<table><tr><th></th><th>кадров</th><th>скачков</th><th>положения, px</th></tr>
+<tr><td>Было (47a30922)</td><td>279</td><td>68</td><td>350 ↔ 374</td></tr>
+<tr><td>Стало (W10-11)</td><td>273</td><td>0</td><td>350</td></tr></table>
+<p>Кадр за кадром также не двигаются: шапка целиком, кнопка комнаты, этапы, полоса над планом, панели и рамка плана. Проверено при перетаскивании окна (1440 и 393), угла комнаты и предмета мебели (1440), при смене этапов. На 393 скачков не было и раньше: пункты меню там спрятаны в ☰.</p>
+<p>Нажатие «Готовые интерьеры» в шапке по-прежнему открывает #/designs (проверено кликом).</p></div>
+</body></html>
