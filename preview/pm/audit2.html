@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RemOnLine – большой аудит 10.12</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Manrope,-apple-system,Segoe UI,Roboto,sans-serif;color:#152A4B;background:#EEF5F6}
+.w{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:28px;margin:0 0 4px}.sub{color:#566273;margin:0 0 18px}
+h2{font-size:21px;margin:30px 0 10px}
+.card{background:#fff;border:1px solid #BCDDE2;border-radius:16px;padding:18px;margin:0 0 14px}
+h3{font-size:17px;margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who{font-size:13px;color:#566273;font-weight:600;background:#EEF5F6;border-radius:8px;padding:2px 8px}
+.st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;border:1px solid}
+.r{color:#A32637;border-color:#f1b5b0;background:#fff1f0}.y{color:#9a6400;border-color:#f0d28c;background:#fff8e6}.q{color:#006B79;border-color:#BCDDE2;background:#EEF5F6}
+ol{margin:0 0 6px;padding-left:22px}li{margin:4px 0}
+img{max-width:100%;border:1px solid #BCDDE2;border-radius:10px;display:block;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #BCDDE2;padding:6px 8px;text-align:left;vertical-align:top}th{background:#EEF5F6}
+.note{color:#566273;font-size:14px}
+a{color:#006B79}
+</style></head><body><div class="w">
+<h1>Большой аудит: работа интерфейса и дизайн</h1>
+<p class="sub">10.12, сборка ed202314 (= preview/all). Два независимых проверяющих: реальные клики на 1440, 768, 393 и 1920, гость и вошедший; замеры стилей и наведения. Полные отчёты: <a href="a2/func.txt">работа интерфейса</a>, <a href="a2/design.txt">дизайн</a>.</p>
+
+<div class="card"><h3>Коротко</h3><ol>
+<li>Работа интерфейса: 50 пунктов, из них 🔴 12, 🟡 16. Ошибок JS нет. Из 55 твоих жалоб: исправлено 17, частично 18, не исправлено 14, не проверено 5.</li>
+<li>Дизайн: та самая «болотная» обводка – это тёмная двойная рамка фокуса (#006B79), стоит у половины элементов сайта. Белые кнопки в одной панели 4 высот (40 / 44 / 48 / 52), наведение = выбор, 10 цветов вне палитры.</li>
+<li>Причина в целом: многое собрано из разных кусков разных исполнителей поверх старого CSS (в конструкторе 3 314 правил с !important). Поэтому чинить не по одному месту, а одной системой ролей.</li>
+</ol></div>
+
+<h2>1. Решения от тебя (немного)</h2>
+<div class="card"><ol>
+<li><span class="st q">выбрать</span> <b>Примерка на ПК.</b> Сейчас «Применить» на плитке сразу сохраняет – полистать нельзя. Предложение: на плитке белая «Примерить» – показывает вариант на комнате, сверху панели карточка «Примерка: … Применить / Отменить», следующую плитку можно примерить сразу. Клик по фото / названию – «Подробнее». Как на телефоне. Для покрытий и интерьеров одинаково.</li>
+<li><span class="st q">ОК?</span> Рамка фокуса (с клавиатуры) – одна, 2 px бирюзовая #0FA3AE вместо тёмной двойной. Выбранная плитка, цвет мебели, миниатюра товара – 2 px #19CBD8.</li>
+<li><span class="st q">ОК?</span> Кнопки тоньше: вес 600 вместо 700, тень тише. Пункты шапки 500. (картинки до / после ниже)</li>
+<li><span class="st q">ОК?</span> Наведение светлее выбора: наведение #F4F9FA, выбрано #EDF6F7 (сейчас одинаково – не отличить).</li>
+<li><span class="st q">ОК?</span> Значки линией 1,75 вместо 2; межбуквенный заголовков одной формулой.</li>
+<li><span class="st q">подтверди</span> Вошедший нажал «Примерить» у интерьера: интерьер сразу ложится на его последнюю комнату (так в решении 01:25). Доски W2 предлагали новой комнатой. Оставляем как сейчас?</li>
+<li><span class="st q">подтверди</span> Кнопку «Назад» в конструкторе не возвращаем (место под неё тоже убираем).</li>
+</ol></div>
+
+<h2>2. Работа интерфейса: главное</h2>
+<div class="card"><h3>Отделка <span class="who">W11</span> <span class="st r">ломает</span></h3><ol>
+<li>Клик по фото или названию плитки материала открывает СТАРУЮ карточку товара поверх плана (старые фильтры, суммы).</li>
+<li>Примерки на ПК нет: «Применить» сразу сохраняет (см. решение 1).</li>
+<li>Интерьер: в карточке нет «Подробнее» с составом и нет «Отменить».</li>
+<li>«Фильтры» сдвигают плитки вниз на 456 px, а должны перекрывать.</li>
+<li>«Применить в других комнатах» прокручивает всю страницу на 95 px.</li>
+<li>Телефон: в примерке нет «Отмена»; ушёл кнопкой «Настройки» – в данных откат, а на плане остаётся примеренное.</li>
+</ol><div class="two"><img src="a2/f23_tilephoto.jpg" alt=""><img src="a2/f14_filt.jpg" alt=""></div></div>
+
+<div class="card"><h3>Меню комнаты и рамка <span class="who">W10</span> <span class="who">W1</span> <span class="st r">ломает</span></h3><ol>
+<li>После «Добавить комнату» в меню одна строка «Типовая планировка» – к своим комнатам не вернуться.</li>
+<li>Типовая планировка кладёт 7 комнат в текущий объект («Дача 8 комнат»), свой объект не создаётся.</li>
+<li>Новая комната: слева снова список серий «Мой дом – типовая планировка» (решили без него).</li>
+<li>Второй вход за сессию: кнопка комнаты сдвинута на 72 px (место под скрытую «Назад»), панели выше экрана, главная кнопка обрезана.</li>
+<li>Наведение в меню серое, выбор бирюзовый, значок белеет – два разных языка.</li>
+<li>На «Смете» кнопка комнаты 40 вместо 44 и сдвигается на 2 px.</li>
+</ol><div class="two"><img src="a2/c21440u_05menu_after_add.jpg" alt=""><img src="a2/h1440_user_prod_diff.jpg" alt=""></div></div>
+
+<div class="card"><h3>Планировка <span class="who">W10</span> <span class="who">W1</span> <span class="st r">ломает</span></h3><ol>
+<li>«Удалить» появляется и исчезает справа от «Добавить». Должна стоять слева и быть серой, когда нечего удалять.</li>
+<li>Удалили стену: контур разомкнут, подсказки нет, «Отменить / Повторить / История» прыгают на 230 px, «Сохранить» пропадает.</li>
+<li>В «Форме» остался «Свой контур».</li>
+</ol><div class="two"><img src="a2/p1440_02win.jpg" alt=""><img src="a2/p21440_03b_walldeleted.jpg" alt=""></div></div>
+
+<div class="card"><h3>Обстановка <span class="who">W12</span> <span class="st y">заметно</span></h3><ol>
+<li>«Дублировать» справа молча не работает, когда нет места (через «•••» работает).</li>
+<li>Поиск «Д» находит «Растение», «Ковёр».</li>
+<li>В 3D выбранный предмет не выделен; цвет мебели обведён тёмным #006B79.</li>
+</ol><div class="two"><img src="a2/o1440_02searchD.jpg" alt=""><img src="a2/o1440_05dup.jpg" alt=""></div></div>
+
+<div class="card"><h3>Смета и «Создать свой интерьер» <span class="who">W5</span> <span class="who">W8</span> <span class="st y">заметно</span></h3><ol>
+<li>Телефон: итог и «В корзину» не закреплены; внизу 2 кнопки прижаты влево в сетке на 3.</li>
+<li>Меню комнаты на Смете другое (без «Добавить комнату / Все объекты»).</li>
+<li>Хаб у вошедшего: статус «Отделка – следующий этап», а кнопка «Продолжить планировку»; превью комнаты – пустой квадрат.</li>
+</ol><img src="a2/m3_est_settings.jpg" alt=""></div>
+
+<h2>3. Дизайн: главное</h2>
+<div class="card"><ol>
+<li>Тёмная двойная рамка фокуса у 73 из 140 элементов; 4 разных вида фокуса; на бирюзовых кнопках фокус не виден. <span class="who">W4</span></li>
+<li>Белые кнопки 40 / 44 / 48 / 52 в одной панели; ряд над плитками – 3 разных шрифта (15/500, 15/600, 14/700). <span class="who">W11</span> <span class="who">W12</span> <span class="who">W10</span></li>
+<li>Наведение = выбор (#EEF5F6), 5 разных фонов наведения; шапка наводится по-разному на сайте и в конструкторе. <span class="who">W10</span> <span class="who">W4</span></li>
+<li>Строка левой панели трёх видов (Отделка 56 / 15 600; Планировка и Обстановка 48 / 16 400, радиус 12). <span class="who">W10</span> <span class="who">W12</span></li>
+<li>Коробка в коробке: меню комнаты на телефоне, фильтры в панели, «Доставка» в корзине. <span class="who">W10</span> <span class="who">W11</span> <span class="who">W3</span></li>
+<li>Цвета вне палитры: #46A7B3, #8ED8DF, #DCE4E2, #E3F1F3, #5B6B7F, #3B4A5E и старые «болотные» переменные главной (#183c43, #10838C). <span class="who">W4</span> <span class="who">W5</span> <span class="who">W8</span> <span class="who">W3</span></li>
+<li>Названия в плитках выглядят нажимаемыми (синеют), но клик ничего не делает. <span class="who">W11</span></li>
+</ol>
+<p class="note">Сейчас фокус (крупно):</p><img src="a2/krupno_fokus_seychas.jpg" alt="">
+<p class="note">Было | стало по предложению (кнопки 600, одна высота 44, бирюзовое кольцо, наведение светлее):</p>
+<img src="a2/sravnenie_pk_pol.jpg" alt=""><img src="a2/sravnenie_pk_katalog.jpg" alt=""><img src="a2/sravnenie_pk_menu.jpg" alt=""><img src="a2/sravnenie_pk_predmet.jpg" alt=""><img src="a2/sravnenie_tel_katalog.jpg" alt="">
+</div>
+
+<h2>4. Как чиним</h2>
+<div class="card"><ol>
+<li>W4 – одна система ролей (цвета, текст, кнопки, фокус, наведение) после твоего ОК по решениям 2–5; остальные ссылаются на неё, старые правила удаляют, а не перебивают.</li>
+<li>Параллельно владельцы чинят работу (раздел 2) – это от решений по стилю не зависит.</li>
+<li>PM принимает каждый патч только после сверки с доской кликами на 1440, 768, 393 и прогона на рывки.</li>
+</ol>
+<p class="note">Не проверено никем: реальный iPhone Safari, 3D-режим «Реалистичный», окна подтверждения во всех местах.</p></div>
+</div></body></html>

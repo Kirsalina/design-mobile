@@ -1,0 +1,84 @@
+/* RemOnLine – предложение единой системы (визуальная проверка, 10.12).
+   Только для показа: вставляется поверх сборки скриптом. Не для слияния как есть –
+   каждый владелец переносит значения в свой код без :not(#p..) хаков.
+   html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) = html с 12 :not(#id) – чтобы перебить старые правила с !important. */
+
+/* ---------- 1. ФОКУС С КЛАВИАТУРЫ: один на весь сайт ---------- */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(a,button,input,select,textarea,summary,[role=button],[role=tab],[role=option],[tabindex]):focus-visible{
+  outline:2px solid #0FA3AE!important;outline-offset:2px!important;box-shadow:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(input,textarea):focus-visible{outline-offset:1px!important}
+
+/* ---------- 2. КНОПКИ: вес 600 вместо 700, тень тише ---------- */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(.btn,.button,.v-btn,#purchase,#try-on-open,#product-alternatives,#cart-checkout,.go,#search-submit,.ro-w4-btn){
+  font-weight:600!important;letter-spacing:0!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(.btn.pri,.v-btn.bg-primary,.button.primary,#purchase,#cart-checkout,.btn.wide){
+  box-shadow:0 1px 2px rgba(21,42,75,.10),0 2px 6px -2px rgba(16,140,150,.22)!important}
+/* «Найти» внутри поля: везде r8 и 14/20 600 (вложенное), без блика-тени */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(#search-submit,.go,#search button.v-btn){border-radius:8px!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;box-shadow:none!important}
+
+/* ---------- 3. КОНСТРУКТОР: правая панель ---------- */
+/* белая кнопка панели: 44, 14/20 600 (была 44/48, 14 и 16, 700) */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui aside.pan .btn:not(.pri):not(.go):not(.fbtn),
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui section.sheet .btn:not(.pri):not(.go):not(.fbtn){
+  min-height:44px!important;height:44px!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;padding:0 16px!important}
+/* значок в кнопке панели 20 (был 24 при тексте 14) */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui :is(aside.pan,section.sheet) .btn svg{width:20px!important;height:20px!important}
+/* кнопка в плитке: 40, 14/20 600 */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui .ro-w11-t .ac .btn{height:40px!important;min-height:40px!important;font-size:14px!important;font-weight:600!important}
+/* главная кнопка панели: 48, 16/24 600 */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui :is(aside.pan,section.sheet) .btn.pri{height:48px!important;min-height:48px!important;font-size:16px!important;line-height:24px!important;font-weight:600!important}
+/* ряд над плитками: выпадашка и «Фильтры» – одна высота 44, один шрифт 14/20 600 */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui :is(.ro-w11-dd,.btn.fbtn){height:44px!important;min-height:44px!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;box-shadow:0 1px 2px rgba(21,42,75,.05)!important}
+/* поле-выпадашка «Направление укладки» 52 -> 44 */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui aside.pan .room-trigger{height:44px!important;min-height:44px!important}
+/* ссылки панели: «Назад», «В другие комнаты» – 14/20 600 #006B79, подчёркивание при наведении */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui :is(.ro-w11-back,.ro-w11-lnk,.lnk:not(.err):not(.ro-w12-del)){font-size:14px!important;line-height:20px!important;font-weight:600!important;color:#006B79!important;min-height:32px}
+/* удаление: одна красная ссылка 14/20 600, высота 40 */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui :is(.ro-w11-red,.ro-w12-del,.lnk.err){font-size:14px!important;line-height:20px!important;font-weight:600!important;color:#A32637!important;height:40px!important;min-height:40px!important}
+/* название в плитке: курсор-рука (клик = «Подробнее» по решению) */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui .ro-w11-t :is(.nm,.im,.ph){cursor:pointer!important}
+
+/* ---------- 4. ВЫБРАНО / НАВЕДЕНИЕ – один язык ---------- */
+/* строки левой панели, меню комнаты, предметы: наведение светлее выбора, вес не меняется */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui :is(.tl,.rsw-it):is([aria-pressed=true],[aria-current=true],[aria-selected=true],.on){background:#EDF6F7!important;box-shadow:none!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui .rsw-it{font-weight:400!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui .rsw-it :not(.rsw-nt){font-weight:400!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui .rsw-it .rsw-nt{font-weight:600!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui :is(.tl,.rsw-it){border-radius:10px!important}
+/* значок в меню комнаты не перекрашивается при наведении */
+/* выбранная плитка / карточка примерки / образец цвета / миниатюра – только бирюзовый контур 2 px */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui .ro-w11-t.on{border-color:#19CBD8!important;box-shadow:inset 0 0 0 1px #19CBD8!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui :is(.ro-pc,.ro-tr)[aria-pressed=true]{border-color:#19CBD8!important;box-shadow:inset 0 0 0 1px #19CBD8!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui .swb{border-radius:10px!important;border-color:#BCDDE2!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui .swb[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px #19CBD8!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) .gallery-thumb[aria-current=true],html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) .gallery-thumb[aria-pressed=true],html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) .gallery-thumb.is-active,html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) .gallery-thumb[aria-selected=true]{border-color:#19CBD8!important}
+
+/* ---------- 5. КОРОБКА В КОРОБКЕ ---------- */
+/* меню комнаты в шторке телефона: без второй рамки */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui .rsw-sheet :is(.rsw-pop,.rsw-list,.rsw-box){border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+/* смета: шапки блоков – тот же #EEF5F6 */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui :is(.ro-w5-comph,h4.eg){background:#EEF5F6!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui .ro-w5-cmr b.s{color:#566273!important;font-weight:600!important}
+
+/* ---------- 6. ШАПКА: пункты одним весом, наведение не синее ---------- */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(.nav-link,.nv){font-weight:500!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(.nav-link,.nv)[aria-current=page],html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(.nav-link,.nv).active,html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(.nav-link,.nv)[aria-current=true]{color:#152A4B!important;background:#EDF6F7!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(.nav-link,.nv) svg{color:inherit!important}
+
+/* ---------- 7. ИКОНКИ: одна толщина ---------- */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(button,a) svg:not(.plan):not([width="40"]){stroke-width:1.75}
+
+/* ---------- 8. ТИПОГРАФИКА: межбуквенный у заголовков одной формулой ---------- */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(h1,h2):not(.sr-only){letter-spacing:-0.02em!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) h3{letter-spacing:-0.01em!important}
+/* серые тексты вне палитры -> #566273 */
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) .ro-w2-how2 li{color:#566273!important}
+
+
+/* ---------- 9. НАВЕДЕНИЕ – только мышью (на телефоне не залипает) ---------- */
+@media (hover:hover){
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui :is(.ro-w11-back,.ro-w11-lnk,.ro-w11-red,.lnk):hover{text-decoration:underline!important;text-underline-offset:3px}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui :is(.tl,.rsw-it):hover:not([aria-pressed=true]):not([aria-current=true]):not([aria-selected=true]):not(.on){background:#F4F9FA!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) #ui .rsw-it:hover .rsw-pic{color:inherit!important;background:#EEF5F6!important}
+html:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12) :is(.nav-link,.nv):hover{color:#152A4B!important;background:#F4F9FA!important}
+}

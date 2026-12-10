@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W4-19 – подача карточек в конструкторе</title>
+<style>
+@font-face{font-family:Manrope;src:url("../../assets/4b4ec43c70e7.woff2");font-weight:200 800;font-display:swap}
+:root{--ink:#152A4B;--ink2:#566273;--link:#006B79;--danger:#A32637;--line:#BCDDE2;--div:#E3E6EA;--wash:#EEF5F6;--hov:#F4F9FA;--sel:#EDF6F7;--acc:#19CBD8;--focus:#0FA3AE;--ph:#F3F6F7}
+*{box-sizing:border-box}
+body{margin:0;font:400 16px/24px Manrope,system-ui,sans-serif;color:var(--ink);background:#fff}
+main{max-width:1500px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:32px;line-height:38px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em;margin:56px 0 8px}
+h3{font-size:16px;line-height:24px;font-weight:600;margin:0 0 4px}
+.lead{color:var(--ink2);max-width:900px;margin:0 0 16px}
+.rec{background:var(--wash);border-radius:16px;padding:20px 24px;margin:16px 0 8px;max-width:1100px}
+.rec b{color:var(--link)}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;padding:8px 2px 16px}
+.col{flex:0 0 auto;width:356px}
+.col.ph{width:393px}
+.cap{font-size:13px;line-height:18px;font-weight:600;color:var(--link);margin:0 0 8px;text-transform:none}
+.cap.now{color:var(--ink2)}
+.note{font-size:14px;line-height:21px;color:var(--ink2);margin-top:12px}
+.note b{color:var(--ink);font-weight:600}
+.plus{color:#1C7C54}.minus{color:var(--danger)}
+.shot{width:100%;border:1px solid var(--div);border-radius:16px;display:block}
+.panel{width:356px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.phone{width:393px;background:#fff;border:1px solid var(--div);border-radius:24px;padding:16px;overflow:hidden}
+.ptitle{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}
+.ptitle b{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.ptitle span{font-size:13px;line-height:18px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/20px Manrope,sans-serif;box-shadow:0 1px 2px rgba(21,42,75,.05);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#7FB9C2;background:#F7FBFC}
+.btn.h44{height:44px;padding:0 16px}.btn.h48{height:48px;font-size:16px;line-height:24px}
+.btn.pri{background:linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 52%),#19CBD8;border-color:transparent;box-shadow:0 1px 2px rgba(21,42,75,.10),0 2px 6px -2px rgba(16,140,150,.22)}
+.btn.pri:hover{background:linear-gradient(180deg,rgba(255,255,255,.2) 0,rgba(255,255,255,0) 52%),#14BDC9}
+.btn.w{width:100%}
+.lnk{font:600 14px/20px Manrope,sans-serif;color:var(--link);background:none;border:0;padding:0;cursor:pointer;height:32px;display:inline-flex;align-items:center}
+.lnk:hover{text-decoration:underline;text-underline-offset:3px}
+.lnk.red{color:var(--danger)}
+.btn:focus-visible,.lnk:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nm{font-size:14px;line-height:20px;font-weight:600;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nm.one{-webkit-line-clamp:1;display:block;white-space:nowrap;text-overflow:ellipsis}
+.sub{font-size:13px;line-height:18px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr{font-size:16px;line-height:24px;font-weight:700;color:var(--ink);white-space:nowrap}
+.pr small{font-size:13px;line-height:18px;font-weight:400;color:var(--ink2);margin-left:4px}
+.img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
+.tag{position:absolute;left:8px;top:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:12px;line-height:16px;font-weight:600;color:var(--link)}
+/* Плитки: вариант А – витрина */
+.ta{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}
+.ta .t{display:flex;flex-direction:column;min-width:0}
+.ta .ph{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--ph)}
+.ta .t.on .ph{outline:2px solid var(--acc);outline-offset:2px}
+.ta .tx{padding:10px 0 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.ta .tx .nm{min-height:40px}
+.ta .t .btn{margin-top:auto}
+/* Плитки: вариант Б – список */
+.tb .t{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--div)}
+.tb .t:first-child{padding-top:0}
+.tb .ph{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden}
+.tb .t.on .ph{outline:2px solid var(--acc);outline-offset:2px}
+.tb .tx{min-width:0;display:flex;flex-direction:column;gap:0}
+.tb .pr{font-size:14px;line-height:20px}
+/* Плитки: вариант В – крупное фото */
+.tc{display:flex;flex-direction:column;gap:24px}
+.tc .ph{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden}
+.tc .t.on .ph{outline:2px solid var(--acc);outline-offset:2px}
+.tc .bot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:10px}
+.tc .bot .tx{min-width:0}
+/* Выбранное: А – фото сверху */
+.sa .ph{aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.sa .nm{font-size:16px;line-height:22px}
+.sa .acts{display:flex;gap:8px;margin-top:16px}
+.sa .acts .btn{flex:1}
+.more{display:flex;justify-content:space-between;align-items:center;height:48px;border-top:1px solid var(--div);margin-top:16px;font-size:14px;line-height:20px;font-weight:600;color:var(--ink);cursor:pointer}
+.more+.lnk{margin-top:4px}
+/* Выбранное: Б – компактно */
+.sb .top{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.sb .ph{width:96px;height:72px;border-radius:10px;overflow:hidden}
+.sb .nm{font-size:16px;line-height:22px}
+.sb .acts{display:flex;gap:8px;margin-top:16px}
+.sb .acts .btn{flex:1}
+/* Примерка */
+.ya{background:var(--wash);border-radius:16px;padding:16px}
+.ov{font-size:13px;line-height:18px;font-weight:600;color:var(--link);margin:0 0 8px}
+.ya .top,.yb .top{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.ya .ph,.yb .ph{width:56px;height:56px;border-radius:10px;overflow:hidden}
+.ya .acts,.yb .acts{display:flex;gap:8px;margin-top:16px;align-items:center}
+.ya .acts .btn.pri{flex:1}
+.yb{border-bottom:1px solid var(--div);padding:0 0 16px}
+.yb .acts .btn.pri{flex:1}
+/* Телефон: горизонтальная лента */
+.strip{display:flex;gap:12px;overflow:hidden;margin:0 -16px;padding:0 16px}
+.strip .t{flex:0 0 148px;display:flex;flex-direction:column}
+.strip .ph{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden}
+.strip .t.on .ph{outline:2px solid var(--acc);outline-offset:2px}
+.strip .tx{padding-top:8px}
+.sheethd{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+.sheethd b{font-size:18px;line-height:26px;font-weight:600}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--div)}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;color:var(--ink);margin-top:14px}
+.chk i{width:20px;height:20px;border:1.5px solid #7FB9C2;border-radius:6px;display:inline-block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+hr.s{border:0;border-top:1px solid var(--div);margin:40px 0 0}
+.k{font-size:13px;line-height:18px;color:var(--ink2)}
+@media(max-width:520px){main{padding:24px 12px 64px}.col,.col.ph,.panel,.phone{width:100%;max-width:393px}.phone{padding:16px 12px}}
+</style></head><body><main>
+<h1>W4-19. Подача карточек в конструкторе</h1>
+<p class="lead">Задача Алины: «карточки товара и интерьера выглядят дёшево, всё запихано – хочу утончённо». Ниже 2–3 варианта для трёх мест на реальных данных: ламинат «Дуб Белёный», плитка «Молоко», интерьер «Белая кухня», диван. Слева – как сейчас. ПК – правая панель (ширина как в конструкторе), телефон – 393. Только подача: функции и тексты те же. Система – новая (W4-18): кнопки 600, тонкая тень, фокус #0FA3AE, наведение #F4F9FA, выбрано – контур 2 px #19CBD8.</p>
+<div class="rec"><b>Рекомендация:</b> плитка – <b>А «Витрина»</b>; выбранное – <b>А «Фото сверху»</b>; примерка – <b>А «Плашка»</b>. Это даёт одно правило на все три места: фото 4:3 без рамки и белых полей, под ним тихий текст (название 600, второй текст серым 13, цена 700), одна тонкая белая кнопка. Рамок почти нет – воздух делает работу рамок. Наведите мышью на кнопки и пройдите Tab – состояния живые.</div>
+
+<!-- ============ 1. ПЛИТКА ============ -->
+<h2>1. Плитка в каталоге панели</h2>
+<p class="lead">Фото, название, цена за м² (у предмета – размеры), «Примерить». Выбранная плитка – контур 2 px #19CBD8 вокруг фото и метка «На полу».</p>
+<div class="row">
+ <div class="col"><p class="cap now">Сейчас</p><img class="shot" src="podacha/now-tiles-pc.jpg" alt="Сейчас: плитки каталога"><img class="shot" style="margin-top:12px" src="podacha/now-sofa-pc.jpg" alt="Сейчас: плитки предметов">
+  <p class="note"><b>Что не так:</b> плитка – коробка в рамке, фото с белыми полями или плоская заливка, кнопка тяжёлая и в каждой плитке; название, цена и кнопка прижаты друг к другу; у выбранной – рамка вокруг всего.</p></div>
+ <div class="col"><p class="cap">Вариант А – «Витрина» (рекомендую)</p>
+  <div class="panel"><div class="ptitle"><b>Пол</b><span>14 м²</span></div>
+   <div class="ta">
+    <div class="t on"><div class="ph"><img class="img" src="../../assets/p-LM-D01.webp" alt=""><span class="tag">На полу</span></div><div class="tx"><span class="nm">Ламинат «Дуб Белёный»</span><span class="sub">Светлый дуб, 8 мм</span><span class="pr">1 200 ₽<small>за м²</small></span></div><button class="btn w">Выбрано</button></div>
+    <div class="t"><div class="ph"><img class="img" src="../../assets/p-PL-D01.webp" alt=""></div><div class="tx"><span class="nm">Плитка «Молоко»</span><span class="sub">Белая, 20 × 30 см</span><span class="pr">1 100 ₽<small>за м²</small></span></div><button class="btn w">Примерить</button></div>
+    <div class="t"><div class="ph"><img class="img" src="../../assets/new/interiors/kit-white.webp" alt=""></div><div class="tx"><span class="nm">Белая кухня</span><span class="sub">Плитка, краска, керамогранит</span><span class="pr" style="font-weight:600;font-size:14px;line-height:20px">9,2 м²</span></div><button class="btn w">Примерить</button></div>
+    <div class="t"><div class="ph"><img class="img" src="podacha/sofa.png" alt=""></div><div class="tx"><span class="nm">Диван прямой</span><span class="sub">220 × 95 × 85 см</span><span class="pr" style="visibility:hidden">–</span></div><button class="btn w">Разместить</button></div>
+   </div></div>
+  <p class="note"><span class="plus">+</span> фото крупнее (≈ 150 × 112), без полей и рамок – материал виден; спокойный текст в три уровня; кнопки ряда на одной линии (2 строки под название всегда).<br><span class="minus">−</span> видно 4 плитки на экран ПК (сейчас 4–5); нужны фото без белого фона – у «Дуба Натур» и плитки есть, у части товаров сейчас заливка цветом.</p></div>
+ <div class="col"><p class="cap">Вариант Б – «Список»</p>
+  <div class="panel"><div class="ptitle"><b>Пол</b><span>14 м²</span></div>
+   <div class="tb">
+    <div class="t on"><div class="ph"><img class="img" src="../../assets/p-LM-D01.webp" alt=""></div><div class="tx"><span class="nm one">Ламинат «Дуб Белёный»</span><span class="sub">Светлый дуб, 8 мм</span><span class="pr">1 200 ₽<small>за м²</small></span></div><span class="k">На полу</span></div>
+    <div class="t"><div class="ph"><img class="img" src="../../assets/p-PL-D01.webp" alt=""></div><div class="tx"><span class="nm one">Плитка «Молоко»</span><span class="sub">Белая, 20 × 30 см</span><span class="pr">1 100 ₽<small>за м²</small></span></div><button class="lnk">Примерить</button></div>
+    <div class="t"><div class="ph"><img class="img" src="../../assets/new/interiors/kit-white.webp" alt=""></div><div class="tx"><span class="nm one">Белая кухня</span><span class="sub">Плитка, краска, керамогранит</span><span class="pr">9,2 м²</span></div><button class="lnk">Примерить</button></div>
+    <div class="t"><div class="ph"><img class="img" src="podacha/sofa.png" alt=""></div><div class="tx"><span class="nm one">Диван прямой</span><span class="sub">220 × 95 × 85 см</span></div><button class="lnk">Разместить</button></div>
+   </div></div>
+  <p class="note"><span class="plus">+</span> самое тихое и аккуратное, влезает 7–8 строк, длинные названия не ломают сетку.<br><span class="minus">−</span> фото маленькие (72) – противоречит «крупнее фото», материал хуже виден; «Примерить» ссылкой – слабее заметна; ближе к таблице, чем к витрине.</p></div>
+ <div class="col"><p class="cap">Вариант В – «Крупное фото»</p>
+  <div class="panel"><div class="ptitle"><b>Пол</b><span>14 м²</span></div>
+   <div class="tc">
+    <div class="t on"><div class="ph"><img class="img" src="../../assets/p-LM-D01.webp" alt=""><span class="tag">На полу</span></div><div class="bot"><div class="tx"><div class="nm one">Ламинат «Дуб Белёный»</div><div class="pr">1 200 ₽<small>за м²</small></div></div><button class="btn">Выбрано</button></div></div>
+    <div class="t"><div class="ph"><img class="img" src="../../assets/new/interiors/kit-white.webp" alt=""></div><div class="bot"><div class="tx"><div class="nm one">Белая кухня</div><div class="sub">Плитка, краска, керамогранит</div></div><button class="btn">Примерить</button></div></div>
+   </div></div>
+  <p class="note"><span class="plus">+</span> самый «вау»: фото на всю ширину, как в журнале; ничего лишнего.<br><span class="minus">−</span> 2 плитки на экран – выбор из 20 ламинатов превращается в длинную прокрутку; на телефоне такая подача уже не помещается в шторку.</p></div>
+</div>
+<p class="cap" style="margin-top:8px">Телефон – лента в шторке примерки (касание плитки = примерить, как сейчас)</p>
+<div class="row">
+ <div class="col ph"><p class="cap now">Сейчас</p><img class="shot" src="podacha/now-try-ph.jpg" alt="Сейчас: шторка телефона"><p class="note"><b>Что не так:</b> узкие карточки в рамке, фото 56 рядом с текстом, «за м², на полу» ломается в 3 строки.</p></div>
+ <div class="col ph"><p class="cap">Вариант А на телефоне</p>
+  <div class="phone"><div class="grab"></div><div class="sheethd"><b>Пол</b><button class="lnk">Весь каталог</button></div>
+   <div class="strip">
+    <div class="t on"><div class="ph"><img class="img" src="../../assets/p-LM-D01.webp" alt=""><span class="tag">На полу</span></div><div class="tx"><span class="nm one">«Дуб Белёный»</span><span class="pr">1 200 ₽<small>за м²</small></span></div></div>
+    <div class="t"><div class="ph"><img class="img" src="../../assets/p-LM-D02.webp" alt=""></div><div class="tx"><span class="nm one">«Ясень Тёплый»</span><span class="pr">1 300 ₽<small>за м²</small></span></div></div>
+    <div class="t"><div class="ph"><img class="img" src="../../assets/p-LM-D03.webp" alt=""></div><div class="tx"><span class="nm one">«Дуб Медовый»</span><span class="pr">1 400 ₽<small>за м²</small></span></div></div>
+   </div>
+   <div class="chk"><i></i>Всё для укладки ламината</div>
+   <div class="foot"><div><div class="k">Цена</div><div class="pr">1 200 ₽<small>за м²</small></div></div><button class="btn pri h48" style="padding:0 24px">Применить</button></div>
+  </div>
+  <p class="note"><span class="plus">+</span> плитки как на ПК – одно правило; видно 2,5 плитки, фото 148 × 111; название в 1 строку, цена отдельной строкой – ничего не ломается.<br><span class="minus">−</span> лента на 1 плитку короче, чем сейчас (2,5 вместо ~2 узких).</p></div>
+ <div class="col ph"><p class="cap">Вариант Б на телефоне</p>
+  <div class="phone"><div class="grab"></div><div class="sheethd"><b>Пол</b><button class="lnk">Весь каталог</button></div>
+   <div class="tb">
+    <div class="t on"><div class="ph"><img class="img" src="../../assets/p-LM-D01.webp" alt=""></div><div class="tx"><span class="nm one">Ламинат «Дуб Белёный»</span><span class="pr">1 200 ₽<small>за м²</small></span></div><span class="k">На полу</span></div>
+    <div class="t"><div class="ph"><img class="img" src="../../assets/p-LM-D02.webp" alt=""></div><div class="tx"><span class="nm one">Ламинат «Ясень Тёплый»</span><span class="pr">1 300 ₽<small>за м²</small></span></div><button class="lnk">Примерить</button></div>
+   </div>
+   <div class="foot"><div><div class="k">Цена</div><div class="pr">1 200 ₽<small>за м²</small></div></div><button class="btn pri h48" style="padding:0 24px">Применить</button></div>
+  </div>
+  <p class="note"><span class="plus">+</span> аккуратно, крупный текст.<br><span class="minus">−</span> в шторку влезает 2–3 строки, план закрыт сильнее; фото мелкие.</p></div>
+</div>
+
+<!-- ============ 2. ВЫБРАННОЕ ============ -->
+<hr class="s">
+<h2>2. Карточка выбранного – наверху правой панели</h2>
+<p class="lead">Фото, название, цена за м², «Заменить», «Подробнее» раскрывашкой; у интерьера – «Повернуть». Удаление – красной ссылкой внизу, как сейчас.</p>
+<div class="row">
+ <div class="col"><p class="cap now">Сейчас</p><img class="shot" src="podacha/now-sel-pc.jpg" alt=""><img class="shot" style="margin-top:12px" src="podacha/now-int-pc.jpg" alt="">
+  <p class="note"><b>Что не так:</b> карточка в рамке внутри панели в рамке; фото 64 – материал не разглядеть; две одинаковые кнопки, красная ссылка – самое заметное.</p></div>
+ <div class="col"><p class="cap">Вариант А – «Фото сверху» (рекомендую)</p>
+  <div class="panel"><div class="ptitle"><b>Пол</b><span>14 м²</span></div>
+   <div class="sa"><div class="ph"><img class="img" src="../../assets/p-LM-D01.webp" alt=""></div>
+    <div class="nm">Ламинат «Дуб Белёный»</div><div class="sub">Светлый дуб, 8 мм</div><div class="pr" style="margin-top:4px">1 200 ₽<small>за м²</small></div>
+    <div class="acts"><button class="btn h44"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h13l-3-3M21 17H8l3 3"/></svg>Заменить</button></div>
+    <div class="more">Подробнее<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    <button class="lnk red">Убрать покрытие</button></div></div>
+  <div class="panel" style="margin-top:16px"><div class="ptitle"><b>Вся комната</b><span>9,2 м²</span></div>
+   <div class="sa"><div class="ph"><img class="img" src="../../assets/new/interiors/kit-white.webp" alt=""></div>
+    <div class="nm">Белая кухня</div><div class="sub">Плитка, краска, керамогранит, натяжной потолок</div>
+    <div class="acts"><button class="btn h44"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Повернуть</button><button class="btn h44"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h13l-3-3M21 17H8l3 3"/></svg>Заменить</button></div>
+    <div class="more">Подробнее<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    <button class="lnk red">Убрать отделку</button></div></div>
+  <p class="note"><span class="plus">+</span> фото 324 × 182 – видно, что выбрано; без рамки вокруг – воздух вместо коробки; одна строка кнопок 44; удаление тихое, в конце.<br><span class="minus">−</span> карточка выше (≈ 330 вместо 190) – параметры («Направление укладки») уходят ниже на 140.</p></div>
+ <div class="col"><p class="cap">Вариант Б – «Компактно»</p>
+  <div class="panel"><div class="ptitle"><b>Пол</b><span>14 м²</span></div>
+   <div class="sb"><div class="top"><div class="ph"><img class="img" src="../../assets/p-LM-D01.webp" alt=""></div><div><div class="nm">Ламинат «Дуб Белёный»</div><div class="pr">1 200 ₽<small>за м²</small></div></div></div>
+    <div class="acts"><button class="btn h44"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h13l-3-3M21 17H8l3 3"/></svg>Заменить</button></div>
+    <div class="more">Подробнее<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    <button class="lnk red">Убрать покрытие</button></div></div>
+  <div class="panel" style="margin-top:16px"><div class="ptitle"><b>Вся комната</b><span>9,2 м²</span></div>
+   <div class="sb"><div class="top"><div class="ph"><img class="img" src="../../assets/new/interiors/kit-white.webp" alt=""></div><div><div class="nm">Белая кухня</div><div class="sub">Плитка, краска, керамогранит</div></div></div>
+    <div class="acts"><button class="btn h44"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Повернуть</button><button class="btn h44"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h13l-3-3M21 17H8l3 3"/></svg>Заменить</button></div>
+    <div class="more">Подробнее<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    <button class="lnk red">Убрать отделку</button></div></div>
+  <p class="note"><span class="plus">+</span> невысокая (≈ 220), параметры видны сразу; уже лучше, чем сейчас – без рамки, фото 96 × 72.<br><span class="minus">−</span> фото всё ещё маленькое – «вау» не будет.</p></div>
+</div>
+<p class="cap" style="margin-top:8px">Телефон – шторка «Настройки»</p>
+<div class="row">
+ <div class="col ph"><p class="cap now">Сейчас</p><img class="shot" src="podacha/now-sel-ph.jpg" alt=""></div>
+ <div class="col ph"><p class="cap">Вариант А на телефоне</p>
+  <div class="phone"><div class="ptitle"><b>Пол</b><span>14 м²</span></div>
+   <div class="sa"><div class="ph"><img class="img" src="../../assets/p-LM-D01.webp" alt=""></div>
+    <div class="nm">Ламинат «Дуб Белёный»</div><div class="sub">Светлый дуб, 8 мм</div><div class="pr" style="margin-top:4px">1 200 ₽<small>за м²</small></div>
+    <div class="acts"><button class="btn h44"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h13l-3-3M21 17H8l3 3"/></svg>Заменить</button></div>
+    <div class="more">Подробнее<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    <button class="lnk red">Убрать покрытие</button></div></div>
+  <p class="note">Фото 361 × 203 – на телефоне выигрыш самый заметный. «В другие комнаты» – внутри «Подробнее» или ссылкой под «Заменить» (как сейчас) – решает W11, на вид не влияет.</p></div>
+</div>
+
+<!-- ============ 3. ПРИМЕРКА ============ -->
+<hr class="s">
+<h2>3. Карточка «Примерка: … Применить / Отменить»</h2>
+<p class="lead">Появляется сверху панели, пока вариант примерен на комнате (решение Алины 08:30 п.1 – так же на ПК, как на телефоне). Следующую плитку можно примерить сразу – карточка просто меняет содержимое.</p>
+<div class="row">
+ <div class="col"><p class="cap now">Сейчас (ПК – карточки нет, на телефоне – низ шторки)</p><img class="shot" src="podacha/now-try-ph.jpg" alt=""></div>
+ <div class="col"><p class="cap">Вариант А – «Плашка» (рекомендую)</p>
+  <div class="panel"><div class="ya"><p class="ov">Примерка на полу</p>
+    <div class="top"><div class="ph"><img class="img" src="../../assets/p-PL-D01.webp" alt=""></div><div><div class="nm">Плитка «Молоко»</div><div class="pr">1 100 ₽<small>за м²</small></div></div></div>
+    <div class="acts"><button class="btn pri h48">Применить</button><button class="btn h48" style="padding:0 16px;font-size:14px;line-height:20px">Отменить</button></div></div>
+   <div style="height:16px"></div><div class="ta" style="opacity:.55"><div class="t"><div class="ph"><img class="img" src="../../assets/p-LM-D01.webp" alt=""></div></div><div class="t on"><div class="ph"><img class="img" src="../../assets/p-PL-D01.webp" alt=""></div></div></div></div>
+  <p class="note"><span class="plus">+</span> сразу понятно, что это временное состояние (фон #EEF5F6, без рамки); одна главная кнопка; «Отменить» рядом той же высоты.<br><span class="minus">−</span> ещё одна плашка над плитками – плитки сдвигаются на ≈ 140 при начале примерки (только при первом нажатии «Примерить», дальше высота та же).</p></div>
+ <div class="col"><p class="cap">Вариант Б – «Строка»</p>
+  <div class="panel"><div class="yb"><p class="ov">Примерка на полу</p>
+    <div class="top"><div class="ph"><img class="img" src="../../assets/p-PL-D01.webp" alt=""></div><div><div class="nm">Плитка «Молоко»</div><div class="pr">1 100 ₽<small>за м²</small></div></div></div>
+    <div class="acts"><button class="btn pri h48">Применить</button><button class="lnk" style="padding:0 8px">Отменить</button></div></div>
+   <div style="height:16px"></div><div class="ta" style="opacity:.55"><div class="t"><div class="ph"><img class="img" src="../../assets/p-LM-D01.webp" alt=""></div></div><div class="t on"><div class="ph"><img class="img" src="../../assets/p-PL-D01.webp" alt=""></div></div></div></div>
+  <p class="note"><span class="plus">+</span> легче всего, без плашки – только линия снизу.<br><span class="minus">−</span> слабо отличается от обычного выбранного – легко не заметить, что изменение ещё не сохранено.</p></div>
+ <div class="col ph"><p class="cap">Вариант А на телефоне (низ шторки)</p>
+  <div class="phone"><div class="ya"><p class="ov">Примерка на полу</p>
+    <div class="top"><div class="ph"><img class="img" src="../../assets/p-PL-D01.webp" alt=""></div><div><div class="nm">Плитка «Молоко»</div><div class="pr">1 100 ₽<small>за м²</small></div></div></div>
+    <div class="acts"><button class="btn pri h48">Применить</button><button class="btn h48" style="padding:0 16px;font-size:14px;line-height:20px">Отменить</button></div></div></div>
+  <p class="note">На телефоне та же плашка заменяет низ шторки («Цена … Применить»): цена – в карточке, кнопки – в ряд.</p></div>
+</div>
+
+<hr class="s">
+<h2>Что меняется в коде (после ОК)</h2>
+<p class="lead">Только вид: плитка W11 (Отделка) и W12 (Обстановка) – один класс плитки; карточка выбранного – W11; карточка примерки – W11 (покрытия, интерьеры) и W12 (предметы). Значения – из переменных W4-18 (--ro-*). Фото: 4:3, object-fit: cover, r12, фон #F3F6F7 под фото без белых полей. Новых функций нет.</p>
+<p class="k">Доска собрана W4 10.12 по данным сборки ed202314. Цены за м²: ламинат 2 640 ₽ / 2,2 м², плитка 1 320 ₽ / 1,2 м². Изображение дивана – из текущей плитки конструктора.</p>
+</main></body></html>
