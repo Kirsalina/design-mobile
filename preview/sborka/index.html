@@ -919,8 +919,8 @@ h1{font-size:38px;letter-spacing:-1.4px;max-width:none;margin-bottom:20px}
 .hero-banner .hero-copy{padding:40px}
 .hero-banner h1{line-height:1.065;letter-spacing:-.035em;font-weight:600;margin-bottom:24px}
 .hero-banner .hero-description{font-size:16px;line-height:1.65;max-width:32em}
-.material-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:20px 0;border-bottom:1px solid #dce3e2;margin-top:12px}
-.material-nav a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;min-height:56px;border-right:1px solid #dce3e2;text-decoration:none;font-size:16px;font-weight:600}
+.material-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:20px 0;border-bottom:1px solid #E3E6EA;margin-top:12px}
+.material-nav a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;min-height:56px;border-right:1px solid #E3E6EA;text-decoration:none;font-size:16px;font-weight:600}
 .material-nav a:first-child{padding-left:0}.material-nav a:last-child{padding-right:0;border-right:0}
 .material-nav .icon{width:18px;height:18px;flex-basis:18px}
 .material-nav a:hover{color:var(--action);text-decoration:underline;text-underline-offset:5px}
@@ -9166,7 +9166,7 @@ html body #detail .detail-copy>.buy-group:not(:has(>:not([hidden]))):not(#ro-w4-
 /* W4-3 (G10, Алина 25.11 23:11): подчёркивания нет нигде – ни в покое, ни при наведении. Кликабельный текст при наведении – только цвет #006B79.
    Общее правило для всех частей; вес поднят, чтобы перебить старые правила частей с !important. */
 html body :is(a,button,[role=button],summary,label,a *,button *):not(#ro-w4-a):not(#ro-w4-b):not(#ro-w4-c){text-decoration-line:none!important}
-@media (hover:hover){html body :is(a,button.lnk,button.ro-kc-link,.text-link,.crumbs a,footer a,.site-footer a):not(.button):not(.btn):not(.v-btn):not(.card):not([class*=card]):not(.nv):not(.ut):not(.nav-link):not(.err):not(.danger):hover:not(#ro-w4-a):not(#ro-w4-b){color:#006B79!important}}
+@media (hover:hover){html body :is(a,button.lnk,button.ro-kc-link,.text-link,.crumbs a,footer a,.site-footer a):not(.button):not(.btn):not(.v-btn):not(.card):not([class*=card]):not(.nv):not(.ut):not(.nav-link):not(.err):not(.danger):not(.ro-w2-row):not(.catalog-back):not(.transaction-back):not(.page-back):not(#product-alternatives):not(:is(.department-banner,#category-banner) .text-link):not(:is(.acc-side,.acc-list) a):hover:not(#ro-w4-a):not(#ro-w4-b){color:#006B79!important}}
 </style>
 <style id="ro-w4-4">
 :root{--warm:#EEF5F6;--brand-wash:#EEF5F6;--wash:#EEF5F6}
@@ -9464,9 +9464,9 @@ html body :is(:is(button,a,[role=button])[aria-label^="Закрыть"],.acc-x):
 html body :is(:is(button,a,[role=button])[aria-label^="Закрыть"],.acc-x):not(.gallery-control):not([aria-label*="еню"]):active:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:rgba(21,42,75,.08)!important}
 /* C24: выпадающий список – один вид: белый, контур #BCDDE2, r12, тень, отступ 4; пункты 44, r8, 16/24; выбранный – #EDF6F7 и 600 */
 html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu)):not(#z1):not(#z2):not(#z3):not(#z4){background:#FFFFFF!important;border:1px solid #BCDDE2!important;border-radius:12px!important;box-shadow:0 8px 24px rgba(21,42,75,.12)!important;padding:4px!important}
-html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(#z1):not(#z2):not(#z3):not(#z4){min-height:44px!important;border-radius:8px!important;padding:10px 12px!important;font-size:16px!important;line-height:24px!important;font-weight:400!important;color:#152A4B!important;background:transparent!important}
-@media (hover:hover){html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):hover:not(#z1):not(#z2):not(#z3):not(#z4){background:var(--ro-hover)!important}}
-html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([aria-selected=true],[aria-current],[aria-checked=true],.v-list-item--active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;font-weight:400!important}
+html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(.rsw-it):not(#z1):not(#z2):not(#z3):not(#z4){min-height:44px!important;border-radius:8px!important;padding:10px 12px!important;font-size:16px!important;line-height:24px!important;font-weight:400!important;color:#152A4B!important;background:transparent!important}
+@media (hover:hover){html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(.rsw-it):hover:not(#z1):not(#z2):not(#z3):not(#z4){background:var(--ro-hover)!important}}
+html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([aria-selected=true],[aria-current],[aria-checked=true],.v-list-item--active):not(.rsw-it):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;font-weight:400!important}
 /* C27: размеры кнопок по системе (L 52 · M 48 · S 40) */
 /* полоса «Заказ ждёт оплаты» – кнопка S 40 (была 44) */
 html body .unpaid-strip .button:not(#z1):not(#z2):not(#z3):not(#z4){min-height:40px!important;height:40px!important;padding:0 16px!important;font-size:14px!important;line-height:20px!important}
@@ -9559,7 +9559,7 @@ new MutationObserver(later).observe(document.documentElement,{childList:true,sub
 html body :is(a,button,[role=button],[role=tab],[role=menuitem],[role=option],summary,label,.v-btn,.v-list-item,[tabindex]:not([tabindex="-1"])):focus-visible:not(.ro-pm5-nofv):not(input):not(select):not(textarea):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important;box-shadow:none!important}
 html body #transaction .ro-w3-seg input:focus-visible:not(.ro-pm5-nofv)+span:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important}
 /* 2. Кнопки – вес 600, межбуквенный 0; тень бирюзовой тише (в W4-btn/W4-4 заменена на месте) */
-html body :is(.button,.btn,.v-btn,#search-submit,#ui .cmp .go,.icon-button):not(.text-link):not(.link-button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:var(--ro-btn-weight)!important;letter-spacing:0!important}
+html body :is(.button,.btn,.v-btn,#search-submit,#ui .cmp .go,.icon-button,.catalog-back,.transaction-back,.page-back,#product-alternatives,:is(.department-banner,#category-banner) .text-link,.open-filters,.estimate-toggle):not(.link-button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:var(--ro-btn-weight)!important;letter-spacing:0!important}
 html body :is(.button,.btn,.v-btn) :is(.v-btn__content,span:not(.cart-count):not(.cartn):not(.badge)):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:inherit!important;letter-spacing:inherit!important}
 /* «Найти» внутри поля – вложенное r8, 14/20 600, без тени; поле 56, кнопка 44 (ПК и телефон) */
 html body :is(#search-submit,#design-app form.search .v-btn):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border-radius:var(--ro-r-nested)!important;font-size:14px!important;line-height:20px!important;box-shadow:none!important;height:44px!important;min-height:44px!important}
@@ -9571,14 +9571,11 @@ html body :is(.nv,.ut,.nav-link,.site-nav a)[aria-current]:not([aria-current=fal
 html body :is(.nv,.ut,.nav-link,.site-nav a):hover svg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){color:inherit!important;stroke:currentColor!important}}
 /* 4. Значки – линия 1,75 (только значки 24×24, планы и рисунки не трогаем) */
 html body svg[viewBox="0 0 24 24"]:not([stroke-width="0"]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){stroke-width:var(--ro-icon-stroke)!important}
-/* 5. Заголовки – межбуквенный одной формулой: 24 и крупнее −0,02 em, 20 и меньше −0,01 em; 24/32 везде */
-html body :is(h1,h2):not(.sr-only):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){letter-spacing:var(--ro-ls-head)!important}
-html body h3:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){letter-spacing:var(--ro-ls-sub)!important}
-html body .shop #transaction legend:not(#z1):not(#z2):not(#z3):not(#z4){line-height:32px!important;letter-spacing:var(--ro-ls-head)!important}
+html body .shop #transaction legend:not(#z1):not(#z2):not(#z3):not(#z4){line-height:32px!important}
 /* 6. Надзаголовок главной – 14/20 600 #006B79, обычный регистр */
 html body .ro-w2-hkicker:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){font-size:14px!important;line-height:20px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--ro-link)!important}
 /* 7. Выбранная миниатюра товара – 2 px #19CBD8 (рамка + 1 px внутри, размер не меняется) */
-html body #gallery-thumbs .gallery-thumb:is([aria-current=true],[aria-selected=true],[aria-pressed=true],.active,.is-active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:var(--ro-accent)!important;box-shadow:inset 0 0 0 1px var(--ro-accent)!important}
+html body #gallery-thumbs .gallery-thumb:is([aria-current=true],[aria-selected=true],[aria-pressed=true],.active,.is-active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-width:1px!important;border-color:var(--ro-accent)!important;box-shadow:inset 0 0 0 1px var(--ro-accent)!important}
 /* 8. Полоса «Заказ ждёт оплаты» – кнопка 48, 16/24 600 */
 html body .unpaid-inner :is(.button,a.button,button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){height:48px!important;min-height:48px!important;font-size:16px!important;line-height:24px!important}
 /* 9. Счётчик на товаре – высотой с «В корзину»: ПК 52, телефон 48 (как кнопки W4-17) */
@@ -9587,6 +9584,37 @@ html body #detail .purchase-row .cart-stepper:not(#z1):not(#z2):not(#z3):not(#z4
 /* 10. Удаление – при наведении тот же красный + подчёркивание */
 @media (hover:hover){html body :is(.lnk.err,.danger,.ro-w11-red,.ro-w12-del,.text-link.danger):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){color:var(--ro-danger)!important;text-decoration:underline!important;text-underline-offset:3px}}
 </style>
+<style id="ro-w4-20">
+/* W4-20 (10.12) – третий круг аудита (design2 №12–15, 17–19; fresh G3, G12; просьбы W2, W10, W12). Значения – из переменных W4-18. */
+/* Межбуквенный: только у заголовков, по размеру (24+ → −0,02 em, 18–23 → −0,01 em, мельче → 0). Размер определяет скрипт ro-w4-20js (атрибут data-ro-ls). */
+html body [data-ro-ls=h]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:var(--ro-ls-head)!important}
+html body [data-ro-ls=s]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:var(--ro-ls-sub)!important}
+html body [data-ro-ls="0"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:0!important}
+/* Меню кабинета: наведение #F4F9FA без смены текста, текущий #EDF6F7; на планшете и телефоне рамка списка #BCDDE2 */
+@media (hover:hover){html body .shop :is(.acc-side,.acc-list) a:not([aria-current]):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){background:var(--ro-hover)!important;color:var(--ro-ink)!important}}
+html body .shop .acc-side a:is([aria-current]:not([aria-current=false]),.active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;color:var(--ro-ink)!important}
+html body .shop .acc-list:not(#z1):not(#z2):not(#z3):not(#z4){border-color:var(--ro-line)!important}
+/* Галочки (товар «Понадобится для работы», оформление и др.): фокус – то же кольцо */
+html body input:is([type=checkbox],[type=radio]):focus-visible:not(.ro-pm5-nofv):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important;box-shadow:none!important}
+/* Строка поиска на телефоне – одна высота на всех страницах: поле 56, «Найти» 44 (была 60 на главной, 64 в «Создать свой интерьер» и «Моих объектах») */
+html body #design-app form.search:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){min-height:56px!important;height:56px!important}
+html body #ui form.gsearch:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){min-height:56px!important;height:56px!important}
+html body #ui form.gsearch :is(button[type=submit],.go,.btn.pri):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){height:44px!important;min-height:44px!important;border-radius:var(--ro-r-nested)!important;font-size:14px!important;line-height:20px!important;box-shadow:none!important}
+/* Счётчик корзины: на 2 px выше, подпись «Корзина» на 4 px дальше всегда (и при пустой корзине – ничего не сдвигается) – двузначное число не касается слова */
+html body :is(.ut,.nav-link) :is(.cart-count,.cartn):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){top:0!important}
+html body :is(.ut,.nav-link) :is(.cart-label,.label):not(#z1):not(#z2):not(#z3):not(#z4){margin-left:4px!important}
+html body #ui .ut[data-ro-cart]:not(#z1):not(#z2):not(#z3):not(#z4){column-gap:12px!important;gap:12px!important}
+</style>
+<script id="ro-w4-20js">
+/* W4-20: межбуквенный по размеру шрифта – только у заголовков; мелкий текст внутри заголовка («14 м²») – без сжатия */
+(function(){if(window.__roW420)return;window.__roW420=1;
+var SEL='h1,h2,h3,h4,h5,h6,legend,[role=heading],.ro-w5-comph,h4.eg';
+function cls(el){var fs=parseFloat(getComputedStyle(el).fontSize)||16;return fs>=24?'h':fs>=18?'s':'0'}
+function run(){var hs=document.querySelectorAll(SEL);for(var i=0;i<hs.length;i++){var h=hs[i];if(!h.textContent.trim())continue;var c=cls(h);if(h.getAttribute('data-ro-ls')!==c)h.setAttribute('data-ro-ls',c);
+ var k=h.querySelectorAll('*');for(var j=0;j<k.length;j++){var e=k[j];if(e.namespaceURI!=='http://www.w3.org/1999/xhtml'||!e.textContent.trim())continue;var ce=cls(e);if(ce!==c){if(e.getAttribute('data-ro-ls')!==ce)e.setAttribute('data-ro-ls',ce)}else if(e.hasAttribute('data-ro-ls'))e.removeAttribute('data-ro-ls')}}}
+var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true,characterData:true});addEventListener('resize',later);run()})();
+<%/script>
 </body></html>
 </script>
 <script type="text/x-ro-module" id="mod-catalog"><!doctype html>
@@ -19497,7 +19525,7 @@ html body #detail .detail-copy>.buy-group:not(:has(>:not([hidden]))):not(#ro-w4-
 /* W4-3 (G10, Алина 25.11 23:11): подчёркивания нет нигде – ни в покое, ни при наведении. Кликабельный текст при наведении – только цвет #006B79.
    Общее правило для всех частей; вес поднят, чтобы перебить старые правила частей с !important. */
 html body :is(a,button,[role=button],summary,label,a *,button *):not(#ro-w4-a):not(#ro-w4-b):not(#ro-w4-c){text-decoration-line:none!important}
-@media (hover:hover){html body :is(a,button.lnk,button.ro-kc-link,.text-link,.crumbs a,footer a,.site-footer a):not(.button):not(.btn):not(.v-btn):not(.card):not([class*=card]):not(.nv):not(.ut):not(.nav-link):not(.err):not(.danger):hover:not(#ro-w4-a):not(#ro-w4-b){color:#006B79!important}}
+@media (hover:hover){html body :is(a,button.lnk,button.ro-kc-link,.text-link,.crumbs a,footer a,.site-footer a):not(.button):not(.btn):not(.v-btn):not(.card):not([class*=card]):not(.nv):not(.ut):not(.nav-link):not(.err):not(.danger):not(.ro-w2-row):not(.catalog-back):not(.transaction-back):not(.page-back):not(#product-alternatives):not(:is(.department-banner,#category-banner) .text-link):not(:is(.acc-side,.acc-list) a):hover:not(#ro-w4-a):not(#ro-w4-b){color:#006B79!important}}
 </style>
 <style id="ro-w4-4">
 :root{--warm:#EEF5F6;--brand-wash:#EEF5F6;--wash:#EEF5F6}
@@ -20912,9 +20940,9 @@ html body :is(:is(button,a,[role=button])[aria-label^="Закрыть"],.acc-x):
 html body :is(:is(button,a,[role=button])[aria-label^="Закрыть"],.acc-x):not(.gallery-control):not([aria-label*="еню"]):active:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:rgba(21,42,75,.08)!important}
 /* C24: выпадающий список – один вид: белый, контур #BCDDE2, r12, тень, отступ 4; пункты 44, r8, 16/24; выбранный – #EDF6F7 и 600 */
 html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu)):not(#z1):not(#z2):not(#z3):not(#z4){background:#FFFFFF!important;border:1px solid #BCDDE2!important;border-radius:12px!important;box-shadow:0 8px 24px rgba(21,42,75,.12)!important;padding:4px!important}
-html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(#z1):not(#z2):not(#z3):not(#z4){min-height:44px!important;border-radius:8px!important;padding:10px 12px!important;font-size:16px!important;line-height:24px!important;font-weight:400!important;color:#152A4B!important;background:transparent!important}
-@media (hover:hover){html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):hover:not(#z1):not(#z2):not(#z3):not(#z4){background:var(--ro-hover)!important}}
-html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([aria-selected=true],[aria-current],[aria-checked=true],.v-list-item--active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;font-weight:400!important}
+html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(.rsw-it):not(#z1):not(#z2):not(#z3):not(#z4){min-height:44px!important;border-radius:8px!important;padding:10px 12px!important;font-size:16px!important;line-height:24px!important;font-weight:400!important;color:#152A4B!important;background:transparent!important}
+@media (hover:hover){html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(.rsw-it):hover:not(#z1):not(#z2):not(#z3):not(#z4){background:var(--ro-hover)!important}}
+html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([aria-selected=true],[aria-current],[aria-checked=true],.v-list-item--active):not(.rsw-it):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;font-weight:400!important}
 /* C27: размеры кнопок по системе (L 52 · M 48 · S 40) */
 /* полоса «Заказ ждёт оплаты» – кнопка S 40 (была 44) */
 html body .unpaid-strip .button:not(#z1):not(#z2):not(#z3):not(#z4){min-height:40px!important;height:40px!important;padding:0 16px!important;font-size:14px!important;line-height:20px!important}
@@ -21036,7 +21064,7 @@ html body .shop #detail .detail-copy:not(#z1):not(#z2){row-gap:12px!important}
 html body :is(a,button,[role=button],[role=tab],[role=menuitem],[role=option],summary,label,.v-btn,.v-list-item,[tabindex]:not([tabindex="-1"])):focus-visible:not(.ro-pm5-nofv):not(input):not(select):not(textarea):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important;box-shadow:none!important}
 html body #transaction .ro-w3-seg input:focus-visible:not(.ro-pm5-nofv)+span:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important}
 /* 2. Кнопки – вес 600, межбуквенный 0; тень бирюзовой тише (в W4-btn/W4-4 заменена на месте) */
-html body :is(.button,.btn,.v-btn,#search-submit,#ui .cmp .go,.icon-button):not(.text-link):not(.link-button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:var(--ro-btn-weight)!important;letter-spacing:0!important}
+html body :is(.button,.btn,.v-btn,#search-submit,#ui .cmp .go,.icon-button,.catalog-back,.transaction-back,.page-back,#product-alternatives,:is(.department-banner,#category-banner) .text-link,.open-filters,.estimate-toggle):not(.link-button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:var(--ro-btn-weight)!important;letter-spacing:0!important}
 html body :is(.button,.btn,.v-btn) :is(.v-btn__content,span:not(.cart-count):not(.cartn):not(.badge)):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:inherit!important;letter-spacing:inherit!important}
 /* «Найти» внутри поля – вложенное r8, 14/20 600, без тени; поле 56, кнопка 44 (ПК и телефон) */
 html body :is(#search-submit,#design-app form.search .v-btn):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border-radius:var(--ro-r-nested)!important;font-size:14px!important;line-height:20px!important;box-shadow:none!important;height:44px!important;min-height:44px!important}
@@ -21048,14 +21076,11 @@ html body :is(.nv,.ut,.nav-link,.site-nav a)[aria-current]:not([aria-current=fal
 html body :is(.nv,.ut,.nav-link,.site-nav a):hover svg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){color:inherit!important;stroke:currentColor!important}}
 /* 4. Значки – линия 1,75 (только значки 24×24, планы и рисунки не трогаем) */
 html body svg[viewBox="0 0 24 24"]:not([stroke-width="0"]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){stroke-width:var(--ro-icon-stroke)!important}
-/* 5. Заголовки – межбуквенный одной формулой: 24 и крупнее −0,02 em, 20 и меньше −0,01 em; 24/32 везде */
-html body :is(h1,h2):not(.sr-only):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){letter-spacing:var(--ro-ls-head)!important}
-html body h3:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){letter-spacing:var(--ro-ls-sub)!important}
-html body .shop #transaction legend:not(#z1):not(#z2):not(#z3):not(#z4){line-height:32px!important;letter-spacing:var(--ro-ls-head)!important}
+html body .shop #transaction legend:not(#z1):not(#z2):not(#z3):not(#z4){line-height:32px!important}
 /* 6. Надзаголовок главной – 14/20 600 #006B79, обычный регистр */
 html body .ro-w2-hkicker:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){font-size:14px!important;line-height:20px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--ro-link)!important}
 /* 7. Выбранная миниатюра товара – 2 px #19CBD8 (рамка + 1 px внутри, размер не меняется) */
-html body #gallery-thumbs .gallery-thumb:is([aria-current=true],[aria-selected=true],[aria-pressed=true],.active,.is-active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:var(--ro-accent)!important;box-shadow:inset 0 0 0 1px var(--ro-accent)!important}
+html body #gallery-thumbs .gallery-thumb:is([aria-current=true],[aria-selected=true],[aria-pressed=true],.active,.is-active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-width:1px!important;border-color:var(--ro-accent)!important;box-shadow:inset 0 0 0 1px var(--ro-accent)!important}
 /* 8. Полоса «Заказ ждёт оплаты» – кнопка 48, 16/24 600 */
 html body .unpaid-inner :is(.button,a.button,button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){height:48px!important;min-height:48px!important;font-size:16px!important;line-height:24px!important}
 /* 9. Счётчик на товаре – высотой с «В корзину»: ПК 52, телефон 48 (как кнопки W4-17) */
@@ -21064,6 +21089,37 @@ html body #detail .purchase-row .cart-stepper:not(#z1):not(#z2):not(#z3):not(#z4
 /* 10. Удаление – при наведении тот же красный + подчёркивание */
 @media (hover:hover){html body :is(.lnk.err,.danger,.ro-w11-red,.ro-w12-del,.text-link.danger):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){color:var(--ro-danger)!important;text-decoration:underline!important;text-underline-offset:3px}}
 </style>
+<style id="ro-w4-20">
+/* W4-20 (10.12) – третий круг аудита (design2 №12–15, 17–19; fresh G3, G12; просьбы W2, W10, W12). Значения – из переменных W4-18. */
+/* Межбуквенный: только у заголовков, по размеру (24+ → −0,02 em, 18–23 → −0,01 em, мельче → 0). Размер определяет скрипт ro-w4-20js (атрибут data-ro-ls). */
+html body [data-ro-ls=h]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:var(--ro-ls-head)!important}
+html body [data-ro-ls=s]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:var(--ro-ls-sub)!important}
+html body [data-ro-ls="0"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:0!important}
+/* Меню кабинета: наведение #F4F9FA без смены текста, текущий #EDF6F7; на планшете и телефоне рамка списка #BCDDE2 */
+@media (hover:hover){html body .shop :is(.acc-side,.acc-list) a:not([aria-current]):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){background:var(--ro-hover)!important;color:var(--ro-ink)!important}}
+html body .shop .acc-side a:is([aria-current]:not([aria-current=false]),.active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;color:var(--ro-ink)!important}
+html body .shop .acc-list:not(#z1):not(#z2):not(#z3):not(#z4){border-color:var(--ro-line)!important}
+/* Галочки (товар «Понадобится для работы», оформление и др.): фокус – то же кольцо */
+html body input:is([type=checkbox],[type=radio]):focus-visible:not(.ro-pm5-nofv):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important;box-shadow:none!important}
+/* Строка поиска на телефоне – одна высота на всех страницах: поле 56, «Найти» 44 (была 60 на главной, 64 в «Создать свой интерьер» и «Моих объектах») */
+html body #design-app form.search:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){min-height:56px!important;height:56px!important}
+html body #ui form.gsearch:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){min-height:56px!important;height:56px!important}
+html body #ui form.gsearch :is(button[type=submit],.go,.btn.pri):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){height:44px!important;min-height:44px!important;border-radius:var(--ro-r-nested)!important;font-size:14px!important;line-height:20px!important;box-shadow:none!important}
+/* Счётчик корзины: на 2 px выше, подпись «Корзина» на 4 px дальше всегда (и при пустой корзине – ничего не сдвигается) – двузначное число не касается слова */
+html body :is(.ut,.nav-link) :is(.cart-count,.cartn):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){top:0!important}
+html body :is(.ut,.nav-link) :is(.cart-label,.label):not(#z1):not(#z2):not(#z3):not(#z4){margin-left:4px!important}
+html body #ui .ut[data-ro-cart]:not(#z1):not(#z2):not(#z3):not(#z4){column-gap:12px!important;gap:12px!important}
+</style>
+<script id="ro-w4-20js">
+/* W4-20: межбуквенный по размеру шрифта – только у заголовков; мелкий текст внутри заголовка («14 м²») – без сжатия */
+(function(){if(window.__roW420)return;window.__roW420=1;
+var SEL='h1,h2,h3,h4,h5,h6,legend,[role=heading],.ro-w5-comph,h4.eg';
+function cls(el){var fs=parseFloat(getComputedStyle(el).fontSize)||16;return fs>=24?'h':fs>=18?'s':'0'}
+function run(){var hs=document.querySelectorAll(SEL);for(var i=0;i<hs.length;i++){var h=hs[i];if(!h.textContent.trim())continue;var c=cls(h);if(h.getAttribute('data-ro-ls')!==c)h.setAttribute('data-ro-ls',c);
+ var k=h.querySelectorAll('*');for(var j=0;j<k.length;j++){var e=k[j];if(e.namespaceURI!=='http://www.w3.org/1999/xhtml'||!e.textContent.trim())continue;var ce=cls(e);if(ce!==c){if(e.getAttribute('data-ro-ls')!==ce)e.setAttribute('data-ro-ls',ce)}else if(e.hasAttribute('data-ro-ls'))e.removeAttribute('data-ro-ls')}}}
+var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true,characterData:true});addEventListener('resize',later);run()})();
+<%/script>
 </body>
 </html>
 </script>
@@ -27653,7 +27709,7 @@ function render(){
  if(keepG)SG.forEach((q,i)=>{const e=u.querySelector(q);if(e&&keepG[i]&&e.scrollTop!==keepG[i])e.scrollTop=keepG[i]});
 }
 /* Типографика по шкале дизайн-бука: у каждого размера шрифта одна высота строки (у 16, 20 и 24 — две), размеров вне шкалы нет. Проверяется после каждой отрисовки, поэтому новые элементы не могут выпасть из шкалы. */
-const TSC={12:[18],13:[20],14:[21,20],15:[24],16:[24,22],18:[25],20:[28,26],24:[29,32],26:[35],28:[35],32:[38],38:[43],44:[49],64:[69]},TSZ={10:12,11:12,17:18,19:20,21:20,22:20,23:24,25:24,27:28,30:32,36:38,40:38};
+const TSC={12:[18],13:[18,20],14:[21,20],15:[22,24],16:[24,22],18:[25,26],20:[28,26],24:[32],26:[35,32],28:[35],32:[38],38:[43],40:[48],44:[49],64:[69]},TSZ={10:12,11:12,17:18,19:20,21:20,22:20,23:24,25:24,27:28,30:32,36:38};
 function normType(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),seen=new Set(),todo=[];let n;
  while(n=tw.nextNode()){const el=n.parentElement;if(!el||seen.has(el)||!n.textContent.trim()||el.closest('svg')||el.closest('.pbadge'))continue;seen.add(el);const cs=getComputedStyle(el),fs=Math.round(parseFloat(cs.fontSize)),lh=parseFloat(cs.lineHeight),nf=TSZ[fs]||fs,o=TSC[nf];if(!o||isNaN(lh))continue;
   const want=lh*nf/fs,nl=o.reduce((a,b)=>Math.abs(b-want)<Math.abs(a-want)?b:a);if(nf!==fs||nl!==Math.round(lh))todo.push([el,nf!==fs?nf:0,nl])}
@@ -30465,7 +30521,7 @@ html body #ui:not(#ro-w4-a){transform:none!important;margin-left:0!important}
 /* W4-3 (G10, Алина 25.11 23:11): подчёркивания нет нигде – ни в покое, ни при наведении. Кликабельный текст при наведении – только цвет #006B79.
    Общее правило для всех частей; вес поднят, чтобы перебить старые правила частей с !important. */
 html body :is(a,button,[role=button],summary,label,a *,button *):not(#ro-w4-a):not(#ro-w4-b):not(#ro-w4-c){text-decoration-line:none!important}
-@media (hover:hover){html body :is(a,button.lnk,button.ro-kc-link,.text-link,.crumbs a,footer a,.site-footer a):not(.button):not(.btn):not(.v-btn):not(.card):not([class*=card]):not(.nv):not(.ut):not(.nav-link):not(.err):not(.danger):hover:not(#ro-w4-a):not(#ro-w4-b){color:#006B79!important}}
+@media (hover:hover){html body :is(a,button.lnk,button.ro-kc-link,.text-link,.crumbs a,footer a,.site-footer a):not(.button):not(.btn):not(.v-btn):not(.card):not([class*=card]):not(.nv):not(.ut):not(.nav-link):not(.err):not(.danger):not(.ro-w2-row):not(.catalog-back):not(.transaction-back):not(.page-back):not(#product-alternatives):not(:is(.department-banner,#category-banner) .text-link):not(:is(.acc-side,.acc-list) a):hover:not(#ro-w4-a):not(#ro-w4-b){color:#006B79!important}}
 </style>
 <style id="ro-w4-4">
 :root{--warm:#EEF5F6;--brand-wash:#EEF5F6;--wash:#EEF5F6}
@@ -32755,9 +32811,9 @@ html body :is(:is(button,a,[role=button])[aria-label^="Закрыть"],.acc-x):
 html body :is(:is(button,a,[role=button])[aria-label^="Закрыть"],.acc-x):not(.gallery-control):not([aria-label*="еню"]):active:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:rgba(21,42,75,.08)!important}
 /* C24: выпадающий список – один вид: белый, контур #BCDDE2, r12, тень, отступ 4; пункты 44, r8, 16/24; выбранный – #EDF6F7 и 600 */
 html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu)):not(#z1):not(#z2):not(#z3):not(#z4){background:#FFFFFF!important;border:1px solid #BCDDE2!important;border-radius:12px!important;box-shadow:0 8px 24px rgba(21,42,75,.12)!important;padding:4px!important}
-html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(#z1):not(#z2):not(#z3):not(#z4){min-height:44px!important;border-radius:8px!important;padding:10px 12px!important;font-size:16px!important;line-height:24px!important;font-weight:400!important;color:#152A4B!important;background:transparent!important}
-@media (hover:hover){html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):hover:not(#z1):not(#z2):not(#z3):not(#z4){background:var(--ro-hover)!important}}
-html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([aria-selected=true],[aria-current],[aria-checked=true],.v-list-item--active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;font-weight:400!important}
+html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(.rsw-it):not(#z1):not(#z2):not(#z3):not(#z4){min-height:44px!important;border-radius:8px!important;padding:10px 12px!important;font-size:16px!important;line-height:24px!important;font-weight:400!important;color:#152A4B!important;background:transparent!important}
+@media (hover:hover){html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(.rsw-it):hover:not(#z1):not(#z2):not(#z3):not(#z4){background:var(--ro-hover)!important}}
+html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([aria-selected=true],[aria-current],[aria-checked=true],.v-list-item--active):not(.rsw-it):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;font-weight:400!important}
 /* C27: размеры кнопок по системе (L 52 · M 48 · S 40) */
 /* полоса «Заказ ждёт оплаты» – кнопка S 40 (была 44) */
 html body .unpaid-strip .button:not(#z1):not(#z2):not(#z3):not(#z4){min-height:40px!important;height:40px!important;padding:0 16px!important;font-size:14px!important;line-height:20px!important}
@@ -33115,8 +33171,8 @@ html body #ui#ui .rsw-sheet .rsw-list:not(#z1):not(#z2):not(#z3){border:0!import
 /* строки левой панели (и шторки «На плане») – один вид на всех этапах: от 56, 8 12, r10, 15/22 600 + 13/18 400 снизу */
 html body #ui#ui aside.pan:has(>.ptitle) .tl:not(.imenu .tl),html body #ui#ui section.sheet[aria-label="Инструменты"] .tl:not(.imenu .tl){display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;width:100%;min-height:56px;height:auto;padding:8px 12px;border-radius:10px;text-align:left;font-size:15px!important;line-height:22px!important;font-weight:600;color:#152A4B;background:transparent}
 html body #ui#ui aside.pan:has(>.ptitle) .tl:not(.imenu .tl)>.mut,html body #ui#ui section.sheet[aria-label="Инструменты"] .tl:not(.imenu .tl)>.mut{display:block;max-width:100%;margin:0!important;font-size:13px!important;line-height:18px!important;font-weight:400;color:#566273;white-space:normal;overflow:visible;text-overflow:clip;text-align:left;overflow-wrap:anywhere}
-@media (hover:hover){html body #ui#ui aside.pan:has(>.ptitle) .tl:hover,html body #ui#ui section.sheet[aria-label="Инструменты"] .tl:hover{background:#F4F9FA}}
-html body #ui#ui aside.pan:has(>.ptitle) .tl[aria-current=true],html body #ui#ui section.sheet[aria-label="Инструменты"] .tl[aria-current=true]{background:#EDF6F7}
+@media (hover:hover){html body #ui#ui aside.pan:has(>.ptitle) .tl:not(.imenu .tl):hover,html body #ui#ui section.sheet[aria-label="Инструменты"] .tl:not(.imenu .tl):hover{background:#F4F9FA}}
+html body #ui#ui aside.pan:has(>.ptitle) .tl:not(.imenu .tl)[aria-current=true],html body #ui#ui section.sheet[aria-label="Инструменты"] .tl:not(.imenu .tl)[aria-current=true]{background:#EDF6F7}
 html body #ui#ui .tl.ro-w1-zr{margin-left:0;display:grid;grid-template-columns:16px 1fr;column-gap:6px;align-items:center}
 /* этапы: наведение #F4F9FA, текущий #EDF6F7 */
 @media (hover:hover){html body #ui#ui .stages .stg:not([aria-current]):not(:disabled):hover{background:#F4F9FA}}
@@ -33139,6 +33195,15 @@ html body #ui#ui .w10opbk{display:inline-flex;align-items:center;gap:4px;height:
 html body #ui#ui .w10opbk svg{width:16px;height:16px}
 /* подписи стен 13/18 при любой ширине (масштаб подписи считается в JS) */
 html body #ui#ui .ctr .plan svg .w10lbl{transform-box:fill-box;transform-origin:center}
+/* W10-8: правая панель ПК – место под полосу прокрутки всегда (ничего не сужается при раскрытии), вкладки «Настройки / ИИ-помощник» закреплены сверху */
+html body #ui#ui:not(.dev-m) aside.pan:not(:has(>.ptitle)){scrollbar-gutter:stable}
+html body #ui#ui:not(.dev-m) aside.pan:not(:has(>.ptitle))>.tabs{position:sticky;top:-16px;z-index:3;background:#fff;box-shadow:0 8px 0 #fff}
+/* W10-8: меню комнаты – галочка выбранной комнаты цветом «выбрано» */
+html body #ui#ui .rsw-it[aria-selected=true]>svg.ic{color:#19CBD8}
+/* W10-8: неактивная «Удалить» / «Удалить контур» не реагирует на наведение */
+@media (hover:hover){html body #ui#ui .ctr .tb button:disabled:hover,html body #ui#ui .ctr .tb button[aria-disabled=true]:hover,html body #ui#ui .ctr .tb .w10dis:hover{background:transparent}}
+/* W10-8: текст пустого списка слева – с той же линии, что заголовок группы и строки (12 px) */
+html body #ui#ui aside.pan:has(>.ptitle) .grp>p.mut,html body #ui#ui section.sheet[aria-label="Инструменты"] .grp>p.mut{padding-left:12px;padding-right:12px}
 </style>
 <script id="ro-w10-1">
 (function(){if(window.__roW10a)return;window.__roW10a=1;var ui=document.getElementById('ui');if(!ui)return;
@@ -33170,7 +33235,7 @@ html body #ui#ui .ctr .plan svg .w10lbl{transform-box:fill-box;transform-origin:
   return '<div class="w10hd"><button type="button" data-w10="back" aria-label="Назад к сериям">'+BK+'</button><b>'+esc(a[1])+'</b></div><div class="w10vl" role="listbox" aria-label="Варианты квартиры">'+
    vs.map(function(v){var on=v[0]===W.v;return '<button type="button" class="rsw-it" role="option" aria-selected="'+on+'" data-w10="var:'+v[0]+'"><span class="rsw-tx"><span class="rsw-n"><span class="rsw-nt">'+esc(v[1].charAt(0).toUpperCase()+v[1].slice(1))+'</span></span><span class="rsw-s">'+area(v)+'</span></span>'+(on?CK:'')+'</button>'}).join('')+'</div>'+
    (function(){var cur=S.E&&S.E.ref?S.objs[S.E.ref[0]]:S.objs[S.cur],empty=cur&&!(cur.rooms||[]).length,blk=!empty&&S.anon&&S.objs.length>=1,msg=blk?'Войдите, чтобы добавить ещё один объект. Текущий объект сохранится.':W.err;
-    return '<div class="w10ft">'+sch+(msg?'<p class="w10info" role="'+(blk?'note':'alert')+'">'+esc(msg)+'</p>':'')+'<button type="button" class="btn pri" data-w10="pick"'+(blk?' disabled aria-disabled="true"':'')+'>Выбрать</button></div>'})()}
+    return '<div class="w10ft">'+sch+(msg?'<p class="w10info" role="'+(blk?'note':'alert')+'">'+esc(msg)+'</p>':'')+(blk?'<button type="button" class="btn pri" data-act="login-open">Войти</button>':'<button type="button" class="btn pri" data-w10="pick">Выбрать</button>')+'</div>'})()}
  function menu(){var o=obj(),L=ui.querySelectorAll('.rsw-pop,.rsw-sheet .rsw-list');if(!L.length){if(!W.pend){W.step=0;W.err=''}return}W.pend=0;
   for(var i=0;i<L.length;i++){var l=L[i],isEst=S.E&&S.E.stage==='est';
    if(W.step){var box=l.querySelector('.w10steps'),key=W.step+'|'+W.a+'|'+W.v+'|'+W.err+'|'+W.oi;
@@ -33239,7 +33304,11 @@ html body #ui#ui .ctr .plan svg .w10lbl{transform-box:fill-box;transform-origin:
   if(d){d.classList.remove('w10hide');var off=!(S.E&&S.E.sel)||d.getAttribute('aria-label')==='Удалить контур';d.classList.toggle('w10dis',off);if(off)d.setAttribute('aria-disabled','true');else d.removeAttribute('aria-disabled')}
   var t=ui.querySelector('.ctr .tb');if(t){var icb=[].filter.call(t.children,function(x){return x.classList.contains('icb')});icb.forEach(function(x,i){x.classList.toggle('w10first',i===0)});
    var sv=[].filter.call(t.children,function(x){return !x.classList.contains('tb-l')&&!x.classList.contains('icb')&&/Сохран|Войдите/.test(x.textContent+(x.getAttribute('aria-label')||''))});
-   [].forEach.call(t.children,function(x){var on=sv.indexOf(x)>=0;if(x.classList.contains('w10sv')!==on)x.classList.toggle('w10sv',on)});if(icb[0])icb[0].classList.toggle('w10solo',!sv.length)}
+   [].forEach.call(t.children,function(x){var on=sv.indexOf(x)>=0;if(x.classList.contains('w10sv')!==on)x.classList.toggle('w10sv',on)});if(icb[0]){icb[0].classList.toggle('w10solo',!sv.length);
+   /* W10-8 (С3): общее правило Р50 даёт «Отменить» margin-left:auto!important, и свободное место делилось пополам – кнопка сохранения ездила при 2D/3D/«Реалистичный». Теперь место слева занимает только кнопка сохранения: она и стрелки стоят у правого края на всех этапах */
+   var want=sv.length&&!ui.classList.contains('dev-m')?'8px':'';
+   /* W10-8: кнопка гостя не помещается (3D + «Реалистичный») – пересчитать короткую подпись W1-30 после раскладки, один раз на состояние */
+   var bx=sv[0];if(bx&&bx.scrollWidth>bx.clientWidth+1&&t.dataset.w10gf!==String(t.clientWidth)+bx.textContent){t.dataset.w10gf=String(t.clientWidth)+bx.textContent;setTimeout(function(){dispatchEvent(new Event('resize'))},0)}if(icb[0].style.marginLeft!==want){if(want)icb[0].style.setProperty('margin-left',want,'important');else icb[0].style.removeProperty('margin-left')}}}
   /* телефон, Смета: три места внизу, «На плане» – неактивное */
   var m=ui.querySelector('nav.mbar');if(m){var est=S.E&&S.E.stage==='est',has=m.querySelector('.w10gap');var vis=[].filter.call(m.children,function(b){return b.tagName==='BUTTON'&&b.offsetParent!==null&&!b.classList.contains('w10gap')}).length;
    if(est&&!has&&vis===2){var tool=m.querySelector('[data-act=sheet-tools]');m.insertAdjacentHTML('afterbegin','<button type="button" class="w10gap" disabled aria-disabled="true" tabindex="-1">'+(tool?tool.innerHTML:'На плане')+'</button>');m.classList.add('w10m3')}else if(!est&&has){has.remove();m.classList.remove('w10m3')}}
@@ -33253,10 +33322,22 @@ html body #ui#ui .ctr .plan svg .w10lbl{transform-box:fill-box;transform-origin:
    if(g.dataset.w10s)return;var fs=parseFloat(getComputedStyle(t).fontSize)||0,ctm=t.getScreenCTM(),k=ctm?Math.hypot(ctm.a,ctm.b):1,px=fs*k;if(!px)return;
    var sc=13/px;g.dataset.w10s='1';if(Math.abs(sc-1)<.04)return;g.classList.add('w10lbl');g.style.transform='scale('+sc.toFixed(3)+')'})}catch(e){}}
  /* аудит 1.3: новая комната – без типовой планировки слева; шаблоны – только справа в «Форма» */
- function home(){if(!isNew())return;ui.querySelectorAll('aside.pan,section.sheet').forEach(function(box){var ms=box.querySelector('.mseg');if(!ms)return;
+ /* W10-8: размеры окон, дверей и ниш слева с единицами, как у мебели */
+ function units(){ui.querySelectorAll('.tl[data-act=op]>.mut').forEach(function(m){var t=m.textContent;if(/^\d+ × \d+$/.test(t.trim()))m.textContent=t.trim()+' см'})}
+ /* W10-8: заголовок шторки меню на телефоне – по уровню (Все объекты / имя объекта / Типовая планировка); неактивные этапы черновика – подсказка */
+ function titles(){try{var h=ui.querySelector('.rsw-sheet #rs-t');if(h){if(!h.dataset.w10o)h.dataset.w10o=h.textContent;var o=S.objs&&S.objs[W.oi],t=W.step==='o1'?'Все объекты':W.step==='o2'?((o&&o.name)||'Объект'):(W.step===1||W.step===2)?'Типовая планировка':h.dataset.w10o;if(h.textContent!==t)h.textContent=t}
+  var nw=isNew();ui.querySelectorAll('.stages .stg').forEach(function(b){var t=nw&&b.disabled?'Станет доступно после «Создать комнату»':'';if((b.getAttribute('title')||'')!==t){if(t)b.setAttribute('title',t);else b.removeAttribute('title')}})}catch(e){}}
+ var NEWS=new WeakSet();
+ function home(){if(!isNew())return;
+  /* W10-8 (B9): телефон – новая комната открывается планом, без шторки «На плане» поверх (в ней пока только подсказка) */
+  try{var E0=S.E;if(E0&&!NEWS.has(E0)){NEWS.add(E0);if(S.dev==='m'&&E0.sheet==='tools'&&!(E0.ops||[]).length){E0.sheet=null;setTimeout(function(){try{render()}catch(x){}},0);return}}}catch(x){}ui.querySelectorAll('aside.pan,section.sheet').forEach(function(box){var ms=box.querySelector('.mseg');if(!ms)return;
    ms.classList.add('w10hide');var tl=box.querySelector('.tpl-list');if(tl)tl.classList.add('w10hide');
-   if(box.querySelector('.w10empty'))return;
-   ms.insertAdjacentHTML('beforebegin','<div class="grp w10empty"><p class="mut sm">Окон, дверей и ниш пока нет. Чтобы добавить, нажмите '+(S.dev==='m'?'+':'«Добавить»')+' над планом.</p></div>')})}
+   /* W10-8: окна и двери, добавленные в черновик, видны в списке сразу (как после «Создать комнату») */
+   var E=S.E,ops=(E&&E.ops)||[],key=ops.map(function(o){return o.id+':'+o.w+':'+(o.kind==='niche'?o.depth:o.h)}).join(',')+'|'+(E&&E.sel&&E.sel.id||'')+'|'+S.dev;
+   var old=box.querySelector('.w10empty');if(old&&old.dataset.k===key)return;
+   var h=ops.length?ops.map(function(o){return '<button type="button" class="tl" data-act="op" data-id="'+o.id+'" aria-current="'+!!(E.sel&&E.sel.id===o.id)+'">'+esc(opName(o))+'<span class="mut">'+(o.kind==='niche'?o.w+' × '+o.depth:o.w+' × '+o.h)+' см</span></button>'}).join('')
+    :'<p class="mut sm">Окон, дверей и ниш пока нет. Чтобы добавить, нажмите '+(S.dev==='m'?'+':'«Добавить»')+' над планом.</p>';
+   if(old)old.remove();ms.insertAdjacentHTML('beforebegin','<div class="grp w10empty" data-k="'+key+'">'+h+'</div>')})}
  /* аудит 1.5: второй вход в конструктор – высота панелей считалась, пока рамка была скрыта; пересчитать, если низ панелей ушёл за экран. Кнопка комнаты – пересчёт после раскладки */
  var rzT=0;function refit(){if(S.dev==='m')return;var g=ui.querySelector('.ed>.grid-c');if(!g)return;var b=g.getBoundingClientRect().bottom,vh=(frameElement?parent.innerHeight-frameElement.getBoundingClientRect().top:innerHeight);
   if(b>vh+2&&Date.now()-rzT>800){rzT=Date.now();try{dispatchEvent(new Event('resize'));parent.dispatchEvent(new Event('resize'))}catch(e){}}
@@ -33268,7 +33349,7 @@ html body #ui#ui .ctr .plan svg .w10lbl{transform-box:fill-box;transform-origin:
    requestAnimationFrame(function(){fix();requestAnimationFrame(fix)});setTimeout(fix,120)}catch(x){}},true);
  /* аудит 7.3: телефон – «Вся комната» в «На плане» не открывает «Настройки» сама (как «Пол»; открывает только человек) */
  window.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('#ui .tl.ro-w11-room');if(!r||S.dev!=='m'||window.__tab)return;var before=S.E&&S.E.sheet;setTimeout(function(){try{if(S.E&&S.E.sheet==='params'&&before!=='params'){S.E.sheet=null;render()}}catch(x){}},0)},true);
- var busy=0;function run(){if(busy)return;busy=1;try{nb();btn();menu();labels();typical();align();audit();tb();home();refit()}catch(e){console.error(e)}busy=0}
+ var busy=0;function run(){if(busy)return;busy=1;try{nb();btn();menu();labels();typical();align();audit();tb();home();units();titles();refit()}catch(e){console.error(e)}busy=0}
  new MutationObserver(run).observe(ui,{childList:true,subtree:true,characterData:true});run();
  /* действия меню */
  window.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#ui [data-w10]'),add=e.target.closest&&e.target.closest('#ui .ro-radd.w10off');
@@ -33294,7 +33375,7 @@ html body #ui#ui .ctr .plan svg .w10lbl{transform-box:fill-box;transform-origin:
  function pick(){var a=(APT||[]).find(function(x){return x[0]===W.a});if(!a||!W.v)return;var vr=(a[4]||[]).find(function(x){return x[0]===W.v});
   var rs;try{rs=JSON.parse(JSON.stringify(aptRooms(a[0],W.v)||[]))}catch(e){rs=[]}if(!rs.length)return;
   /* аудит 2.5: типовая планировка – своя квартира (свой объект). Пустой текущий объект (только что созданный) – заполняем его. Гостю второй объект – только после входа */
-  var cur=S.E&&S.E.ref?S.objs[S.E.ref[0]]:S.objs[S.cur],empty=cur&&!(cur.rooms||[]).length,nmObj='Квартира, '+(vr?vr[1].split(',')[0]:'')+' ('+a[1]+')';
+  var cur=S.E&&S.E.ref?S.objs[S.E.ref[0]]:S.objs[S.cur],empty=cur&&!(cur.rooms||[]).length,nmObj=a[1]+(vr?', '+vr[1].split(',')[0].replace(/\s*«[^»]*»/,''):'');
   if(!empty&&S.anon&&S.objs.length>=1){W.err='Войдите, чтобы добавить ещё один объект. Текущий объект сохранится.';run();return}
   if(!isNew())try{syncRoom(S)}catch(x){}
   var oi;if(empty){oi=S.objs.indexOf(cur)}else{S.objs.push({name:nmObj,rooms:[]});oi=S.objs.length-1}
@@ -33348,19 +33429,32 @@ html body #ui#ui .w10db[hidden]{display:none!important}
   if(E.closed&&E.pts.length>2){
    var P='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
    var add='<div class="w10add">'+[['win','Окно'],['door','Дверь'],['niche','Ниша']].map(function(k){return '<button type="button" class="btn" data-act="add-k" data-k="'+k[0]+'" aria-pressed="'+(E.add===k[0])+'">'+P+k[1]+'</button>'}).join('')+'</div>';
-   var opts=[['','Выберите форму']].concat(TPL.map(function(t){return [t.id,t.name]})),cur=E.mode==='tpl'?(E.tpl||''):'';
+   var cur=shapeOf(E),opts=[['',cur?'Выберите форму':'Своя форма']].concat(TPL.map(function(t){return [t.id,t.name]}));
    var shape=sel('w10','shape','Форма',cur,opts)+(E.ops&&E.ops.length?'<p class="w10warn">Другая форма уберёт окна и двери. Вернуть – «Отменить» над планом.</p>':'');
    var w=h.indexOf('<div class="grp walls">');var walls=w>=0?h.slice(w):'';if(w>=0)h=h.slice(0,w);h=dims(E,h,add,shape+walls)}
   else if(E.phase==='create'){var opts2=[['','Выберите форму']].concat(TPL.map(function(t){return [t.id,t.name]}));h=dims(E,h,'',sel('w10','shape','Форма',E.mode==='tpl'?(E.tpl||''):'',opts2))}
  }catch(e){console.error(e)}return h};
+/* форма комнаты по контуру: шаблон, если контур совпадает с ним (комната из интерьера, типовой квартиры) */
+ function shapeOf(E){if(E.mode==='tpl'&&E.tpl)return E.tpl;var P=E.pts||[];if(!E.closed||P.length<3)return '';var b=bbox(P);if(!(b.w>0&&b.h>0))return '';
+  var x0=Math.min.apply(null,P.map(function(q){return q[0]!=null?q[0]:q.x})),y0=Math.min.apply(null,P.map(function(q){return q[1]!=null?q[1]:q.y}));
+  var N=P.map(function(q){var x=q[0]!=null?q[0]:q.x,y=q[1]!=null?q[1]:q.y;return [(x-x0)/b.w,(y-y0)/b.h]});
+  function same(A,B){if(A.length!==B.length)return false;return A.every(function(a){return B.some(function(c){return Math.abs(a[0]-c[0])<.03&&Math.abs(a[1]-c[1])<.03})})}
+  var m=TPL.filter(function(t){return same(N,t.p)});if(!m.length)return '';if(m.length===1)return m[0].id;
+  var r=b.w/b.h,best=m[0],d=1e9;m.forEach(function(t){var e=Math.abs(Math.log(r/(t.w/t.l)));if(e<d){d=e;best=t}});return best.id}
  /* миниатюры форм в списке */
  var ui=document.getElementById('ui');if(ui)new MutationObserver(function(){ui.querySelectorAll('.room-option[data-m=w10]:not(.w10d)').forEach(function(b){b.classList.add('w10d');var t=TPL.find(function(x){return x.id===b.dataset.v}),dl=b.querySelector('.dl');if(t&&dl)dl.insertAdjacentHTML('afterbegin',shp(t))})}).observe(ui,{childList:true,subtree:true});
  /* выбор формы: та же логика, что у шаблонов слева, размеры – как у комнаты сейчас; шаг в истории, «Отменить» вернёт */
  window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ui [data-act=dd-pick][data-m=w10]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
-  var E=S.E,id=b.dataset.v;S.dd=null;if(!E||!id||(E.mode==='tpl'&&E.tpl===id)){render();return}
+  var E=S.E,id=b.dataset.v;S.dd=null;if(!E||!id||shapeOf(E)===id){render();return}
   if(id==='own'){if(E.phase==='create'&&E.mode!=='own'){setMode(E,'own');E.view='2d'}render();return}var t=TPL.find(function(x){return x.id===id});if(!t){render();return}
   var bb=E.pts.length>2?bbox(E.pts):null;if(E.mode!=='tpl')E.mode='tpl';pickTpl(E,id);if(bb&&bb.w>0&&bb.h>0){E.W=Math.round(bb.w);E.L=Math.round(bb.h);E.pts=scaleTpl(t,E.W,E.L)}
   try{render()}catch(x){console.error(x)}},true);
+ /* телефон: «+ Окно / Дверь / Ниша» в шторке – шторка закрывается, видно план и подсказку «нажмите на стену» (как у «+» над планом) */
+ window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ui.dev-m section.sheet .w10add [data-act=add-k]');if(!b)return;
+  setTimeout(function(){var E=S.E;if(E&&E.add&&E.sheet){E.sheet=null;E.kb=false;try{render()}catch(x){console.error(x)}}},0)},true);
+ /* черновик комнаты: пустое название не остаётся пустым – при уходе из поля возвращается название по типу (оно и будет у комнаты) */
+ window.addEventListener('change',function(e){var t=e.target;if(!t||t.id!=='f-room-name')return;var E=S.E;if(!E||E.phase!=='create'||String(t.value).trim())return;
+  setTimeout(function(){E.nameDraft=null;E.nameTouched=false;if(!E.name||E.name==='Новая комната')E.name=(typeof uniqName==='function'&&typeof typeName==='function')?uniqName(typeName(E.type)||'Комната'):'Комната';try{render()}catch(x){console.error(x)}},0)},true);
 })();
 <%/script>
 <style id="ro-w1-39-css">
@@ -34459,7 +34553,7 @@ html body .pg.ro-w8 article.room:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){bo
 html body :is(a,button,[role=button],[role=tab],[role=menuitem],[role=option],summary,label,.v-btn,.v-list-item,[tabindex]:not([tabindex="-1"])):focus-visible:not(.ro-pm5-nofv):not(input):not(select):not(textarea):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important;box-shadow:none!important}
 html body #transaction .ro-w3-seg input:focus-visible:not(.ro-pm5-nofv)+span:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important}
 /* 2. Кнопки – вес 600, межбуквенный 0; тень бирюзовой тише (в W4-btn/W4-4 заменена на месте) */
-html body :is(.button,.btn,.v-btn,#search-submit,#ui .cmp .go,.icon-button):not(.text-link):not(.link-button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:var(--ro-btn-weight)!important;letter-spacing:0!important}
+html body :is(.button,.btn,.v-btn,#search-submit,#ui .cmp .go,.icon-button,.catalog-back,.transaction-back,.page-back,#product-alternatives,:is(.department-banner,#category-banner) .text-link,.open-filters,.estimate-toggle):not(.link-button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:var(--ro-btn-weight)!important;letter-spacing:0!important}
 html body :is(.button,.btn,.v-btn) :is(.v-btn__content,span:not(.cart-count):not(.cartn):not(.badge)):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:inherit!important;letter-spacing:inherit!important}
 /* «Найти» внутри поля – вложенное r8, 14/20 600, без тени; поле 56, кнопка 44 (ПК и телефон) */
 html body :is(#search-submit,#design-app form.search .v-btn):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border-radius:var(--ro-r-nested)!important;font-size:14px!important;line-height:20px!important;box-shadow:none!important;height:44px!important;min-height:44px!important}
@@ -34471,14 +34565,11 @@ html body :is(.nv,.ut,.nav-link,.site-nav a)[aria-current]:not([aria-current=fal
 html body :is(.nv,.ut,.nav-link,.site-nav a):hover svg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){color:inherit!important;stroke:currentColor!important}}
 /* 4. Значки – линия 1,75 (только значки 24×24, планы и рисунки не трогаем) */
 html body svg[viewBox="0 0 24 24"]:not([stroke-width="0"]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){stroke-width:var(--ro-icon-stroke)!important}
-/* 5. Заголовки – межбуквенный одной формулой: 24 и крупнее −0,02 em, 20 и меньше −0,01 em; 24/32 везде */
-html body :is(h1,h2):not(.sr-only):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){letter-spacing:var(--ro-ls-head)!important}
-html body h3:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){letter-spacing:var(--ro-ls-sub)!important}
-html body .shop #transaction legend:not(#z1):not(#z2):not(#z3):not(#z4){line-height:32px!important;letter-spacing:var(--ro-ls-head)!important}
+html body .shop #transaction legend:not(#z1):not(#z2):not(#z3):not(#z4){line-height:32px!important}
 /* 6. Надзаголовок главной – 14/20 600 #006B79, обычный регистр */
 html body .ro-w2-hkicker:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){font-size:14px!important;line-height:20px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--ro-link)!important}
 /* 7. Выбранная миниатюра товара – 2 px #19CBD8 (рамка + 1 px внутри, размер не меняется) */
-html body #gallery-thumbs .gallery-thumb:is([aria-current=true],[aria-selected=true],[aria-pressed=true],.active,.is-active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:var(--ro-accent)!important;box-shadow:inset 0 0 0 1px var(--ro-accent)!important}
+html body #gallery-thumbs .gallery-thumb:is([aria-current=true],[aria-selected=true],[aria-pressed=true],.active,.is-active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-width:1px!important;border-color:var(--ro-accent)!important;box-shadow:inset 0 0 0 1px var(--ro-accent)!important}
 /* 8. Полоса «Заказ ждёт оплаты» – кнопка 48, 16/24 600 */
 html body .unpaid-inner :is(.button,a.button,button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){height:48px!important;min-height:48px!important;font-size:16px!important;line-height:24px!important}
 /* 9. Счётчик на товаре – высотой с «В корзину»: ПК 52, телефон 48 (как кнопки W4-17) */
@@ -34607,6 +34698,37 @@ html body #ui .ro-w11-cpl label.chk>span em.wet{color:#A32637}
  /* другие слои оборачивают эти функции после загрузки – первые 10 с держим свой слой снаружи (повтор в цепочке безвреден) */
  var n=0,iv=setInterval(function(){wrap();if(++n>25)clearInterval(iv)},400);wrap();
 })();
+<%/script>
+<style id="ro-w4-20">
+/* W4-20 (10.12) – третий круг аудита (design2 №12–15, 17–19; fresh G3, G12; просьбы W2, W10, W12). Значения – из переменных W4-18. */
+/* Межбуквенный: только у заголовков, по размеру (24+ → −0,02 em, 18–23 → −0,01 em, мельче → 0). Размер определяет скрипт ro-w4-20js (атрибут data-ro-ls). */
+html body [data-ro-ls=h]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:var(--ro-ls-head)!important}
+html body [data-ro-ls=s]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:var(--ro-ls-sub)!important}
+html body [data-ro-ls="0"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:0!important}
+/* Меню кабинета: наведение #F4F9FA без смены текста, текущий #EDF6F7; на планшете и телефоне рамка списка #BCDDE2 */
+@media (hover:hover){html body .shop :is(.acc-side,.acc-list) a:not([aria-current]):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){background:var(--ro-hover)!important;color:var(--ro-ink)!important}}
+html body .shop .acc-side a:is([aria-current]:not([aria-current=false]),.active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;color:var(--ro-ink)!important}
+html body .shop .acc-list:not(#z1):not(#z2):not(#z3):not(#z4){border-color:var(--ro-line)!important}
+/* Галочки (товар «Понадобится для работы», оформление и др.): фокус – то же кольцо */
+html body input:is([type=checkbox],[type=radio]):focus-visible:not(.ro-pm5-nofv):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important;box-shadow:none!important}
+/* Строка поиска на телефоне – одна высота на всех страницах: поле 56, «Найти» 44 (была 60 на главной, 64 в «Создать свой интерьер» и «Моих объектах») */
+html body #design-app form.search:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){min-height:56px!important;height:56px!important}
+html body #ui form.gsearch:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){min-height:56px!important;height:56px!important}
+html body #ui form.gsearch :is(button[type=submit],.go,.btn.pri):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){height:44px!important;min-height:44px!important;border-radius:var(--ro-r-nested)!important;font-size:14px!important;line-height:20px!important;box-shadow:none!important}
+/* Счётчик корзины: на 2 px выше, подпись «Корзина» на 4 px дальше всегда (и при пустой корзине – ничего не сдвигается) – двузначное число не касается слова */
+html body :is(.ut,.nav-link) :is(.cart-count,.cartn):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){top:0!important}
+html body :is(.ut,.nav-link) :is(.cart-label,.label):not(#z1):not(#z2):not(#z3):not(#z4){margin-left:4px!important}
+html body #ui .ut[data-ro-cart]:not(#z1):not(#z2):not(#z3):not(#z4){column-gap:12px!important;gap:12px!important}
+</style>
+<script id="ro-w4-20js">
+/* W4-20: межбуквенный по размеру шрифта – только у заголовков; мелкий текст внутри заголовка («14 м²») – без сжатия */
+(function(){if(window.__roW420)return;window.__roW420=1;
+var SEL='h1,h2,h3,h4,h5,h6,legend,[role=heading],.ro-w5-comph,h4.eg';
+function cls(el){var fs=parseFloat(getComputedStyle(el).fontSize)||16;return fs>=24?'h':fs>=18?'s':'0'}
+function run(){var hs=document.querySelectorAll(SEL);for(var i=0;i<hs.length;i++){var h=hs[i];if(!h.textContent.trim())continue;var c=cls(h);if(h.getAttribute('data-ro-ls')!==c)h.setAttribute('data-ro-ls',c);
+ var k=h.querySelectorAll('*');for(var j=0;j<k.length;j++){var e=k[j];if(e.namespaceURI!=='http://www.w3.org/1999/xhtml'||!e.textContent.trim())continue;var ce=cls(e);if(ce!==c){if(e.getAttribute('data-ro-ls')!==ce)e.setAttribute('data-ro-ls',ce)}else if(e.hasAttribute('data-ro-ls'))e.removeAttribute('data-ro-ls')}}}
+var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true,characterData:true});addEventListener('resize',later);run()})();
 <%/script>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
@@ -39497,7 +39619,7 @@ html body #ui:not(#ro-w4-a){transform:none!important;margin-left:0!important}
 /* W4-3 (G10, Алина 25.11 23:11): подчёркивания нет нигде – ни в покое, ни при наведении. Кликабельный текст при наведении – только цвет #006B79.
    Общее правило для всех частей; вес поднят, чтобы перебить старые правила частей с !important. */
 html body :is(a,button,[role=button],summary,label,a *,button *):not(#ro-w4-a):not(#ro-w4-b):not(#ro-w4-c){text-decoration-line:none!important}
-@media (hover:hover){html body :is(a,button.lnk,button.ro-kc-link,.text-link,.crumbs a,footer a,.site-footer a):not(.button):not(.btn):not(.v-btn):not(.card):not([class*=card]):not(.nv):not(.ut):not(.nav-link):not(.err):not(.danger):hover:not(#ro-w4-a):not(#ro-w4-b){color:#006B79!important}}
+@media (hover:hover){html body :is(a,button.lnk,button.ro-kc-link,.text-link,.crumbs a,footer a,.site-footer a):not(.button):not(.btn):not(.v-btn):not(.card):not([class*=card]):not(.nv):not(.ut):not(.nav-link):not(.err):not(.danger):not(.ro-w2-row):not(.catalog-back):not(.transaction-back):not(.page-back):not(#product-alternatives):not(:is(.department-banner,#category-banner) .text-link):not(:is(.acc-side,.acc-list) a):hover:not(#ro-w4-a):not(#ro-w4-b){color:#006B79!important}}
 </style>
 <style id="ro-w4-4">
 :root{--warm:#EEF5F6;--brand-wash:#EEF5F6;--wash:#EEF5F6}
@@ -39730,9 +39852,9 @@ html body :is(:is(button,a,[role=button])[aria-label^="Закрыть"],.acc-x):
 html body :is(:is(button,a,[role=button])[aria-label^="Закрыть"],.acc-x):not(.gallery-control):not([aria-label*="еню"]):active:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:rgba(21,42,75,.08)!important}
 /* C24: выпадающий список – один вид: белый, контур #BCDDE2, r12, тень, отступ 4; пункты 44, r8, 16/24; выбранный – #EDF6F7 и 600 */
 html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu)):not(#z1):not(#z2):not(#z3):not(#z4){background:#FFFFFF!important;border:1px solid #BCDDE2!important;border-radius:12px!important;box-shadow:0 8px 24px rgba(21,42,75,.12)!important;padding:4px!important}
-html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(#z1):not(#z2):not(#z3):not(#z4){min-height:44px!important;border-radius:8px!important;padding:10px 12px!important;font-size:16px!important;line-height:24px!important;font-weight:400!important;color:#152A4B!important;background:transparent!important}
-@media (hover:hover){html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):hover:not(#z1):not(#z2):not(#z3):not(#z4){background:var(--ro-hover)!important}}
-html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([aria-selected=true],[aria-current],[aria-checked=true],.v-list-item--active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;font-weight:400!important}
+html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(.rsw-it):not(#z1):not(#z2):not(#z3):not(#z4){min-height:44px!important;border-radius:8px!important;padding:10px 12px!important;font-size:16px!important;line-height:24px!important;font-weight:400!important;color:#152A4B!important;background:transparent!important}
+@media (hover:hover){html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(.rsw-it):hover:not(#z1):not(#z2):not(#z3):not(#z4){background:var(--ro-hover)!important}}
+html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([aria-selected=true],[aria-current],[aria-checked=true],.v-list-item--active):not(.rsw-it):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;font-weight:400!important}
 /* C27: размеры кнопок по системе (L 52 · M 48 · S 40) */
 /* полоса «Заказ ждёт оплаты» – кнопка S 40 (была 44) */
 html body .unpaid-strip .button:not(#z1):not(#z2):not(#z3):not(#z4){min-height:40px!important;height:40px!important;padding:0 16px!important;font-size:14px!important;line-height:20px!important}
@@ -39825,7 +39947,7 @@ new MutationObserver(later).observe(document.documentElement,{childList:true,sub
 html body :is(a,button,[role=button],[role=tab],[role=menuitem],[role=option],summary,label,.v-btn,.v-list-item,[tabindex]:not([tabindex="-1"])):focus-visible:not(.ro-pm5-nofv):not(input):not(select):not(textarea):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important;box-shadow:none!important}
 html body #transaction .ro-w3-seg input:focus-visible:not(.ro-pm5-nofv)+span:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important}
 /* 2. Кнопки – вес 600, межбуквенный 0; тень бирюзовой тише (в W4-btn/W4-4 заменена на месте) */
-html body :is(.button,.btn,.v-btn,#search-submit,#ui .cmp .go,.icon-button):not(.text-link):not(.link-button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:var(--ro-btn-weight)!important;letter-spacing:0!important}
+html body :is(.button,.btn,.v-btn,#search-submit,#ui .cmp .go,.icon-button,.catalog-back,.transaction-back,.page-back,#product-alternatives,:is(.department-banner,#category-banner) .text-link,.open-filters,.estimate-toggle):not(.link-button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:var(--ro-btn-weight)!important;letter-spacing:0!important}
 html body :is(.button,.btn,.v-btn) :is(.v-btn__content,span:not(.cart-count):not(.cartn):not(.badge)):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:inherit!important;letter-spacing:inherit!important}
 /* «Найти» внутри поля – вложенное r8, 14/20 600, без тени; поле 56, кнопка 44 (ПК и телефон) */
 html body :is(#search-submit,#design-app form.search .v-btn):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border-radius:var(--ro-r-nested)!important;font-size:14px!important;line-height:20px!important;box-shadow:none!important;height:44px!important;min-height:44px!important}
@@ -39837,14 +39959,11 @@ html body :is(.nv,.ut,.nav-link,.site-nav a)[aria-current]:not([aria-current=fal
 html body :is(.nv,.ut,.nav-link,.site-nav a):hover svg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){color:inherit!important;stroke:currentColor!important}}
 /* 4. Значки – линия 1,75 (только значки 24×24, планы и рисунки не трогаем) */
 html body svg[viewBox="0 0 24 24"]:not([stroke-width="0"]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){stroke-width:var(--ro-icon-stroke)!important}
-/* 5. Заголовки – межбуквенный одной формулой: 24 и крупнее −0,02 em, 20 и меньше −0,01 em; 24/32 везде */
-html body :is(h1,h2):not(.sr-only):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){letter-spacing:var(--ro-ls-head)!important}
-html body h3:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){letter-spacing:var(--ro-ls-sub)!important}
-html body .shop #transaction legend:not(#z1):not(#z2):not(#z3):not(#z4){line-height:32px!important;letter-spacing:var(--ro-ls-head)!important}
+html body .shop #transaction legend:not(#z1):not(#z2):not(#z3):not(#z4){line-height:32px!important}
 /* 6. Надзаголовок главной – 14/20 600 #006B79, обычный регистр */
 html body .ro-w2-hkicker:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){font-size:14px!important;line-height:20px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--ro-link)!important}
 /* 7. Выбранная миниатюра товара – 2 px #19CBD8 (рамка + 1 px внутри, размер не меняется) */
-html body #gallery-thumbs .gallery-thumb:is([aria-current=true],[aria-selected=true],[aria-pressed=true],.active,.is-active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:var(--ro-accent)!important;box-shadow:inset 0 0 0 1px var(--ro-accent)!important}
+html body #gallery-thumbs .gallery-thumb:is([aria-current=true],[aria-selected=true],[aria-pressed=true],.active,.is-active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-width:1px!important;border-color:var(--ro-accent)!important;box-shadow:inset 0 0 0 1px var(--ro-accent)!important}
 /* 8. Полоса «Заказ ждёт оплаты» – кнопка 48, 16/24 600 */
 html body .unpaid-inner :is(.button,a.button,button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){height:48px!important;min-height:48px!important;font-size:16px!important;line-height:24px!important}
 /* 9. Счётчик на товаре – высотой с «В корзину»: ПК 52, телефон 48 (как кнопки W4-17) */
@@ -39853,6 +39972,37 @@ html body #detail .purchase-row .cart-stepper:not(#z1):not(#z2):not(#z3):not(#z4
 /* 10. Удаление – при наведении тот же красный + подчёркивание */
 @media (hover:hover){html body :is(.lnk.err,.danger,.ro-w11-red,.ro-w12-del,.text-link.danger):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){color:var(--ro-danger)!important;text-decoration:underline!important;text-underline-offset:3px}}
 </style>
+<style id="ro-w4-20">
+/* W4-20 (10.12) – третий круг аудита (design2 №12–15, 17–19; fresh G3, G12; просьбы W2, W10, W12). Значения – из переменных W4-18. */
+/* Межбуквенный: только у заголовков, по размеру (24+ → −0,02 em, 18–23 → −0,01 em, мельче → 0). Размер определяет скрипт ro-w4-20js (атрибут data-ro-ls). */
+html body [data-ro-ls=h]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:var(--ro-ls-head)!important}
+html body [data-ro-ls=s]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:var(--ro-ls-sub)!important}
+html body [data-ro-ls="0"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:0!important}
+/* Меню кабинета: наведение #F4F9FA без смены текста, текущий #EDF6F7; на планшете и телефоне рамка списка #BCDDE2 */
+@media (hover:hover){html body .shop :is(.acc-side,.acc-list) a:not([aria-current]):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){background:var(--ro-hover)!important;color:var(--ro-ink)!important}}
+html body .shop .acc-side a:is([aria-current]:not([aria-current=false]),.active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;color:var(--ro-ink)!important}
+html body .shop .acc-list:not(#z1):not(#z2):not(#z3):not(#z4){border-color:var(--ro-line)!important}
+/* Галочки (товар «Понадобится для работы», оформление и др.): фокус – то же кольцо */
+html body input:is([type=checkbox],[type=radio]):focus-visible:not(.ro-pm5-nofv):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important;box-shadow:none!important}
+/* Строка поиска на телефоне – одна высота на всех страницах: поле 56, «Найти» 44 (была 60 на главной, 64 в «Создать свой интерьер» и «Моих объектах») */
+html body #design-app form.search:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){min-height:56px!important;height:56px!important}
+html body #ui form.gsearch:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){min-height:56px!important;height:56px!important}
+html body #ui form.gsearch :is(button[type=submit],.go,.btn.pri):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){height:44px!important;min-height:44px!important;border-radius:var(--ro-r-nested)!important;font-size:14px!important;line-height:20px!important;box-shadow:none!important}
+/* Счётчик корзины: на 2 px выше, подпись «Корзина» на 4 px дальше всегда (и при пустой корзине – ничего не сдвигается) – двузначное число не касается слова */
+html body :is(.ut,.nav-link) :is(.cart-count,.cartn):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){top:0!important}
+html body :is(.ut,.nav-link) :is(.cart-label,.label):not(#z1):not(#z2):not(#z3):not(#z4){margin-left:4px!important}
+html body #ui .ut[data-ro-cart]:not(#z1):not(#z2):not(#z3):not(#z4){column-gap:12px!important;gap:12px!important}
+</style>
+<script id="ro-w4-20js">
+/* W4-20: межбуквенный по размеру шрифта – только у заголовков; мелкий текст внутри заголовка («14 м²») – без сжатия */
+(function(){if(window.__roW420)return;window.__roW420=1;
+var SEL='h1,h2,h3,h4,h5,h6,legend,[role=heading],.ro-w5-comph,h4.eg';
+function cls(el){var fs=parseFloat(getComputedStyle(el).fontSize)||16;return fs>=24?'h':fs>=18?'s':'0'}
+function run(){var hs=document.querySelectorAll(SEL);for(var i=0;i<hs.length;i++){var h=hs[i];if(!h.textContent.trim())continue;var c=cls(h);if(h.getAttribute('data-ro-ls')!==c)h.setAttribute('data-ro-ls',c);
+ var k=h.querySelectorAll('*');for(var j=0;j<k.length;j++){var e=k[j];if(e.namespaceURI!=='http://www.w3.org/1999/xhtml'||!e.textContent.trim())continue;var ce=cls(e);if(ce!==c){if(e.getAttribute('data-ro-ls')!==ce)e.setAttribute('data-ro-ls',ce)}else if(e.hasAttribute('data-ro-ls'))e.removeAttribute('data-ro-ls')}}}
+var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true,characterData:true});addEventListener('resize',later);run()})();
+<%/script>
 </body>
 </html>
 </script>
@@ -41732,7 +41882,7 @@ html body #ui:not(#ro-w4-a){transform:none!important;margin-left:0!important}
 /* W4-3 (G10, Алина 25.11 23:11): подчёркивания нет нигде – ни в покое, ни при наведении. Кликабельный текст при наведении – только цвет #006B79.
    Общее правило для всех частей; вес поднят, чтобы перебить старые правила частей с !important. */
 html body :is(a,button,[role=button],summary,label,a *,button *):not(#ro-w4-a):not(#ro-w4-b):not(#ro-w4-c){text-decoration-line:none!important}
-@media (hover:hover){html body :is(a,button.lnk,button.ro-kc-link,.text-link,.crumbs a,footer a,.site-footer a):not(.button):not(.btn):not(.v-btn):not(.card):not([class*=card]):not(.nv):not(.ut):not(.nav-link):not(.err):not(.danger):hover:not(#ro-w4-a):not(#ro-w4-b){color:#006B79!important}}
+@media (hover:hover){html body :is(a,button.lnk,button.ro-kc-link,.text-link,.crumbs a,footer a,.site-footer a):not(.button):not(.btn):not(.v-btn):not(.card):not([class*=card]):not(.nv):not(.ut):not(.nav-link):not(.err):not(.danger):not(.ro-w2-row):not(.catalog-back):not(.transaction-back):not(.page-back):not(#product-alternatives):not(:is(.department-banner,#category-banner) .text-link):not(:is(.acc-side,.acc-list) a):hover:not(#ro-w4-a):not(#ro-w4-b){color:#006B79!important}}
 </style>
 <style id="ro-w4-4">
 :root{--warm:#EEF5F6;--brand-wash:#EEF5F6;--wash:#EEF5F6}
@@ -41966,9 +42116,9 @@ html body :is(:is(button,a,[role=button])[aria-label^="Закрыть"],.acc-x):
 html body :is(:is(button,a,[role=button])[aria-label^="Закрыть"],.acc-x):not(.gallery-control):not([aria-label*="еню"]):active:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:rgba(21,42,75,.08)!important}
 /* C24: выпадающий список – один вид: белый, контур #BCDDE2, r12, тень, отступ 4; пункты 44, r8, 16/24; выбранный – #EDF6F7 и 600 */
 html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu)):not(#z1):not(#z2):not(#z3):not(#z4){background:#FFFFFF!important;border:1px solid #BCDDE2!important;border-radius:12px!important;box-shadow:0 8px 24px rgba(21,42,75,.12)!important;padding:4px!important}
-html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(#z1):not(#z2):not(#z3):not(#z4){min-height:44px!important;border-radius:8px!important;padding:10px 12px!important;font-size:16px!important;line-height:24px!important;font-weight:400!important;color:#152A4B!important;background:transparent!important}
-@media (hover:hover){html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):hover:not(#z1):not(#z2):not(#z3):not(#z4){background:var(--ro-hover)!important}}
-html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([aria-selected=true],[aria-current],[aria-checked=true],.v-list-item--active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;font-weight:400!important}
+html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(.rsw-it):not(#z1):not(#z2):not(#z3):not(#z4){min-height:44px!important;border-radius:8px!important;padding:10px 12px!important;font-size:16px!important;line-height:24px!important;font-weight:400!important;color:#152A4B!important;background:transparent!important}
+@media (hover:hover){html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([role=option],[role=menuitem],button,a,.v-list-item):not(.rsw-it):hover:not(#z1):not(#z2):not(#z3):not(#z4){background:var(--ro-hover)!important}}
+html body :is(.room-options,[role=listbox],.v-menu>.v-overlay__content>.v-list,#ui [role=menu]:not(.mmenu))>:is([aria-selected=true],[aria-current],[aria-checked=true],.v-list-item--active):not(.rsw-it):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;font-weight:400!important}
 /* C27: размеры кнопок по системе (L 52 · M 48 · S 40) */
 /* полоса «Заказ ждёт оплаты» – кнопка S 40 (была 44) */
 html body .unpaid-strip .button:not(#z1):not(#z2):not(#z3):not(#z4){min-height:40px!important;height:40px!important;padding:0 16px!important;font-size:14px!important;line-height:20px!important}
@@ -42061,7 +42211,7 @@ new MutationObserver(later).observe(document.documentElement,{childList:true,sub
 html body :is(a,button,[role=button],[role=tab],[role=menuitem],[role=option],summary,label,.v-btn,.v-list-item,[tabindex]:not([tabindex="-1"])):focus-visible:not(.ro-pm5-nofv):not(input):not(select):not(textarea):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important;box-shadow:none!important}
 html body #transaction .ro-w3-seg input:focus-visible:not(.ro-pm5-nofv)+span:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important}
 /* 2. Кнопки – вес 600, межбуквенный 0; тень бирюзовой тише (в W4-btn/W4-4 заменена на месте) */
-html body :is(.button,.btn,.v-btn,#search-submit,#ui .cmp .go,.icon-button):not(.text-link):not(.link-button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:var(--ro-btn-weight)!important;letter-spacing:0!important}
+html body :is(.button,.btn,.v-btn,#search-submit,#ui .cmp .go,.icon-button,.catalog-back,.transaction-back,.page-back,#product-alternatives,:is(.department-banner,#category-banner) .text-link,.open-filters,.estimate-toggle):not(.link-button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:var(--ro-btn-weight)!important;letter-spacing:0!important}
 html body :is(.button,.btn,.v-btn) :is(.v-btn__content,span:not(.cart-count):not(.cartn):not(.badge)):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){font-weight:inherit!important;letter-spacing:inherit!important}
 /* «Найти» внутри поля – вложенное r8, 14/20 600, без тени; поле 56, кнопка 44 (ПК и телефон) */
 html body :is(#search-submit,#design-app form.search .v-btn):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){border-radius:var(--ro-r-nested)!important;font-size:14px!important;line-height:20px!important;box-shadow:none!important;height:44px!important;min-height:44px!important}
@@ -42073,14 +42223,11 @@ html body :is(.nv,.ut,.nav-link,.site-nav a)[aria-current]:not([aria-current=fal
 html body :is(.nv,.ut,.nav-link,.site-nav a):hover svg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){color:inherit!important;stroke:currentColor!important}}
 /* 4. Значки – линия 1,75 (только значки 24×24, планы и рисунки не трогаем) */
 html body svg[viewBox="0 0 24 24"]:not([stroke-width="0"]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){stroke-width:var(--ro-icon-stroke)!important}
-/* 5. Заголовки – межбуквенный одной формулой: 24 и крупнее −0,02 em, 20 и меньше −0,01 em; 24/32 везде */
-html body :is(h1,h2):not(.sr-only):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){letter-spacing:var(--ro-ls-head)!important}
-html body h3:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){letter-spacing:var(--ro-ls-sub)!important}
-html body .shop #transaction legend:not(#z1):not(#z2):not(#z3):not(#z4){line-height:32px!important;letter-spacing:var(--ro-ls-head)!important}
+html body .shop #transaction legend:not(#z1):not(#z2):not(#z3):not(#z4){line-height:32px!important}
 /* 6. Надзаголовок главной – 14/20 600 #006B79, обычный регистр */
 html body .ro-w2-hkicker:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){font-size:14px!important;line-height:20px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--ro-link)!important}
 /* 7. Выбранная миниатюра товара – 2 px #19CBD8 (рамка + 1 px внутри, размер не меняется) */
-html body #gallery-thumbs .gallery-thumb:is([aria-current=true],[aria-selected=true],[aria-pressed=true],.active,.is-active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-color:var(--ro-accent)!important;box-shadow:inset 0 0 0 1px var(--ro-accent)!important}
+html body #gallery-thumbs .gallery-thumb:is([aria-current=true],[aria-selected=true],[aria-pressed=true],.active,.is-active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){border-width:1px!important;border-color:var(--ro-accent)!important;box-shadow:inset 0 0 0 1px var(--ro-accent)!important}
 /* 8. Полоса «Заказ ждёт оплаты» – кнопка 48, 16/24 600 */
 html body .unpaid-inner :is(.button,a.button,button):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){height:48px!important;min-height:48px!important;font-size:16px!important;line-height:24px!important}
 /* 9. Счётчик на товаре – высотой с «В корзину»: ПК 52, телефон 48 (как кнопки W4-17) */
@@ -42089,6 +42236,37 @@ html body #detail .purchase-row .cart-stepper:not(#z1):not(#z2):not(#z3):not(#z4
 /* 10. Удаление – при наведении тот же красный + подчёркивание */
 @media (hover:hover){html body :is(.lnk.err,.danger,.ro-w11-red,.ro-w12-del,.text-link.danger):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){color:var(--ro-danger)!important;text-decoration:underline!important;text-underline-offset:3px}}
 </style>
+<style id="ro-w4-20">
+/* W4-20 (10.12) – третий круг аудита (design2 №12–15, 17–19; fresh G3, G12; просьбы W2, W10, W12). Значения – из переменных W4-18. */
+/* Межбуквенный: только у заголовков, по размеру (24+ → −0,02 em, 18–23 → −0,01 em, мельче → 0). Размер определяет скрипт ro-w4-20js (атрибут data-ro-ls). */
+html body [data-ro-ls=h]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:var(--ro-ls-head)!important}
+html body [data-ro-ls=s]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:var(--ro-ls-sub)!important}
+html body [data-ro-ls="0"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){letter-spacing:0!important}
+/* Меню кабинета: наведение #F4F9FA без смены текста, текущий #EDF6F7; на планшете и телефоне рамка списка #BCDDE2 */
+@media (hover:hover){html body .shop :is(.acc-side,.acc-list) a:not([aria-current]):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){background:var(--ro-hover)!important;color:var(--ro-ink)!important}}
+html body .shop .acc-side a:is([aria-current]:not([aria-current=false]),.active):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){background:var(--ro-selected)!important;color:var(--ro-ink)!important}
+html body .shop .acc-list:not(#z1):not(#z2):not(#z3):not(#z4){border-color:var(--ro-line)!important}
+/* Галочки (товар «Понадобится для работы», оформление и др.): фокус – то же кольцо */
+html body input:is([type=checkbox],[type=radio]):focus-visible:not(.ro-pm5-nofv):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12){outline:2px solid var(--ro-focus)!important;outline-offset:2px!important;box-shadow:none!important}
+/* Строка поиска на телефоне – одна высота на всех страницах: поле 56, «Найти» 44 (была 60 на главной, 64 в «Создать свой интерьер» и «Моих объектах») */
+html body #design-app form.search:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){min-height:56px!important;height:56px!important}
+html body #ui form.gsearch:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){min-height:56px!important;height:56px!important}
+html body #ui form.gsearch :is(button[type=submit],.go,.btn.pri):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){height:44px!important;min-height:44px!important;border-radius:var(--ro-r-nested)!important;font-size:14px!important;line-height:20px!important;box-shadow:none!important}
+/* Счётчик корзины: на 2 px выше, подпись «Корзина» на 4 px дальше всегда (и при пустой корзине – ничего не сдвигается) – двузначное число не касается слова */
+html body :is(.ut,.nav-link) :is(.cart-count,.cartn):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){top:0!important}
+html body :is(.ut,.nav-link) :is(.cart-label,.label):not(#z1):not(#z2):not(#z3):not(#z4){margin-left:4px!important}
+html body #ui .ut[data-ro-cart]:not(#z1):not(#z2):not(#z3):not(#z4){column-gap:12px!important;gap:12px!important}
+</style>
+<script id="ro-w4-20js">
+/* W4-20: межбуквенный по размеру шрифта – только у заголовков; мелкий текст внутри заголовка («14 м²») – без сжатия */
+(function(){if(window.__roW420)return;window.__roW420=1;
+var SEL='h1,h2,h3,h4,h5,h6,legend,[role=heading],.ro-w5-comph,h4.eg';
+function cls(el){var fs=parseFloat(getComputedStyle(el).fontSize)||16;return fs>=24?'h':fs>=18?'s':'0'}
+function run(){var hs=document.querySelectorAll(SEL);for(var i=0;i<hs.length;i++){var h=hs[i];if(!h.textContent.trim())continue;var c=cls(h);if(h.getAttribute('data-ro-ls')!==c)h.setAttribute('data-ro-ls',c);
+ var k=h.querySelectorAll('*');for(var j=0;j<k.length;j++){var e=k[j];if(e.namespaceURI!=='http://www.w3.org/1999/xhtml'||!e.textContent.trim())continue;var ce=cls(e);if(ce!==c){if(e.getAttribute('data-ro-ls')!==ce)e.setAttribute('data-ro-ls',ce)}else if(e.hasAttribute('data-ro-ls'))e.removeAttribute('data-ro-ls')}}}
+var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true,characterData:true});addEventListener('resize',later);run()})();
+<%/script>
 </body></html></script>
 
 <script id="ro-w7-city">
