@@ -24935,7 +24935,7 @@ function innerPt(P){const b=bbox(P);let best=[b.x+b.w/2,b.y+b.h/2],bd=-1;const n
 /* Холст плана одинаков на всех этапах: одни размеры, одно вписывание комнаты, одна сетка. */
 const PWH=()=>S.dev==='m'?(window.__tab?[700,720]:[340,420]):[700,500];
 /* Вписывание комнаты: запас задаётся в пикселях экрана, чтобы подписи длин и выносные размеры не резались краем холста. */
-const FITPAD=()=>S.dev==='m'?(window.__tab?72:64):76;
+const FITPAD=()=>S.dev==='m'?(window.__tab?88:88):76;
 const roomVB=P=>{const [pw,ph]=PWH(),b=bbox(P),pp=FITPAD(),s=Math.min((pw-2*pp)/Math.max(b.w,1),(ph-2*pp)/Math.max(b.h,1)),w=pw/s,h=ph/s,cx=b.x+b.w/2,cy=b.y+b.h/2;return [cx-w/2,cy-h/2,w,h]};
 /* Шаг сетки подбирается под масштаб: клетка на экране не меньше 8 px. Подпись «1 клетка = …» берёт этот же шаг. */
 let GS=10;
@@ -34123,6 +34123,15 @@ html body #ui#ui .ro-w11-cpl .acts .btn{width:100%;height:44px;min-height:44px;b
 .ro-w11-t .ac{margin-top:auto}
 .w10add .btn{height:44px!important;min-height:44px!important}
 .objsum .btn[data-act="obj-est"]{font-size:16px!important}
+</style>
+<style id="ro-pm14-css">
+/* PM-14 */
+.tb>.tb-create,#ui .tb>.tb-create{order:99!important;margin-left:auto!important}
+.dev-m .sheet.ro-w1-try .ro-try .ro-pk,.dev-m .sheet.ro-w1-try .ro-try .ro-pt{display:none!important}
+.dev-m .sheet.ro-w1-try .ro-try .ro-pf{display:flex!important;gap:8px}
+.dev-m .sheet.ro-w1-try .ro-try .ro-pf>.btn{flex:1 1 0!important;width:auto!important;min-width:0!important}
+.cv-a2>[data-act="w11-irev"],.cv-a2>[data-act="undo"]{display:none!important}
+.cv-a2:has(>[data-act="w11-irev"]),.cv-a2:has(>[data-act="undo"]){grid-template-columns:1fr 1fr!important}
 </style>
 <script id="ro-w11-6">
 /* W11-6 (10.12): аудит дизайна – ряд интерьеров; «В другие комнаты» списком под карточкой */
