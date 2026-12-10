@@ -33271,6 +33271,20 @@ html body #ui#ui:not(.dev-m) .ctr{padding:12px;gap:8px}
 html body #ui#ui.dev-m .ed{padding:0 12px 8px}
 html body #ui#ui.dev-m.dev-t .ed{padding:8px 12px}
 html body #ui#ui.dev-m .ctr{padding:8px;gap:8px}
+/* W10-12 (Алина 16:58 п.1): режим добавления на ПК – полоса заметная, выход – кнопка «‹ Назад» (Esc тоже выходит); высота полосы та же, 40 */
+html body #ui#ui:not(.dev-m) .ctr .scale.scale-mode{background:#EDF6F7}
+html body #ui#ui:not(.dev-m) .ctr .scale.scale-mode .scale-x{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px 0 8px;border:1px solid #BCDDE2;border-radius:8px;background:#fff;color:#006B79;font-size:14px;line-height:20px;font-weight:600;text-decoration:none}
+html body #ui#ui:not(.dev-m) .ctr .scale.scale-mode .scale-x svg{width:16px;height:16px}
+@media (hover:hover){html body #ui#ui:not(.dev-m) .ctr .scale.scale-mode .scale-x:hover{background:#F4F9FA}}
+/* W10-12 (16:58 п.2): «Удалить зону» – без подчёркивания и при наведении */
+html body #ui#ui [data-act=f-zone-del],html body #ui#ui [data-act=f-zone-del]:hover{text-decoration:none}
+/* W10-12: плашка новой комнаты и «Не сохранено» */
+html body #ui#ui .ctr .plan{position:relative}
+html body #ui#ui .w10chip{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:4;max-width:calc(100% - 24px);padding:8px 14px;border-radius:10px;background:#152A4B;color:#fff;font-size:14px;line-height:20px;font-weight:600;text-align:center;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:w10chip 3.5s linear forwards}
+@keyframes w10chip{0%{opacity:0}6%{opacity:1}86%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){html body #ui#ui .w10chip{animation:none}}
+html body #ui#ui .ctr .tb>.w10ns{display:inline-flex;align-items:center;gap:6px;color:#566273;font-size:14px;line-height:20px;font-weight:400;white-space:nowrap}
+html body #ui#ui .sub .crumbs>.w10nsm{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:44px;color:#566273;font-size:14px;line-height:20px;white-space:nowrap}
 </style>
 <script id="ro-w10-1">
 (function(){if(window.__roW10a)return;window.__roW10a=1;var ui=document.getElementById('ui');if(!ui)return;
@@ -33370,7 +33384,7 @@ html body #ui#ui.dev-m .ctr{padding:8px;gap:8px}
   /* «Удалить» всегда на месте; серая, когда ничего не выбрано; весь контур удалить нельзя (аудит 4.1, хотфикс 9) */
   if(d){d.classList.remove('w10hide');var off=!(S.E&&S.E.sel)||d.getAttribute('aria-label')==='Удалить контур';d.classList.toggle('w10dis',off);if(off)d.setAttribute('aria-disabled','true');else d.removeAttribute('aria-disabled')}
   var t=ui.querySelector('.ctr .tb');if(t){var icb=[].filter.call(t.children,function(x){return x.classList.contains('icb')});icb.forEach(function(x,i){x.classList.toggle('w10first',i===0)});
-   var sv=[].filter.call(t.children,function(x){return !x.classList.contains('tb-l')&&!x.classList.contains('icb')&&(x.classList.contains('tb-create')||/Сохран|Войдите/.test(x.textContent+(x.getAttribute('aria-label')||'')))});
+   var sv=[].filter.call(t.children,function(x){return !x.classList.contains('tb-l')&&!x.classList.contains('icb')&&(x.classList.contains('tb-create')||x.classList.contains('w10ns')||/Сохран|Войдите/.test(x.textContent+(x.getAttribute('aria-label')||'')))});
    [].forEach.call(t.children,function(x){var on=sv.indexOf(x)>=0;if(x.classList.contains('w10sv')!==on)x.classList.toggle('w10sv',on)});if(icb[0]){icb[0].classList.toggle('w10solo',!sv.length);
    /* W10-8 (С3): общее правило Р50 даёт «Отменить» margin-left:auto!important, и свободное место делилось пополам – кнопка сохранения ездила при 2D/3D/«Реалистичный». Теперь место слева занимает только кнопка сохранения: она и стрелки стоят у правого края на всех этапах */
    var want=sv.length&&(!ui.classList.contains('dev-m')||ui.classList.contains('dev-t'))?'8px':'';
@@ -33404,7 +33418,7 @@ html body #ui#ui.dev-m .ctr{padding:8px;gap:8px}
   if(Date.now()-CRT<700&&e.target.closest&&e.target.closest('#ui .tb .w10sv')){e.preventDefault();e.stopImmediatePropagation()}},true);
  function home(){if(!isNew())return;
   /* W10-8 (B9): телефон – новая комната открывается планом, без шторки «На плане» поверх (в ней пока только подсказка) */
-  try{var E0=S.E;if(E0&&!NEWS.has(E0)){NEWS.add(E0);if(S.dev==='m'&&E0.sheet==='tools'&&!(E0.ops||[]).length){E0.sheet=null;setTimeout(function(){try{render()}catch(x){}},0);return}}}catch(x){}ui.querySelectorAll('aside.pan,section.sheet').forEach(function(box){var ms=box.querySelector('.mseg');if(!ms)return;
+  try{var E0=S.E;if(E0&&!NEWS.has(E0)){NEWS.add(E0);CHIP={t:Date.now()};if(S.dev==='m'&&E0.sheet==='tools'&&!(E0.ops||[]).length){E0.sheet=null;setTimeout(function(){try{render()}catch(x){}},0);return}}}catch(x){}ui.querySelectorAll('aside.pan,section.sheet').forEach(function(box){var ms=box.querySelector('.mseg');if(!ms)return;
    ms.classList.add('w10hide');var tl=box.querySelector('.tpl-list');if(tl)tl.classList.add('w10hide');
    /* W10-8: окна и двери, добавленные в черновик, видны в списке сразу (как после «Создать комнату») */
    var E=S.E,ops=(E&&E.ops)||[],key=ops.map(function(o){return o.id+':'+o.w+':'+(o.kind==='niche'?o.depth:o.h)}).join(',')+'|'+(E&&E.sel&&E.sel.id||'')+'|'+S.dev;
@@ -33435,7 +33449,19 @@ html body #ui#ui.dev-m .ctr{padding:8px;gap:8px}
     el.classList.add('ro-w4-des');el.removeAttribute('data-nav');if(el.getAttribute('href')==='#projects')el.setAttribute('href','#ro-designs');if(el.dataset.act)el.dataset.act='ro-w4-des';
     var sv=el.querySelector('svg');if(sv&&!sv.getAttribute('data-ro-sofa')){sv.setAttribute('viewBox','0 0 24 24');sv.innerHTML=SOFA;sv.setAttribute('data-ro-sofa','1')}
     if(des)el.setAttribute('aria-current','page');else if(el.getAttribute('aria-current')==='page')el.removeAttribute('aria-current')}})}catch(e){}}
- var busy=0;function run(){if(busy)return;busy=1;try{hdr();nb();btn();menu();labels();typical();align();audit();tb();home();units();titles();refit()}catch(e){console.error(e)}busy=0}
+ function modeBk(){try{if(ui.classList.contains('dev-m'))return;var x=ui.querySelector('.ctr .scale.scale-mode .scale-x');if(!x||x.dataset.w10b)return;x.dataset.w10b='1';x.innerHTML=SV('<path d="m15 18-6-6 6-6"/>')+'Назад';x.setAttribute('aria-label','Выйти из режима добавления')}catch(e){}}
+ /* W10-12 (17:10 п.2): новая комната видна сразу – над планом на 3,5 с плашка «Новая комната …» (поверх плана, ничего не сдвигает) */
+ var CHIP=null;function chip(){try{var pl=ui.querySelector('.ctr .plan');var old=ui.querySelector('.w10chip');if(!CHIP||!isNew()||!pl||Date.now()-CHIP.t>3500){if(old)old.remove();if(CHIP&&Date.now()-CHIP.t>3500)CHIP=null;return}
+  var nm=S.E&&(S.E.nameDraft!=null&&String(S.E.nameDraft).trim()?S.E.nameDraft:S.E.name)||'';if(old&&old.parentNode===pl)return;if(old)old.remove();
+  pl.insertAdjacentHTML('beforeend','<div class="w10chip" role="status" style="animation-delay:-'+(Date.now()-CHIP.t)+'ms">Новая комната «'+esc(nm)+'»</div>');setTimeout(run,3600)}catch(e){}}
+ /* W10-12 (17:10 п.1): статус черновика «Не сохранено» – на ПК над планом на месте «Сохранено», на телефоне рядом с кнопкой комнаты */
+ var NSI='<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke-dasharray="2.5 2"/></svg>';
+ function nsave(){try{var nw=isNew(),ph=ui.classList.contains('dev-m')&&!ui.classList.contains('dev-t');
+  var tb=ui.querySelector('.ctr .tb'),a=tb&&tb.querySelector(':scope>.w10ns');if(nw&&!ph&&tb&&!a)tb.insertAdjacentHTML('beforeend','<span class="saved w10ns" role="status">'+NSI+'Не сохранено</span>');else if((!nw||ph)&&a)a.remove();
+  var cr=ui.querySelector('.sub .crumbs'),b=cr&&cr.querySelector(':scope>.w10nsm');if(nw&&ph&&cr&&!b)cr.insertAdjacentHTML('beforeend','<span class="w10nsm" role="status">'+NSI+'Не сохранено</span>');else if((!nw||!ph)&&b)b.remove()}catch(e){}}
+ /* W10-12 (17:10 п.3): «Войти» из любого места – меню комнаты закрывается до окна входа, всегда одинаково */
+ window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ui [data-act=login-open]');if(!b)return;try{W.step=0;W.err='';var was=W.own||S.rmenu;W.own=false;S.rmenu=false;if(was){if(isNew())redrawNb();else setTimeout(function(){try{render()}catch(x){}},0)}}catch(x){}},true);
+ var busy=0;function run(){if(busy)return;busy=1;try{hdr();modeBk();nsave();nb();btn();menu();labels();typical();align();audit();tb();home();units();titles();chip();refit()}catch(e){console.error(e)}busy=0}
  new MutationObserver(run).observe(ui,{childList:true,subtree:true,characterData:true});run();
  /* действия меню */
  window.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#ui [data-w10]'),add=e.target.closest&&e.target.closest('#ui .ro-radd.w10off');
@@ -33722,7 +33748,7 @@ html body #ui .ro-w11-cat .empty.ro-w11-empty p{margin:0;font-size:14px;line-hei
  var _fc=finCenter;finCenter=function(){var F=S.E&&S.E.fin;if(!F||F.mode!=='catalog')return _fc.apply(this,arguments);F.mode='view';try{return _fc.apply(this,arguments)}finally{F.mode='catalog'}};
  var _ft=finTools;finTools=function(){var F=S.E&&S.E.fin;if(!F||F.mode!=='catalog')return _ft.apply(this,arguments);F.mode='view';try{return _ft.apply(this,arguments)}finally{F.mode='catalog'}};
  var _fp=finParams;finParams=function(){var E=S.E,F=E&&E.fin;if(!F||!F.surf)return _fp.apply(this,arguments);
-  if(F.mode==='view'&&!F.zform&&!sm(E,F.surf).base){var v=E.view;openCat(E,'base');E.view=v}
+  if(F.mode==='view'&&!(F.zform&&!F.zform.id)&&!sm(E,F.surf).base){var v=E.view;openCat(E,'base');E.view=v}
   if(F.mode==='catalog')return cat();
   return _fp.apply(this,arguments)};
  var _a=act;act=function(a,el,ev){var E=S.E,F=E&&E.fin;
@@ -33951,7 +33977,7 @@ html body #ui .ro-tryp .ro-pt.ro-w11-pm b small{font:400 12px/16px Manrope,syste
  function tryPhone(E,s0){var id=s0.trying,L=A().list(E).filter(function(x){return x.same||x.id===id}).slice(0,12);
   return '<div class="ro-try ro-tryp ro-w11-itry"><div class="ro-ph"><b>Примерка: '+esc(tname(id))+'</b><button type="button" class="btn ro-plink ro-pall" data-act="w11-icancel">Отменить</button></div>'+
    '<div class="ro-pl" role="group" aria-label="Другие интерьеры">'+L.map(function(x){return '<button type="button" class="ro-pc" data-act="w11-itry" data-id="'+x.id+'" aria-pressed="'+(x.id===id)+'"><span class="ro-tth" aria-hidden="true">'+img(x.id)+'</span><span class="ro-tt"><span class="ro-tn">'+esc(info(x.id).short||x.name)+'</span><span class="ro-tq">'+esc(x.comp)+'</span></span></button>'}).join('')+'</div>'+
-   '<div class="ro-pf"><button type="button" class="btn" data-ro-int="rot">'+I('rot')+'Повернуть</button><button type="button" class="btn pri" data-act="w11-iok">Применить</button></div></div>'}
+   '<div class="ro-pf">'+(window.roW11Uni&&roW11Uni(id)?'':'<button type="button" class="btn" data-ro-int="rot">'+I('rot')+'Повернуть</button>')+'<button type="button" class="btn pri" data-act="w11-iok">Применить</button></div></div>'}
  /* ПК: примерка (вход с сайта) – карточка над каталогом, вид строки интерьера W2 */
  function tryCard(E,s0){var id=s0.trying,x=info(id);
   return '<div class="pcard cv ro-w11-itc"><div class="cv-h"><span class="cv-th" aria-hidden="true">'+img(id)+'</span><div class="cv-i"><h3 class="c2">Примерка: интерьер «'+esc(tname(id))+'»</h3><p class="mut">'+esc(x.sostav||'')+'</p></div></div>'+
@@ -34084,7 +34110,7 @@ html body #ui .ro-w11-card~.ro-w1-all,html body #ui .ro-w11-rc .ro-w1-all{displa
  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-w11-fold]');if(!t)return;e.preventDefault();e.stopPropagation();var k=t.getAttribute('data-w11-fold');OPEN[k]=!OPEN[k];render()},true);
  function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
  /* 1. карточка покрытия: перестраиваем карточку сайта после отрисовки */
- function surfCard(){var E=S.E,F=E&&E.fin;if(!F||E.stage!=='finish'||F.mode!=='view'||!F.surf||F.target!=='base'||F.zform)return;
+ function surfCard(){var E=S.E,F=E&&E.fin;if(!F||E.stage!=='finish'||F.mode!=='view'||!F.surf||F.target!=='base'||(F.zform&&!F.zform.id))return;
   var id=sm(E,F.surf).base,M=id&&MAT[id];if(!M)return;
   [].slice.call(document.querySelectorAll('#ui .pan .pcard.cv, #ui section.sheet .pcard.cv')).forEach(function(card){
    if(card.closest('.ro-w11-rc')||card.classList.contains('ro-w2-ir'))return;
@@ -34187,7 +34213,7 @@ html body #ui#ui .ro-w11-cpl .acts .btn{width:100%;height:44px;min-height:44px;b
 .w10add .btn{height:44px!important;min-height:44px!important}
 .objsum .btn[data-act="obj-est"]{font-size:16px!important}
 </style>
-<style id="ro-pm14-css">
+<style id="ro-pm16-css">.ro-try .ro-pf>.btn:only-child{grid-column:1/-1!important;flex:1 1 100%!important;width:100%!important}</style><style id="ro-pm14-css">
 /* PM-14 */
 .tb>.tb-create,#ui .tb>.tb-create{order:99!important;margin-left:auto!important}
 .dev-m .sheet.ro-w1-try .ro-try .ro-pk,.dev-m .sheet.ro-w1-try .ro-try .ro-pt{display:none!important}
@@ -34229,7 +34255,7 @@ html body #ui#ui .ro-w11-cpl .acts .btn{width:100%;height:44px;min-height:44px;b
   if(repl)h+='<p class="note" role="status">'+(kind==='wall'?'На ':'В ')+repl+' '+pl(repl,kind==='wall'?['стене','стенах','стенах']:['комнате','комнатах','комнатах'])+' покрытие заменится.</p>';
   if(T.length)h+='<div class="acts"><button type="button" class="btn pri" data-act="f-cp-apply"'+(L.length?'':' disabled')+'>Применить</button><button type="button" class="btn" data-act="f-cp-x">Отменить</button></div>';
   return h+'</div>'}
- function cpPlace(){var E=S.E,F=E&&E.fin;if(!F||E.stage!=='finish'||F.mode!=='view'||!F.surf||F.target!=='base'||F.zform)return;
+ function cpPlace(){var E=S.E,F=E&&E.fin;if(!F||E.stage!=='finish'||F.mode!=='view'||!F.surf||F.target!=='base'||(F.zform&&!F.zform.id))return;
   var card=document.querySelector('#ui .pan .ro-w11-card[data-id], #ui section.sheet .ro-w11-card[data-id]');if(!card||card.closest('.ro-w11-rc'))return;
   var two=card.querySelector('.two');if(!two)return;var T=[];try{T=cpTargets(S)}catch(e){}
   [].slice.call(two.querySelectorAll('[data-act="f-cp-dlg"]')).forEach(function(x){x.remove()});
@@ -34362,9 +34388,9 @@ html body #ui#ui .ro-w11-card+.grp.ro-w1-zadd,html body #ui#ui .ro-w11-prm+.grp.
  /* п.3: после «Применить» – как карточка примерки, без «Применить» */
  function applied(E,st){var id=st.applied,x=info(id),g=targetGeo(E,'floor','base'),n=x.short||st.name||'';
   return '<div class="ro-w11-cat ro-w11-rc"><h3 class="ro-w11-h">Вся комната<span>'+fmtN(g.area)+' м²</span></h3>'+
-   '<div class="pcard cv ro-w11-itc ro-w11-iap"><div class="cv-h"><span class="cv-th" aria-hidden="true">'+photo(id)+'</span><div class="cv-i"><h3 class="c2">Интерьер «'+esc(n)+'»</h3>'+
+   '<div class="ro-w11-card ro-w11-iap"><div class="top"><span class="th" aria-hidden="true">'+photo(id)+'</span><div class="tx"><p class="nm" title="'+esc(x.name||n)+'">Интерьер «'+esc(n)+'»</p>'+
    ((st.changed||[]).length?'<p class="ro-w11-ch">изменено: '+esc(st.changed.join(', '))+'</p>':'')+'</div></div>'+
-   '<div class="cv-a"><div class="cv-a2"><button type="button" class="btn" data-ro-int="rot">'+I('rot')+'Повернуть</button><button type="button" class="btn" data-ro-int="swap">Заменить</button></div></div></div>'+
+   '<div class="two'+(window.roW11Uni&&roW11Uni(id)?' one':'')+'">'+(window.roW11Uni&&roW11Uni(id)?'':'<button type="button" class="btn" data-ro-int="rot">'+I('rot')+'Повернуть</button>')+'<button type="button" class="btn" data-ro-int="swap">Заменить</button></div></div>'+
    '<button type="button" class="ro-w11-red" data-ro-int="clear">Убрать отделку</button></div>'}
  var _fp=finParams;finParams=function(){var E=S.E,F=E&&E.fin;
   if(F&&F.w11room&&!F.surf){if(F.w11det&&D()[F.w11det]&&!(mob()&&E.dsgTry))return detail(E,F.w11det);
@@ -34577,7 +34603,7 @@ html body #ui#ui .ro-tryp .ro-pf .ro-w11-mrej{height:48px;min-height:48px;border
  /* 3.3: фильтры – внутрь ряда, поверх плиток */
  function filt(){document.querySelectorAll('#ui .ro-w11-cat').forEach(function(c){var bx=c.querySelector(':scope>.ro-w11-fbox'),bar=c.querySelector(':scope>.ro-w11-bar');if(bx&&bar)bar.appendChild(bx)})}
  /* 3.9: «В другие комнаты» у одной комнаты */
- function cpOne(){var E=S.E,F=E&&E.fin;if(!F||F.mode!=='view'||!F.surf||F.target!=='base'||F.zform)return;var card=document.querySelector('#ui .ro-w11-card[data-id]');if(!card||card.closest('.ro-w11-rc'))return;
+ function cpOne(){var E=S.E,F=E&&E.fin;if(!F||F.mode!=='view'||!F.surf||F.target!=='base'||(F.zform&&!F.zform.id))return;var card=document.querySelector('#ui .ro-w11-card[data-id]');if(!card||card.closest('.ro-w11-rc'))return;
   var two=card.querySelector('.two');if(!two||two.querySelector('[data-act="f-cp-dlg"]'))return;var kind=cpKind(E);
   two.insertAdjacentHTML('beforeend','<button type="button" class="btn" data-act="w11-cp1" aria-expanded="'+!!F.w11cp1+'">'+(kind==='wall'?'На другие стены':'В другие комнаты')+'</button>');two.classList.remove('one');
   if(F.w11cp1){var o=S.objs[S.cur]||{};two.insertAdjacentHTML('afterend','<div class="ro-w11-cpl" role="group"><div class="gh"><span>'+esc(o.name||'Моя квартира')+'</span></div><p class="none">'+(kind==='wall'?'Других стен нет.':'Других комнат нет.')+'</p>'+(kind!=='wall'?'<button type="button" class="ro-w11-lnk ro-w11-add" data-act="room-add">'+I('plus')+'Добавить комнату</button>':'')+'</div>')}}
@@ -34903,7 +34929,7 @@ html body #ui#ui .ro-w11-t .tx .cm2{margin:4px 0 0;font:400 13px/18px Manrope,sy
   var x={};try{x=RO_W2_INT.info(id)||{}}catch(e){}var ph=c.querySelector('.cv-th'),phh=ph?ph.innerHTML:'',nm=x.short||st.name||'';
   c.dataset.w11pl=1;c.className='ro-w11-itc ro-w11-pl ro-w11-stick';
   c.innerHTML='<div class="top"><span class="ph" aria-hidden="true">'+phh+'</span><div><p class="ov">Примерка интерьера</p><p class="nm">'+esc(x.name||('Интерьер «'+nm+'»'))+'</p></div><button type="button" class="x" data-act="w11-icancel" aria-label="Отменить примерку">'+X+'</button></div>'+
-   '<div class="acts"><button type="button" class="btn" data-ro-int="rot">'+I('rot')+'Повернуть</button><button type="button" class="btn pri" data-act="w11-iok">Применить</button></div>'}
+   '<div class="acts'+(window.roW11Uni&&roW11Uni(id)?' one':'')+'">'+(window.roW11Uni&&roW11Uni(id)?'':'<button type="button" class="btn" data-ro-int="rot">'+I('rot')+'Повернуть</button>')+'<button type="button" class="btn pri" data-act="w11-iok">Применить</button></div>'}
  /* плашка встаёт поверх шапки каталога (без сдвига плиток) и прилипает под шапкой панели */
  function placePlates(){document.querySelectorAll('#ui .ro-w11-pl.ro-w11-stick').forEach(function(c){var gap=parseFloat(getComputedStyle(c.parentElement).rowGap)||0;c.style.marginBottom=-(c.offsetHeight+gap)+'px'})}
  /* п.10: липкая шапка панели */
@@ -35040,10 +35066,10 @@ html body #ui .pg.ro-w8 main>.ro-w8-more>.ro-w8-s:not(#z1):not(#z2):not(#z3):not
 <%/script>
 <style id="ro-w11-12-css">
 /* «Всё для укладки» – чекбокс сайта под карточкой */
-html body #ui .ro-w11-kit{display:flex;align-items:flex-start;gap:10px;min-height:44px;margin:0;padding:10px 0 2px;cursor:pointer}
-html body #ui .ro-w11-kit input{flex:none;margin:2px 0 0}
-html body #ui .ro-w11-kit>span{display:flex;flex-direction:column;font:600 14px/20px Manrope,system-ui,sans-serif;color:#152A4B}
-html body #ui .ro-w11-kit>span em{font-style:normal;font:400 13px/18px Manrope,system-ui,sans-serif;color:#566273}
+html body #ui .ro-w11-kit{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:0;cursor:pointer}
+html body #ui .ro-w11-kit input{flex:none;margin:0}
+html body #ui .ro-w11-kit>span{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 14px/20px Manrope,system-ui,sans-serif;color:#152A4B}
+html body #ui .ro-w11-kit>span em{font-style:normal;font:400 13px/20px Manrope,system-ui,sans-serif;color:#566273;margin-left:6px}
 /* «+ Добавить комнату» */
 html body #ui#ui .ro-w11-cpl .ro-w11-add{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:36px;margin:0 8px 4px;padding:0;border:0;background:none;font:600 14px/20px Manrope,system-ui,sans-serif;color:#006B79;cursor:pointer}
 html body #ui .ro-w11-cpl .ro-w11-add svg{width:20px;height:20px}
@@ -35074,7 +35100,7 @@ html body #ui#ui.dev-m:not(.dev-t) .ro-tryp .ro-pc .ro-tq .ro-w11-df{display:blo
  /* чекбокс под карточкой покрытия */
  function kitRow(){var E=S.E,F=E&&E.fin;if(!F||E.stage!=='finish'||F.mode!=='view'||!F.surf||F.target!=='base')return;var card=document.querySelector('#ui .pan .ro-w11-card[data-id], #ui section.sheet .ro-w11-card[data-id]');if(!card||card.parentElement.querySelector(':scope>.ro-w11-kit'))return;
   var K=kitOf(E,F.surf,'base');if(!K)return;var on=kitState(E,K);
-  card.insertAdjacentHTML('afterend','<label class="chk ro-w11-kit"><input type="checkbox" data-w11-kit="1" '+(on?'checked':'')+'><span>Всё для '+(FORC[K.M.cat]||'монтажа')+'<em>'+K.L.length+' '+(K.L.length%10===1&&K.L.length%100!==11?'товар':K.L.length%10>=2&&K.L.length%10<=4&&(K.L.length%100<10||K.L.length%100>=20)?'товара':'товаров')+', детали в смете</em></span></label>')}
+  card.insertAdjacentHTML('afterend','<label class="chk ro-w11-kit"><input type="checkbox" data-w11-kit="1" '+(on?'checked':'')+'><span>Всё для '+(FORC[K.M.cat]||'монтажа')+'<em>'+K.L.length+' '+(K.L.length%10===1&&K.L.length%100!==11?'товар':K.L.length%10>=2&&K.L.length%10<=4&&(K.L.length%100<10||K.L.length%100>=20)?'товара':'товаров')+'</em></span></label>')}
  document.addEventListener('change',function(e){var t=e.target;if(!t||!t.hasAttribute||!t.hasAttribute('data-w11-kit'))return;e.stopPropagation();var E=S.E,F=E&&E.fin;var K=kitOf(E,F.surf,'base');if(!K)return;kitSet(E,K,t.checked);KR[K.M.cat]=!!t.checked;saveKR();render()},true);
  /* «Убрать покрытие» – значок корзины */
  function redIcons(){document.querySelectorAll('#ui .ro-w11-red').forEach(function(b){if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',I('trash'))})}
@@ -35111,6 +35137,59 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"] .ro-aisug{flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:8px!important}
 html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro-w6-e):not(#ro-w6-f):not(#ro-w6-g):not(#ro-w6-h):not(#ro-w6-i).dev-m:not(.dev-t) .sheet[aria-label="ИИ-помощник"] .ro-aisug>button{min-height:36px!important;height:36px!important;padding:0 12px!important;font:600 14px/20px Manrope,Arial,sans-serif!important;border-radius:10px!important}
 </style>
+<script id="ro-w1-49">
+/* W1-49 (16:10): шапка не перестраивается при перерисовке; флаг «Повернуть» */
+(function(){function W149(){
+ /* [1] шапка: та же разметка – оставляем прежний (уже досчитанный другими блоками) узел */
+ var HD={html:null,node:null};
+ function keep(){var h=document.querySelector('#ui header');if(!h)return;var html=h.outerHTML;
+  if(HD.node&&HD.node!==h&&HD.html===html&&!HD.node.isConnected){h.replaceWith(HD.node);return}
+  if(HD.node!==h){HD.html=html;HD.node=h}}
+ var _r=render;render=function(){var x=_r.apply(this,arguments);try{keep()}catch(e){console.error(e)}return x};
+ /* [2] «Повернуть» – только если стены интерьера разные или на стенах есть зоны */
+ if(window.roW1Int){var I=window.roW1Int,_st=I.state;
+  I.state=function(E){var r=_st.apply(this,arguments);try{if(r){var id=r.trying||r.applied,d=id&&window.RO_W1_DSG&&RO_W1_DSG[id];
+   if(d){var m=(d.mats||[]).slice(0,4),z=d.zones||{};r.canRotate=m.some(function(v){return v!==m[0]})||Object.keys(z).some(function(k){return (z[k]||[]).length})}else r.canRotate=false}}catch(e){}return r}}
+}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',W149);else W149();
+})();
+<%/script>
+<style id="ro-w11-13-css">
+/* W11-13 п.4: удаление – без подчёркивания */
+html body #ui#ui .ro-w11-red,html body #ui#ui .ro-w11-red:hover,html body #ui#ui .ro-w11-red:focus,html body #ui#ui [data-act="f-clear"],html body #ui#ui [data-act="f-clear"]:hover,html body #ui#ui [data-act="f-zone-del"],html body #ui#ui [data-act="f-zone-del"]:hover,html body #ui#ui [data-ro-int="clear"],html body #ui#ui [data-ro-int="clear"]:hover{text-decoration:none!important}
+/* п.5: старая карточка покрытия/зоны сайта – не показывать ни на кадр (её место занимает новая) */
+html body #ui .pan>.pcard.cv:has(>.cv-a [data-act="f-cat-open"]),html body #ui section.sheet .pcard.cv:has(>.cv-a [data-act="f-cat-open"]){display:none!important}
+/* п.2: одна кнопка в плашке интерьера */
+html body #ui .ro-w11-pl .acts.one{grid-template-columns:1fr}
+/* п.6: карточка интерьера */
+html body #ui .ro-w11-card.ro-w11-iap .ro-w11-fold{margin:0 -12px -12px;padding:0 12px}
+</style>
+<script id="ro-w11-13">
+/* W11-13 (10.12): прокрутка не сбрасывается, «Повернуть» только с акцентными стенами, «Подробнее» у зоны */
+(function(){function W1113(){
+ /* п.2: все стены интерьера одного материала и без фартука */
+ window.roW11Uni=function(id){var d=(window.RO_W1_DSG||{})[id];if(!d)return false;var w=d.mats||[];var z=Object.keys(d.zones||{}).some(function(k){return (d.zones[k]||[]).length});return !z&&w.length>0&&w.every(function(m){return m===w[0]})};
+ /* п.1: прокрутка панели/шторки сохраняется при любой перерисовке того же экрана */
+ function box(){var p=[].slice.call(document.querySelectorAll('#ui .pan')).filter(function(x){return x.querySelector(':scope>.tabs')})[0];var sh=document.querySelector('#ui section.sheet');return S.dev==='m'&&!window.__tab?sh:(p||sh)}
+ function key(){var E=S.E,F=E&&E.fin;if(!E)return '';var m=F?F.mode:'';if(m==='try'||m==='catalog')m='cat';return [S.page,E.stage,E.sheet,F&&F.surf,F&&F.target,F&&F.w11room,F&&F.w11swap,m,F&&F.cat].join('|')}
+ var _r=render;render=function(){var b0=null,st=0,k0='';try{b0=box();st=b0?b0.scrollTop:0;k0=key()}catch(e){}
+  var x=_r.apply(this,arguments);
+  try{zmore();if(st&&k0&&k0===key()){var b1=box();if(b1&&b1.scrollTop!==st)b1.scrollTop=st}}catch(e){console.error(e)}return x};
+ /* п.5: выбрали поверхность (не зону) – выбор на всю поверхность, иначе новая карточка не строится */
+ var _a=act;act=function(a,el,ev){var r=_a.apply(this,arguments);try{var F=S.E&&S.E.fin;if(F&&a==='f-surf'&&F.target!=='base'&&F.mode==='view'){F.target='base';render()}}catch(e){}return r};
+ /* п.5: «Подробнее» у зоны */
+ var ZM={};var CH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+ var cap=function(t){t=String(t||'');return t.charAt(0).toUpperCase()+t.slice(1)};
+ function zmore(){var c=document.querySelector('#ui .ro-w11-card[data-zid]');if(!c||c.parentElement.querySelector(':scope>.ro-w11-fold.ro-w11-zm'))return;var E=S.E,F=E.fin;
+  var z=(sm(E,F.surf).zones||[]).filter(function(q){return String(q.id)===c.getAttribute('data-zid')})[0],id=z&&z.mat,M=id&&MAT[id];if(!M)return;var o=!!ZM[id];
+  var rows=[['Артикул',id],['Упаковка',cap(M.pack)],['Описание',M.v||M.d]].filter(function(r){return r[1]});
+  var h='<div class="ro-w11-fold ro-w11-zm"><button type="button" data-w11-zm="'+esc(id)+'" aria-expanded="'+o+'">Подробнее'+CH+'</button>'+(o?'<dl>'+rows.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'</dl>':'')+'</div>';
+  var zf=c.parentElement.querySelector(':scope>.ro-w11-zfold');if(zf)zf.insertAdjacentHTML('beforebegin',h);else c.insertAdjacentHTML('afterend',h)}
+ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-w11-zm]');if(!t)return;e.preventDefault();e.stopPropagation();var k=t.getAttribute('data-w11-zm');ZM[k]=!ZM[k];render()},true);
+}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',W1113);else W1113();
+})();
+<%/script>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
