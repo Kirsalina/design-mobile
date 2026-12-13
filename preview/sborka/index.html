@@ -25175,7 +25175,7 @@ const signed=P=>P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-
 const wallCount=E=>E.closed?E.pts.length:Math.max(0,E.pts.length-1);
 const wall=(E,i)=>{const a=E.pts[i],b=E.pts[(i+1)%E.pts.length];const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;return{a,b,len,d:[dx/len,dy/len],n:[-dy/len,dx/len]}};
 const wlen=(E,i)=>Math.round(wall(E,i).len);
-const area=E=>E.closed?Math.abs(signed(E.pts))/1e4+E.ops.filter(o=>o.kind==='niche').reduce((s,o)=>s+nSg(o)*o.w*o.depth/1e4,0):0;/* W1-58: выступ занимает пол */
+const area=E=>E.closed?Math.abs(signed(E.pts))/1e4+E.ops.filter(o=>o.kind==='niche').reduce((s,o)=>s+o.w*o.depth/1e4,0):0;
 const fmtA=a=>(Math.round(a*100)/100).toString().replace('.',',')+' м²';
 function crossing(P){
  const n=P.length,cc=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
@@ -25206,8 +25206,8 @@ const roZB=(x,y,w,h,k)=>{const R=t=>`M${x-t} ${y-t}h${w+2*t}v${h+2*t}h${-w-2*t}Z
 const offPl=(P,d)=>P.map((p,i)=>{const nr=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[-(b[1]-a[1])/L,(b[0]-a[0])/L]},n0=i>0?nr(P[i-1],p):null,n1=i<P.length-1?nr(p,P[i+1]):null;if(!n0)return[p[0]+n1[0]*d,p[1]+n1[1]*d];if(!n1)return[p[0]+n0[0]*d,p[1]+n0[1]*d];const m=[n0[0]+n1[0],n0[1]+n1[1]],ml=Math.hypot(m[0],m[1])||1,cs=Math.max(.3,(m[0]*n0[0]+m[1]*n0[1])/ml);return[p[0]+m[0]/ml*d/cs,p[1]+m[1]/ml*d/cs]});
 const plS=P=>P.map(p=>(+p[0]).toFixed(2)+','+(+p[1]).toFixed(2)).join(' ');
 const selPath=(P,k,err)=>{const d=(WT/2-.75)*k,A=offPl(P,d),B=offPl(P,-d).reverse();return `<polyline points="${plS(P)}" fill="none" stroke="${err?SMR:SMID}" stroke-width="${(WT*k).toFixed(2)}" stroke-linejoin="miter" stroke-linecap="butt" pointer-events="none"/><polygon points="${plS(A.concat(B))}" fill="none" stroke="${err?SERR:SELC}" stroke-width="${1.5*k}" ${e1Dash(k)} pointer-events="none"/>`};
-const wallPaths=(E,i,its)=>{const w=wall(E,i),pt=u=>[w.a[0]+w.d[0]*u,w.a[1]+w.d[1]*u],out=[];let cur=[pt(0)],t=0;its.filter(o=>o.ww>0&&o.off<w.len&&o.off+o.ww>0).sort((x,y)=>x.off-y.off).forEach(o=>{const u0=Math.max(t,o.off),u1=Math.min(w.len,o.off+o.ww);if(u1<=u0)return;if(o.kind==='niche'){const q=nicheQ(E,{wall:i,depth:o.depth,nd:o.nd},pt(u0),pt(u1));cur.push(q.a,q.d,q.c,q.b)}else{cur.push(pt(u0));out.push(cur);cur=[pt(u1)]}t=u1});cur.push(pt(w.len));out.push(cur);return out.map(P=>P.filter((p,j)=>!j||Math.hypot(p[0]-P[j-1][0],p[1]-P[j-1][1])>.01)).filter(P=>P.length>1)};
-const wallIts=(E,i,list)=>list.filter(o=>+o.wall===i&&(o.kind==='door'||(o.kind==='niche'&&(N(o.depth)||0)>0))).map(o=>({kind:o.kind,off:N(o.off),ww:N(o.w),depth:N(o.depth),nd:o.nd}));
+const wallPaths=(E,i,its)=>{const w=wall(E,i),pt=u=>[w.a[0]+w.d[0]*u,w.a[1]+w.d[1]*u],out=[];let cur=[pt(0)],t=0;its.filter(o=>o.ww>0&&o.off<w.len&&o.off+o.ww>0).sort((x,y)=>x.off-y.off).forEach(o=>{const u0=Math.max(t,o.off),u1=Math.min(w.len,o.off+o.ww);if(u1<=u0)return;if(o.kind==='niche'){const q=nicheQ(E,{wall:i,depth:o.depth},pt(u0),pt(u1));cur.push(q.a,q.d,q.c,q.b)}else{cur.push(pt(u0));out.push(cur);cur=[pt(u1)]}t=u1});cur.push(pt(w.len));out.push(cur);return out.map(P=>P.filter((p,j)=>!j||Math.hypot(p[0]-P[j-1][0],p[1]-P[j-1][1])>.01)).filter(P=>P.length>1)};
+const wallIts=(E,i,list)=>list.filter(o=>+o.wall===i&&(o.kind==='door'||(o.kind==='niche'&&(N(o.depth)||0)>0))).map(o=>({kind:o.kind,off:N(o.off),ww:N(o.w),depth:N(o.depth)}));
 const selBar=(a,b,k,err)=>`<polygon points="${qd(a,b,WT/2*k,0)}" fill="${err?SMR:SMID}" pointer-events="none"/><polygon points="${qd(a,b,(WT/2-.75)*k,.75*k)}" fill="none" stroke="${err?SERR:SELC}" stroke-width="${1.5*k}" ${e1Dash(k)} pointer-events="none"/>`;
 /* Окно: пустой контур толщиной со стену. st: rest | sel | err | draft. */
 const winSym=(a,b,k,st)=>st==='sel'||st==='err'?selBar(a,b,k,st==='err'):`<g${st==='draft'?' opacity=".55"':''}><polygon points="${qd(a,b,WT/2*k,0)}" fill="#fff"/><polygon class="opw" points="${qd(a,b,(WT/2-.6)*k,.6*k)}" fill="none" stroke="${st==='draft'?SELC:'#152A4B'}" stroke-width="${1.2*k}"/></g>`;
@@ -25301,23 +25301,22 @@ function swingPts(E,f){
  const w0=wall(E,+f.wall),off0=N(f.off),r=N(f.w),rt=sg[1]==='r',w=rt?{...w0,d:[-w0.d[0],-w0.d[1]]}:w0,off=0,ax=w0.a[0]+w0.d[0]*(off0+(rt?r:0)),ay=w0.a[1]+w0.d[1]*(off0+(rt?r:0)),pts=[];
  for(const q of [.34,.67,1])for(let t=3;t<=90;t+=3){const rr=Math.max(1,r*q-1.5),c=Math.cos(t*Math.PI/180)*rr,z=Math.max(1.5,Math.sin(t*Math.PI/180)*rr);pts.push([ax+w.d[0]*c+w.n[0]*z,ay+w.d[1]*c+w.n[1]*z])}
  return pts}
-const nSg=o=>o&&o.nd==='pro'?-1:1;/* W1-58: ниша – углубление (наружу) или выступ (внутрь комнаты, как короб) */
-const inNiche=(E,o,p)=>{const v=wall(E,+o.wall),off=N(o.off),a=[v.a[0]+v.d[0]*off,v.a[1]+v.d[1]*off],dx=p[0]-a[0],dy=p[1]-a[1],u=dx*v.d[0]+dy*v.d[1],n=(dx*v.n[0]+dy*v.n[1])*nSg(o);return u>0&&u<N(o.w)&&n<0&&n>-N(o.depth)};
+const inNiche=(E,o,p)=>{const v=wall(E,+o.wall),off=N(o.off),a=[v.a[0]+v.d[0]*off,v.a[1]+v.d[1]*off],dx=p[0]-a[0],dy=p[1]-a[1],u=dx*v.d[0]+dy*v.d[1],n=dx*v.n[0]+dy*v.n[1];return u>0&&u<N(o.w)&&n<0&&n>-N(o.depth)};
 /* W1-54: ниша – часть стены: П-образный вырез контура НАРУЖУ (w.n смотрит в комнату). roomPoly – контур комнаты с нишами:
    по нему пол, мебель (упирается, как в стену). Стены ниши – «дети» основной стены: отделка, подпись и смета – её. */
-const nicheQ=(E,o,a,b)=>{const v=wall(E,+o.wall),dp=(N(o.depth)||0)*nSg(o);if(!a){const off=N(o.off);a=[v.a[0]+v.d[0]*off,v.a[1]+v.d[1]*off];b=[a[0]+v.d[0]*N(o.w),a[1]+v.d[1]*N(o.w)]}return{a,b,c:[b[0]-v.n[0]*dp,b[1]-v.n[1]*dp],d:[a[0]-v.n[0]*dp,a[1]-v.n[1]*dp],v,dp:Math.abs(dp)}};
+const nicheQ=(E,o,a,b)=>{const v=wall(E,+o.wall),dp=N(o.depth)||0;if(!a){const off=N(o.off);a=[v.a[0]+v.d[0]*off,v.a[1]+v.d[1]*off];b=[a[0]+v.d[0]*N(o.w),a[1]+v.d[1]*N(o.w)]}return{a,b,c:[b[0]-v.n[0]*dp,b[1]-v.n[1]*dp],d:[a[0]-v.n[0]*dp,a[1]-v.n[1]*dp],v,dp}};
 const nFull=(E,o)=>(N(o.h)||1e4)>=(N(E.H)||270)-.5;/* W1-56: ниша до потолка */
 const roomPoly=(E,full)=>{const P=E.pts;if(!E.closed||!E.ops||!E.ops.some(o=>o.kind==='niche'))return P;const out=[];P.forEach((p,i)=>{out.push(p);E.ops.filter(o=>o.kind==='niche'&&+o.wall===i&&(N(o.depth)||0)>0&&N(o.w)>0&&(!full||nFull(E,o))).sort((x,y)=>N(x.off)-N(y.off)).forEach(o=>{const q=nicheQ(E,o);out.push(q.a,q.d,q.c,q.b)})});return out};
 const nicheSVG=(q,k,fill,ink,col,extra)=>{const L=p=>p.join(','),sw=WT*k;let s=`<polygon points="${[q.a,q.b,q.c,q.d].map(L).join(' ')}" fill="${fill}" stroke="none" pointer-events="none"/>`,pl=[q.a,q.d,q.c,q.b].map(L).join(' ');
  if(col)s+=`<polyline points="${pl}" fill="none" stroke="#152A4B" stroke-width="${(sw+2*k).toFixed(2)}" stroke-linejoin="miter" stroke-linecap="square" pointer-events="none"/><polyline points="${pl}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(2)}" stroke-linejoin="miter" stroke-linecap="square" pointer-events="none"/>`;
  else if(ink)s+=`<polyline points="${pl}" fill="none" stroke="${ink}" stroke-width="${sw.toFixed(2)}" stroke-linejoin="miter" stroke-linecap="square" ${extra||''}/>`;return s};
-const nicheDp=(E,i,u0,u1)=>E.ops.reduce((m,o)=>o.kind==='niche'&&o.nd!=='pro'&&+o.wall===i&&N(o.off)<u1&&N(o.off)+N(o.w)>u0?Math.max(m,N(o.depth)||0):m,0);
+const nicheDp=(E,i,u0,u1)=>E.ops.reduce((m,o)=>o.kind==='niche'&&+o.wall===i&&N(o.off)<u1&&N(o.off)+N(o.w)>u0?Math.max(m,N(o.depth)||0):m,0);
 /* Мебель не запрещает двигать дверь: на планировке её не видно. О помехе сообщает предупреждение, а не ошибка. */
 const doorFur=(E,f)=>(f.swing||'il')!=='il'?null:E.fur.items.find(it=>doorHits(E,it,{kind:'door',wall:+f.wall,off:N(f.off),w:N(f.w)}))||null;
 function doorBlock(E,f){
  const off=N(f.off),r=N(f.w),pts=swingPts(E,f);
  if(pts.some(p=>!inPoly(p[0],p[1],E.pts)))return 'мешает стена';
- const ni=E.ops.find(o=>{if(o.kind!=='niche'||o.id===f.id)return false;const v=wall(E,o.wall),a=[v.a[0]+v.d[0]*o.off,v.a[1]+v.d[1]*o.off];return pts.some(p=>{const dx=p[0]-a[0],dy=p[1]-a[1],u=dx*v.d[0]+dy*v.d[1],n=(dx*v.n[0]+dy*v.n[1])*nSg(o);return u>0&&u<o.w&&n<0&&n>-o.depth})});/* W1-58 */
+ const ni=E.ops.find(o=>{if(o.kind!=='niche'||o.id===f.id)return false;const v=wall(E,o.wall),a=[v.a[0]+v.d[0]*o.off,v.a[1]+v.d[1]*o.off];return pts.some(p=>{const dx=p[0]-a[0],dy=p[1]-a[1],u=dx*v.d[0]+dy*v.d[1],n=dx*v.n[0]+dy*v.n[1];return u>0&&u<o.w&&n<0&&n>-o.depth})});
  if(ni)return 'мешает '+opName(ni).toLowerCase();
  /* W1-50: дверь в дверь */const sec=o=>{const g=o.swing||'il';if(g[0]==='o')return null;const v=wall(E,+o.wall),rt=g[1]==='r',d=rt?[-v.d[0],-v.d[1]]:v.d,r=N(o.w),h=[v.a[0]+v.d[0]*(N(o.off)+(rt?r:0)),v.a[1]+v.d[1]*(N(o.off)+(rt?r:0))];return{h,d,n:v.n,r}},inS=(S2,p)=>{const dx=p[0]-S2.h[0],dy=p[1]-S2.h[1],u=dx*S2.d[0]+dy*S2.d[1],q=dx*S2.n[0]+dy*S2.n[1];return u>.5&&q>.5&&u*u+q*q<S2.r*S2.r-1};
  const me=sec(f);const dd=E.ops.find(o=>{if(o.kind!=='door'||o.id===f.id||o.wall==null)return false;const so=sec(o);if(!so||!me)return false;const po=swingPts(E,o);return pts.some(p=>inS(so,p))||po.some(p=>inS(me,p))});
@@ -25336,7 +25335,7 @@ function validate(E,f,strict){
  else if(w>0){const hit=E.ops.find(o=>o.wall===+f.wall&&o.id!==f.id&&off<o.off+o.w&&o.off<off+w);if(hit)e.off=`Пересекается с объектом «${opName(hit)}». Измените расстояние от угла.`}
  if(f.kind==='niche'){if(f.h!=null&&f.h!==''&&!(h>0))e.h='Введите высоту в сантиметрах.';else if(h>H)e.h=`Ниша выше потолка (${H} см). Уменьшите высоту.`;/* W1-55 */if(!(dp>=10&&dp<=300))e.depth='Введите глубину от 10 до 300 см.';
   else if(!e.w&&!e.off&&f.off!==''){const v=wall(E,+f.wall),at=(u,n)=>[v.a[0]+v.d[0]*(off+u)+v.n[0]*n,v.a[1]+v.d[1]*(off+u)+v.n[1]*n];
-   if(f.nd==='pro'?[at(2,dp-1),at(w-2,dp-1),at(w/2,dp-1),at(w/2,dp/2)].some(q=>!inPoly(q[0],q[1],E.pts)):[at(2,-(dp-1)),at(w-2,-(dp-1)),at(w/2,-(dp-1)),at(w/2,-dp/2)].some(q=>inPoly(q[0],q[1],E.pts)))e.depth=f.nd==='pro'?'Выступ упирается в другую стену. Уменьшите глубину.':'Ниша упирается в другую часть комнаты. Уменьшите глубину.';/* W1-58 *//* W1-54: ниша наружу */
+   if([at(2,-(dp-1)),at(w-2,-(dp-1)),at(w/2,-(dp-1)),at(w/2,-dp/2)].some(q=>inPoly(q[0],q[1],E.pts)))e.depth='Ниша упирается в другую часть комнаты. Уменьшите глубину.';/* W1-54: ниша наружу */
    else{const d=E.ops.find(o=>o.kind==='door'&&swingPts(E,o).some(q=>inNiche(E,f,q)));if(d)e.off=`Ниша мешает открыть: ${opName(d).toLowerCase()}. Измените расстояние от угла или глубину.`}}}
  else{
   if(!(h>0))e.h='Введите высоту в сантиметрах.';
@@ -25352,7 +25351,7 @@ function validate(E,f,strict){
 const opsWhy=(E,pts,ops)=>{const T={...E,pts,ops};for(const o of ops){if(o.kind!=='door'||!pts[o.wall]||!pts[(o.wall+1)%pts.length])continue;const why=doorBlock(T,o);if(why)return `${opName(o)} не откроется: ${why}.`}return''};
 function freeOff(E,o,wi,want){const L=wlen(E,wi),w=N(o.w),mx=L-w;if(!(w>0)||mx<0)return null;const g=snapG(),c0=Math.max(0,Math.min(mx,want)),ok=c=>!Object.keys(validate(E,{...o,wall:wi,off:c},true)).length;
  for(let d=0;d<=mx;d+=g){for(const c of d?[c0-d,c0+d]:[c0]){if(c>=0&&c<=mx&&ok(c))return c}}return [0,mx].sort((a,b)=>Math.abs(a-c0)-Math.abs(b-c0)).find(ok)??null}
-const numForm=f=>({kind:f.kind,wall:+f.wall,off:N(f.off),w:N(f.w),h:N(f.h)||0,sill:N(f.sill)||0,depth:N(f.depth)||0,...(f.kind==='door'?{swing:f.swing||'il'}:{}),...(f.kind==='niche'?{nd:f.nd==='pro'?'pro':'rec'}:{})});
+const numForm=f=>({kind:f.kind,wall:+f.wall,off:N(f.off),w:N(f.w),h:N(f.h)||0,sill:N(f.sill)||0,depth:N(f.depth)||0,...(f.kind==='door'?{swing:f.swing||'il'}:{})});
 /* Открывание двери: внутрь или наружу, петли слева или справа (если смотреть из комнаты). h — сторона петель, f — свободный край, n — куда открывается. */
 const SWING=[['il','Внутрь, петли слева'],['ir','Внутрь, петли справа'],['ol','Наружу, петли слева'],['or','Наружу, петли справа']];
 const doorG=(o,a,b,n)=>{const s=o.swing||'il',r=s[1]==='r',out=s[0]==='o';return{h:r?b:a,f:r?a:b,n:out?[-n[0],-n[1]]:n,sw:r!==out?1:0,out}};
@@ -25500,7 +25499,7 @@ function planSVG(){
   const {w,off,ww,a,b}=g0,sel=cls==='sel',dr=cls==='draft',ink=sel||dr?SELC:'#152A4B',dash=dr?`stroke-dasharray="${6*k} ${4*k}"`:'';
   const act=f.id?`data-act="op" data-id="${f.id}" data-dragop="${f.id}" tabindex="0" role="button" aria-label="${esc(opName(f))}"`:'';
   let g=`<g ${act} class="hv${sel?' on':''}" style="cursor:${f.id?'grab':'pointer'};touch-action:none"><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#000" stroke-opacity="0" stroke-width="${34*k}"/>`;
-  if(f.kind==='niche'){/* W1-54: ниша – вырез стены наружу */const q=nicheQ(E,{wall:f.wall,depth:f.depth,nd:f.nd},a,b);
+  if(f.kind==='niche'){/* W1-54: ниша – вырез стены наружу */const q=nicheQ(E,{wall:f.wall,depth:f.depth},a,b);
    {const pw=!sel&&!dr&&((+f.wall===selW&&!pick)||(XW&&XW.includes(+f.wall)));/* W1-56 */g+=`<polygon points="${plS([q.a,q.d,q.c,q.b])}" fill="#000" fill-opacity="0" stroke="#000" stroke-opacity="0" stroke-width="${16*k}"/>`+(sel?selPath([q.a,q.d,q.c,q.b],k,false):dr?nicheSVG(q,k,'#EEF5F6',ink,null,`class="opl" ${e1Dash(k)} opacity=".55"`):pw?'':`<polyline class="opl" points="${plS([q.a,q.d,q.c,q.b])}" fill="none" stroke="none" stroke-width="${WT*k}" stroke-linejoin="miter" stroke-linecap="butt" pointer-events="none"/>`)}}/* стенки ниши рисуются вместе со стеной (наведение на стену их подсвечивает); здесь – только наведение на нишу */
   else if(f.kind==='win'){
    g+=winSym(a,b,k,sel?'sel':dr?'draft':'rest');
@@ -25528,7 +25527,7 @@ function planSVG(){
   const w=wall(E,i),col=XW&&XW.includes(i)?'#A32637':(pick||i===selW)?SELC:'#152A4B';
   const gaps=vis.filter(v=>(v[0].kind==='door'||(v[0].kind==='niche'&&(N(v[0].depth)||0)>0&&N(v[0].w)>0))&&+v[0].wall===i).map(v=>geo(v[0])).filter(Boolean)/* W1-55: во «рту» ниши стены нет */.map(g=>[g.off,g.off+g.ww]).sort((x,y)=>x[0]-y[0]);
   let t=0;const sg=[];gaps.forEach(g=>{if(g[0]>t)sg.push([t,g[0]]);t=Math.max(t,g[1])});if(t<w.len)sg.push([t,w.len]);
-  const bad=XW&&XW.includes(i),on=i===selW&&!pick,pt0=q=>[w.a[0]+w.d[0]*q,w.a[1]+w.d[1]*q];WSG[i]=wallPaths(E,i,vis.map(v=>{const g=geo(v[0]);return g&&+v[0].wall===i&&(v[0].kind==='door'||(v[0].kind==='niche'&&(N(v[0].depth)||0)>0))?{kind:v[0].kind,off:g.off,ww:g.ww,depth:N(v[0].depth),nd:v[0].nd}:null}).filter(Boolean));/* W1-56: стена с нишей – один контур; sg больше не нужен */
+  const bad=XW&&XW.includes(i),on=i===selW&&!pick,pt0=q=>[w.a[0]+w.d[0]*q,w.a[1]+w.d[1]*q];WSG[i]=wallPaths(E,i,vis.map(v=>{const g=geo(v[0]);return g&&+v[0].wall===i&&(v[0].kind==='door'||(v[0].kind==='niche'&&(N(v[0].depth)||0)>0))?{kind:v[0].kind,off:g.off,ww:g.ww,depth:N(v[0].depth)}:null}).filter(Boolean));/* W1-56: стена с нишей – один контур; sg больше не нужен */
   WSG[i].forEach(P=>{o+=bad||on?selPath(P,k,bad):`<polyline points="${plS(P)}" fill="none" stroke="${col}" stroke-width="${WT*k}" stroke-linejoin="miter" stroke-linecap="butt"/>`});void pt0;
  }
  /* Длины стен. Плашка ставится снаружи у середины стены; если там она задевает стену, точку, другую плашку или размерную линию,
@@ -25671,7 +25670,7 @@ function paramsHTML(){
   const f=E.form,k=K[f.kind],ex=!E.tool,nw=f.wall==null||f.wall==='';
   let h=`<h3>${ex?opName(f):k.n}</h3>${ex?'':sel('form','wall','Стена',f.wall,walls,e.wall)}`;
   if(!nw){
-   h+=f.kind==='niche'?`${sel('form','nd','Вид',f.nd==='pro'?'pro':'rec',[['rec','Углубление'],['pro','Выступ']])}<div class="row2">${fld('form','w','Ширина, см',f.w,e.w,{num:1})}${fld('form','depth','Глубина, см',f.depth,e.depth,{num:1})}</div>${fld('form','h','Высота, см',f.h,e.h,{num:1})}`
+   h+=f.kind==='niche'?`<div class="row2">${fld('form','w','Ширина, см',f.w,e.w,{num:1})}${fld('form','depth','Глубина, см',f.depth,e.depth,{num:1})}</div>${fld('form','h','Высота, см',f.h,e.h,{num:1})}`
     :`<div class="row2">${fld('form','w','Ширина, см',f.w,e.w,{num:1})}${fld('form','h','Высота, см',f.h,e.h,{num:1})}</div>`;
    if(f.kind==='win')h+=fld('form','sill','От пола до окна, см',f.sill,e.sill,{num:1});
   if(f.kind==='door')h+=sel('form','swing','Открывание',f.swing||'il',SWING);
@@ -27652,9 +27651,9 @@ function roomIso(E,o){
   s+=`<g ${btn(k,surfName(k))}><polygon points="${q(0,H,0,w.len)}" fill="${baseFill}" stroke="#152A4B" stroke-width="2" stroke-linejoin="round"/>`;
   if(o.mats)m.zones.forEach(z=>{const zoneFill=previewFill(k,z.id,F.tryMat,texFill(z.mat,'r3'+k+'z'+z.id,tf,col(z.mat,'#fff')),tf);s+=`<polygon points="${q(z.from,z.from+z.h,0,w.len)}" fill="${zoneFill}"/>`});
   s+=`<polygon points="${q(0,H,0,w.len)}" fill="#152A4B" fill-opacity="${(.1*(1-(w.n[0]*C.vx+w.n[1]*C.vy))).toFixed(3)}"/>`;
-  E.ops.filter(f=>f.wall===i&&f.kind!=='niche').forEach(f=>{const z0=f.kind==='win'?f.sill:0;s+=`<polygon points="${q(z0,z0+f.h,f.off,f.off+f.w)}" fill="#fff" stroke="#566273"/>`});/* W1-54: ниша в 3D – углубление наружу: пол, задняя и видимая боковая стенки (отделка стены), перемычка сверху (всё внутри проёма – clipPath) */E.ops.filter(f=>f.wall===i&&f.kind==='niche'&&f.nd!=='pro'&&(N(f.depth)||0)>0).forEach(f=>{const dp=N(f.depth),h=Math.min(H,N(f.h)||H),o0=N(f.off),o1=o0+N(f.w),A=[w.a[0]+w.d[0]*o0,w.a[1]+w.d[1]*o0],B=[w.a[0]+w.d[0]*o1,w.a[1]+w.d[1]*o1],ox=-w.n[0]*dp,oy=-w.n[1]*dp,A2=[A[0]+ox,A[1]+oy],B2=[B[0]+ox,B[1]+oy],sh=(nx,ny)=>(.1*(1-(nx*C.vx+ny*C.vy))).toFixed(3),Q=(L)=>pts(L);
+  E.ops.filter(f=>f.wall===i&&f.kind!=='niche').forEach(f=>{const z0=f.kind==='win'?f.sill:0;s+=`<polygon points="${q(z0,z0+f.h,f.off,f.off+f.w)}" fill="#fff" stroke="#566273"/>`});/* W1-54: ниша в 3D – углубление наружу: пол, задняя и видимая боковая стенки (отделка стены), перемычка сверху (всё внутри проёма – clipPath) */E.ops.filter(f=>f.wall===i&&f.kind==='niche'&&(N(f.depth)||0)>0).forEach(f=>{const dp=N(f.depth),h=Math.min(H,N(f.h)||H),o0=N(f.off),o1=o0+N(f.w),A=[w.a[0]+w.d[0]*o0,w.a[1]+w.d[1]*o0],B=[w.a[0]+w.d[0]*o1,w.a[1]+w.d[1]*o1],ox=-w.n[0]*dp,oy=-w.n[1]*dp,A2=[A[0]+ox,A[1]+oy],B2=[B[0]+ox,B[1]+oy],sh=(nx,ny)=>(.1*(1-(nx*C.vx+ny*C.vy))).toFixed(3),Q=(L)=>pts(L);
    const fm=sm(E,'floor'),fid=tryId('floor','base')||fm.base,nFloor=o.mats&&fid&&MAT[fid]?'url(#r3floor)':col(fm.base,'#EEF5F6'),cid='r3nc'+i+'_'+f.id;
-   s+=`<clipPath id="${cid}"><polygon points="${h>=H-.5?Q([[A[0],A[1],0],[B[0],B[1],0],[B[0],B[1],H],[B2[0],B2[1],H],[A2[0],A2[1],H],[A[0],A[1],H]]):q(0,h,o0,o1)}"/></clipPath>/* W1-58: одна фигура – без шва (тонкая серая линия по верху) */<g clip-path="url(#${cid})">`;
+   s+=`<clipPath id="${cid}"><polygon points="${q(0,h,o0,o1)}"/>${h>=H-.5?`<polygon points="${Q([[A[0],A[1],H],[B[0],B[1],H],[B2[0],B2[1],H],[A2[0],A2[1],H]])}"/>`:''}</clipPath><g clip-path="url(#${cid})">`;
    s+=`<polygon points="${Q([[A[0],A[1],0],[B[0],B[1],0],[B2[0],B2[1],0],[A2[0],A2[1],0]])}" fill="${nFloor}" stroke="none"/>`;
    const bk=[[A2[0],A2[1],0],[B2[0],B2[1],0],[B2[0],B2[1],h],[A2[0],A2[1],h]],fb=previewFill(k,'base',F.tryMat,texFill(m.base,'r3'+k+'nb'+f.id,wallTf({a:[w.a[0]+ox,w.a[1]+oy],d:w.d}),col(m.base,'#FFFFFF')),wallTf({a:[w.a[0]+ox,w.a[1]+oy],d:w.d}));
    s+=`<polygon points="${Q(bk)}" fill="${fb}" stroke="#152A4B" stroke-width="1.5" stroke-linejoin="round"/><polygon points="${Q(bk)}" fill="#152A4B" fill-opacity="${sh(w.n[0],w.n[1])}"/>`;
@@ -27665,15 +27664,6 @@ function roomIso(E,o){
 
   s+='</g>'});
 
- /* W1-58: выступ – короб у стены внутрь комнаты: перед, видимые бока, верх; отделка стены. У скрытых (ближних) стен – как сама стена: только след на полу */
- E.ops.filter(f=>f.kind==='niche'&&f.nd==='pro'&&(N(f.depth)||0)>0&&N(f.w)>0&&+f.wall<P.length).map(f=>{const w=wall(E,+f.wall),dp=N(f.depth),o0=N(f.off),o1=o0+N(f.w),A=[w.a[0]+w.d[0]*o0,w.a[1]+w.d[1]*o0],B=[w.a[0]+w.d[0]*o1,w.a[1]+w.d[1]*o1];return{f,w,dp,A,B,A2:[A[0]+w.n[0]*dp,A[1]+w.n[1]*dp],B2:[B[0]+w.n[0]*dp,B[1]+w.n[1]*dp]}}).filter(x=>x.w.n[0]*C.vx+x.w.n[1]*C.vy>0).sort((x,y)=>C.dep((x.A2[0]+x.B2[0])/2,(x.A2[1]+x.B2[1])/2)-C.dep((y.A2[0]+y.B2[0])/2,(y.A2[1]+y.B2[1])/2)).forEach(({f,w,dp,A,B,A2,B2})=>{
-  const i=+f.wall,k='w'+i,m=sm(E,k),h=Math.min(H,N(f.h)||H),sh=(nx,ny)=>(.1*(1-(nx*C.vx+ny*C.vy))).toFixed(3);
-  const face=(L,tw,key,nn)=>{const tf=wallTf(tw),fl=previewFill(k,'base',F.tryMat,texFill(m.base,'r3'+k+key+f.id,tf,col(m.base,'#FFFFFF')),tf);return `<polygon points="${pts(L)}" fill="${fl}" stroke="#152A4B" stroke-width="1.5" stroke-linejoin="round"/><polygon points="${pts(L)}" fill="#152A4B" fill-opacity="${sh(nn[0],nn[1])}" pointer-events="none"/>`};
-  let g=`<g ${btn(k,surfName(k))}>`;
-  [[A,A2,[-w.d[0],-w.d[1]]],[B,B2,w.d]].forEach(([p,p2,nn],si)=>{if(nn[0]*C.vx+nn[1]*C.vy<=0)return;g+=face([[p[0],p[1],0],[p2[0],p2[1],0],[p2[0],p2[1],h],[p[0],p[1],h]],{a:p,d:w.n},'ps'+si,nn)});
-  g+=face([[A2[0],A2[1],0],[B2[0],B2[1],0],[B2[0],B2[1],h],[A2[0],A2[1],h]],{a:[w.a[0]+w.n[0]*dp,w.a[1]+w.n[1]*dp],d:w.d},'pf',w.n);
-  g+=`<polygon points="${pts([[A[0],A[1],h],[B[0],B[1],h],[B2[0],B2[1],h],[A2[0],A2[1],h]])}" fill="#F3F4F6" stroke="#152A4B" stroke-width="1.5" stroke-linejoin="round"/></g>`;
-  s+=g});
  if(o.extra)s+=o.extra(C,pts);
  const ax=[['X',C.vy,C.vx*C.sp,'#006B79'],['Y',-C.vx,C.vy*C.sp,'#152A4B'],['Z',0,-C.cp,'#566273']];
  return `<svg data-cam="1" viewBox="${C.vb.join(' ')}" role="group" aria-label="Комната в 3D: потяните, чтобы повернуть, колесо или два пальца меняют масштаб" style="cursor:grab;touch-action:none"><defs>${previewDefs}</defs>${s}</svg>
@@ -33357,7 +33347,7 @@ html body #ui .tb.ro-w1-g2 .ro-gsv-b{width:40px!important;min-width:40px!importa
    tb.classList.remove('ro-w1-g1','ro-w1-g2');g.removeAttribute('title');
    var over=function(){return need(tb)>tb.clientWidth+1};
    if(over()){tb.classList.add('ro-w1-g1');g.title=GSV;if(over())tb.classList.add('ro-w1-g2')}})}catch(e){}}
- function all(){bar();sheets();gfit()}
+ window.roW1Gfit=gfit;/*PM-14*/function all(){bar();sheets();gfit()}
  var _r=render;render=function(){var x=_r.apply(this,arguments);all();return x};
  new MutationObserver(function(){if(document.querySelector('#ui .pdet .pdet-a>[data-act="f-try"]'))bar()}).observe(document.body,{childList:true,subtree:true});
  addEventListener('resize',gfit);
@@ -33975,7 +33965,7 @@ html body #ui#ui.dev-m section.sheet>.sh:not(#z1):not(#z2):not(#z3):not(#z4):not
    t.querySelectorAll('.ro-w1-gk').forEach(function(k){if(k.textContent!=='Войти')k.textContent='Войти'});
    var gb=ui.querySelector('.sub .crumbs>.ro-gsv-b');if(gb){var ph=ui.classList.contains('dev-m')&&!ui.classList.contains('dev-t'),want2=ph?'Войти':'Войдите, чтобы сохранить';[].forEach.call(gb.childNodes,function(n){if(n.nodeType===3&&n.textContent.trim()&&n.textContent!==want2)n.textContent=want2});if(gb.getAttribute('aria-label')!=='Войдите, чтобы сохранить')gb.setAttribute('aria-label','Войдите, чтобы сохранить')}
    /* W10-8: кнопка гостя не помещается (3D + «Реалистичный») – пересчитать короткую подпись W1-30 после раскладки, один раз на состояние */
-   var bx=sv[0];if(bx&&bx.scrollWidth>bx.clientWidth+1&&t.dataset.w10gf!==String(t.clientWidth)+bx.textContent){t.dataset.w10gf=String(t.clientWidth)+bx.textContent;setTimeout(function(){dispatchEvent(new Event('resize'))},0)}if(icb[0].style.marginLeft!==want){if(want)icb[0].style.setProperty('margin-left',want,'important');else icb[0].style.removeProperty('margin-left')}}}
+   if(icb[0].style.marginLeft!==want){if(want)icb[0].style.setProperty('margin-left',want,'important');else icb[0].style.removeProperty('margin-left')}var bx=sv[0];if(bx&&bx.scrollWidth>bx.clientWidth+1&&t.dataset.w10gf!==String(t.clientWidth)+bx.textContent){t.dataset.w10gf=String(t.clientWidth)+bx.textContent;/*PM-14: сразу, без кадра с длинной подписью*/if(window.roW1Gfit)window.roW1Gfit();else setTimeout(function(){dispatchEvent(new Event('resize'))},0)}}}
   /* телефон, Смета: три места внизу, «На плане» – неактивное */
   var m=ui.querySelector('nav.mbar');if(m){var est=S.E&&S.E.stage==='est',has=m.querySelector('.w10gap');var vis=[].filter.call(m.children,function(b){return b.tagName==='BUTTON'&&b.offsetParent!==null&&!b.classList.contains('w10gap')}).length;
    if(est&&!has&&vis===2){var tool=m.querySelector('[data-act=sheet-tools]');m.insertAdjacentHTML('afterbegin','<button type="button" class="w10gap" disabled aria-disabled="true" tabindex="-1">'+(tool?tool.innerHTML:'Вид сверху')+'</button>');m.classList.add('w10m3')}else if(!est&&has){has.remove();m.classList.remove('w10m3')}}
@@ -34335,7 +34325,7 @@ html body #ui .ro-w11-cat .empty.ro-w11-empty p{margin:0;font-size:14px;line-hei
     '<button type="button" class="btn pri ro-w11-show" data-act="w11-flt">Показать '+n+'</button></div>'}
   if(n){h+='<div class="ro-w11-tiles">'+list.map(function(id){var M=MAT[id],is=id===cur;
     return '<article class="ro-w11-t'+(is?' on':'')+'" data-id="'+id+'"><div class="im">'+pfill(id,'w11'+id.replace(/\W/g,''))+(is?'<span class="ro-w11-bd">'+onWord(E)+'</span>':'')+(!M.st?'<span class="ro-w11-bd out">Нет в наличии</span>':'')+'</div>'+
-     '<div class="tx"><p class="nm" title="'+esc(M.name)+'">'+esc(M.name)+'</p>'+(M.v?'<p class="cm2">'+esc(M.v)+'</p>':'')+(M.pack?'<p class="cm2">'+esc(String(M.pack).charAt(0).toUpperCase()+String(M.pack).slice(1))+', '+esc(id)+'</p>':'')+'<p class="pr">'+(M.price&&M.unit&&!/^за м²/.test(M.unit)?rub(+M.price)+' <small>'+esc(String(M.unit).split(/ \d/)[0])+', '+rub(pu(M))+' за м²</small>':rub(pu(M))+' <small>'+unit(M)+'</small>')+'</p></div>'+
+     '<div class="tx"><p class="nm" title="'+esc(M.name)+'">'+esc(M.name)+'</p><p class="pr">'+rub(pu(M))+' <small>'+unit(M)+'</small></p></div>'+
      '<div class="ac">'+(is?'<span class="now">Выбрано</span>':M.st?(mob()?'<button type="button" class="btn" data-act="f-try" data-id="'+id+'" aria-label="Примерить: '+esc(M.name)+'">Примерить</button>':'<button type="button" class="btn" data-act="f-apply-now" data-id="'+id+'" aria-label="Применить: '+esc(M.name)+'">Применить</button>'):'<button type="button" class="btn" data-act="f-analog" data-id="'+id+'">Аналоги</button>')+'</div></article>'}).join('')+'</div>'}
   else h+='<div class="empty ro-w11-empty"><h3>Ничего не нашлось</h3><p class="mut">'+(F.q?'По запросу «'+esc(F.q)+'»'+(on.length?' с этими фильтрами':'')+' материалов нет.':'С этими фильтрами материалов нет.')+'</p><button type="button" class="btn" data-act="f-reset">'+(on.length?'Сбросить фильтры':'Сбросить запрос')+'</button></div>';
   return h+'</div>'}
@@ -36171,17 +36161,6 @@ html body #catalog.wrap>.catalog-layout:not(#z1):not(#z2):not(#z3):not(#z4):not(
 <style id="ro-w11-22-css">
 /* п.1: «Подробнее о товаре» – заголовок → 12 → «Открыть в каталоге» → 12 → таблица */
 html body #ui#ui .ro-w11-fold>.ro-w11-ocp{margin:12px 0}
-/* п.3: плитки Отделки – как карточка товара на Главной */
-html body #ui#ui .ro-w11-cat:not(.ro-w12-lib) .ro-w11-t{border-radius:16px}
-html body #ui#ui .ro-w11-cat:not(.ro-w12-lib) .ro-w11-t:not(.on){border-color:#BCDDE2}
-html body #ui#ui .ro-w11-cat:not(.ro-w12-lib) .ro-w11-t .im{height:auto;aspect-ratio:1/1}
-html body #ui#ui .ro-w11-cat:not(.ro-w12-lib) .ro-w11-t .tx{gap:0;padding:12px 12px 0}
-html body #ui#ui .ro-w11-cat:not(.ro-w12-lib) .ro-w11-t .nm{font:600 18px/25px Manrope,system-ui,sans-serif!important;min-height:50px}
-html body #ui#ui .ro-w11-cat:not(.ro-w12-lib) .ro-w11-t .tx .cm2{margin:6px 0 0;font:400 14px/21px Manrope,system-ui,sans-serif;color:#566273;white-space:normal;overflow:visible}
-html body #ui#ui .ro-w11-cat:not(.ro-w12-lib) .ro-w11-t .tx .cm2+.cm2{margin-top:0}
-html body #ui#ui .ro-w11-cat:not(.ro-w12-lib) .ro-w11-t .pr{margin:auto 0 0!important;padding:12px 0 0!important;font:700 24px/32px Manrope,system-ui,sans-serif!important;white-space:normal}
-html body #ui#ui .ro-w11-cat:not(.ro-w12-lib) .ro-w11-t .pr small{display:block;font:400 14px/21px Manrope,system-ui,sans-serif!important;color:#566273}
-html body #ui#ui .ro-w11-cat:not(.ro-w12-lib) .ro-w11-t .ac{padding:8px 12px 12px}
 /* п.4: свёрнутые группы фильтров – подряд, без промежутка */
 html body #ui .ro-w11-fbox>.fg:has(>.fg-h[aria-expanded="false"])+.fg{margin-top:-8px}
 </style>
@@ -36246,6 +36225,7 @@ html body #ui .w10steps .w10ft>.btn:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4)
 html body #ui.dev-m .dlg.asheet:has(.w10steps):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){padding:0 16px 16px!important}
 html body #ui.dev-m .dlg.asheet:has(.w10steps) .dlg-h:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin:0 -16px 8px!important}
 </style>
+<script id="ro-pm-14">/* PM-14 (13.12): метка наложения; правки – в ro-w1-30, ro-w10-1, ro-w11-1, ro-w11-22-css */<%/script>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
