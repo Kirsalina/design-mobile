@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дополнительные материалы – доска C30, версия 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#152A4B;--ink2:#566273;--link:#006B79;--line:#BCDDE2;--lineh:#7FB9C2;--div:#E3E6EA;--hover:#F4F9FA;--sel:#EDF6F7;--plate:#EEF5F6;--acc:#19CBD8;--danger:#A32637;--f:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#F7FAFB;color:var(--ink);font:400 16px/24px var(--f)}
+button{font-family:inherit;color:inherit}
+.page{max-width:1320px;margin:0 auto;padding:40px 24px 80px}
+h1{font:600 32px/38px var(--f);letter-spacing:-.02em;margin:0 0 8px}
+.lead{color:var(--ink2);max-width:900px;margin:0 0 8px}
+h2{font:600 24px/32px var(--f);letter-spacing:-.02em;margin:56px 0 6px}
+.h2sub{color:var(--ink2);margin:0 0 20px;max-width:900px;font-size:14px;line-height:21px}
+.row{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.cap{font:600 14px/21px var(--f);color:var(--ink2);margin:0 0 8px}
+.note{font-size:14px;line-height:21px;color:var(--ink2);max-width:380px;margin:12px 0 0}
+.note b{color:var(--ink)}
+ul.dots{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:21px;color:var(--ink2);max-width:440px}
+ul.dots li{margin:6px 0}ul.dots b{color:var(--ink)}
+.rec{display:inline-block;padding:0 8px;border-radius:8px;background:var(--sel);color:var(--link);font:700 12px/20px var(--f);margin-left:6px;vertical-align:2px}
+
+/* панель */
+.panel{width:360px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(21,42,75,.04),0 10px 26px -18px rgba(21,42,75,.25)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 16px}
+.ph b{font:600 20px/28px var(--f);letter-spacing:-.01em}.ph span{font-size:14px;color:var(--ink2)}
+.prod{border:1px solid var(--line);border-radius:16px;padding:12px}
+.prod .top{display:flex;gap:12px;align-items:center}
+.sw{width:64px;height:64px;border-radius:10px;flex:none;background:#C9B793;background-image:linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px);background-size:21px 21px}
+.prod .nm{font:600 16px/22px var(--f)}.prod .pr{font:700 16px/24px var(--f);margin-top:2px}.prod .pr small{font:400 13px/18px var(--f);color:var(--ink2)}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btn{height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 14px/20px var(--f);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;cursor:pointer;box-shadow:0 1px 2px rgba(21,42,75,.05);flex:1;white-space:nowrap}
+.btn:hover{border-color:var(--lineh);background:#F7FBFC}
+.btn.pri{border-color:transparent;background:var(--acc);background-image:linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 52%);box-shadow:0 1px 2px rgba(21,42,75,.14),0 4px 10px -4px rgba(16,140,150,.35)}
+.btn.pri:hover{background-color:#14BDC9}
+.btn.m{height:48px;font:700 16px/22px var(--f);width:100%}
+.fold{height:48px;display:flex;align-items:center;justify-content:space-between;font:600 16px/24px var(--f);margin-top:16px;border-top:1px solid var(--div)}
+.del{display:inline-flex;align-items:center;height:40px;padding:0 12px;border:1px solid var(--div);border-radius:10px;color:var(--danger);font:600 14px/20px var(--f);margin-top:16px;background:#fff}
+
+/* блок */
+.dm{margin-top:16px;border-top:1px solid var(--div)}
+.dmh{width:100%;min-height:56px;border:0;background:none;display:flex;align-items:center;justify-content:space-between;padding:8px 0;text-align:left;cursor:pointer;gap:12px}
+.dmh b{display:block;font:600 16px/24px var(--f)}.dmh small{display:block;font:400 13px/18px var(--f);color:var(--ink2)}
+.chev{width:20px;height:20px;flex:none;transition:transform .15s;stroke:var(--ink);fill:none;stroke-width:1.75}
+.dm.closed .dmh .chev{transform:rotate(-90deg)}.dm.closed .dmb{display:none}
+.gh{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;min-height:40px;margin:8px -8px 2px;padding:0 8px;border-radius:10px;background:var(--plate)}
+.gh b{font:600 14px/20px var(--f)}.gh span.c{font:400 13px/18px var(--f);color:var(--ink2)}
+.it{display:grid;grid-template-columns:22px 1fr auto 28px;gap:0 12px;align-items:center;padding:6px 0;min-height:52px}
+.it .t a{font:600 14px/20px var(--f);color:var(--ink);text-decoration:none;cursor:pointer}
+.it .t a:hover{color:var(--link)}
+.it .t .s{font:400 13px/18px var(--f);color:var(--ink2)}
+.it .p{text-align:right;font:600 14px/20px var(--f);white-space:nowrap}
+.it .p .s{display:block;font:400 13px/18px var(--f);color:var(--ink2)}
+.ex{width:28px;height:28px;border:0;background:none;border-radius:8px;display:grid;place-items:center;cursor:pointer;padding:0}
+.ex:hover{background:var(--hover)}
+.ex svg{width:18px;height:18px}
+.it.open .ex svg{transform:rotate(180deg)}
+.ck{width:22px;height:22px;border-radius:7px;border:1px solid var(--lineh);background:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.ck svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.ck.on{border-color:transparent;background:linear-gradient(180deg,#22D2DE,#13B4D3)}.ck.on svg{opacity:1}
+.ck.mix{border-color:transparent;background:linear-gradient(180deg,#22D2DE,#13B4D3)}
+.ck.mix::after{content:"";width:10px;height:2px;background:#fff;border-radius:1px}
+.tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:var(--sel);font:700 12px/18px var(--f);color:var(--link);vertical-align:1px}
+.calc{grid-column:2/5;margin:6px 0 4px;padding:10px 12px;border-radius:10px;background:var(--plate);font:400 13px/18px var(--f);color:var(--ink2)}
+.calc div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.calc div b{font-weight:600;color:var(--ink)}
+.calc div.tt{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+.add{margin-top:12px}
+
+/* варианты подачи расчёта */
+.mini{width:360px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.mini:not(#opA) .it{grid-template-columns:22px 1fr auto}
+.howl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:600 14px/20px var(--f);color:var(--link);cursor:pointer}
+.howbox{margin-top:8px;padding:12px;border-radius:12px;background:var(--plate);font:400 13px/18px var(--f);color:var(--ink2)}
+.howbox b{color:var(--ink)}
+.ib{width:20px;height:20px;border:0;background:none;padding:0;display:inline-grid;place-items:center;vertical-align:-4px;margin-left:4px;cursor:pointer}
+.ib svg{width:16px;height:16px;stroke:var(--ink2);fill:none;stroke-width:1.75}
+.pop{position:relative;margin:4px 0 0 34px;width:280px;padding:12px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(21,42,75,.12);font:400 13px/18px var(--f);color:var(--ink2)}
+.pop b{color:var(--ink)}
+
+/* окна */
+.ovl{position:relative;width:560px;height:640px;border-radius:16px;background:rgba(21,42,75,.38);display:grid;place-items:center}
+.dlg{width:480px;max-height:600px;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(21,42,75,.12);display:flex;flex-direction:column;overflow:hidden}
+.dlg .hd{padding:24px 24px 12px}
+.dlg h3,.bs h3{margin:0 0 4px;font:600 24px/32px var(--f);letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center}
+.sub{margin:0;font-size:14px;line-height:21px;color:var(--ink2)}
+.dl{overflow:auto;padding:0 24px;flex:1}
+.sg{font:600 13px/18px var(--f);color:var(--ink2);margin:12px 0 4px;display:flex;justify-content:space-between}
+.dr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--div)}
+.dr b{display:block;font:600 14px/20px var(--f)}.dr small{font:400 13px/18px var(--f);color:var(--ink2)}
+.dr .v{font:600 14px/20px var(--f);white-space:nowrap}
+.ft{padding:16px 24px 24px;border-top:1px solid var(--div);box-shadow:0 -4px 16px rgba(21,42,75,.05)}
+.tot{display:flex;justify-content:space-between;font:700 16px/24px var(--f)}
+.dbtn{display:flex;gap:12px;margin-top:16px}
+.dbtn .btn{height:48px;font:700 16px/22px var(--f)}
+.x{width:32px;height:32px;display:grid;place-items:center;color:var(--ink2);font-size:18px}
+.phone{width:393px;height:760px;border-radius:32px;border:1px solid var(--line);background:rgba(21,42,75,.38);overflow:hidden;position:relative}
+.bs{position:absolute;left:0;right:0;bottom:0;max-height:640px;background:#fff;border-radius:16px 16px 0 0;display:flex;flex-direction:column}
+.bs .hd{padding:24px 16px 8px}.bs h3{font:600 20px/28px var(--f)}
+.bs .dl{padding:0 16px}.bs .ft{padding:16px 16px 24px}
+.bs .dbtn{flex-direction:column;gap:8px}.bs .dbtn .btn{flex:none;width:100%}
+
+.ovl.sm{width:400px;height:auto;min-height:420px;padding:40px 0}.phone.sm{height:600px}
+.dlg.ask{width:360px;padding:24px;display:block;max-height:none}
+.ask .ah{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-6px -10px 16px 0}
+.ask h3{font:600 20px/28px var(--f);letter-spacing:-.01em;margin:0}
+.ax{width:44px;height:44px;border:0;background:none;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex:none}
+.ax:hover{background:var(--hover)}.ax svg{width:20px;height:20px;stroke:var(--ink);stroke-width:1.75;fill:none}
+.al{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:8px}
+.al li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--plate)}
+.al li b{font:600 14px/20px var(--f)}.al li span{font:400 14px/20px var(--f);color:var(--ink2);white-space:nowrap}
+.al2{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:0 0 24px}
+.al2 .ar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--div)}.al2 .ar:last-child{border-bottom:0}
+.al2 .ar b{display:block;font:600 14px/20px var(--f)}.al2 .ar small{display:block;font:400 13px/18px var(--f);color:var(--ink2);margin-top:2px}.al2 .ar span{font:600 14px/20px var(--f);white-space:nowrap}
+.ask .btn.m{width:100%;flex:none;height:48px}
+.bs.ask{padding:24px 16px}
+/* схема */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1220px}
+.st{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative;font-size:14px;line-height:21px;color:var(--ink2)}
+.st b{display:block;color:var(--ink);font:600 15px/22px var(--f);margin-bottom:4px}
+.st .n{position:absolute;top:-10px;left:14px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--ink);font:700 12px/22px var(--f);text-align:center}
+.st.alt{background:var(--plate);border-style:dashed}
+.arr{color:var(--lineh);font-size:13px}
+.tbl{border-collapse:collapse;font-size:14px;line-height:21px;width:100%;max-width:1220px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tbl td,.tbl th{border-top:1px solid var(--div);padding:8px 12px;text-align:left;vertical-align:top}
+.tbl th{font-weight:600;color:var(--ink2);background:var(--plate);border-top:0}
+.tbl td.r{text-align:right;white-space:nowrap}
+.tbl tr.cat td{background:#FBFDFD;font-weight:600;color:var(--ink)}
+.tbl .m{color:var(--ink2);font-size:13px}
+.y{color:var(--link);font-weight:600}
+.warn{color:var(--danger)}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Дополнительные материалы, версия 6</h1>
+<p class="lead">Выбрано: вариант Б (без фото), расчёт – раскрытием строки, окно – короткое, как «Удалить». Пример: «Кухня», пол – керамогранит «Известняк», 14 м². Цифры – по нормам расхода из конструктора. Всё в разделе 1 нажимается.</p>
+
+<h2>1. Блок в правой панели (вариант Б)</h2>
+<p class="h2sub">Блок раскрыт сразу. Галочка у названия группы отмечает всю группу. Стрелка у строки раскрывает расчёт этого товара. Кнопка «Добавить в смету» появляется только когда отмечено то, чего ещё нет в смете; без лишних подписей.</p>
+<div class="row">
+ <div><div class="panel" id="pa"></div></div>
+ <div>
+  <p class="cap">Как считаем (одинаково для всех товаров)</p>
+  <ul class="dots">
+   <li><b>Сколько нужно:</b> площадь поверхности × расход товара на 1 м² (норма производителя, из карточки товара) + <b>запас 10%</b>, округляем вверх до целых упаковок. Для плинтуса и ленты – по длине стен, тоже +10%.</li>
+   <li><b>Цена за м²</b> в строке – по расходу, без запаса: сколько стоит товар на 1 м². Например клей 7 кг на м² по 158 ₽ за кг = 1 106 ₽ за м².</li>
+   <li><b>Сумма</b> – целые упаковки с запасом. Она и идёт в смету.</li>
+   <li>Штучные (порожек) – цена за штуку, по одному на дверь.</li>
+  </ul>
+  <p class="cap" style="margin-top:20px">Состояния</p>
+  <ul class="dots">
+   <li><b>Обязательные монтажные</b> (клей, затирка) – в смете сразу, с меткой «В смете». Снять галочку – уходят из сметы сразу, вернуть – стрелка «Отменить» над планом.</li>
+   <li><b>Черновые и «по желанию»</b> – не отмечены. Отметил – внизу «Добавить в смету: 1 товар» → окно → только после «Добавить» в смете.</li>
+   <li>Название товара – ссылка на страницу в каталоге. «Назад» возвращает в то же место: тот же пол, блок раскрыт, отметки на месте.</li>
+   <li>Сменили покрытие – список пересчитался под новое. Изменилась площадь – количество и суммы пересчитались, в смете тоже.</li>
+   <li>Нет дополнительных материалов (натяжной потолок) – блока нет.</li>
+  </ul>
+ </div>
+</div>
+
+<h2>2. Расчёт товара – раскрытием строки</h2>
+<p class="h2sub">Стрелка у строки раскрывает, откуда количество. Без «Итого» – суммы только в смете. Расход – в той единице, что пишет производитель на упаковке: сухие смеси (клей, затирка, шпаклёвка) – кг на 1 м², грунтовка – литры, подложка и плёнка – м².</p>
+<div class="row"><div><div class="mini" id="opA"></div></div></div>
+<h2>3. Окно подтверждения – компактное</h2>
+<p class="h2sub">Добавляют всегда в одном месте – у одного покрытия, поэтому в окне только его товары (обычно 1–4). Вопрос и ✕, товары: название, количество, цена; одна кнопка «Добавить в смету». Общего итога в окне нет – он в смете. ✕, Esc, нажатие мимо – ничего не меняется. На «Вся комната» блока нет: добавляют на каждой поверхности.</p>
+<div class="row">
+ <div><p class="cap">ПК, один товар</p><div class="ovl sm"><div class="dlg ask" id="d1"></div></div></div>
+ <div><p class="cap">ПК, несколько товаров одного покрытия</p><div class="ovl sm"><div class="dlg ask" id="d2"></div></div></div>
+ <div><p class="cap">Телефон</p><div class="phone sm"><div class="bs ask" id="p2"></div></div></div>
+</div>
+<h2>4. Схема: как работает</h2>
+<div class="flow">
+ <div class="st"><span class="n">1</span><b>Выбрал покрытие</b>Под карточкой появляется «Дополнительные материалы», раскрыто. Обязательные монтажные уже «В смете».</div>
+ <div class="st"><span class="n">2</span><b>Отметил товары</b>Черновые и «по желанию» – по одному или галочкой группы. Внизу – «Добавить в смету: N товаров».</div>
+ <div class="st"><span class="n">3</span><b>Окно «Добавить в смету?»</b>Только товары этого покрытия: название, количество, цена. Кнопка «Добавить в смету», закрыть – ✕.</div>
+ <div class="st"><span class="n">4</span><b>Добавить</b>Строки получают «В смете», плашка «Добавлено в смету: N». В смете – в группах «Монтажные материалы» и «Черновые материалы».</div>
+ <div class="st alt"><b>✕ или Esc</b>Ничего не попало в смету. Отметки остались – можно передумать.</div>
+ <div class="st alt"><b>Снял галочку «В смете»</b>Товар сразу ушёл из сметы. Вернуть – «Отменить» над планом.</div>
+ <div class="st alt"><b>Название товара</b>Страница товара в каталоге. «Назад» – в то же место конструктора.</div>
+ <div class="st alt"><b>Сменил покрытие или площадь</b>Список и количество пересчитаны. Что было в смете – пересчитано там же.</div>
+ <div class="st alt"><b>Смета</b>Галочка группы «Черновые материалы» в смете открывает то же окно. Названия, количества и суммы – те же, что в конструкторе.</div>
+</div>
+
+<h2>5. Все дополнительные материалы по покрытиям</h2>
+<p class="h2sub">Из конструктора, как он считает сейчас. Пример площади: стены 30 м², пол 14 м². Инструмент (валик, шпатель, кювета) в блок не входит – это не материал.</p>
+<table class="tbl">
+<tr><th>Покрытие</th><th>Товар</th><th>Группа</th><th>По умолчанию</th><th>Расход на 1 м²</th><th class="r">Цена за м²</th><th class="r">На пример</th></tr>
+<tr class="cat"><td colspan="7">Обои, стены 30 м²</td></tr>
+<tr><td></td><td>Клей «Флизелин»</td><td>Монтажные</td><td class="y">в смете</td><td>1 упаковка на 25 м²</td><td class="r">18 ₽</td><td class="r">2 упаковки, 900 ₽</td></tr>
+<tr><td></td><td>Грунтовка «Контакт»</td><td>Черновые</td><td>через окно</td><td>0,1 л</td><td class="r">19 ₽</td><td class="r">1 канистра, 950 ₽</td></tr>
+<tr><td></td><td>Шпаклёвка «Финиш»</td><td>Черновые</td><td>через окно</td><td>1 кг</td><td class="r">136 ₽</td><td class="r">7 коробок, 4 760 ₽</td></tr>
+<tr class="cat"><td colspan="7">Краска, стены 30 м²</td></tr>
+<tr><td></td><td>Лента «Чистый край Плюс»</td><td>Монтажные</td><td>по желанию</td><td>по длине стен</td><td class="r">250 ₽ за рулон</td><td class="r">1 рулон, 250 ₽</td></tr>
+<tr><td></td><td>Грунтовка «Контакт»</td><td>Черновые</td><td>через окно</td><td>0,1 л</td><td class="r">19 ₽</td><td class="r">1 канистра, 950 ₽</td></tr>
+<tr><td></td><td>Шпаклёвка «Финиш»</td><td>Черновые</td><td>через окно</td><td>1 кг</td><td class="r">136 ₽</td><td class="r">7 коробок, 4 760 ₽</td></tr>
+<tr class="cat"><td colspan="7">Плитка, стены 30 м²</td></tr>
+<tr><td></td><td>Клей «Керамика»</td><td>Монтажные</td><td class="y">в смете</td><td>4,2 кг</td><td class="r">496 ₽</td><td class="r">28 упаковок, 16 520 ₽</td></tr>
+<tr><td></td><td>Затирка «Белая»</td><td>Монтажные</td><td class="y">в смете</td><td>0,3 кг</td><td class="r">87 ₽</td><td class="r">5 коробок, 2 900 ₽</td></tr>
+<tr><td></td><td>Крестики 2 мм</td><td>Монтажные</td><td>по желанию</td><td>17 штук</td><td class="r">10 ₽</td><td class="r">3 упаковки, 360 ₽</td></tr>
+<tr><td></td><td>Грунтовка «Контакт»</td><td>Черновые</td><td>через окно</td><td>0,1 л</td><td class="r">19 ₽</td><td class="r">1 канистра, 950 ₽</td></tr>
+<tr class="cat"><td colspan="7">Керамогранит, пол 14 м²</td></tr>
+<tr><td></td><td>Клей «Камень»</td><td>Монтажные</td><td class="y">в смете</td><td>7 кг</td><td class="r">1 106 ₽</td><td class="r">22 упаковки, 17 380 ₽</td></tr>
+<tr><td></td><td>Затирка «Белая»</td><td>Монтажные</td><td class="y">в смете</td><td>0,5 кг</td><td class="r">145 ₽</td><td class="r">4 коробки, 2 320 ₽</td></tr>
+<tr><td></td><td>Порожек 90 см</td><td>Монтажные</td><td>по желанию</td><td>1 на дверь</td><td class="r">450 ₽ за штуку</td><td class="r">1 штука, 450 ₽</td></tr>
+<tr><td></td><td>Грунтовка «Контакт»</td><td>Черновые</td><td>через окно</td><td>0,1 л</td><td class="r">19 ₽</td><td class="r">1 канистра, 950 ₽</td></tr>
+<tr class="cat"><td colspan="7">Ламинат, пол 14 м²</td></tr>
+<tr><td></td><td>Подложка под ламинат</td><td>Монтажные</td><td class="y">в смете</td><td>1,1 м²</td><td class="r">98 ₽</td><td class="r">2 рулона, 1 780 ₽</td></tr>
+<tr><td></td><td>Плинтус напольный</td><td>Монтажные</td><td class="y">в смете</td><td>по длине стен</td><td class="r">156 ₽ за метр</td><td class="r">7 планок, 2 730 ₽</td></tr>
+<tr><td></td><td>Плёнка пароизоляционная</td><td>Монтажные</td><td>по желанию</td><td>1,15 м²</td><td class="r">26 ₽</td><td class="r">1 рулон, 690 ₽</td></tr>
+<tr><td></td><td>Порожек 90 см</td><td>Монтажные</td><td>по желанию</td><td>1 на дверь</td><td class="r">450 ₽ за штуку</td><td class="r">1 штука, 450 ₽</td></tr>
+<tr><td></td><td class="warn">Черновых нет</td><td>Черновые</td><td colspan="4" class="m">Под ламинат нужен ровный пол (наливной пол), но его нет в каталоге. Вопрос ребятам: добавить в каталог или оставить без черновых.</td></tr>
+<tr class="cat"><td colspan="7">Линолеум, пол 14 м²</td></tr>
+<tr><td></td><td>Плинтус напольный</td><td>Монтажные</td><td class="y">в смете</td><td>по длине стен</td><td class="r">156 ₽ за метр</td><td class="r">7 планок, 2 730 ₽</td></tr>
+<tr><td></td><td>Порожек 90 см</td><td>Монтажные</td><td>по желанию</td><td>1 на дверь</td><td class="r">450 ₽ за штуку</td><td class="r">1 штука, 450 ₽</td></tr>
+<tr><td></td><td class="warn">Черновых нет</td><td>Черновые</td><td colspan="4" class="m">Как у ламината. Клея для линолеума тоже нет в каталоге.</td></tr>
+<tr class="cat"><td colspan="7">Натяжной потолок</td></tr>
+<tr><td></td><td colspan="6" class="m">Монтаж входит в цену потолка – блока нет.</td></tr>
+</table>
+<p class="note" style="max-width:1000px">Что меняется в расчёте: запас у плинтуса и ленты был 5%, станет 10%, как у остальных (плинтус на 14 м²: 6 планок → 7). Плинтус и порожек раньше стояли в смете рядом с покрытием, теперь – в «Монтажных материалах».</p>
+</div>
+
+<script>
+var CK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+var CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+var INFO='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
+function rub(n){return n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₽'}
+function pl(n,f){var a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<12||b>14)?1:2]}
+function mk(){return {open:true,items:[
+ {g:'m',n:'Клей «Камень»',q:'22 упаковки',pm:'1 106 ₽',pu:'за м²',sum:17380,inE:true,on:true,
+  c:[['Расход','7 кг на 1 м²'],['Площадь пола','14 м²'],['С запасом 10%','108 кг'],['Упаковок','22 по 5 кг']]},
+ {g:'m',n:'Затирка «Белая»',q:'4 коробки',pm:'145 ₽',pu:'за м²',sum:2320,inE:true,on:true,
+  c:[['Расход','0,5 кг на 1 м²'],['Площадь пола','14 м²'],['С запасом 10%','7,7 кг'],['Коробок','4 по 2 кг']]},
+ {g:'m',n:'Порожек 90 см',q:'1 штука, по желанию',pm:'450 ₽',pu:'за штуку',sum:450,inE:false,on:false,
+  c:[['Сколько','1 на дверь'],['Дверей в комнате','1']]},
+ {g:'c',n:'Грунтовка «Контакт»',q:'1 канистра',pm:'19 ₽',pu:'за м²',sum:950,inE:false,on:false,
+  c:[['Расход','0,1 л на 1 м²'],['Площадь пола','14 м²'],['С запасом 10%','1,5 л'],['Канистр','1 по 5 л']]}
+]}}
+function calcHTML(it){return '<div class="calc">'+it.c.map(function(r,i){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')+'</div>'}
+function itemHTML(it,i,mode){var tg=it.inE?'<span class="tag">В смете</span>':'';
+ var info=mode==='C'?'<button class="ib" data-pop="'+i+'" aria-label="Как посчитано">'+INFO+'</button>':'';
+ var h='<div class="it'+(it.x?' open':'')+'"><button class="ck'+(it.on?' on':'')+'" data-i="'+i+'" aria-label="Выбрать">'+CK+'</button><div class="t"><a>'+it.n+'</a>'+info+tg+'<div class="s">'+it.q+'</div></div><div class="p">'+it.pm+'<span class="s">'+it.pu+'</span></div>'+
+  (mode==='A'?'<button class="ex" data-x="'+i+'" aria-label="Как посчитано">'+CHEV+'</button>':'')+(mode==='A'&&it.x?calcHTML(it):'')+'</div>';
+ if(mode==='C'&&it.pop)h+='<div class="pop"><b>'+it.n+'</b><br>'+it.c.map(function(r){return r[0]+': '+r[1]}).join('<br>')+'</div>';
+ return h}
+function grpHTML(st,g,title,mode){var L=st.items.filter(function(x){return x.g===g});if(!L.length)return '';
+ var on=L.filter(function(x){return x.on}).length,inE=L.filter(function(x){return x.inE}).length;
+ var cls=on===L.length?' on':on?' mix':'';
+ return '<div class="gh"><button class="ck'+cls+'" data-g="'+g+'" aria-label="Выбрать группу">'+(cls===' on'?CK:'')+'</button><b>'+title+'</b><span class="c">'+(inE?inE+' из '+L.length+' в смете':'не в смете')+'</span></div>'+
+  L.map(function(x){return itemHTML(x,st.items.indexOf(x),mode)}).join('')}
+function newSel(st){return st.items.filter(function(x){return x.on&&!x.inE})}
+function blockHTML(st,mode){var tot=st.items.filter(function(x){return x.inE}).reduce(function(a,x){return a+x.sum},0),n=st.items.filter(function(x){return x.inE}).length;
+ var ns=newSel(st),ss=ns.reduce(function(a,x){return a+x.sum},0);
+ return '<div class="dm'+(st.open?'':' closed')+'"><button class="dmh" data-t="1"><span><b>Дополнительные материалы</b><small>В смете '+n+' из '+st.items.length+'</small></span>'+CHEV+'</button><div class="dmb">'+
+  grpHTML(st,'m','Монтажные материалы',mode)+grpHTML(st,'c','Черновые материалы',mode)+
+  (mode==='B'?'<span class="howl" data-how="1">Как считаем '+CHEV.replace('class="chev"','class="chev" style="width:16px;height:16px;stroke:#006B79"')+'</span>'+(st.how?'<div class="howbox"><b>Количество</b> – площадь × расход товара на 1 м² + запас 10%, округляем до целых упаковок. <b>Цена за м²</b> – по расходу, без запаса. <b>Сумма</b> – целые упаковки.</div>':''):'')+
+  (ns.length?'<div class="add"><button class="btn pri m" data-add="1">Добавить в смету: '+ns.length+' '+pl(ns.length,['товар','товара','товаров'])+'</button></div>':'')+
+ '</div></div>'}
+function panelHTML(st){return '<div class="ph"><b>Пол</b><span>14 м²</span></div><div class="prod"><div class="top"><span class="sw"></span><div><div class="nm">Керамогранит «Известняк»</div><div class="pr">1 500 ₽ <small>за м²</small></div></div></div><div class="btns"><span class="btn">Заменить</span><span class="btn">В другие комнаты</span></div></div>'+
+ blockHTML(st,'A')+'<div class="fold">Подробнее о товаре'+CHEV+'</div><span class="del">Убрать покрытие</span>'}
+function dlgHTML(groups,phone){var all=[].concat.apply([],groups.map(function(g){return g[1]}));var tot=all.reduce(function(a,x){return a+x.sum},0);
+ return '<div class="hd"><h3>Добавить в смету?'+(phone?'':'<span class="x">✕</span>')+'</h3><p class="sub">'+all.length+' '+pl(all.length,['товар','товара','товаров'])+'. Количество – по площади, с запасом 10%.</p></div><div class="dl">'+
+  groups.map(function(g){return (groups.length>1||g[0]?'<div class="sg"><span>'+g[0]+'</span><span>'+rub(g[1].reduce(function(a,x){return a+x.sum},0))+'</span></div>':'')+g[1].map(function(x){return '<div class="dr"><div><b>'+x.n+'</b><small>'+x.q+'</small></div><span class="v">'+rub(x.sum)+'</span></div>'}).join('')}).join('')+
+  '</div><div class="ft"><div class="tot"><span>Итого добавится</span><span>'+rub(tot)+'</span></div><div class="dbtn"><button class="btn pri" data-ok="1">Добавить</button><button class="btn" data-no="1">Отмена</button></div></div>'}
+function live(el,render){var st=mk();function draw(){el.innerHTML=render(st)}
+ el.addEventListener('click',function(e){var c=e.target.closest('.ck[data-i]');if(c){var it=st.items[+c.dataset.i];it.on=!it.on;if(!it.on)it.inE=false;draw();return}
+  var g=e.target.closest('.ck[data-g]');if(g){var L=st.items.filter(function(x){return x.g===g.dataset.g}),all=L.every(function(x){return x.on});L.forEach(function(x){x.on=!all;if(all)x.inE=false});draw();return}
+  var xb=e.target.closest('[data-x]');if(xb){var it2=st.items[+xb.dataset.x];it2.x=!it2.x;draw();return}
+  var pp=e.target.closest('[data-pop]');if(pp){var it3=st.items[+pp.dataset.pop];var v=!it3.pop;st.items.forEach(function(x){x.pop=false});it3.pop=v;draw();return}
+  if(e.target.closest('[data-how]')){st.how=!st.how;draw();return}
+  if(e.target.closest('[data-t]')){st.open=!st.open;draw();return}
+  if(e.target.closest('[data-add]')){openDlg();return}
+  if(e.target.closest('.it a'))alert('Откроется страница товара в каталоге. «Назад» вернёт сюда же.')});
+ function openDlg(){var ns=newSel(st);var m=document.createElement('div');m.style.cssText='position:fixed;inset:0;background:rgba(21,42,75,.38);display:grid;place-items:center;z-index:50';
+  var d=document.createElement('div');d.className='dlg ask';d.innerHTML=askHTML(ns);m.appendChild(d);document.body.appendChild(m);
+  function close(){m.remove();document.removeEventListener('keydown',esc)}function esc(e){if(e.key==='Escape')close()}document.addEventListener('keydown',esc);
+  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-no]')){close();return}
+   if(e.target.closest('[data-ok]')){var k=ns.length;st.items.forEach(function(x){if(x.on)x.inE=true});close();draw();
+    var t=document.createElement('div');t.style.cssText='position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:#152A4B;color:#fff;font:600 14px/20px Manrope,system-ui,sans-serif';
+    t.innerHTML='Добавлено в смету: '+k+' '+pl(k,['товар','товара','товаров']);document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}})}
+ draw()}
+live(document.getElementById('pa'),panelHTML);
+function miniHTML(mode){return function(st){return '<div class="ph"><b>Пол</b><span>14 м²</span></div>'+blockHTML(st,mode)}}
+live(document.getElementById('opA'),function(st){if(st.items[0].x===undefined)st.items[0].x=true;return miniHTML('A')(st)});
+function askHTML(L,phone){
+ return '<div class="ah"><h3>Добавить в смету?</h3><button class="ax" data-no="1" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+  '<div class="al2">'+L.map(function(x){return '<div class="ar"><div><b>'+x.n+'</b><small>'+x.q+'</small></div><span>'+rub(x.sum)+'</span></div>'}).join('')+'</div>'+
+  '<button class="btn pri m" data-ok="1">Добавить в смету</button>'}
+window.askHTML=askHTML;
+var g1=[{n:'Грунтовка «Контакт»',q:'1 канистра',sum:950}],g2=[{n:'Порожек 90 см',q:'1 штука',sum:450},{n:'Грунтовка «Контакт»',q:'1 канистра',sum:950}];
+document.getElementById('d1').innerHTML=askHTML(g1);document.getElementById('d2').innerHTML=askHTML(g2);document.getElementById('p2').innerHTML=askHTML(g2,true);
+</script>
+</body>
+</html>
