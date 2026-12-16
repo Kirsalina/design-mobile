@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W4-31 – Единая строгая шкала скруглений (было / стало)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#152A4B;--ink2:#566273;--link:#006B79;--danger:#A32637;--dis:#7D8996;
+  --line:#BCDDE2;--line-h:#7FB9C2;--div:#E3E6EA;--wash:#EEF5F6;--sel:#EDF6F7;--hov:#F4F9FA;
+  --accent:#19CBD8;--accent-h:#14BDC9;
+  --sh-card:0 1px 2px rgba(21,42,75,.04),0 10px 26px -18px rgba(21,42,75,.25);
+  --sh-pri:0 1px 2px rgba(21,42,75,.10),0 2px 6px -2px rgba(16,140,150,.22);
+  --sh-wh:0 1px 2px rgba(21,42,75,.05);
+  --sh-pop:0 8px 24px rgba(21,42,75,.12);
+  --f:Manrope,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#F7FAFB;color:var(--ink);font:400 15px/22px var(--f)}
+.page{max-width:1360px;margin:0 auto;padding:28px 24px 80px}
+h1{margin:0 0 8px;font:600 32px/38px var(--f);letter-spacing:-.02em}
+h2{margin:40px 0 8px;font:600 24px/32px var(--f);letter-spacing:-.02em;padding-top:24px;border-top:1px solid var(--div)}
+h3{margin:0 0 8px;font:600 16px/24px var(--f)}
+.lead{margin:0 0 18px;color:var(--ink2);max-width:960px}
+
+/* Переключатель режима вверху */
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:0 0 24px;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-pop)}
+.sw{display:inline-flex;flex-wrap:wrap;gap:4px}
+.sw button{height:38px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#fff;font:600 13px/18px var(--f);color:var(--ink2);cursor:pointer}
+.sw button:hover{background:var(--hov);border-color:var(--line-h)}
+.sw button.on{background:var(--sel);border-color:var(--accent);color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{padding:6px 10px;border-radius:6px;text-decoration:none;font:600 13px/18px var(--f);color:var(--link);background:var(--wash)}
+.nav a:hover{background:var(--sel)}
+
+/* Сводная карточка шкалы */
+.scale-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 24px}
+.scale-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sh-card)}
+.scale-box .num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:var(--wash);border:1px solid var(--line);font:700 16px/20px var(--f);color:var(--ink);margin-bottom:10px}
+.scale-box ul{margin:8px 0 0;padding-left:18px;color:var(--ink2);font-size:13px;line-height:20px}
+.alt-note{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:14px;line-height:21px;color:var(--ink2);margin-bottom:12px}
+.alt-note b{color:var(--ink)}
+
+/* Сравнение Было / Стало */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:14px}
+.col{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--sh-card);min-width:0}
+.col.after{border-color:#8ED8DF}
+.col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--div)}
+.col-title{font:700 14px/20px var(--f)}
+.pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;font:700 12px/16px var(--f);border:1px solid var(--line)}
+.pill.bad{background:#FFF4F5;border-color:#E7B8BF;color:var(--danger)}
+.pill.ok{background:var(--sel);border-color:#8ED8DF;color:var(--link)}
+
+/* Пресеты интерактивной демонстрации (верхний переключатель действует на блок #live) */
+#live{--r-cont:12px;--r-card:8px;--r-ctrl:8px;--r-in:6px;--r-photo:0px;--r-sub:0px;--r-chk:6px}
+#live[data-mode="before"]{--r-cont:16px;--r-card:16px;--r-ctrl:10px;--r-in:8px;--r-photo:15px;--r-sub:15px;--r-chk:7px}
+#live[data-mode="alt"]{--r-cont:12px;--r-card:8px;--r-ctrl:10px;--r-in:6px;--r-photo:0px;--r-sub:0px;--r-chk:6px}
+
+.before-box{--r-cont:16px;--r-card:16px;--r-ctrl:10px;--r-in:8px;--r-photo:15px;--r-sub:15px;--r-chk:7px;--r-pay:12px;--r-nav:12px}
+.after-box{--r-cont:12px;--r-card:8px;--r-ctrl:8px;--r-in:6px;--r-photo:0px;--r-sub:0px;--r-chk:6px;--r-pay:8px;--r-nav:8px}
+
+/* Компоненты макета */
+.surface{background:#F7FAFB;border:1px solid var(--div);border-radius:8px;padding:14px}
+.btn-pri{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border:1px solid transparent;border-radius:var(--r-ctrl);background:linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 52%),var(--accent);color:var(--ink);font:600 14px/20px var(--f);box-shadow:var(--sh-pri)}
+.btn-sec{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-ctrl);background:#fff;color:var(--ink);font:600 13px/18px var(--f);box-shadow:var(--sh-wh)}
+.btn-del{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--div);border-radius:var(--r-ctrl);background:#fff;color:var(--danger);font:600 13px/18px var(--f)}
+.fld{height:44px;width:100%;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-ctrl);background:#fff;display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--ink)}
+.search-mock{display:flex;align-items:center;gap:8px;height:48px;padding:4px 4px 4px 12px;background:#fff;border:1px solid var(--line);border-radius:var(--r-ctrl)}
+.search-mock>span:first-child{flex:1;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-mock .find{flex:none;height:38px;padding:0 14px;border-radius:var(--r-in);background:var(--accent);color:var(--ink);font:600 13px/18px var(--f);display:inline-flex;align-items:center}
+.chk{width:20px;height:20px;border-radius:var(--r-chk);background:linear-gradient(180deg,#22D2DE,#13B4D3);display:inline-grid;place-items:center;color:#fff;font:700 12px/1 var(--f);flex:none}
+.badge{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid var(--line);border-radius:var(--r-in);background:#fff;font:600 12px/16px var(--f);color:var(--link)}
+.badge.red{color:var(--danger)}
+.thumb{width:48px;height:48px;border-radius:var(--r-in);background:linear-gradient(135deg,#E6EFF2,#D6E5EA);border:1px solid var(--div);flex:none}
+
+/* Смета */
+.est-comp{background:#fff;border:1px solid var(--line);border-radius:var(--r-cont);overflow:hidden;margin-bottom:12px}
+.est-head{background:var(--wash);padding:10px 14px;font:600 14px/20px var(--f);border-bottom:1px solid var(--line)}
+.est-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--div);font-size:13px}
+.est-row:first-of-type{border-top:0}
+.est-grp{border:1px solid var(--line);border-radius:var(--r-cont);overflow:hidden;background:#fff}
+.est-grp-h{background:var(--wash);padding:10px 14px;display:flex;justify-content:space-between;font:600 14px/20px var(--f);border-bottom:1px solid var(--line)}
+.est-kit{background:#EDF6F7;padding:10px 14px;display:flex;justify-content:space-between;font:600 13px/18px var(--f);border-top:1px solid var(--div);border-radius:0 0 var(--r-sub) var(--r-sub)}
+.est-note{font-size:12px;color:var(--ink2);margin-top:6px}
+
+/* Корзина и Оформление */
+.cart-wrap{display:grid;grid-template-columns:1.3fr .85fr;gap:12px;align-items:start}
+.cart-box{background:#fff;border:1px solid var(--line);border-radius:var(--r-cont);overflow:hidden}
+.cart-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--div);font-size:13px;font-weight:600}
+.cart-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--div)}
+.cart-item:first-of-type{border-top:0}
+.stepper{display:inline-flex;align-items:center;height:36px;border:1px solid var(--line);border-radius:var(--r-ctrl);background:#fff;padding:0 8px;gap:10px;font:600 13px/18px var(--f)}
+.sum-box{background:#fff;border:1px solid var(--line);border-radius:var(--r-cont);padding:14px}
+.pay-opt{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--accent);background:var(--sel);border-radius:var(--r-pay);font:600 13px/18px var(--f);margin-top:8px}
+
+/* Каталог и Товар */
+.prod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.prod-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column}
+.prod-ph{height:110px;background:linear-gradient(135deg,#E7F1F3,#D4E6EA);border-radius:var(--r-photo) var(--r-photo) 0 0;position:relative;padding:8px;display:flex;justify-content:space-between;align-items:flex-start}
+.prod-b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.banner-mock{background:var(--wash);border-radius:var(--r-cont);padding:16px;display:grid;grid-template-columns:1.2fr .8fr;gap:12px;align-items:center}
+.banner-ph{height:96px;background:#D9ECEF;border-radius:var(--r-in);display:grid;place-items:center;font-size:12px;color:var(--ink2)}
+
+/* Эталон W8 + Главная + Конструктор + Окна */
+.w8-card{background:#fff;border:1px solid #8ED8DF;border-radius:var(--r-card);padding:12px}
+.w8-inner{height:76px;background:var(--wash);border-radius:var(--r-in);margin-top:8px;display:grid;place-items:center;font-size:12px;color:var(--ink2)}
+.ctor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pan-mock{background:#fff;border:1px solid var(--line);border-radius:var(--r-cont);padding:12px}
+.tile-mock{border:1px solid var(--line);border-radius:var(--r-nav);padding:8px;background:#fff}
+.dlg-mock{background:#fff;border:1px solid var(--line);border-radius:var(--r-cont);padding:16px;box-shadow:var(--sh-pop)}
+.sheet-mock{background:#fff;border:1px solid var(--line);border-radius:var(--r-cont) var(--r-cont) 0 0;padding:12px 14px 16px;box-shadow:var(--sh-pop);max-width:340px}
+.sheet-hdl{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+
+/* Таблица */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--sh-card);margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:19px}
+th,td{padding:10px 12px;text-align:left;border-top:1px solid var(--div);vertical-align:top}
+th{background:var(--wash);border-top:0;font-weight:600}
+code{font:600 12px/16px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--wash);padding:1px 5px;border-radius:4px;color:var(--ink)}
+
+@media (max-width:960px){.scale-grid,.pair,.cart-wrap,.ctor-grid,.banner-mock{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>W4-31: единая строгая шкала скруглений (было / стало)</h1>
+  <p class="lead">База: <code>sborka-46b9878e.html</code>. Эталон Алины и Миши: страница «Создать свой интерьер» (<code>ro-pm12-css</code>: карточки <b>8 px</b>, внутренние <b>6 px</b>) и Главная. Убираем «мягкие» <b>16 px</b> в Смете, Корзине, Оформлении и <b>15 px</b> костыли везде.</p>
+
+  <div class="bar">
+    <div class="sw" role="tablist" aria-label="Сравнение шкал на живом блоке">
+      <button type="button" class="on" data-m="after">Рекомендую: 12 · 8 · 6</button>
+      <button type="button" data-m="alt">Альтернатива: 12 · 10 · 8 · 6</button>
+      <button type="button" data-m="before">Как сейчас (16 / 15 / 12 / 10 / 8 / 7 / 6)</button>
+    </div>
+    <div class="nav">
+      <a href="#smeta">1. Смета</a>
+      <a href="#cart">2. Корзина / Оформление</a>
+      <a href="#catalog">3. Каталог / Товар</a>
+      <a href="#home">4. Эталон W8 / Главная</a>
+      <a href="#ctor">5. Конструктор / Окна / Кабинет</a>
+      <a href="#table">6. Вся таблица</a>
+    </div>
+  </div>
+
+  <div class="scale-grid">
+    <div class="scale-box">
+      <div class="num" style="border-radius:12px">12</div>
+      <h3>Крупные окантовки, панели, окна</h3>
+      <ul>
+        <li>Смета: <code>.ro-w5-comp</code>, <code>.estimate-group</code>, <code>.est-foot</code></li>
+        <li>Корзина / Оформление: <code>.cart-rows</code>, <code>.cart-summary</code>, <code>#checkout-form</code>, <code>.order-summary</code></li>
+        <li>Панели конструктора (<code>aside.pan</code>, <code>section.ctr</code>), баннеры, галерея, меню кабинета, <code>dialog</code>, шторки <code>12 12 0 0</code></li>
+      </ul>
+    </div>
+    <div class="scale-box">
+      <div class="num" style="border-radius:8px">8</div>
+      <h3>Карточки, кнопки, поля, плитки</h3>
+      <ul>
+        <li>Все карточки: товар (<code>.card</code>, <code>.product-card</code>), интерьер, объект, комната (как в <code>ro-pm12-css</code>), заказ, «Продолжить работу»</li>
+        <li>Кнопки L/M/S, поля <code>.field</code>, поиск, выпадашки, степпер, вкладки/этапы, плитки конструктора, строки <code>.pay-option</code>, пункты шапки</li>
+      </ul>
+    </div>
+    <div class="scale-box">
+      <div class="num" style="border-radius:6px">6</div>
+      <h3>Вложенное, миниатюры и метки</h3>
+      <ul>
+        <li>«Найти» внутри поля поиска, метки и бейджи (статус заказа, «Нет в наличии», «Выбор недели», фильтры <code>.fcnt</code>)</li>
+        <li>Миниатюры фото и схем (как <code>.ro-w8-pn</code> / <code>.th</code>), галочки <code>6 px</code> (вместо <code>7 px</code>)</li>
+        <li>Фото в край внутри карточки <code>8 px</code>: <code>0 px</code> + <code>overflow:hidden</code> на карточке (<b>15 px</b> больше нигде не нужно)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alt-note">
+    <b>Альтернатива <code>12 · 10 · 8 · 6</code> (переключатель сверху):</b> если кнопки и поля оставить <code>10 px</code> (как сейчас в DS §00/§3), а карточки и крупные контейнеры сжать до <code>8</code> и <code>12</code>. <b>Почему рекомендую <code>12 · 8 · 6</code>:</b> тогда кнопка/поле (<code>8 px</code>) никогда не круглее своей карточки (<code>8 px</code>), и во всей системе остаётся ровно 3 чётких ступени вместо 4–8.
+  </div>
+
+  <h2 id="live-sec">Интерактивный макет (переключается кнопками вверху)</h2>
+  <div id="live" class="surface" data-mode="after">
+    <div class="cart-wrap">
+      <div class="cart-box">
+        <div class="cart-top">
+          <span style="display:inline-flex;align-items:center;gap:8px"><span class="chk">✓</span> Выбрать всё · 2 из 2</span>
+          <button type="button" class="btn-del">Удалить всё</button>
+        </div>
+        <div class="cart-item">
+          <span class="chk">✓</span>
+          <div class="thumb" style="width:60px;height:60px"></div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600">Ламинат «Дуб Натур»</div>
+            <div style="font-size:12px;color:var(--ink2)">Светлый дуб, 2,2 м², LM-201</div>
+          </div>
+          <div class="stepper">− <b>1</b> +</div>
+          <button type="button" class="btn-del" style="width:32px;padding:0">✕</button>
+        </div>
+        <div style="padding:12px 14px;border-top:1px solid var(--div)">
+          <div class="search-mock">
+            <span>Товар, категория или артикул</span>
+            <span class="find">Найти</span>
+          </div>
+        </div>
+      </div>
+      <div class="sum-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <b>Ваш заказ</b><span class="badge">В наличии</span>
+        </div>
+        <div class="fld"><span>ул. Юбилейная, д. 25, кв. 14</span><span>▾</span></div>
+        <div class="pay-opt"><span>Квартира</span><span>✓</span></div>
+        <div style="margin-top:12px"><button type="button" class="btn-pri" style="width:100%">Оформить заказ</button></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="smeta">1. Смета (сейчас самые мягкие рамки 16 px и 15 px)</h2>
+  <div class="pair">
+    <div class="col before-box">
+      <div class="col-head"><span class="col-title">Было (sborka-46b9878e)</span><span class="pill bad">16 px + 15 px + 10 px</span></div>
+      <div class="surface">
+        <div class="est-comp">
+          <div class="est-head">Состав сметы (16 px)</div>
+          <div class="est-row"><span style="display:inline-flex;align-items:center;gap:8px"><span class="chk">✓</span> Покрытия</span><b>83 020 ₽</b></div>
+          <div class="est-row"><span style="display:inline-flex;align-items:center;gap:8px"><span class="chk">−</span> Монтажные материалы, 4 из 5</span><b>42 830 ₽</b></div>
+        </div>
+        <div class="est-grp">
+          <div class="est-grp-h"><span>Стены (верх 16 px)</span><span>74 870 ₽</span></div>
+          <div class="est-row"><span style="display:inline-flex;align-items:center;gap:8px"><span class="chk">✓</span><span class="thumb"></span> Плитка «Молоко»</span><b>50 160 ₽</b></div>
+          <div class="est-kit"><span>Черновые материалы (низ 15 px!)</span><span>+ 950 ₽</span></div>
+        </div>
+        <div class="est-note">Проблема: окантовки <code>16 px</code> выглядят «подушкой», у вложенного низа <code>15 px</code>.</div>
+      </div>
+    </div>
+    <div class="col after after-box">
+      <div class="col-head"><span class="col-title">Стало (строгая шкала)</span><span class="pill ok">12 px / 8 px / 6 px</span></div>
+      <div class="surface">
+        <div class="est-comp">
+          <div class="est-head">Состав сметы (12 px)</div>
+          <div class="est-row"><span style="display:inline-flex;align-items:center;gap:8px"><span class="chk">✓</span> Покрытия</span><b>83 020 ₽</b></div>
+          <div class="est-row"><span style="display:inline-flex;align-items:center;gap:8px"><span class="chk">−</span> Монтажные материалы, 4 из 5</span><b>42 830 ₽</b></div>
+        </div>
+        <div class="est-grp">
+          <div class="est-grp-h"><span>Стены (контейнер 12 px, overflow:hidden)</span><span>74 870 ₽</span></div>
+          <div class="est-row"><span style="display:inline-flex;align-items:center;gap:8px"><span class="chk">✓</span><span class="thumb"></span> Плитка «Молоко»</span><b>50 160 ₽</b></div>
+          <div class="est-kit"><span>Черновые материалы (внутри 0 px — ровно по рамке)</span><span>+ 950 ₽</span></div>
+        </div>
+        <div class="est-note">Окантовки <code>12 px</code>, превью <code>6 px</code>, галочки <code>6 px</code>, <code>15 px</code> удалены.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="cart">2. Корзина и Оформление</h2>
+  <div class="pair">
+    <div class="col before-box">
+      <div class="col-head"><span class="col-title">Было (16 px коробки, 12 px опции, 10 px поля/кнопки)</span><span class="pill bad">16 / 12 / 10</span></div>
+      <div class="surface">
+        <div class="cart-box" style="margin-bottom:10px">
+          <div class="cart-top"><span>Корзина (<code>.cart-rows</code> 16 px)</span><button type="button" class="btn-del">Удалить всё</button></div>
+          <div class="cart-item"><span class="chk">✓</span><div class="thumb"></div><div style="flex:1"><b>Обои «Лён Светлый»</b></div><div class="stepper">− 1 +</div></div>
+        </div>
+        <div class="sum-box">
+          <div class="fld"><span>Адрес (10 px)</span><span>▾</span></div>
+          <div class="pay-opt"><span>СДЭК: курьером (12 px)</span><span>390 ₽</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="col after after-box">
+      <div class="col-head"><span class="col-title">Стало (12 px коробки, 8 px поля/кнопки/опции, 6 px фото)</span><span class="pill ok">12 / 8 / 6</span></div>
+      <div class="surface">
+        <div class="cart-box" style="margin-bottom:10px">
+          <div class="cart-top"><span>Корзина (<code>.cart-rows</code> 12 px)</span><button type="button" class="btn-del">Удалить всё</button></div>
+          <div class="cart-item"><span class="chk">✓</span><div class="thumb"></div><div style="flex:1"><b>Обои «Лён Светлый»</b></div><div class="stepper">− 1 +</div></div>
+        </div>
+        <div class="sum-box">
+          <div class="fld"><span>Адрес (8 px)</span><span>▾</span></div>
+          <div class="pay-opt"><span>СДЭК: курьером (8 px)</span><span>390 ₽</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="catalog">3. Каталог, Товар и Готовые интерьеры</h2>
+  <div class="pair">
+    <div class="col before-box">
+      <div class="col-head"><span class="col-title">Было (карточка 16 px, фото 15 px, баннер 16 px)</span><span class="pill bad">16 / 15 / 12 / 8</span></div>
+      <div class="surface">
+        <div class="prod-grid">
+          <div class="prod-card">
+            <div class="prod-ph"><span class="badge red">Нет в наличии</span></div>
+            <div class="prod-b"><b>Клей «Флизелин»</b><button type="button" class="btn-sec">Аналоги</button></div>
+          </div>
+          <div class="banner-mock" style="grid-template-columns:1fr">
+            <div><b>Помощник (16 px)</b><div class="banner-ph" style="margin-top:8px">Фото (12 px)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col after after-box">
+      <div class="col-head"><span class="col-title">Стало (карточка 8 px, фото 0 + overflow:hidden, баннер 12 px)</span><span class="pill ok">12 / 8 / 6</span></div>
+      <div class="surface">
+        <div class="prod-grid">
+          <div class="prod-card">
+            <div class="prod-ph"><span class="badge red">Нет в наличии</span></div>
+            <div class="prod-b"><b>Клей «Флизелин»</b><button type="button" class="btn-sec">Аналоги</button></div>
+          </div>
+          <div class="banner-mock" style="grid-template-columns:1fr">
+            <div><b>Помощник (12 px)</b><div class="banner-ph" style="margin-top:8px">Фото (6 px)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="home">4. Эталон «Создать свой интерьер» (W8) и Главная</h2>
+  <div class="pair">
+    <div class="col before-box">
+      <div class="col-head"><span class="col-title">Сейчас (W8 уже 8/6, но поиск/кнопки 10, .ro-w8-ty 16)</span><span class="pill bad">16 / 10 / 8 / 6</span></div>
+      <div class="surface">
+        <div class="w8-card" style="border-radius:8px">
+          <div style="display:flex;justify-content:space-between"><b>Кухня (эталон 8 px)</b><span style="color:var(--ink2)">14 м²</span></div>
+          <div class="w8-inner" style="border-radius:6px">План 6 px (ro-pm12-css)</div>
+          <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn-sec" style="flex:1">Открыть (было 10 px)</button><button type="button" class="btn-del">Удалить</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="col after after-box">
+      <div class="col-head"><span class="col-title">Стало (вся страница в 8 / 6, включая кнопки и «Типовой» блок)</span><span class="pill ok">12 / 8 / 6</span></div>
+      <div class="surface">
+        <div class="w8-card">
+          <div style="display:flex;justify-content:space-between"><b>Кухня (8 px)</b><span style="color:var(--ink2)">14 м²</span></div>
+          <div class="w8-inner">План 6 px</div>
+          <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn-sec" style="flex:1">Открыть (8 px)</button><button type="button" class="btn-del">Удалить</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="ctor">5. Конструктор, Кабинет, Окна и Шторки телефона (393 px)</h2>
+  <div class="pair">
+    <div class="col before-box">
+      <div class="col-head"><span class="col-title">Было (панели и окна 16 px, шторка 16 16 0 0)</span><span class="pill bad">16 / 12 / 10</span></div>
+      <div class="surface">
+        <div class="ctor-grid">
+          <div class="pan-mock">
+            <b style="font-size:13px">Панель 16 px</b>
+            <div class="tile-mock" style="margin-top:8px">Плитка 12 px</div>
+            <button type="button" class="btn-pri" style="width:100%;margin-top:8px">Применить (10 px)</button>
+          </div>
+          <div class="sheet-mock">
+            <div class="sheet-hdl"></div>
+            <b style="font-size:13px">Шторка 16 16 0 0</b>
+            <div class="fld" style="margin-top:8px">Поле 10 px</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col after after-box">
+      <div class="col-head"><span class="col-title">Стало (панели и окна 12 px, шторка 12 12 0 0, плитки/поля/кнопки 8 px)</span><span class="pill ok">12 / 8 / 6</span></div>
+      <div class="surface">
+        <div class="ctor-grid">
+          <div class="pan-mock">
+            <b style="font-size:13px">Панель 12 px</b>
+            <div class="tile-mock" style="margin-top:8px">Плитка 8 px</div>
+            <button type="button" class="btn-pri" style="width:100%;margin-top:8px">Применить (8 px)</button>
+          </div>
+          <div class="sheet-mock">
+            <div class="sheet-hdl"></div>
+            <b style="font-size:13px">Шторка 12 12 0 0</b>
+            <div class="fld" style="margin-top:8px">Поле 8 px</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="table">6. Замер и таблица по всему сайту (sborka-46b9878e, 1440 / 393)</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Раздел</th><th>Элемент (селектор)</th><th>Сейчас</th><th>Предлагаю</th><th>Чей блок</th></tr></thead>
+      <tbody>
+        <tr><td>Смета</td><td>Блок «Состав сметы» (<code>.ro-w5-comp</code>)</td><td>16 px</td><td><b>12 px</b></td><td>W5 (<code>ro-w5-smeta-css</code>)</td></tr>
+        <tr><td>Смета</td><td>Группа сметы и шапка группы (<code>.estimate-group</code>, <code>h4.eg</code>, <code>.ro-w5-k</code>, <code>.est-foot</code>)</td><td>16 px</td><td><b>12 px</b> (дочерние 0 px)</td><td>W5 (<code>ro-w5-smeta-css</code>, <code>sys46</code>)</td></tr>
+        <tr><td>Смета</td><td>Низ раскрытых подгрупп (<code>.ro-w5-kh:last-child</code>, <code>#w5b-tools</code>)</td><td><b>15 px</b></td><td><b>0 px</b> (обрезка <code>12 px</code> родителем)</td><td>W5 (<code>ro-w5-smeta-css</code>)</td></tr>
+        <tr><td>Смета</td><td>Миниатюры товаров (<code>.estimate-th</code>, <code>.ro-w5-th</code>), чип, удаление (<code>.ro-w5-kt</code>)</td><td>10 / 8 px</td><td><b>6 px</b> (миниатюры), <b>8 px</b> (кнопки)</td><td>W5 (<code>ro-w5-57/58</code>, <code>fix-1114e</code>)</td></tr>
+        <tr><td>Корзина</td><td>Список товаров (<code>.cart-rows</code>), итог (<code>.cart-summary</code>), пусто (<code>.cart-empty</code>), блок доставки 393 (<code>.ro-w3-dlv.ro-w3-m</code>)</td><td>16 px</td><td><b>12 px</b></td><td>W4 / W3 (<code>ro-w4-4/5</code>, <code>ro-w3-2</code>)</td></tr>
+        <tr><td>Корзина</td><td>Степпер, кнопки, выпадашка, миниатюра (<code>.cart-row-media</code>), удаление</td><td>10 / 8 px</td><td><b>8 px</b> (контролы), <b>6 px</b> (фото/метка)</td><td>W4 / W3 (<code>ro-w4-btn/4</code>, <code>pkg0-cards</code>)</td></tr>
+        <tr><td>Оформление</td><td>Форма (<code>#checkout-form</code>), итог (<code>.order-summary</code>), история заказов</td><td>16 px</td><td><b>12 px</b></td><td>W3 (<code>ro-w3-5</code>, base)</td></tr>
+        <tr><td>Оформление</td><td>Варианты доставки/оплаты (<code>.pay-option</code>), иконки ТК (<code>.ro-w3-lg</code>), поля</td><td>12 / 10 px</td><td><b>8 px</b> (опции/поля), <b>6 px</b> (значки)</td><td>W3 / W4 (<code>ro-head</code>, <code>ro-w4-4</code>)</td></tr>
+        <tr><td>Каталог</td><td>Баннеры (<code>.assistant-hero</code>, <code>.category-banner</code>), плитки акций/подкатегорий</td><td>16 px</td><td><b>12 px</b> (баннеры), <b>8 px</b> (плитки)</td><td>W4 / W3 (<code>ro-w4-6</code>, <code>pkg0-cards</code>)</td></tr>
+        <tr><td>Каталог / Интерьеры</td><td>Карточка (<code>.card</code>, <code>.ro-w2-card</code>) и фото сверху (<code>.photo.product-visual</code>)</td><td>16 px / <b>15 px</b></td><td><b>8 px</b> / <b>0 px</b> (<code>overflow:hidden</code>)</td><td>W3 / W2 / W4 (base, <code>ro-w4-4</code>)</td></tr>
+        <tr><td>Готовые интерьеры</td><td>Баннер (<code>.ro-w2-hero</code>, <code>.ro-w2-feat</code>), сводка и состав (<code>.ro-w2-sum</code>, <code>.ro-w2-rows</code>), метка</td><td>16 / 8 px</td><td><b>12 px</b> (блоки), <b>6 px</b> (метки/миниатюры)</td><td>W2 / W4 (<code>ro-w2-css</code>, <code>ro-w4-6</code>)</td></tr>
+        <tr><td>Товар</td><td>Галерея (<code>#gallery-frame</code>), «Понадобится» (<code>.ro-kc</code>), характеристики (<code>#specs</code>), превью</td><td>16 / 12 / 8 px</td><td><b>12 px</b> (рамки), <b>8 px</b> (кнопки), <b>6 px</b> (превью)</td><td>W1 / W3 / W4 (<code>ro-kit-cat</code>, <code>ro-pm10</code>)</td></tr>
+        <tr><td>Конструктор (W8)</td><td>Карточки <code>article.room</code>, <code>.ro-w8-cb/du/hb</code> и фото <code>.ro-w8-ph/th</code>; блок <code>.ro-w8-ty</code></td><td>8 / 6 / 16 px</td><td><b>8 px</b> / <b>6 px</b> (эталон, <code>.ro-w8-ty → 8 px</code>)</td><td>PM-12 / W8 (<code>ro-pm12-css</code>, <code>ro-w8-9</code>)</td></tr>
+        <tr><td>Конструктор (редактор)</td><td>Панели (<code>aside.pan</code>, <code>section.ctr</code>), карточка покрытия (<code>.ro-w11-card</code>), холст (<code>.plan</code>), плитка (<code>.ro-w11-t</code>), этапы (<code>.stg</code>)</td><td>16 / 12 / 10 px</td><td><b>12 px</b> (панели), <b>8 px</b> (карточки/плитки/кнопки/поля), <b>6 px</b> (метки/превью)</td><td>W10 / W11 / W12 / W4</td></tr>
+        <tr><td>Окна и шторки</td><td><code>dialog</code>, <code>.acc-dlg</code>, <code>.dlg</code> ПК и шторки на 393 (<code>.sheet</code>, фильтры, выбор)</td><td>16 / 20 px</td><td><b>12 px</b> (ПК) / <b>12 12 0 0</b> (тел.)</td><td>W4 / W10 / W1 / W3</td></tr>
+        <tr><td>Кабинет и полоса</td><td>Меню (<code>.acc-side</code>, <code>.acc-list</code>), заказы (<code>.ord-row</code>), профиль (<code>.acc-card</code>), полоса <code>.unpaid-inner</code></td><td>16 / 12 / 8 px</td><td><b>12 px</b> (секции/меню), <b>8 px</b> (строки/карточки), <b>6 px</b> (бейджи)</td><td>W3 / W4 (<code>acc-css</code>, <code>pkg0-cards</code>)</td></tr>
+        <tr><td>Главная</td><td>Герой, баннеры (<code>.ro-w2-banner</code>, <code>.ai-section</code>), «Продолжить работу» (<code>.ro-w8-pq</code>), карточки товаров, поиск и «Найти»</td><td>16 / 10 / 8 px</td><td><b>12 px</b> (крупные баннеры), <b>8 px</b> (карточки/кнопки/поиск), <b>6 px</b> («Найти»/ссылки)</td><td>W2 / W8 / W4 (<code>ro-w4-4/6</code>)</td></tr>
+        <tr><td>Инфостраницы</td><td><code>.hero-big</code>, <code>.track-card</code>, <code>.sum-card</code>, <code>.faq-list</code></td><td>16 px</td><td><b>12 px</b> (контейнеры), <b>8 px</b> (поля/кнопки)</td><td>W4 / W7 (<code>ro-head</code>, <code>fix-17-11-info</code>)</td></tr>
+        <tr><td>Общее (контролы)</td><td>Чекбоксы (<code>7 px</code>), пункты шапки (<code>12 px</code>), полоса навигации</td><td>7 / 12 px</td><td><b>6 px</b> (галочки), <b>8 px</b> (пункты шапки)</td><td>W4 (<code>ro-w4-4/18</code>, <code>ro-head</code>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const live = document.getElementById('live');
+document.querySelectorAll('.sw button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sw button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    live.setAttribute('data-mode', btn.dataset.m);
+  });
+});
+</script>
+</body>
+</html>
