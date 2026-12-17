@@ -37534,9 +37534,9 @@ html body #ui#ui .ro-pm15-hd .ro-w11-back{flex:none;align-self:center;display:in
 html body #ui#ui .ro-pm15-hd .ro-w11-back:hover{background:transparent!important;text-decoration:underline}
 html body #ui#ui .ro-pm15-hd .ro-w11-back:focus-visible{outline:2px solid #19CBD8;outline-offset:2px}
 html body #ui .ro-pm15-hd h3{margin:4px 0 0;font:600 18px/24px Manrope,system-ui,sans-serif;color:#152A4B}
-html body #ui .ro-pm15-sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 0;font:400 14px/20px Manrope,system-ui,sans-serif;color:#566273}
+html body #ui .ro-pm15-sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:8px 0 2px;font:500 16px/22px Manrope,system-ui,sans-serif;color:#152A4B}
 html body #ui .ro-pm15-sh span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html body #ui .ro-pm15-sh span:last-child{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body #ui .ro-pm15-sh span:last-child{flex:none;color:#566273;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
 /* верхняя карточка «Запас материала и расход» */
 html body #ui .ro-pm15-res{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px;padding:12px 14px;border:1px solid #BCDDE2;border-radius:12px;background:#fff;box-sizing:border-box}
 html body #ui .ro-pm15-rh{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -37832,10 +37832,10 @@ html body #ui#ui .ro-pm15-acard .ac .now{display:flex;align-items:center;justify
   return '';
  }
  function hintText(M){
-  if(M&&M.calc==='paint')return 'Дополнительный запас помогает компенсировать впитываемость основания, фактуру стен и пригодится для локального подкрашивания.';
-  if(M&&M.calc==='paper')return 'Дополнительный запас часто пригождается для подгонки рисунка, обрезки у проёмов и аккуратной стыковки полотен.';
-  if(M&&M.calc==='m2')return 'Потолочное полотно изготавливается точно по размерам помещения.';
-  return 'Дополнительный запас помогает учесть подрезку у стен и углов, а также сохранить пару элементов на замену.';
+  if(M&&M.calc==='paint')return 'Пригодится с учётом впитываемости стен, фактуры и на локальный подкрас.';
+  if(M&&M.calc==='paper')return 'Пригодится на подгонку рисунка, обрезку у проёмов и аккуратную стыковку полотен.';
+  if(M&&M.calc==='m2')return 'Потолочное полотно изготавливается точно по размерам комнаты.';
+  return 'Пригодится на подрезку у стен и углов, а также на замену элемента.';
  }
  function reserveBoxHTML(c){
   var id=targetMatId(c.E,c.k,c.t),M=id&&MAT[id];
@@ -39984,24 +39984,23 @@ html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpitem.ro-w5-dpex-li:not(#z1):not(
 html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription a.ro-w5-dpex.ro-w5-dpex-card:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30){
  display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;
  width:100%!important;min-width:0!important;min-height:56px!important;height:100%!important;margin:0!important;padding:10px 12px!important;
- background-color:#19CBD8!important;
- background-image:linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 52%)!important;
- border:1px solid #14BDC9!important;border-radius:8px!important;box-sizing:border-box!important;
- box-shadow:0 1px 2px rgba(21,42,75,.14),0 4px 10px -4px rgba(16,140,150,.35)!important;
+ background-color:#F4F9FA!important;background-image:none!important;
+ border:1px solid #BCDDE2!important;border-radius:8px!important;box-sizing:border-box!important;
+ box-shadow:none!important;
  text-decoration:none!important;cursor:pointer!important;transition:background-color .15s ease,border-color .15s ease!important
 }
 html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription a.ro-w5-dpex.ro-w5-dpex-card:focus-visible:not(.ro-pm5-nofv):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30){
  outline:2px solid #0FA3AE!important;outline-offset:2px!important
 }
 html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription a.ro-w5-dpex.ro-w5-dpex-card:active:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30){
- background-color:#10A7B3!important;border-color:#0FA3AE!important
+ background-color:#E2F1F3!important;border-color:#7FB9C2!important
 }
 html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpic:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30){
  display:inline-grid!important;place-items:center!important;width:28px!important;height:28px!important;
  border-radius:8px!important;background:#EEF5F6!important;color:#006B79!important;flex:none!important
 }
 html body #ui#ui.ro-w5-est .ro-w5-comp a.ro-w5-dpex-card .ro-w3-dpic:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30){
- background:#FFFFFF!important;border:0!important;color:#006B79!important;box-sizing:border-box!important
+ background:#FFFFFF!important;border:1px solid #D6EBEE!important;color:#006B79!important;box-sizing:border-box!important
 }
 html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpb:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30){
  display:flex!important;flex-direction:column!important;min-width:0!important;gap:1px!important
@@ -40010,17 +40009,20 @@ html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpt:not(#z1):not(#z2):not(#z3):not
  font:600 14px/20px Manrope,system-ui,sans-serif!important;color:#152A4B!important
 }
 html body #ui#ui.ro-w5-est .ro-w5-comp a.ro-w5-dpex-card .ro-w3-dpt:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30){
- font:700 14px/20px Manrope,system-ui,sans-serif!important;color:#152A4B!important
+ font:600 14px/20px Manrope,system-ui,sans-serif!important;color:#006B79!important;transition:color .15s ease!important
 }
 html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dps:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30){
  font:400 12px/16px Manrope,system-ui,sans-serif!important;color:#566273!important
 }
 html body #ui#ui.ro-w5-est .ro-w5-comp a.ro-w5-dpex-card .ro-w3-dps:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30){
- font:500 12px/16px Manrope,system-ui,sans-serif!important;color:#0B3948!important
+ font:400 12px/16px Manrope,system-ui,sans-serif!important;color:#566273!important
 }
 @media (hover:hover){
  html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription a.ro-w5-dpex.ro-w5-dpex-card:hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30){
-  background-color:#14BDC9!important;border-color:#0FA3AE!important;text-decoration:none!important
+  background-color:#EEF5F6!important;border-color:#7FB9C2!important;text-decoration:none!important
+ }
+ html body #ui#ui.ro-w5-est .ro-w5-comp a.ro-w5-dpex-card:hover .ro-w3-dpt:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30){
+  color:#004E59!important
  }
 }
 @media (max-width:700px){
