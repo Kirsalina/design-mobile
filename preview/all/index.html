@@ -25288,7 +25288,6 @@ document.addEventListener('DOMContentLoaded',function(){
  var _a=act;act=function(a,el,ev){var E=S.E,F=E&&E.fin,d=el&&el.dataset||{};
   if(a==='ro-shmin'){E.shMin=!E.shMin;render();var g=document.querySelector('#ui .sheet .ro-grab');if(g)g.focus();return}
   if(a==='ro-full'){E.roFull=true;render();return}
-  if(mob()&&F&&a==='f-cat-open'&&(d.t==='base'||d.t==null)){var cur=sm(E,F.surf).base;if(cur&&MAT[cur]){F.target='base';tryOn(E,cur);F.recBase=cur;F.kitAdd=false;E.sheet='params';E.shMin=false;E.roFull=false;render();return}}
   if(a==='f-surf'||a==='sheet-x'||a==='f-list'||a==='f-apply'){E.roFull=false;E.shMin=false}
   var r=_a.apply(this,arguments);
   if(mob()&&a==='f-surf'&&S.E.stage==='finish'){S.E.sheet='params';render()}
@@ -35704,7 +35703,7 @@ html body #ui .ro-w12-in .irow>.tl>.nm{font-size:14px;line-height:20px;font-weig
    return '<div class="irow"><button type="button" class="tl" data-act="u-sel" data-id="'+it.id+'" aria-current="'+(F.sel===it.id)+'" title="'+n+'"><span class="nm">'+n+'</span><span class="mut">'+it.w+' × '+it.d+' см</span></button><button type="button" class="icb" data-act="u-menu" data-id="'+it.id+'" aria-label="Действия: '+n+'" aria-expanded="'+(F.menu===it.id)+'">'+I('more')+'</button>'
    +(F.menu===it.id?'<div class="imenu" role="menu"><button type="button" role="menuitem" class="tl" data-act="u-dup" data-id="'+it.id+'">'+I('copy')+'Дублировать</button><button type="button" role="menuitem" class="tl" style="color:var(--error)" data-act="u-del" data-id="'+it.id+'">'+I('trash')+'Удалить</button></div>':'')+'</div>'}).join('')
    :'<p class="mut ro-w12-empty">Пока пусто. Выберите предмет '+(mob()?'в «Настройках»':'справа')+'</p>')+'</div>'};
- function w12Toast(txt){document.querySelectorAll('.ro-pm15-toast').forEach(function(x){x.remove()});var o=document.createElement('div');o.className='ro-pm15-toast';o.setAttribute('role','status');var sp=document.createElement('span');sp.textContent=txt;o.appendChild(sp);document.body.appendChild(o);clearTimeout(w12Toast._t);w12Toast._t=setTimeout(function(){o.remove()},2400);}
+ function w12Toast(txt){document.querySelectorAll('.ro-w12-toast,.ro-pm15-toast').forEach(function(x){x.remove()});var o=document.createElement('div');o.className='ro-w12-toast';o.setAttribute('role','status');var sp=document.createElement('span');sp.textContent=txt;o.appendChild(sp);document.body.appendChild(o);clearTimeout(w12Toast._t);w12Toast._t=setTimeout(function(){o.remove()},2400);}
  /* --- справа --- */
  var _fp=furParams;
  function resHTML(E){var F=E.fur,W=st(E),list=furList(E),n=nSel(W);
@@ -37840,7 +37839,10 @@ html body #ui#ui .ro-pm15-acard .ac .now{display:flex;align-items:center;justify
  }
  function hintText(M){
   if(M&&M.calc==='m2')return 'Потолочное полотно изготавливается точно по размерам комнаты.';
-  return 'Выберите готовый процент или впишите свой. Количество материалов сразу обновится в смете.';
+  var why=M&&M.calc==='paper'?'Запас пригодится для подгонки рисунка и обрезки у проёмов.'
+   :M&&M.calc==='paint'?'Запас пригодится на подкраску и разную впитываемость стен.'
+   :'Запас пригодится на подрезку и подгонку при укладке.';
+  return why+' Выберите один из рекомендуемых вариантов или впишите свой процент — расчёт материалов пересчитается сразу.';
  }
  function reserveBoxHTML(c){
   var id=targetMatId(c.E,c.k,c.t),M=id&&MAT[id];
@@ -40080,12 +40082,38 @@ html body #ui#ui.ro-w5-est :is(.estimate-group>:not(h4),.estimate-group.ro-w5-to
 html body #ui#ui.ro-w5-est .estimate-group:not(.ro-w5-tools)>.ro-w5-k+.ro-w5-k:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
  border-top:1px solid #E3E6EA!important;box-shadow:none!important
 }
-/* 5. Доп. материалы (телефон): кнопка «Сохранить в смету» не перекрывает товары + плотная заливка под sticky заголовком */
+/* PM-30: белый тост размещения мебели + прилегающая полноширинная док-панель «Сохранить в смету» на телефоне */
+.ro-w12-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:2147483001;display:flex;align-items:center;padding:8px 14px;border-radius:10px;background:#fff;color:#152A4B;border:1px solid #BCDDE2;box-shadow:0 4px 12px -6px rgba(21,42,75,.30);font:600 14px/20px Manrope,system-ui,sans-serif;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;pointer-events:none}
+.ro-w12-toast>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:600px){.ro-w12-toast{bottom:28px}}
 html body #ui#ui.dev-m .ro-pm15-foot:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
- position:static!important;bottom:auto!important;z-index:auto!important;margin-top:16px!important;padding:12px 0 4px!important;box-shadow:none!important
+ position:sticky!important;bottom:-16px!important;z-index:20!important;margin:12px -16px -16px!important;width:calc(100% + 32px)!important;padding:10px 16px 12px!important;border-top:1px solid #BCDDE2!important;background:#fff!important;box-shadow:0 -6px 16px rgba(21,42,75,.07)!important;box-sizing:border-box!important
 }
 html body #ui#ui .ro-pm15-hd:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
  box-shadow:-16px 0 0 #fff,16px 0 0 #fff,0 -10px 0 #fff!important
+}
+/* PM-29: мобильная док-панель Сметы без обрезания и просвечивающих карточек */
+@media (max-width:1199px){
+ html body #ui#ui.ro-w5-est .ed .ctr:has(>.est-foot):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
+  padding-left:8px!important;padding-right:8px!important;padding-bottom:8px!important
+ }
+ html body #ui#ui.ro-w5-est .ed .ctr:has(>.est-foot)>.estimate-list:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
+  margin-bottom:8px!important
+ }
+ html body #ui#ui.ro-w5-est .ed .ctr>.est-foot:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
+  position:sticky!important;bottom:-8px!important;z-index:6!important;
+  margin:0 -8px -8px!important;width:calc(100% + 16px)!important;max-width:none!important;
+  padding:10px 14px!important;border:0!important;border-top:1px solid #BCDDE2!important;
+  border-radius:0 0 12px 12px!important;background:#fff!important;
+  box-shadow:0 -6px 16px rgba(21,42,75,.07)!important;box-sizing:border-box!important
+ }
+ html body #ui#ui.ro-w5-est .ed .ctr>.est-foot .est-foot-s .big:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
+  font-size:18px!important;line-height:24px!important;font-weight:700!important;color:#152A4B!important
+ }
+ html body #ui#ui.ro-w5-est .ed .ctr>.est-foot [data-act="e-cart"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32),
+ html body #ui#ui.ro-w5-est .ed .ctr>.est-foot [data-act="e-cartgo"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
+  height:42px!important;min-height:42px!important;padding:0 20px!important;border-radius:10px!important;font-size:15px!important
+ }
 }
 </style>
 <script id="ro-w5-71-js">
