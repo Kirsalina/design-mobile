@@ -8573,7 +8573,7 @@ app.component('product-card', {
    return homeCardSpecs[this.product.sku] || [this.product.variant, this.product.pack].filter(Boolean).join(', ');
   },
   label() { return this.state === 'error' ? 'Повторить' : 'В корзину'; },
-  priceNote() { const u=this.product.saleUnit||this.product.unit; if(!u) return 'Единица продажи не указана'; const short=u.startsWith('пог.') ? 'пог. м' : u.split(' ')[0]; return 'за '+short+(this.product.unitPrice ? ', '+this.product.unitPrice.replace(/\s*\/\s*/,' за ') : ''); }
+  priceNote() { const u=this.product.saleUnit||this.product.unit; if(!u) return 'Единица продажи не указана'; const short=u.startsWith('пог.') ? 'пог. м' : u.split(' ')[0]; return 'за '+short; }
  },
  methods: {
   async add() {
@@ -15223,8 +15223,6 @@ function productSpecifications(item) {
   ].filter(([,value])=>value);
 }
 function purchaseUnitNote(item) {
-  if (item.saleUnit==='length_m') return '';
-  if (item.saleUnit==='area_m2') return 'Площадь указывается в целых квадратных метрах.';
   return '';
 }
 function canCalculateCoverage(item) {
@@ -15536,13 +15534,13 @@ function renderDetails(item, sku) {
         <button class="button secondary detail-calculate" id="open-coverage-calculator" type="button" aria-haspopup="dialog" hidden>${icon('calc')}Рассчитать по площади</button>
         </div>
         <a class="text-link" id="product-alternatives" data-route hidden>Похожие товары в наличии ${icon('arrow')}</a>
+        ${returnRule(item) ? `<p class="return-note ro-w3-36-ret">${icon('undo')}<span><b>Возврат только в случае брака</b><span class="meta">${returnRule(item).note} Товар надлежащего качества возврату не подлежит.</span></span></p>` : ''}
         <section class="detail-info" aria-labelledby="spec-title">
           <h2 id="spec-title">Характеристики</h2>
           <p class="meta detail-spec-note" id="detail-spec-note" hidden>Характеристики для примера. Перед покупкой сверяйте их с данными производителя.</p>
           <dl id="specs"></dl>
         </section>
         <section id="detail-related" class="detail-info detail-related" aria-labelledby="detail-related-title" hidden></section>
-        ${returnRule(item) ? `<p class="return-note ro-w3-36-ret">${icon('undo')}<span><b>Возврат только в случае брака</b><span class="meta">${returnRule(item).note} Товар надлежащего качества возврату не подлежит.</span></span></p>` : ''}
       </div>
     </div>
     ${coverageCalculatorMarkup()}
@@ -22180,6 +22178,12 @@ html body #ui header .util .ro-utl:not(#z1):not(#z2){display:inline!important}
  syncNav();
 })();
 <%/script>
+<style id="ro-w3-38-cat-css">
+/* W3-38: порядок #detail — кнопки -> Аналоги -> Возврат (0) -> Характеристики (1) -> Понадобится для работы (2) */
+html body .shop #detail .detail-copy>.return-note.ro-w3-36-ret:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){order:0!important}
+html body .shop #detail .detail-copy>.detail-info:has(#specs):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){order:1!important}
+html body .shop #detail .detail-copy>#detail-related:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9){order:2!important}
+</style>
 </body>
 </html>
 </script>
@@ -24721,7 +24725,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var scope=T.grp?({'Стены':'для стен','Пол':'для пола','Потолок':'для потолка'}[T.grp]||''):'';var rn='';try{if(T.w5room!=null){var rr=(C.rooms||[]).filter(function(r){return r.ri===T.w5room})[0];rn=rr?rr.name:''}}catch(e){}
   var sc=rn?(rn+(scope?', '+String(T.grp).toLowerCase():'')):(scope?scope.charAt(0).toUpperCase()+scope.slice(1):'Для всех комнат');
   var comp='<div class="ro-w5-comp"><div class="ro-w5-comph"><span>Состав сметы</span>'+(rn||scope?'<small>'+esc(sc)+'</small>':'')+'</div>'+
-   cRow('eall','w5fin','Покрытия',mainV)+
+   cRow('eall','w5fin','Отделка',mainV)+
    cExp('mount','w5mount','Монтажные материалы',mountAll,mountBy)+
    cExp('prep','w5prep','Черновые материалы',KS.prepAll,prepBy)+'</div>';
   h=h.replace(/<label class="estimate-list-head">[\s\S]*?<\/label>/,comp);
@@ -26797,7 +26801,7 @@ const surfInto=(E,target)=>target==='base'?{wall:'На стену',floor:'На �
 const pfill=(id,pid)=>PHOTO[id]?`<img src="${PHOTO[id]}" alt="">`:`<svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${patDef(id,pid,0)}</defs><rect width="240" height="180" fill="url(#${pid})"/></svg>`;
 /* Product photos from the shop catalogue (same SKUs). Products without a photo show their texture swatch. */
 const PHOTO={"LM-201": "../../assets/dafb483ff55e.jpg", "LM-202": "../../assets/dea55aef698e.jpg", "KN-600": "../../assets/bc0a75fc1e2d.jpg", "LN-301": "../../assets/6ebb783331e7.jpg", "GR-010": "../../assets/4b18a7ca40fb.jpg", "KL-01": "../../assets/7a50c96dd66e.jpg"};
-const pthumb=(id,pid,size)=>PHOTO[id]?`<img class="phimg" src="${PHOTO[id]}" alt="" width="${size}" height="${size}">`:`<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><defs>${patDef(id,pid,0)}</defs><rect x=".5" y=".5" width="${size-1}" height="${size-1}" rx="10" fill="url(#${pid})" stroke="#E3E6EA"/></svg>`;
+const pthumb=(id,pid,size)=>PHOTO[id]?`<img class="phimg" src="${PHOTO[id]}" alt="" width="${size}" height="${size}">`:`<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><defs>${patDef(id,pid,0)}</defs><rect x="0" y="0" width="${size}" height="${size}" fill="url(#${pid})"/></svg>`;
 function mkFin(){return{surf:null,mode:'view',mats:{},target:'base',cat:'',q:'',ff:{},sort:'cheap',tryMat:null,zform:null,zerrs:{},zn:0}}
 const sm=(E,k)=>E.fin.mats[k]||(E.fin.mats[k]={base:null,dir:'along',zones:[]});
 const surfKind=k=>k==='floor'?'floor':k==='ceil'?'ceil':'wall';
@@ -35518,9 +35522,7 @@ html body #ui .ro-w11-t .tx .nm{cursor:default}
 /* W12-8 polish: «Повернуть» и «Дублировать» в один ряд, одинаковой ширины */
 #ui .pan .ro-w12-acts.half,#ui .sheet .ro-w12-acts.half{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #ui .pan .ro-w12-acts.half>.btn,#ui .sheet .ro-w12-acts.half>.btn{width:auto;min-width:0;margin:0;padding:0 8px;gap:8px;white-space:nowrap}
-/* W12-8 polish: телефон и 768 – образцы 44 × 44, «•••» 44 × 44 */
-#ui.dev-m .ro-w12-col .sws{grid-template-columns:repeat(6,44px);justify-content:space-between}
-#ui.dev-m .ro-w12-col .sws .swb{width:44px;height:44px;aspect-ratio:auto}
+/* W12-8 polish + W12-17: «•••» 44 × 44 на телефоне и 768; сетка цвета резиновая в ro-w12-17-css */
 #ui.dev-m .ro-w12-in .irow>.icb{width:44px;height:44px;min-width:44px;top:6px;right:2px}
 #ui .ro-w12-in .irow{position:relative}
 #ui .ro-w12-in .irow>.tl{flex:1 1 100%;width:100%;padding-right:48px}
@@ -35606,12 +35608,15 @@ html body #ui .ro-w12-in .irow>.tl>.nm{font-size:14px;line-height:20px;font-weig
   var half=acts.querySelector('.half'),del=acts.querySelector('[data-act="u-del"]');
   if(del){del.className='ro-w11-red ro-w12-del';del.innerHTML=I('trash')+'Удалить предмет'}
   var title=box.querySelector(':scope>h3');/* W12-11 udalit: без подписи «До стен…» – поля показывают то же */if(pos)pos.querySelectorAll('p.mut').forEach(function(p){if(/^\s*До стен/.test(p.textContent))p.remove()});
-  var hd='<div class="ro-w12-hd"><h3 class="ro-w12-h">'+esc(title?title.textContent:t.n)+'</h3><button type="button" class="ro-w12-bk" data-act="u-lib">'+I('back')+'Назад</button></div>';
+  var pullErrs=function(r){var seen={},out=[];r.querySelectorAll('.err,.warnp').forEach(function(el){var tx=String(el.textContent||'').trim();if(tx&&!seen[tx]){seen[tx]=1;out.push(tx)}el.remove()});return out};
+  var szErrs=pullErrs(size),posErrs=pullErrs(pos);
+  if(!posErrs.length&&!szErrs.length){var why=fvalid(E,t);if(why)posErrs.push(why)}
+  var errHTML=function(L){return L.map(function(tx){return '<p class="ro-w12-err" role="alert">'+I('alert')+'<span>'+esc(tx)+'</span></p>'}).join('')};
+  var hd='<div class="ro-w12-hd"><button type="button" class="ro-w11-back ro-w12-bk" data-act="u-lib">'+I('back')+'Назад</button><h3 class="ro-w12-h">'+esc(title?title.textContent:t.n)+'</h3></div>';
   col.classList.add('ro-w12-col');
-  var LT={'#FFFFFF':1,'#D5D8DC':1,'#D9C7A7':1,'#E0B84A':1};
-  col.querySelectorAll('.swb').forEach(function(b){var c=String(b.dataset.c||'').toUpperCase();if(LT[c])b.classList.add('ro-w12-lt');if(b.getAttribute('aria-pressed')==='true')b.innerHTML='<svg class="ro-w12-chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'});
+  var allErrs=szErrs.concat(posErrs.filter(function(tx){return szErrs.indexOf(tx)<0}));
   return hd+col.outerHTML+(half?'<div class="half ro-w12-acts">'+half.innerHTML+'</div>':'')
-   +'<div class="ro-w12-sz"><button type="button" class="ro-w12-ft" data-act="u12-sz" aria-expanded="'+W.sz+'">Размеры и положение'+I('down')+'</button>'+(W.sz?'<div class="ro-w12-fbd">'+size.innerHTML+'<hr class="ro-w12-hr">'+pos.innerHTML+'</div>':'')+'</div>'
+   +'<div class="ro-w12-sz"><button type="button" class="ro-w12-ft" data-act="u12-sz" aria-expanded="'+W.sz+'">Размеры и положение'+I('down')+'</button>'+(W.sz?'<div class="ro-w12-fbd">'+size.innerHTML+errHTML(szErrs)+'<hr class="ro-w12-hr">'+pos.innerHTML+errHTML(posErrs)+'</div>':errHTML(allErrs))+'</div>'
    +(del?del.outerHTML:'')};
  /* --- действия --- */
  var _a=act;act=function(a,el,ev){var E=S.E,d=(el&&el.dataset)||{};
@@ -35645,7 +35650,7 @@ html body #ui .ro-w12-in .irow>.tl>.nm{font-size:14px;line-height:20px;font-weig
  document.addEventListener('pointercancel',function(){tap=null},true);
  document.addEventListener('pointerup',function(){if(!tap)return;var t0=tap;tap=null;if(t0.moved)return;setTimeout(function(){try{var E=S&&S.E,F=E&&E.fur;if(!mob()||!E||E.stage!=='fur'||!F||F.sel!==t0.id)return;var W=st(E);W.sz=true;W.lastSel=t0.id;E.sheet='params';E.rtab='params';render()}catch(e){}},0)},false);
  /* W12-14: классы панелей этапа «Мебель» (тень вкладок при прокрутке держит W10) */
- function w12stk(){try{var on=S&&S.E&&S.E.stage==='fur'&&S.dev!=='m';document.querySelectorAll('#ui aside.pan').forEach(function(p){if(p.querySelector(':scope>.tabs'))p.classList.toggle('ro-w12-pan',!!on);else if(p.querySelector(':scope>.ptitle'))p.classList.toggle('ro-w12-lpan',!!on)})}catch(e){}}
+ function w12stk(){try{var furOn=!!(S&&S.E&&S.E.stage==='fur'),on=furOn&&S.dev!=='m',uiEl=document.getElementById('ui');if(uiEl)uiEl.classList.toggle('ro-w12-stage',furOn);document.querySelectorAll('#ui aside.pan').forEach(function(p){if(p.querySelector(':scope>.tabs'))p.classList.toggle('ro-w12-pan',!!on);else if(p.querySelector(':scope>.ptitle'))p.classList.toggle('ro-w12-lpan',!!on)})}catch(e){}}
  var _rnd=render;render=function(){var r=_rnd.apply(this,arguments);w12stk();return r};
  /* W12-5 audit2: «Дублировать» работает всегда – если свободного места нет, копия встаёт рядом со сдвигом и подсвечивается, как любой предмет, который мешает */
  var _fd=furDup;furDup=function(E,id){var F=E.fur,it=F.items.find(function(i){return i.id===id});if(!it||freeSpot(E,Object.assign({},it,{id:0})))return _fd.apply(this,arguments);F.menu=null;var b=bbox(E.pts),sz=fp(it),fw=sz[0],fd=sz[1],O=[[20,20],[-20,-20],[20,-20],[-20,20]],q=null;for(var i=0;i<O.length&&!q;i++){var x=it.x+O[i][0],y=it.y+O[i][1];if(x>=b.x&&y>=b.y&&x+fw<=b.x+b.w&&y+fd<=b.y+b.h)q=[x,y]}if(!q)q=[Math.max(b.x,Math.min(it.x+20,b.x+b.w-fw)),Math.max(b.y,Math.min(it.y+20,b.y+b.h-fd))];commit(E,'копию: '+it.n.toLowerCase());FID++;var n=Object.assign({},it,{id:FID,x:q[0],y:q[1]});F.items.push(n);furSelect(E,n.id);F.errs={}};
@@ -36176,7 +36181,6 @@ html body #ui .pg.ro-w8 .rsteps li[aria-current="step"]>i{border:2px solid #152A
 /* п.4: управление объектом – один ряд (ПК) */
 html body #ui .pg.ro-w8 .ro-w8-cnt{margin:-12px 0 16px!important;font:400 14px/20px Manrope,Arial,sans-serif!important;color:#566273!important}
 html body #ui:not(.dev-m) .pg.ro-w8 .objbar{display:flex!important;align-items:flex-end!important;gap:8px!important;flex-wrap:nowrap!important}
-html body #ui:not(.dev-m) .pg.ro-w8 .objbar>.objsel{flex:0 0 400px!important;width:400px!important;max-width:400px!important;margin:0!important}
 html body #ui:not(.dev-m) .pg.ro-w8 .objbar>.objacts{display:flex!important;flex:1 1 auto!important;align-items:center!important;gap:8px!important;margin:0!important;flex-wrap:nowrap!important}
 html body #ui:not(.dev-m) .pg.ro-w8 .objacts>.ro-w8-est{margin-left:auto!important}
 html body #ui .pg.ro-w8 .objacts>.ro-w8-est .ic{display:inline-block!important}
@@ -36758,7 +36762,6 @@ html body #ui .pg.ro-w8 main>.ro-w8-more{margin-top:48px;display:flex;flex-direc
 html body #ui.dev-m:not(.dev-t) .pg.ro-w8 main>.ro-w8-more{margin-top:32px}
 html body #ui .pg.ro-w8 main>.ro-w8-more>.ro-w8-ty:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin:0!important}
 /* ПК: поле объекта ≈400, но ряд с кнопкой «Удалить объект» должен влезть в 1248 – поле сжимается (не меньше 300) */
-html body #ui:not(.dev-m) .pg.ro-w8 .objbar>.objsel:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){flex:1 1 400px!important;min-width:300px!important;max-width:400px!important;width:auto!important}
 html body #ui .pg.ro-w8 main>.ro-w8-more>.ro-w8-s:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-top:0!important}
 </style>
 <script id="ro-w8-12">
@@ -38226,7 +38229,7 @@ html body #ui#ui.ro-w5-est .estimate-list .ro-w5-dela:not(#z1):not(#z2):not(#z3)
 /* Ссылка «Посмотреть пример» внутри раскрытого «Дизайн-проекта» */
 html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription a.ro-w5-dpex:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){display:inline-flex!important;align-items:center!important;margin:8px 0 0!important;padding:0!important;min-height:28px!important;height:auto!important;font:600 14px/20px Manrope,system-ui,sans-serif!important;color:#006B79!important;text-decoration:none!important}
 @media (hover:hover){
- html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription a.ro-w5-dpex:hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){color:#152A4B!important;text-decoration:underline!important;text-underline-offset:3px!important}
+ html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription a.ro-w5-dpex:hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){color:#004E59!important;text-decoration:none!important}
 }
 
 /* Синяя плашка «Смета изменилась после добавления в корзину…» */
@@ -38810,11 +38813,7 @@ html body #ui#ui .ro-w12-lib>h3.ro-w11-h,
 html body #ui#ui .ro-w12-hd>h3.ro-w12-h{margin:0;font:600 20px/28px Manrope,system-ui,sans-serif;letter-spacing:var(--ro-ls-sub,-.01em);color:var(--ro-ink,#152A4B);min-width:0;overflow-wrap:anywhere}
 html body #ui#ui.dev-m .ro-w12-lib>h3.ro-w11-h,
 html body #ui#ui.dev-m .ro-w12-hd>h3.ro-w12-h{font-size:18px;line-height:25px}
-html body #ui#ui .ro-w12-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;min-width:0}
-html body #ui#ui .ro-w12-bk{flex:none;display:inline-flex;align-items:center;gap:4px;height:32px;min-height:32px;margin:0;padding:0 12px 0 8px;border:1px solid var(--ro-line,#BCDDE2);border-radius:8px;background:#fff;color:var(--ro-link,#006B79);font:600 14px/20px Manrope,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;box-sizing:border-box}
-html body #ui#ui .ro-w12-bk svg{width:16px;height:16px;flex:none}
-@media (hover:hover){html body #ui#ui .ro-w12-bk:hover{background:var(--ro-hover,#F4F9FA);color:var(--ro-link,#006B79);text-decoration:none}}
-html body #ui#ui .ro-w12-bk:focus-visible{outline:2px solid var(--ro-focus,#0FA3AE);outline-offset:2px}
+html body #ui#ui .ro-w12-hd{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0;min-width:0}
 
 /* 4. Библиотека мебели – скругления 12 / 8 / 6 и без 15 px */
 html body #ui#ui .ro-w12-lib .srow .sfield{border-radius:8px!important}
@@ -38968,16 +38967,32 @@ html body #ui .w10steps .w10-empty-obj .w10info:not(#z0):not(#z1):not(#z2):not(#
 html body #ui .w10steps .w10-empty-obj .w10-create-rm:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7){width:auto!important;min-width:0!important;height:44px!important;min-height:44px!important;padding:0 16px!important;border-radius:8px!important;font:600 14px/20px Manrope,Arial,sans-serif!important}
 </style>
 
-<style id="ro-w12-16-css">
-/* W12-16 (17.12): чистый выбор цвета без лишней бирюзовой окантовки (единый стиль конструктора) */
-html body #ui#ui .ro-w12-col .sws{gap:8px;padding:0;border:0;box-shadow:none}
-html body #ui#ui .ro-w12-col .sws .swb{position:relative;display:grid;place-items:center;padding:0;border:0!important;border-radius:8px!important;box-shadow:inset 0 0 0 1px rgba(21,42,75,.12)!important;cursor:pointer;transition:box-shadow .15s ease}
-@media (hover:hover){html body #ui#ui .ro-w12-col .sws .swb:hover{box-shadow:inset 0 0 0 1.5px rgba(21,42,75,.32)!important}}
-html body #ui#ui .ro-w12-col .sws .swb[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #152A4B!important}
+<style id="ro-w12-17-css">
+/* W12-17 (17.12): фирменное выделение цвета без чёрной галочки, резиновая сетка по ширине блока, ошибки в 1 ряд единым стилем */
+/* 1. Блок цвета строго в границах колонки при любой ширине (не уезжает вправо при ресайзе) */
+html body #ui#ui .ro-w12-col{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+html body #ui#ui .ro-w12-col .sws{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0;padding:0;border:0;box-shadow:none;box-sizing:border-box}
+html body #ui#ui .ro-w12-col .sws .swb{position:relative;display:block;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;aspect-ratio:1/1!important;padding:0;border:0!important;border-radius:8px!important;box-shadow:inset 0 0 0 1px rgba(21,42,75,.12)!important;cursor:pointer;box-sizing:border-box;transition:box-shadow .15s ease}
+@media (hover:hover){html body #ui#ui .ro-w12-col .sws .swb:hover{box-shadow:inset 0 0 0 1.5px var(--ro-line-hover,#7FB9C2)!important}}
+html body #ui#ui .ro-w12-col .sws .swb[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ro-accent,#19CBD8),inset 0 0 0 4px #fff!important}
 html body #ui#ui .ro-w12-col .sws .swb:focus-visible{outline:2px solid var(--ro-focus,#0FA3AE)!important;outline-offset:2px!important}
-html body #ui#ui .ro-w12-col .sws .swb .ro-w12-chk{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-html body #ui#ui .ro-w12-col .sws .swb.ro-w12-lt .ro-w12-chk{stroke:#152A4B}
 @media (prefers-reduced-motion:reduce){html body #ui#ui .ro-w12-col .sws .swb{transition:none}}
+
+/* 2. Поля размеров и положения строго в ширине колонки */
+html body #ui#ui .ro-w12-sz .row3{width:100%;min-width:0;box-sizing:border-box}
+html body #ui#ui .ro-w12-sz .row3>.fld{min-width:0}
+
+/* 3. Единый системный стиль всех ошибок и предупреждений на этапе «Мебель» (в 1 ряд на всю ширину) */
+html body #ui#ui .ro-w12-err,
+html body #ui#ui .ro-w12-sz .warnp,
+html body #ui#ui.ro-w12-stage .ctr>.hint.warnh{display:flex!important;align-items:flex-start;gap:8px;width:100%;box-sizing:border-box;margin:0;padding:10px 12px;border:1px solid #F1CDD2;border-radius:8px!important;background:#FDF1F2;color:var(--ro-danger,#A32637);font:400 13px/18px Manrope,system-ui,sans-serif}
+html body #ui#ui .ro-w12-err>.ic,
+html body #ui#ui .ro-w12-sz .warnp>.ic,
+html body #ui#ui.ro-w12-stage .ctr>.hint.warnh>.ic{width:16px;height:16px;flex:none;margin-top:1px;color:var(--ro-danger,#A32637)}
+html body #ui#ui .ro-w12-err>span,
+html body #ui#ui .ro-w12-sz .warnp>span,
+html body #ui#ui.ro-w12-stage .ctr>.hint.warnh>span{min-width:0;flex:1;overflow-wrap:anywhere}
+html body #ui#ui .ro-w12-sz>.ro-w12-err{margin-top:8px}
 </style>
 <style id="ro-w10-25-css">
 /* W10-25 (17.12): единый верх, тулбар и панели всех 4 этапов (0 px скачка на 1280/1366/1440/2560) + удаление в Планировке */
@@ -39152,6 +39167,193 @@ html body #ui#ui .ctr .scale.scale-mode .scale-x svg:not(#z1):not(#z2):not(#z3):
  tick();
 })();
 <%/script>
+<style id="ro-w8-22-css">/* W8-22 (17.12): эластичная панель управления объектом — 0 px выхода за край на 1024–1440, без длинного селекта */
+html body #ui .pg.ro-w8 .objbar>.objsel .fld>button:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+html body #ui .pg.ro-w8 .objbar>.objsel .fld>button>span:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+html body #ui:not(.dev-m) .pg.ro-w8 .objbar:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-end!important;gap:8px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+html body #ui:not(.dev-m) .pg.ro-w8 .objbar>.objsel:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){flex:1 1 240px!important;min-width:190px!important;max-width:280px!important;width:auto!important;margin:0!important}
+html body #ui:not(.dev-m) .pg.ro-w8 .objbar>.objacts:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){display:flex!important;flex:1 1 auto!important;min-width:0!important;align-items:center!important;gap:8px!important;margin:0!important;flex-wrap:nowrap!important}
+html body #ui:not(.dev-m) .pg.ro-w8 .objbar>.objacts>:is(.btn:not(.ro-odel),.ro-w8-odel,.ro-w8-est):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){flex:0 0 auto!important;width:auto!important;padding:0 16px!important;gap:6px!important;box-sizing:border-box!important;white-space:nowrap!important}
+html body #ui:not(.dev-m) .pg.ro-w8 .objbar>.objacts>.ro-w8-est:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){margin-left:auto!important}
+@media (max-width:1365px){html body #ui:not(.dev-m) .pg.ro-w8 .objbar>.objsel:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){flex:1 1 220px!important;min-width:180px!important;max-width:260px!important}html body #ui:not(.dev-m) .pg.ro-w8 .objbar>.objacts>:is(.btn:not(.ro-odel),.ro-w8-odel,.ro-w8-est):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){padding:0 12px!important;gap:6px!important;font:600 14px/20px Manrope,Arial,sans-serif!important}html body #ui:not(.dev-m) .pg.ro-w8 .objacts :is(.ic,.ro-w8-bin):not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){width:18px!important;height:18px!important;flex:none!important}}
+html body #ui:not(.dev-m) .pg.ro-w8 .cab.ro-w8-incab .objbar:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){flex-wrap:wrap!important;row-gap:8px!important}
+html body #ui:not(.dev-m) .pg.ro-w8 .cab.ro-w8-incab .objbar>.objacts:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){flex:1 1 100%!important;flex-wrap:wrap!important}
+@media (min-width:980px){html body #ui.dev-m.dev-t .pg.ro-w8 .objbar:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-end!important;gap:8px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}html body #ui.dev-m.dev-t .pg.ro-w8 .objbar>.objsel:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){grid-column:auto!important;flex:1 1 210px!important;min-width:180px!important;max-width:260px!important;width:auto!important;margin:0!important}html body #ui.dev-m.dev-t .pg.ro-w8 .objbar>.objacts:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){flex:1 1 auto!important;width:auto!important;min-width:0!important;flex-wrap:nowrap!important}html body #ui.dev-m.dev-t .pg.ro-w8 .objbar>.objacts>.ro-w8-est:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){margin-left:auto!important}}
+@media (max-width:979px){html body #ui.dev-m.dev-t .pg.ro-w8 .objbar:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;width:100%!important}html body #ui.dev-m.dev-t .pg.ro-w8 .objbar>.objsel:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){grid-column:auto!important;flex:none!important;width:100%!important;max-width:340px!important;margin:0!important}html body #ui.dev-m.dev-t .pg.ro-w8 .objbar>.objacts>.ro-w8-est:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8){margin-left:auto!important}}
+</style>
+<style id="ro-w5-68">
+/* W5-68: 1152px строка, фото без щели, единый вид «Состава сметы», спокойный «Дизайн-проект», «Смета неполная» 40 px */
+
+/* 1. Строки сметы >= 701 px (включая 1100–1250 px): всегда ровная 1-строчная сетка без отрыва цены и стрелки */
+@media (min-width:701px){
+ html body #ui#ui.ro-w5-est .estimate-list article.eline .estimate-row.r2:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  display:grid!important;
+  grid-template-areas:"c ph rt q tail"!important;
+  grid-template-columns:22px 48px minmax(0,1fr) 242px 40px!important;
+  grid-template-rows:minmax(48px,auto)!important;
+  column-gap:12px!important;row-gap:0!important;align-items:center!important;
+  padding:0!important;min-height:48px!important;height:auto!important
+ }
+ html body #ui#ui.ro-w5-est .estimate-list article.eline .estimate-row.r2>input:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  grid-area:c!important;grid-column:1!important;grid-row:1!important;
+  position:static!important;align-self:center!important;margin:0!important
+ }
+ html body #ui#ui.ro-w5-est .estimate-list article.eline .estimate-row.r2>.estimate-th:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  grid-area:ph!important;grid-column:2!important;grid-row:1!important;
+  position:static!important;width:48px!important;height:48px!important;
+  flex-basis:48px!important;align-self:center!important;margin:0!important
+ }
+ html body #ui#ui.ro-w5-est .estimate-list article.eline .estimate-row.r2>.estimate-name:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  grid-area:rt!important;grid-column:3!important;grid-row:1!important;
+  position:static!important;min-width:0!important;align-self:center!important;margin:0!important;padding:0!important
+ }
+ html body #ui#ui.ro-w5-est .estimate-list article.eline .estimate-row.r2>.estimate-q:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  grid-area:q!important;grid-column:4!important;grid-row:1!important;
+  position:static!important;display:grid!important;grid-template-columns:120px 110px!important;
+  column-gap:12px!important;align-items:center!important;justify-content:end!important;
+  width:auto!important;min-width:0!important;align-self:center!important;margin:0!important;padding:0!important
+ }
+ html body #ui#ui.ro-w5-est .estimate-list article.eline .estimate-row.r2>.estimate-q>.qty:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  margin:0!important;text-align:right!important;white-space:nowrap!important
+ }
+ html body #ui#ui.ro-w5-est .estimate-list article.eline .estimate-row.r2>.estimate-q>.estimate-sum:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  margin:0!important;min-width:0!important;text-align:right!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important
+ }
+ html body #ui#ui.ro-w5-est .estimate-list article.eline .estimate-row.r2>.estimate-toggle:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  grid-area:tail!important;grid-column:5!important;grid-row:1!important;
+  position:static!important;width:40px!important;height:40px!important;
+  align-self:center!important;justify-self:center!important;margin:0!important
+ }
+}
+@media (min-width:701px) and (max-width:1100px){
+ html body #ui#ui.ro-w5-est .estimate-list article.eline .estimate-row.r2:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  grid-template-columns:22px 48px minmax(0,1fr) auto 40px!important
+ }
+ html body #ui#ui.ro-w5-est .estimate-list article.eline .estimate-row.r2>.estimate-q:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:16px!important
+ }
+}
+
+/* 2. Фото в строках сметы и состава: ровно по внутреннему краю рамки #BCDDE2, без щели и двойной обводки */
+html body #ui#ui.ro-w5-est :is(.estimate-th,.ro-w5-th,.ro-w5-cth):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ outline:0!important;padding:0!important;border:1px solid #BCDDE2!important;
+ border-radius:6px!important;box-sizing:border-box!important;overflow:hidden!important;background:#EEF5F6!important
+}
+html body #ui#ui.ro-w5-est :is(.estimate-th,.ro-w5-th,.ro-w5-cth)>:is(img,svg):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;object-fit:cover!important
+}
+
+/* 3. Состав сметы и раскрывашки Монтажных / Черновых: единая белая карточка + стрелка в голубой окантовке + голубые шапки Стены/Пол/Потолок */
+html body #ui#ui.ro-w5-est :is(.ro-w5-comp .ro-w5-cgrp>.ro-w5-kh,.ro-w5-comp .ro-w3-dpestimate>.ro-w5-kh,.estimate-group>.ro-w5-k>.ro-w5-kh):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ background:#fff!important
+}
+html body #ui#ui.ro-w5-est .estimate-group:not(.ro-w5-tools)>.ro-w5-k:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26),
+html body #ui#ui.ro-w5-est .estimate-group>.ro-w5-k>div[id^="w5b-"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ background:#fff!important
+}
+@media (hover:hover){
+ html body #ui#ui.ro-w5-est :is(.ro-w5-comp .ro-w5-cgrp>.ro-w5-kh:hover,.ro-w5-comp .ro-w3-dpestimate>.ro-w5-kh:hover,.estimate-group>.ro-w5-k>.ro-w5-kh:hover):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  background:#F4F9FA!important
+ }
+}
+html body #ui#ui.ro-w5-est :is(.ro-w5-comp .ro-w5-kh,.estimate-group>.ro-w5-k>.ro-w5-kh)>svg:last-child:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ width:32px!important;height:32px!important;padding:6px!important;margin:0!important;
+ box-sizing:border-box!important;border:1px solid #BCDDE2!important;border-radius:8px!important;
+ background:#fff!important;color:#566273!important;justify-self:end!important;transition:none!important
+}
+@media (hover:hover){
+ html body #ui#ui.ro-w5-est :is(.ro-w5-comp .ro-w5-kh,.estimate-group>.ro-w5-k>.ro-w5-kh):hover>svg:last-child:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  border-color:#7FB9C2!important;background:#fff!important;color:#152A4B!important
+ }
+}
+html body #ui#ui.ro-w5-est .ro-w5-cl:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ padding:6px 14px 12px 66px!important;background:#fff!important
+}
+html body #ui#ui.ro-w5-est .ro-w5-csb:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ background:#fff!important;border:1px solid #BCDDE2!important;border-radius:8px!important;overflow:hidden!important
+}
+html body #ui#ui.ro-w5-est .ro-w5-csb+.ro-w5-csb:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ margin-top:8px!important
+}
+html body #ui#ui.ro-w5-est .ro-w5-cs:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ display:grid!important;grid-template-columns:minmax(0,1fr) 110px 40px!important;column-gap:12px!important;
+ align-items:center!important;width:100%!important;min-height:40px!important;padding:6px 12px 6px 14px!important;
+ margin:0!important;border:0!important;border-bottom:1px solid #BCDDE2!important;
+ background:#EEF5F6!important;box-sizing:border-box!important
+}
+@media (hover:hover){
+ html body #ui#ui.ro-w5-est .ro-w5-cs:hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){background:#E3EFF2!important}
+}
+html body #ui#ui.ro-w5-est .ro-w5-cs>svg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ width:32px!important;height:32px!important;padding:7px!important;margin:0!important;
+ box-sizing:border-box!important;border:1px solid #BCDDE2!important;border-radius:8px!important;
+ background:#fff!important;color:#566273!important;justify-self:end!important
+}
+html body #ui#ui.ro-w5-est .ro-w5-ci:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ display:grid!important;grid-template-columns:32px minmax(0,1fr) 120px 110px!important;column-gap:12px!important;
+ align-items:center!important;padding:8px 64px 8px 14px!important;background:#fff!important
+}
+html body #ui#ui.ro-w5-est .ro-w5-ci+.ro-w5-ci:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ border-top:1px solid #E3E6EA!important
+}
+@media (max-width:700px){
+ html body #ui#ui.ro-w5-est .ro-w5-cl:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){padding:4px 12px 12px 16px!important}
+ html body #ui#ui.ro-w5-est .ro-w5-cs:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){grid-template-columns:minmax(0,1fr) auto 32px!important;column-gap:8px!important;padding:6px 10px 6px 12px!important}
+ html body #ui#ui.ro-w5-est .ro-w5-cs>svg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){width:28px!important;height:28px!important;padding:6px!important}
+ html body #ui#ui.ro-w5-est .ro-w5-ci:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  grid-template-columns:32px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;
+  column-gap:10px!important;row-gap:1px!important;padding:8px 12px!important
+ }
+}
+
+/* 4. Дизайн-проект: убрать резкую голубую рамку при раскрытии/фокусе; ссылка — бирюзовая без чёрного hover и подчёркивания */
+html body #ui#ui.ro-w5-est .ro-w5-kh:focus-visible:not(.ro-pm5-nofv):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26),
+html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpestimate>.ro-w5-kh:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26),
+html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w5-cgrp>.ro-w5-kh:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26),
+html body #ui#ui.ro-w5-est .ro-w5-cs:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ outline:0!important;box-shadow:inset 0 0 0 1px #9EC9D0!important
+}
+html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpestimate>.ro-w5-kh:not(:focus-visible):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ outline:0!important;box-shadow:none!important
+}
+html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription .ro-w3-dpitem:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ border-color:#E3E6EA!important
+}
+html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription a.ro-w5-dpex:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26),
+html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription a.ro-w5-dpex:visited:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26),
+html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription a.ro-w5-dpex:focus:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26),
+html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription a.ro-w5-dpex:active:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ color:#006B79!important;text-decoration:none!important
+}
+@media (hover:hover){
+ html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpdescription a.ro-w5-dpex:hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  color:#004E59!important;text-decoration:none!important
+ }
+}
+
+/* 5. Кнопка «Смета неполная»: высота 40 px как «Все / Стены / Пол / Потолок», без внешней подложки и скачка на hover */
+html body #ui#ui.ro-w5-est .ed .ctr>.tb.estimate-toolbar>.ro-ew.ro-ew2:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ padding:0!important;margin:0!important;border:0!important;background:none!important;
+ box-shadow:none!important;height:40px!important;min-height:40px!important;border-radius:8px!important
+}
+html body #ui#ui.ro-w5-est .ed .ctr>.tb.estimate-toolbar>.ro-ew.ro-ew2>.ro-ew-b:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ display:inline-flex!important;align-items:center!important;gap:8px!important;
+ height:40px!important;min-height:40px!important;padding:0 12px!important;margin:0!important;
+ box-sizing:border-box!important;border:1px solid #BCDDE2!important;border-radius:8px!important;
+ background:#fff!important;box-shadow:none!important;outline:none!important;
+ transition:background-color .15s ease,border-color .15s ease!important
+}
+@media (hover:hover){
+ html body #ui#ui.ro-w5-est .ed .ctr>.tb.estimate-toolbar>.ro-ew.ro-ew2>.ro-ew-b:hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+  background:#F4F9FA!important;border-color:#7FB9C2!important;box-shadow:none!important;outline:none!important
+ }
+}
+html body #ui#ui.ro-w5-est .ed .ctr>.tb.estimate-toolbar>.ro-ew.ro-ew2>.ro-ew-b:focus-visible:not(.ro-pm5-nofv):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26){
+ outline:none!important;border-color:#19CBD8!important;box-shadow:inset 0 0 0 1px #19CBD8!important
+}
+</style>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
