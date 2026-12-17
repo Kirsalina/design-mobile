@@ -27554,11 +27554,12 @@ function furChange(m,k,v,el){
 let DR=null;
 const svgPt=(sv,ev)=>{const pt=sv.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse())};
 document.addEventListener('pointerdown',ev=>{
+ if(DR||(ev.pointerType!=='mouse'&&ev.isPrimary===false))return;
  const g=ev.target.closest&&ev.target.closest('[data-drag]');if(!g||S.E.stage!=='fur')return;
  const E=S.E,F=E.fur,id=+g.dataset.drag,it=id?F.items.find(x=>x.id===id):F.ghost;if(!it||(F.mode==='place'&&id))return;
- const sv=g.closest('svg'),q=svgPt(sv,ev);DR={g,sv,it,id,sx:q.x,sy:q.y,x0:it.x,y0:it.y,moved:false,snap:snap(E)};ev.preventDefault()});
+ const sv=g.closest('svg'),q=svgPt(sv,ev);DR={g,sv,it,id,pid:ev.pointerId,sx:q.x,sy:q.y,x0:it.x,y0:it.y,moved:false,snap:snap(E)};try{g.setPointerCapture&&g.setPointerCapture(ev.pointerId)}catch(_){}ev.preventDefault();ev.stopPropagation()});
 document.addEventListener('pointermove',ev=>{
- if(!DR)return;const q=svgPt(DR.sv,ev),nx=DR.x0+Math.round((q.x-DR.sx)/5)*5,ny=DR.y0+Math.round((q.y-DR.sy)/5)*5;
+ if(!DR||(DR.pid!=null&&ev.pointerId!==DR.pid))return;const q=svgPt(DR.sv,ev),nx=DR.x0+Math.round((q.x-DR.sx)/5)*5,ny=DR.y0+Math.round((q.y-DR.sy)/5)*5;
  if(nx===DR.it.x&&ny===DR.it.y)return;
  /* Стена останавливает предмет: он встаёт вплотную и скользит вдоль неё. За стену уйти нельзя. Предмет, который уже стоит неверно, двигается свободно, чтобы его можно было вернуть. */
  {const it=DR.it,E=S.E,ins=(x,y)=>furIn(E,{...it,x,y});
@@ -27566,8 +27567,9 @@ document.addEventListener('pointermove',ev=>{
  DR.moved=true;DR.it.x=nx;DR.it.y=ny;DR.g.setAttribute('transform',`translate(${nx-DR.x0},${ny-DR.y0})`);furHandlesMove(DR,nx,ny)});
 /* Кнопки «повернуть» и «удалить» едут вместе с предметом, пока его тащат. */
 function furHandlesMove(d,x,y){const t=`translate(${x-d.x0},${y-d.y0})`,l=d.sv.querySelector(`.fur-l[data-l="${d.id||0}"]`);if(l)l.setAttribute('transform',t);if(furTarget(S.E)!==d.it)return;const h=d.sv.querySelector('.fur-h');if(h)h.setAttribute('transform',t)}
-document.addEventListener('pointerup',()=>{
- if(!DR)return;const d=DR,E=S.E,F=E.fur;DR=null;
+document.addEventListener('pointercancel',ev=>{if(!DR||(DR.pid!=null&&ev.pointerId!==DR.pid))return;try{DR.g.releasePointerCapture&&DR.g.releasePointerCapture(ev.pointerId)}catch(_){}DR=null;render()});
+document.addEventListener('pointerup',ev=>{
+ if(!DR||(DR.pid!=null&&ev.pointerId!==DR.pid))return;const d=DR,E=S.E,F=E.fur;DR=null;try{d.g.releasePointerCapture&&d.g.releasePointerCapture(ev.pointerId)}catch(_){}
  if(!d.id){F.errs={};const why=fvalid(E,d.it);if(why)F.errs.x=why;syncForm(E);render();return}
  F.sel=d.id;F.menu=null;F.errs={};if(S.dev==='m'&&E.sheet==='tools')E.sheet=null;
  if(d.moved){histPush(E,{t:Date.now(),s:d.snap,label:'перемещение: '+d.it.n.toLowerCase()});E.fut=[];autosave(E)}
@@ -35201,12 +35203,12 @@ html body #ui#ui.dev-m section.sheet>.sh:not(#z1):not(#z2):not(#z3):not(#z4):not
  document.addEventListener('scroll',function(e){if(e.target&&e.target.nodeType===1&&ui.contains(e.target))try{cues()}catch(x){}},true);
  /* телефон: шторка открыта – план комнаты вписывается в оставшуюся над ней часть экрана (по контуру комнаты, а не по всей сетке) */
  /* свой масштаб человека (щипок, колесо) не перебиваем: вписываем, только пока вид плана тот, что был при открытии этапа */
- var ZV=new WeakMap(),fitBusy=0;function fitPlan(){if(fitBusy)return;try{if(S.dev!=='m'||window.__tab)return;var pl=ui.querySelector('.ctr .plan'),sv=pl&&pl.querySelector('svg'),sh=null;if(!sv||(sv.dataset.w10f&&sv.dataset.w10f===sv.style.transform))return;if(S.E){var zk=JSON.stringify(S.E.zv||null)+'|'+S.E.stage;if(!ZV.has(S.E))ZV.set(S.E,zk);else if(ZV.get(S.E)!==zk){if(String(ZV.get(S.E)).split('|')[1]!==S.E.stage)ZV.set(S.E,zk);else if(!sv.style.transform)return}}var shTop=1e9;[].forEach.call(ui.querySelectorAll('.sheet'),function(x){if(x.offsetParent===null)return;var t=x.getBoundingClientRect().top;if(t<innerHeight-10&&t<shTop)shTop=t});
+ var ZV=new WeakMap(),fitBusy=0;function fitPlan(){if(fitBusy||(typeof dragging==='function'&&dragging())||(typeof DR!=='undefined'&&DR))return;try{if(S.dev!=='m'||window.__tab)return;var pl=ui.querySelector('.ctr .plan'),sv=pl&&pl.querySelector('svg'),sh=null;if(!sv)return;if(!ui._pm31Rsz){ui._pm31Rsz=1;addEventListener('resize',function(){requestAnimationFrame(fitPlan)})}if(window.ResizeObserver&&!pl._w10ro){pl._w10ro=new ResizeObserver(function(){fitPlan()});pl._w10ro.observe(pl)}var shTop=1e9;[].forEach.call(ui.querySelectorAll('.sheet'),function(x){if(x.offsetParent===null)return;var t=x.getBoundingClientRect().top;if(t<innerHeight-10&&t<shTop)shTop=t});var bKey=Math.round(pl.clientWidth)+'x'+Math.round(pl.clientHeight)+'x'+(shTop>=1e8?'F':Math.round(shTop));if(sv.dataset.w10f&&sv.dataset.w10f===sv.style.transform&&sv.dataset.w10b===bKey)return;if(S.E){var zk=JSON.stringify(S.E.zv||null)+'|'+S.E.stage;if(!ZV.has(S.E))ZV.set(S.E,zk);else if(ZV.get(S.E)!==zk){if(String(ZV.get(S.E)).split('|')[1]!==S.E.stage)ZV.set(S.E,zk);else if(!sv.style.transform)return}}
   fitBusy=1;var keep=sv.style.overflow;sv.style.transform='';sv.style.transformOrigin='';
-  var L=[].slice.call(sv.querySelectorAll('line[stroke="#152A4B"],polygon,text')).filter(function(x){var r=x.getBoundingClientRect();return r.width||r.height});
+  var L=[].slice.call(sv.querySelectorAll('line[stroke="#152A4B"],polygon')).filter(function(x){var r=x.getBoundingClientRect();return r.width||r.height});
   if(!L.length){fitBusy=0;return}var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;L.forEach(function(x){var r=x.getBoundingClientRect();x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});
-  var R=sv.getBoundingClientRect(),P=pl.getBoundingClientRect(),top=P.top+8,bot=Math.min(P.bottom,shTop)-8,lft=P.left+8,rgt=P.right-8;var free=shTop>=P.bottom-8;if(free){var lg=ui.querySelector('.ctr .scale'),lb=lg&&lg.offsetParent?lg.parentElement.getBoundingClientRect().top:P.bottom;top=P.top+24;bot=Math.min(P.bottom,lb)-24;lft=P.left+24;rgt=P.right-24}
-  var k=Math.min((bot-top)/(y1-y0),(rgt-lft)/(x1-x0),free?1.3:1.6);if(free&&k<=1.02){fitBusy=0;sv.dataset.w10f='';return}if(!(k>0)){fitBusy=0;return}
+  var R=sv.getBoundingClientRect(),P=pl.getBoundingClientRect(),top=P.top+8,bot=Math.min(P.bottom,shTop)-8,lft=P.left+8,rgt=P.right-8;var free=shTop>=P.bottom-8;if(free){var lg=ui.querySelector('.ctr .scale'),lb=lg&&lg.offsetParent?lg.getBoundingClientRect().top:P.bottom;top=P.top+16;bot=Math.min(P.bottom,lb)-16;lft=P.left+16;rgt=P.right-16}
+  var k=Math.min((bot-top)/(y1-y0),(rgt-lft)/(x1-x0),free?1.95:1.8);sv.dataset.w10b=bKey;if(free&&k<=1.02){fitBusy=0;sv.dataset.w10f='';return}if(!(k>0)){fitBusy=0;return}
   var tx=(lft+rgt)/2-R.left-k*((x0+x1)/2-R.left),ty=(top+bot)/2-R.top-k*((y0+y1)/2-R.top);
   sv.style.transformOrigin='0 0';sv.style.transform='translate('+Math.round(tx)+'px,'+Math.round(ty)+'px) scale('+k.toFixed(3)+')';sv.style.overflow=keep||'visible';sv.dataset.w10f=sv.style.transform}catch(e){console.error(e)}fitBusy=0}
  /* W10-6: «Удалить» над планом неактивное, пока ничего не выбрано; нижняя панель на Смете – три места; «Мой дом» в новой комнате */
@@ -35750,7 +35752,7 @@ html body #ui .ro-w12-in .irow>.tl>.nm{font-size:14px;line-height:20px;font-weig
    else if(a==='u-search'){var qi=document.getElementById('u-q');if(qi&&!String(qi.value||'').trim()&&!W.dd&&!W.fo){qi.focus();return}if(qi){F.q=qi.value;if(!String(F.q||'').trim())W.rmLock=false}W.dd=false;W.fo=false}
    else if(a==='u12-sz'){W.sz=!W.sz}
    else if(a==='u12-grp'){var go=W.go||(W.go={});go[d.g]=!(go[d.g]!=null?go[d.g]:true)}
-   else if(a==='u-pick'){var wasMob=mob();furPick(E,d.t);if(furPlace(E,true)){var pl=F.items[F.items.length-1];F.sel=null;F.form=null;F.menu=null;F.errs={};E.rtab='params';if(wasMob)E.sheet=null;W.lastSel=null;if(pl){E.status='Добавлено на план: '+pl.n;if(wasMob)w12Toast('Размещено в комнате: '+pl.n)}}}
+   else if(a==='u-pick'){var wasMob=mob();furPick(E,d.t);if(furPlace(E,true)){var pl=F.items[F.items.length-1];F.sel=wasMob&&pl?pl.id:null;F.form=null;F.menu=null;F.errs={};E.rtab='params';if(wasMob)E.sheet=null;W.lastSel=null;if(pl){syncForm(E);E.status='Добавлено на план: '+pl.n;if(wasMob)w12Toast('Размещено в комнате: '+pl.n)}}}
    else if(a==='u-sel'){if(F.mode!=='place'){furSelect(E,+d.id);W.sz=true;W.lastSel=+d.id;if(mob()){E.sheet='params';E.rtab='params'}}}
    else if(a==='u-lib'){F.mode='view';F.ghost=null;F.sel=null;F.menu=null;F.errs={};W.lastSel=null;W.sz=true;if(mob()){E.sheet='params';E.rtab='params'}}
    else if(a==='u-lib-x'){F.mode='view'}
@@ -35770,7 +35772,7 @@ html body #ui .ro-w12-in .irow>.tl>.nm{font-size:14px;line-height:20px;font-weig
  document.addEventListener('pointerdown',function(ev){if(!mob()||!S||!S.E||S.E.stage!=='fur'||!S.E.fur||S.E.fur.mode==='place')return;var g=ev.target&&ev.target.closest&&ev.target.closest('[data-drag]');if(!g)return;var id=+g.dataset.drag;if(!id)return;tap={id:id,x:ev.clientX,y:ev.clientY,moved:false}},true);
  document.addEventListener('pointermove',function(ev){if(!tap||tap.moved)return;if(Math.hypot(ev.clientX-tap.x,ev.clientY-tap.y)>6)tap.moved=true},true);
  document.addEventListener('pointercancel',function(){tap=null},true);
- document.addEventListener('pointerup',function(){if(!tap)return;var t0=tap;tap=null;if(t0.moved)return;setTimeout(function(){try{var E=S&&S.E,F=E&&E.fur;if(!mob()||!E||E.stage!=='fur'||!F||F.sel!==t0.id)return;var W=st(E);W.sz=true;W.lastSel=t0.id;E.sheet='params';E.rtab='params';render()}catch(e){}},0)},false);
+ document.addEventListener('pointerup',function(ev){if(!tap)return;var t0=tap;tap=null;if(t0.moved||(typeof DR!=='undefined'&&DR&&DR.moved)||(typeof NOCLK!=='undefined'&&Date.now()-NOCLK<150))return;if(ev.target&&ev.target.closest&&ev.target.closest('[data-roth],[data-act="u-del"]'))return;setTimeout(function(){try{var E=S&&S.E,F=E&&E.fur;if(!mob()||!E||E.stage!=='fur'||!F||F.sel!==t0.id)return;if(typeof NOCLK!=='undefined'&&Date.now()-NOCLK<200)return;var W=st(E);W.sz=true;W.lastSel=t0.id;E.sheet='params';E.rtab='params';render()}catch(e){}},0)},false);
  /* W12-14: классы панелей этапа «Мебель» (тень вкладок при прокрутке держит W10) */
  function w12stk(){try{var furOn=!!(S&&S.E&&S.E.stage==='fur'),on=furOn&&S.dev!=='m',uiEl=document.getElementById('ui');if(uiEl)uiEl.classList.toggle('ro-w12-stage',furOn);document.querySelectorAll('#ui aside.pan').forEach(function(p){if(p.querySelector(':scope>.tabs'))p.classList.toggle('ro-w12-pan',!!on);else if(p.querySelector(':scope>.ptitle'))p.classList.toggle('ro-w12-lpan',!!on)})}catch(e){}}
  var _rnd=render;render=function(){var r=_rnd.apply(this,arguments);w12stk();return r};
@@ -36411,7 +36413,7 @@ html body #ui .pg.ro-w8 .ro-w8-duo>.ro-w8-du{margin:0!important}
  var _r=render;render=function(){var r=_r.apply(this,arguments);try{hint()}catch(e){console.error(e)}try{labs()}catch(e){console.error(e)}return r};
  /* [func2 1.3] касание: план перерисовывается во время протяжки, «пойманный» пальцем элемент исчезает – pointerup терялся, шаг не попадал в историю.
     Отпускаем захват при касании и, если протяжка не закрылась, закрываем её сами по touchend. */
- document.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;var t=e.target.closest&&e.target.closest('[data-dragpt],[data-dragop],[data-drag],[data-roth]');if(t)try{if(e.target.hasPointerCapture&&e.target.hasPointerCapture(e.pointerId))e.target.releasePointerCapture(e.pointerId)}catch(x){}},true);
+ document.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;var t=e.target.closest&&e.target.closest('[data-dragpt],[data-dragop]');if(t)try{if(e.target.hasPointerCapture&&e.target.hasPointerCapture(e.pointerId))e.target.releasePointerCapture(e.pointerId)}catch(x){}},true);
  function tEnd(){setTimeout(function(){try{var open=(typeof DRP!=='undefined'&&DRP)||(typeof DRO!=='undefined'&&DRO)||(typeof DR!=='undefined'&&DR)||(typeof DRR!=='undefined'&&DRR);if(open)document.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerType:'touch'}))}catch(x){}},60)}
  document.addEventListener('touchend',tEnd,true);document.addEventListener('touchcancel',tEnd,true);
  /* [3.6] «Отменить» у применённого интерьера – вернуть отделку, что была до «Применить» */
@@ -40113,6 +40115,31 @@ html body #ui#ui .ro-pm15-hd:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z
  html body #ui#ui.ro-w5-est .ed .ctr>.est-foot [data-act="e-cart"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32),
  html body #ui#ui.ro-w5-est .ed .ctr>.est-foot [data-act="e-cartgo"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
   height:42px!important;min-height:42px!important;padding:0 20px!important;border-radius:10px!important;font-size:15px!important
+ }
+}
+/* PM-31: скролл каталога в шторке на iOS, текст Запаса на всю ширину, компактная док-панель Сметы <=700px */
+html body #ui#ui.dev-m:not(.dev-t) section.sheet:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
+ overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important
+}
+html body #ui#ui.dev-m:not(.dev-t) section.sheet>*:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
+ flex-shrink:0!important
+}
+html body #ui#ui.dev-m:not(.dev-t) section.sheet :is(.ro-w11-cat,.ro-w11-tiles,.ro-w11-t,.ro-w11-t *,.ro-w12-res,.ro-w12-res *):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
+ touch-action:pan-y!important
+}
+html body #ui#ui .ro-pm15-hint:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
+ width:100%!important;max-width:none!important;text-wrap:wrap!important
+}
+@media (max-width:700px){
+ html body #ui#ui.ro-w5-est .ed .ctr>.est-foot:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
+  padding:7px 12px!important
+ }
+ html body #ui#ui.ro-w5-est .ed .ctr>.est-foot .est-foot-s .big:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
+  font-size:16px!important;line-height:22px!important
+ }
+ html body #ui#ui.ro-w5-est .ed .ctr>.est-foot [data-act="e-cart"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32),
+ html body #ui#ui.ro-w5-est .ed .ctr>.est-foot [data-act="e-cartgo"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
+  height:38px!important;min-height:38px!important;padding:0 16px!important;font-size:14px!important;border-radius:9px!important
  }
 }
 </style>
