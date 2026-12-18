@@ -10018,7 +10018,7 @@ html body :is(button,.button,a).ro-card-try:is(:disabled,[aria-disabled=true]):n
 <style id="ro-w4-36">
 @layer ro-w4-36 {
 
-:is(#design-app .product-card .product-action .try-btn[data-ro-try]):not(:disabled, [aria-disabled="true"]) {
+:is(#design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try]):not(:disabled, [aria-disabled="true"]) {
   background: #F4F9FA !important;
   border: 1px solid #BCDDE2 !important;
   color: #006B79 !important;
@@ -10027,16 +10027,47 @@ html body :is(button,.button,a).ro-card-try:is(:disabled,[aria-disabled=true]):n
   filter: none !important;
 }
 @media (hover: hover) {
-  :is(#design-app .product-card .product-action .try-btn[data-ro-try]):not(:disabled, [aria-disabled="true"]):hover {
+  :is(#design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try]):not(:disabled, [aria-disabled="true"]):hover {
     background-color: #EAF4F6 !important;
     border-color: #7FB9C2 !important;
   }
 }
-:is(#design-app .product-card .product-action .try-btn[data-ro-try]):not(:disabled, [aria-disabled="true"]):active {
+:is(#design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try]):not(:disabled, [aria-disabled="true"]):active {
   background-color: #E2F1F3 !important;
   border-color: #7FB9C2 !important;
 }
-:is(#design-app .product-card .product-action .try-btn[data-ro-try])::before { content: none !important; }
+:is(#design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try])::before { content: none !important; }
+}
+</style>
+<style id="ro-w4-37">
+@layer ro-w4-37 {
+
+/* The shared W4-31 rules cover the remaining controls and flush card media. */
+:is(.shop .card, #design-app .product-card, .ro-w2-card, .ro-w2-feat,
+    #design-app :is(.category, .category-card), .top3-tile, .campaign-tile,
+    .project-tile, #detail .rel-card, .ord-card, .acc-card, .acc-tile,
+    .cart-rows, .cart-summary, .cart-empty, .gallery-frame,
+    #ui :is(.ro-w11-t, .ro-w11-card, .ro-w11-pl, .ro-w11-pt, .ro-w11-itc,
+            .ro-w2-ir .c, .pcard, .pcd, .ro-alg-card, .pdet.ro-pd,
+            .pg.ro-w8 article.room, .pg.ro-w8 .ro-w8-cb, .pg.ro-w8 .ro-w8-du)) {
+  border-radius: 12px !important;
+}
+:is(.shop .card, #design-app .product-card, .ro-w2-card) .card-link::after {
+  border-radius: 12px !important;
+}
+:is(.sfield, .ro-w11-dd, .ro-w11-fb, .ro-w11-t .ac .btn,
+    .ro-w2-fbuy .button, .ro-w2-open, #try-on-open, #purchase,
+    #search-submit, #design-app form.search .v-btn, .sfield .go) {
+  border-radius: 8px !important;
+}
+:is(.ro-w11-bd, .ro-w2-badge2, .gallery-thumb, .gallery-thumb img,
+    .cart-row-media, .cart-row-media > *, .ro-w5-th, .ro-w8-ph,
+    :is(.ro-w11-card, .ro-w11-pt) .th, .ro-w11-pl .ph,
+    .ro-w11-card .ro-w11-nml:focus-visible,
+    .ro-w11-t .ro-w11-nml:focus-visible, .ro-w12-im > svg,
+    .pdet.ro-pd .pdet-calc, .pdet.ro-pd dl.ro-pd-tbl) {
+  border-radius: 6px !important;
+}
 }
 </style>
 </body></html>
@@ -22328,35 +22359,45 @@ html body :is(#detail,#catalog,#gallery-viewer,.shop) :is(img,.gallery-main-imag
 </style>
 <style id="ro-w4-35">
 /* W4-35 (18.12): карточки Каталога «Примерить» — светло-голубая кнопка (как «Посмотреть пример») */
-html body :is(button,.button,a).ro-card-try:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;background-color:#F4F9FA!important;background-image:none!important;border:1px solid #BCDDE2!important;color:#006B79!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
-html body :is(button,.button,a).ro-card-try::before:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36),html body :is(button,.button,a).ro-card-try::after:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background-image:none!important;box-shadow:none!important;opacity:0!important}
-@media (hover:hover){html body :is(button,.button,a).ro-card-try:hover:not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#EAF4F6!important;background-color:#EAF4F6!important;border-color:#7FB9C2!important;color:#006B79!important}}
-html body :is(button,.button,a).ro-card-try:active:not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#E2F1F3!important;background-color:#E2F1F3!important;border-color:#7FB9C2!important;color:#006B79!important}
-html body :is(button,.button,a).ro-card-try:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){outline:2px solid #0FA3AE!important;outline-offset:2px!important}
-html body :is(button,.button,a).ro-card-try:is(:disabled,[aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;border-color:#DCE9EC!important;color:#8FAEB4!important;opacity:1!important;cursor:default!important}
+html body .product-card-actions:has([data-add]) .ro-card-try:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;background-color:#F4F9FA!important;background-image:none!important;border:1px solid #BCDDE2!important;color:#006B79!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
+html body .product-card-actions:has([data-add]) .ro-card-try::before:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36),html body .product-card-actions:has([data-add]) .ro-card-try::after:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background-image:none!important;box-shadow:none!important;opacity:0!important}
+@media (hover:hover){html body .product-card-actions:has([data-add]) .ro-card-try:hover:not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#EAF4F6!important;background-color:#EAF4F6!important;border-color:#7FB9C2!important;color:#006B79!important}}
+html body .product-card-actions:has([data-add]) .ro-card-try:active:not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#E2F1F3!important;background-color:#E2F1F3!important;border-color:#7FB9C2!important;color:#006B79!important}
+html body .product-card-actions:has([data-add]) .ro-card-try:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){outline:2px solid #0FA3AE!important;outline-offset:2px!important}
+html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;border-color:#DCE9EC!important;color:#8FAEB4!important;opacity:1!important;cursor:default!important}
 </style>
 <style id="ro-w4-36">
-@layer ro-w4-36 {
+@layer ro-w4-36 { .product-card-actions:has([data-add]) .ro-card-try::before { content: none !important; } }
+</style>
+<style id="ro-w4-37">
+@layer ro-w4-37 {
 
-:is(:is(.ro-w2-fbuy, .ro-w2-card) button[data-w2-open], button.ro-w2-open[data-w2-open], #detail button#try-on-open):not(:disabled, [aria-disabled="true"]) {
-  background: #F4F9FA !important;
-  border: 1px solid #BCDDE2 !important;
-  color: #006B79 !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  filter: none !important;
+/* The shared W4-31 rules cover the remaining controls and flush card media. */
+:is(.shop .card, #design-app .product-card, .ro-w2-card, .ro-w2-feat,
+    #design-app :is(.category, .category-card), .top3-tile, .campaign-tile,
+    .project-tile, #detail .rel-card, .ord-card, .acc-card, .acc-tile,
+    .cart-rows, .cart-summary, .cart-empty, .gallery-frame,
+    #ui :is(.ro-w11-t, .ro-w11-card, .ro-w11-pl, .ro-w11-pt, .ro-w11-itc,
+            .ro-w2-ir .c, .pcard, .pcd, .ro-alg-card, .pdet.ro-pd,
+            .pg.ro-w8 article.room, .pg.ro-w8 .ro-w8-cb, .pg.ro-w8 .ro-w8-du)) {
+  border-radius: 12px !important;
 }
-@media (hover: hover) {
-  :is(:is(.ro-w2-fbuy, .ro-w2-card) button[data-w2-open], button.ro-w2-open[data-w2-open], #detail button#try-on-open):not(:disabled, [aria-disabled="true"]):hover {
-    background-color: #EAF4F6 !important;
-    border-color: #7FB9C2 !important;
-  }
+:is(.shop .card, #design-app .product-card, .ro-w2-card) .card-link::after {
+  border-radius: 12px !important;
 }
-:is(:is(.ro-w2-fbuy, .ro-w2-card) button[data-w2-open], button.ro-w2-open[data-w2-open], #detail button#try-on-open):not(:disabled, [aria-disabled="true"]):active {
-  background-color: #E2F1F3 !important;
-  border-color: #7FB9C2 !important;
+:is(.sfield, .ro-w11-dd, .ro-w11-fb, .ro-w11-t .ac .btn,
+    .ro-w2-fbuy .button, .ro-w2-open, #try-on-open, #purchase,
+    #search-submit, #design-app form.search .v-btn, .sfield .go) {
+  border-radius: 8px !important;
 }
-:is(:is(.ro-w2-fbuy, .ro-w2-card) button[data-w2-open], button.ro-w2-open[data-w2-open], #detail button#try-on-open, .ro-card-try)::before { content: none !important; }
+:is(.ro-w11-bd, .ro-w2-badge2, .gallery-thumb, .gallery-thumb img,
+    .cart-row-media, .cart-row-media > *, .ro-w5-th, .ro-w8-ph,
+    :is(.ro-w11-card, .ro-w11-pt) .th, .ro-w11-pl .ph,
+    .ro-w11-card .ro-w11-nml:focus-visible,
+    .ro-w11-t .ro-w11-nml:focus-visible, .ro-w12-im > svg,
+    .pdet.ro-pd .pdet-calc, .pdet.ro-pd dl.ro-pd-tbl) {
+  border-radius: 6px !important;
+}
 }
 </style>
 </body>
@@ -37192,7 +37233,7 @@ html body #ui .ro-w11-pl .acts.one{grid-template-columns:1fr}
 html body #ui .ro-w11-tiles:has(.ro-w11-bd.tr) .ro-w11-t .ac>.now{visibility:hidden}
 /* п.5: наведение на плитку */
 html body #ui .ro-w11-tiles>.ro-w11-t{transition:background-color .15s}
-@media (hover:hover){html body #ui .ro-w11-tiles>.ro-w11-t:hover{background:#F4F9FA}}
+
 /* п.6: без «По желанию, детали в смете» */
 html body #ui .ro-tk .ro-tkt>span{display:none}
 /* п.8: «Удалить зону» – без подчёркивания нигде */
@@ -39301,12 +39342,12 @@ html body #ui#ui .ro-w12-in .irow>.imenu>.tl{border-radius:8px!important;font-si
 <%/script>
 <style id="ro-w4-32">
 /* W4-32 (17.12) - knopki, kartochki 40px, shapka, foto v kray, toolbar */
-html body :is(.button:not(.secondary):not(.icon-button):not(.text-link):not(.link-button):not([data-close]):not(#coverage-close):not(#tryon-close):not([aria-label="Закрыть"]),.v-btn.bg-primary:not(.v-btn--icon):not(.v-chip):not(.v-btn--variant-text),.btn.pri,#ui .cmp .go,#ui .sfield .go,#ui .ro-w11-cat .srow .sfield .go,#ui .ro-pm15-ok,#ui .ro-pm15-save,#ui .ro-w11-ok,#ui .dlg .y):not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18){background-color:#19CBD8!important;background-image:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 52%)!important;background-origin:padding-box!important;background-clip:padding-box!important;background-repeat:no-repeat!important;border:1px solid #BCDDE2!important;color:#152A4B!important;box-shadow:var(--ro-shadow-primary,0 1px 2px rgba(21,42,75,.10),0 2px 6px -2px rgba(16,140,150,.22))!important;font-family:Manrope,system-ui,-apple-system,sans-serif!important;font-weight:var(--ro-btn-weight,600)!important;letter-spacing:0!important;box-sizing:border-box!important;text-decoration:none!important;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+html body :is(.button:not(.secondary):not(.icon-button):not(.text-link):not(.link-button):not([data-close]):not(#coverage-close):not(#tryon-close):not([aria-label="Закрыть"]),.v-btn.bg-primary:not(.v-btn--icon):not(.v-chip):not(.v-btn--variant-text),.btn.pri,#ui .cmp .go,#ui .sfield .go,#ui .ro-w11-cat .srow .sfield .go,#ui .ro-pm15-ok,#ui .ro-pm15-save,#ui .ro-w11-ok,#ui .dlg .y,#ui .ro-w11-t .ac .btn:is([data-act="f-try"], [data-act="f-apply-now"], [data-act="w11-ptry"], [data-act="w11-itry"], [data-act="w11-iapply"]),#ui .ro-w12-lib .ro-w12-pl[data-act="u-pick"]):not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18){background-color:#19CBD8!important;background-image:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 52%)!important;background-origin:padding-box!important;background-clip:padding-box!important;background-repeat:no-repeat!important;border:1px solid #BCDDE2!important;color:#152A4B!important;box-shadow:var(--ro-shadow-primary,0 1px 2px rgba(21,42,75,.10),0 2px 6px -2px rgba(16,140,150,.22))!important;font-family:Manrope,system-ui,-apple-system,sans-serif!important;font-weight:var(--ro-btn-weight,600)!important;letter-spacing:0!important;box-sizing:border-box!important;text-decoration:none!important;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
 html body :is(.button:not(.secondary):not(.icon-button):not(.text-link):not(.link-button):not([data-close]):not(#coverage-close):not(#tryon-close):not([aria-label="Закрыть"]),.v-btn.bg-primary:not(.v-btn--icon):not(.v-chip):not(.v-btn--variant-text),.btn.pri,#ui .cmp .go,#ui .sfield .go,#ui .ro-w11-cat .srow .sfield .go,#ui .ro-pm15-ok,#ui .ro-pm15-save,#ui .ro-w11-ok,#ui .dlg .y):not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18) :is(.v-btn__content,span:not(.cart-count):not(.cartn):not(.badge)){font-weight:inherit!important;font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
 @media (hover:hover){
-html body :is(.button:not(.secondary):not(.icon-button):not(.text-link):not(.link-button):not([data-close]):not(#coverage-close):not(#tryon-close):not([aria-label="Закрыть"]),.v-btn.bg-primary:not(.v-btn--icon):not(.v-chip):not(.v-btn--variant-text),.btn.pri,#ui .cmp .go,#ui .sfield .go,#ui .ro-w11-cat .srow .sfield .go,#ui .ro-pm15-ok,#ui .ro-pm15-save,#ui .ro-w11-ok,#ui .dlg .y):not(:disabled):not([aria-disabled=true]):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18){background-color:#14BDC9!important;background-image:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,0) 52%)!important;background-origin:padding-box!important;background-clip:padding-box!important;background-repeat:no-repeat!important;border-color:#7FB9C2!important}
+html body :is(.button:not(.secondary):not(.icon-button):not(.text-link):not(.link-button):not([data-close]):not(#coverage-close):not(#tryon-close):not([aria-label="Закрыть"]),.v-btn.bg-primary:not(.v-btn--icon):not(.v-chip):not(.v-btn--variant-text),.btn.pri,#ui .cmp .go,#ui .sfield .go,#ui .ro-w11-cat .srow .sfield .go,#ui .ro-pm15-ok,#ui .ro-pm15-save,#ui .ro-w11-ok,#ui .dlg .y,#ui .ro-w11-t .ac .btn:is([data-act="f-try"], [data-act="f-apply-now"], [data-act="w11-ptry"], [data-act="w11-itry"], [data-act="w11-iapply"]),#ui .ro-w12-lib .ro-w12-pl[data-act="u-pick"]):not(:disabled):not([aria-disabled=true]):hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18){background-color:#14BDC9!important;background-image:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,0) 52%)!important;background-origin:padding-box!important;background-clip:padding-box!important;background-repeat:no-repeat!important;border-color:#7FB9C2!important}
 }
-html body :is(.button:not(.secondary):not(.icon-button):not(.text-link):not(.link-button):not([data-close]):not(#coverage-close):not(#tryon-close):not([aria-label="Закрыть"]),.v-btn.bg-primary:not(.v-btn--icon):not(.v-chip):not(.v-btn--variant-text),.btn.pri,#ui .cmp .go,#ui .sfield .go,#ui .ro-w11-cat .srow .sfield .go,#ui .ro-pm15-ok,#ui .ro-pm15-save,#ui .ro-w11-ok,#ui .dlg .y):not(:disabled):not([aria-disabled=true]):active:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18){background-color:#10AAB5!important;background-image:none!important;border-color:#7FB9C2!important;box-shadow:inset 0 1px 2px rgba(10,80,90,.25)!important}
+html body :is(.button:not(.secondary):not(.icon-button):not(.text-link):not(.link-button):not([data-close]):not(#coverage-close):not(#tryon-close):not([aria-label="Закрыть"]),.v-btn.bg-primary:not(.v-btn--icon):not(.v-chip):not(.v-btn--variant-text),.btn.pri,#ui .cmp .go,#ui .sfield .go,#ui .ro-w11-cat .srow .sfield .go,#ui .ro-pm15-ok,#ui .ro-pm15-save,#ui .ro-w11-ok,#ui .dlg .y,#ui .ro-w11-t .ac .btn:is([data-act="f-try"], [data-act="f-apply-now"], [data-act="w11-ptry"], [data-act="w11-itry"], [data-act="w11-iapply"]),#ui .ro-w12-lib .ro-w12-pl[data-act="u-pick"]):not(:disabled):not([aria-disabled=true]):active:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18){background-color:#10AAB5!important;background-image:none!important;border-color:#7FB9C2!important;box-shadow:inset 0 1px 2px rgba(10,80,90,.25)!important}
 html body :is(#detail #purchase,#detail #try-on-open,#cart-checkout,#checkout-submit,:is(.hero,.assistant-hero,.ro-w2-hero,.ro-w2-banner) :is(.button,.v-btn.bg-primary,.btn.pri),:is(.cart-empty,.status-panel,.empty,.gate) :is(.button,.v-btn.bg-primary,.btn.pri),#ui .objsum .btn.pri,#ui .ro-w1-body>.btn.pri):not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18){height:52px!important;min-height:52px!important;padding:0 24px!important;font-size:16px!important;line-height:22px!important;border-radius:8px!important}
 html body :is(.unpaid-inner :is(.button,a.button,button),#design-app .ro-w8-ccta .v-btn,#design-app .ro-w8-hb :is(.v-btn.bg-primary,.button),.pg.ro-w8 :is(.ro-w8-hb,.ro-w8-c) .btn.pri:not(.s40),.ro-w2-card .product-card-actions .button,#ro-w2 .ro-w2-buy .button,#ui .ro-w11-idt .btn.pri,#ui .ro-w11-itc .btn.pri,#ui .ro-w11-pt .btn.pri,#ui .pdet .ro-w1-sb>.btn.pri,#ui .pan .ft>.btn.pri,#ui .ro-pm15-ok,#ui .ro-w11-ok,#ui .dlg .y,#ui .ed-foot .btn.pri):not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18){height:48px!important;min-height:48px!important;padding:0 20px!important;font-size:16px!important;line-height:22px!important;border-radius:8px!important}
 html body :is(#detail .rel-card .button,#ui .ro-w11-t .ac .btn.pri,#ui .ro-pm15-save,#ui .tb .tb-create.pri,#ui .pg.ro-w8 .btn.pri.s40,#ui .ro-w12-lib .btn.pri):not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18){height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:14px!important;line-height:20px!important;border-radius:8px!important}
@@ -40461,19 +40502,67 @@ html body #ui#ui .w10opbk:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(
 })();
 <%/script>
 <style id="ro-w4-35">
-/* W4-35 (18.12): Конструктор: Отделка «Примерить» + Мебель «Разместить» — светло-голубая кнопка (как «Посмотреть пример») */
-html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;background-color:#F4F9FA!important;background-image:none!important;border:1px solid #BCDDE2!important;color:#006B79!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
-html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl)::before:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36),html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl)::after:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background-image:none!important;box-shadow:none!important;opacity:0!important}
-@media (hover:hover){html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl):hover:not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#EAF4F6!important;background-color:#EAF4F6!important;border-color:#7FB9C2!important;color:#006B79!important}}
-html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl):active:not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#E2F1F3!important;background-color:#E2F1F3!important;border-color:#7FB9C2!important;color:#006B79!important}
-html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl):focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){outline:2px solid #0FA3AE!important;outline-offset:2px!important}
-html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl):is(:disabled,[aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;border-color:#DCE9EC!important;color:#8FAEB4!important;opacity:1!important;cursor:default!important}
+:is(#ui .ro-w11-t .ac .btn:is([data-act="f-try"], [data-act="f-apply-now"], [data-act="w11-ptry"], [data-act="w11-itry"], [data-act="w11-iapply"]),#ui .ro-w12-lib .ro-w12-pl[data-act="u-pick"]):focus-visible { outline: 2px solid #0FA3AE !important; outline-offset: 2px !important; }
 </style>
 <style id="ro-w4-36">
 @layer ro-w4-36 {
-:is(#ui .ro-w11-t .ac .btn:is([data-act="f-try"], [data-act="f-apply-now"], [data-act="w11-ptry"]))::before { content: none !important; }
 #ui .ro-w11-t.on { box-shadow: none !important; }
 #ui .ro-tryp .ro-pc[data-act="ro-try"][aria-pressed="true"] { box-shadow: none !important; }
+}
+</style>
+<style id="ro-w4-37">
+@layer ro-w4-37 {
+
+/* The shared W4-31 rules cover the remaining controls and flush card media. */
+:is(.shop .card, #design-app .product-card, .ro-w2-card, .ro-w2-feat,
+    #design-app :is(.category, .category-card), .top3-tile, .campaign-tile,
+    .project-tile, #detail .rel-card, .ord-card, .acc-card, .acc-tile,
+    .cart-rows, .cart-summary, .cart-empty, .gallery-frame,
+    #ui :is(.ro-w11-t, .ro-w11-card, .ro-w11-pl, .ro-w11-pt, .ro-w11-itc,
+            .ro-w2-ir .c, .pcard, .pcd, .ro-alg-card, .pdet.ro-pd,
+            .pg.ro-w8 article.room, .pg.ro-w8 .ro-w8-cb, .pg.ro-w8 .ro-w8-du)) {
+  border-radius: 12px !important;
+}
+:is(.shop .card, #design-app .product-card, .ro-w2-card) .card-link::after {
+  border-radius: 12px !important;
+}
+:is(.sfield, .ro-w11-dd, .ro-w11-fb, .ro-w11-t .ac .btn,
+    .ro-w2-fbuy .button, .ro-w2-open, #try-on-open, #purchase,
+    #search-submit, #design-app form.search .v-btn, .sfield .go) {
+  border-radius: 8px !important;
+}
+:is(.ro-w11-bd, .ro-w2-badge2, .gallery-thumb, .gallery-thumb img,
+    .cart-row-media, .cart-row-media > *, .ro-w5-th, .ro-w8-ph,
+    :is(.ro-w11-card, .ro-w11-pt) .th, .ro-w11-pl .ph,
+    .ro-w11-card .ro-w11-nml:focus-visible,
+    .ro-w11-t .ro-w11-nml:focus-visible, .ro-w12-im > svg,
+    .pdet.ro-pd .pdet-calc, .pdet.ro-pd dl.ro-pd-tbl) {
+  border-radius: 6px !important;
+}
+
+/* The outer group owns all four corners; layers at the seams stay square. */
+#ui.ro-w5-est :is(.estimate-group, .ro-w5-comp) {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+#ui.ro-w5-est .estimate-group > :is(h4.eg, .ro-w5-k, :last-child),
+#ui.ro-w5-est .estimate-group > .ro-w5-k > :last-child,
+#ui.ro-w5-est .estimate-group.ro-w5-tools :is(#w5b-tools, .ro-w5-gl) {
+  border-radius: 0 !important;
+}
+}
+/* W4-37: mobile preview */
+@layer ro-w4-37 {
+  #ui section.sheet .ro-tryp .ro-pc {
+    border-radius: 12px !important;
+  }
+  #ui section.sheet .ro-tryp :is(.ro-w11-x, .btn, .sfield, .field) {
+    border-radius: 8px !important;
+  }
+  #ui section.sheet .ro-tryp :is(.ro-pc .ro-tth, .ro-pc .ro-tth > *,
+                                .ro-w11-bd, .ro-w2-badge2) {
+    border-radius: 6px !important;
+  }
 }
 </style>
 </body></html></script>
@@ -46081,6 +46170,37 @@ html body #ui header .ut[data-ro-cart]:not(#z1):not(#z2),html body #ui header .i
 html body #ui header .util .ro-utl:not(#z1):not(#z2){display:inline!important}
 }
 </style>
+<style id="ro-w4-37">
+@layer ro-w4-37 {
+
+/* The shared W4-31 rules cover the remaining controls and flush card media. */
+:is(.shop .card, #design-app .product-card, .ro-w2-card, .ro-w2-feat,
+    #design-app :is(.category, .category-card), .top3-tile, .campaign-tile,
+    .project-tile, #detail .rel-card, .ord-card, .acc-card, .acc-tile,
+    .cart-rows, .cart-summary, .cart-empty, .gallery-frame,
+    #ui :is(.ro-w11-t, .ro-w11-card, .ro-w11-pl, .ro-w11-pt, .ro-w11-itc,
+            .ro-w2-ir .c, .pcard, .pcd, .ro-alg-card, .pdet.ro-pd,
+            .pg.ro-w8 article.room, .pg.ro-w8 .ro-w8-cb, .pg.ro-w8 .ro-w8-du)) {
+  border-radius: 12px !important;
+}
+:is(.shop .card, #design-app .product-card, .ro-w2-card) .card-link::after {
+  border-radius: 12px !important;
+}
+:is(.sfield, .ro-w11-dd, .ro-w11-fb, .ro-w11-t .ac .btn,
+    .ro-w2-fbuy .button, .ro-w2-open, #try-on-open, #purchase,
+    #search-submit, #design-app form.search .v-btn, .sfield .go) {
+  border-radius: 8px !important;
+}
+:is(.ro-w11-bd, .ro-w2-badge2, .gallery-thumb, .gallery-thumb img,
+    .cart-row-media, .cart-row-media > *, .ro-w5-th, .ro-w8-ph,
+    :is(.ro-w11-card, .ro-w11-pt) .th, .ro-w11-pl .ph,
+    .ro-w11-card .ro-w11-nml:focus-visible,
+    .ro-w11-t .ro-w11-nml:focus-visible, .ro-w12-im > svg,
+    .pdet.ro-pd .pdet-calc, .pdet.ro-pd dl.ro-pd-tbl) {
+  border-radius: 6px !important;
+}
+}
+</style>
 </body>
 </html>
 </script>
@@ -48675,6 +48795,37 @@ html body #ui header .ut[data-ro-cart]:not(#z1):not(#z2),html body #ui header .i
 }
 @media (min-width:1280px){
 html body #ui header .util .ro-utl:not(#z1):not(#z2){display:inline!important}
+}
+</style>
+<style id="ro-w4-37">
+@layer ro-w4-37 {
+
+/* The shared W4-31 rules cover the remaining controls and flush card media. */
+:is(.shop .card, #design-app .product-card, .ro-w2-card, .ro-w2-feat,
+    #design-app :is(.category, .category-card), .top3-tile, .campaign-tile,
+    .project-tile, #detail .rel-card, .ord-card, .acc-card, .acc-tile,
+    .cart-rows, .cart-summary, .cart-empty, .gallery-frame,
+    #ui :is(.ro-w11-t, .ro-w11-card, .ro-w11-pl, .ro-w11-pt, .ro-w11-itc,
+            .ro-w2-ir .c, .pcard, .pcd, .ro-alg-card, .pdet.ro-pd,
+            .pg.ro-w8 article.room, .pg.ro-w8 .ro-w8-cb, .pg.ro-w8 .ro-w8-du)) {
+  border-radius: 12px !important;
+}
+:is(.shop .card, #design-app .product-card, .ro-w2-card) .card-link::after {
+  border-radius: 12px !important;
+}
+:is(.sfield, .ro-w11-dd, .ro-w11-fb, .ro-w11-t .ac .btn,
+    .ro-w2-fbuy .button, .ro-w2-open, #try-on-open, #purchase,
+    #search-submit, #design-app form.search .v-btn, .sfield .go) {
+  border-radius: 8px !important;
+}
+:is(.ro-w11-bd, .ro-w2-badge2, .gallery-thumb, .gallery-thumb img,
+    .cart-row-media, .cart-row-media > *, .ro-w5-th, .ro-w8-ph,
+    :is(.ro-w11-card, .ro-w11-pt) .th, .ro-w11-pl .ph,
+    .ro-w11-card .ro-w11-nml:focus-visible,
+    .ro-w11-t .ro-w11-nml:focus-visible, .ro-w12-im > svg,
+    .pdet.ro-pd .pdet-calc, .pdet.ro-pd dl.ro-pd-tbl) {
+  border-radius: 6px !important;
+}
 }
 </style>
 </body></html></script>
