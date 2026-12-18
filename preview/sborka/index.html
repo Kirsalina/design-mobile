@@ -22426,6 +22426,27 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
   }
 }
 </style>
+<style id="ro-pm-cart-radii">
+@layer ro-w4-37 {
+  #transaction#transaction .cart-page :is(.cart-rows, .cart-summary, .cart-empty) {
+    border-radius: 10px !important;
+  }
+  #transaction .cart-page .cart-summary .button {
+    border-radius: 6px !important;
+  }
+  #transaction .cart-page .cart-summary .button::before {
+    border-radius: inherit;
+  }
+  @container shop (max-width: 1020px) {
+    @media (height > 400px) {
+      html:not([data-keyboard-visible]) #transaction#transaction .cart-page .cart-summary {
+        border-radius: 10px 10px 0 0 !important;
+      }
+    }
+  }
+}
+</style>
+
 </body>
 </html>
 </script>
