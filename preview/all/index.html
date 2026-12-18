@@ -9121,7 +9121,7 @@ html body #design-app .ro-w2-hchip:not(#w21a):not(#w21b):not(#w21c):not(#w21d):n
  function card(i){var d=F[i];return '<a class="ro-w2-hcard" href="#" data-w2-path="/design/'+d.id+'"><span class="ro-w2-htag">Популярное</span><span class="ro-w2-hchip">Популярное</span><b>'+esc(d.n)+'</b></a>'}
  function show(i){var d=F[i];return '<a class="ro-w2-hshow" href="#" data-w2-path="/design/'+d.id+'" aria-label="'+esc(d.n)+'"><img src="'+d.i+'" alt="" loading="lazy"></a>'}
  /* Вид как у блока «ИИ-помощник» на главной (Алина 27.11 18:02/18:06: один вариант баннера): метка-строка 12 caps, заголовок, описание, 3 пункта с контурными иконками, кнопка; справа – карусель вместо видео */
- function html(){return '<div class="ro-w2-hhead"><p class="ro-w2-hkicker">Готовые интерьеры</p><h2 id="ro-w2-bt">Ремонт как с картинки\u00A0–<br class="ro-w2-br"> в\u00A0вашей квартире</h2></div>'+
+ function html(){return '<div class="ro-w2-hhead"><p class="ro-w2-hkicker">Готовые интерьеры</p><h2 id="ro-w2-bt">Ремонт как с картинки</h2></div>'+
   '<p class="ro-w2-hlead">Лучшие дизайнерские решения для гостиной, кухни, спальни и ванной. Примерьте любой на свою квартиру – смета будет готова за пару минут.</p>'+
   '<div class="ro-w2-hvis" role="region" aria-roledescription="карусель" aria-label="Популярные интерьеры"><div class="ro-w2-hframe"><div class="ro-w2-hslide">'+show(cur)+'</div><div class="ro-w2-hinfo" aria-live="polite">'+card(cur)+'</div></div>'+
   '<div class="ro-w2-hnav" role="group" aria-label="Листать интерьеры"><button type="button" class="ro-w2-harr is-prev" data-w2-step="-1" aria-label="Предыдущий интерьер">'+chev+'</button><span class="ro-w2-hpos" aria-live="polite">'+(cur+1)+' / '+F.length+'</span><button type="button" class="ro-w2-harr" data-w2-step="1" aria-label="Следующий интерьер">'+chev+'</button></div></div>'+
@@ -10005,6 +10005,15 @@ html body #ui header .ut[data-ro-cart]:not(#z1):not(#z2),html body #ui header .i
 @media (min-width:1280px){
 html body #ui header .util .ro-utl:not(#z1):not(#z2){display:inline!important}
 }
+</style>
+<style id="ro-w4-35">
+/* W4-35 (18.12): карточки Главной «Примерить» — светло-голубая кнопка (как «Посмотреть пример») */
+html body :is(button,.button,a).ro-card-try:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;background-color:#F4F9FA!important;background-image:none!important;border:1px solid #BCDDE2!important;color:#006B79!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
+html body :is(button,.button,a).ro-card-try::before:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36),html body :is(button,.button,a).ro-card-try::after:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background-image:none!important;box-shadow:none!important;opacity:0!important}
+@media (hover:hover){html body :is(button,.button,a).ro-card-try:hover:not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#EAF4F6!important;background-color:#EAF4F6!important;border-color:#7FB9C2!important;color:#006B79!important}}
+html body :is(button,.button,a).ro-card-try:active:not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#E2F1F3!important;background-color:#E2F1F3!important;border-color:#7FB9C2!important;color:#006B79!important}
+html body :is(button,.button,a).ro-card-try:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){outline:2px solid #0FA3AE!important;outline-offset:2px!important}
+html body :is(button,.button,a).ro-card-try:is(:disabled,[aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;border-color:#DCE9EC!important;color:#8FAEB4!important;opacity:1!important;cursor:default!important}
 </style>
 </body></html>
 </script>
@@ -22270,6 +22279,37 @@ html body .shop #detail .ro-kc #ro-kc-list>.ro-kc-r:first-child:not(#z1):not(#z2
 <style id="ro-pm-26-cat-css">
 /* PM-26 (17.12): у скрытых и без-src <img> (#gallery-side-image, #gallery-viewer-side, #gallery-main-image[hidden], #category-banner-image[hidden]) [hidden] обязан побеждать display:block */
 html body :is(#detail,#catalog,#gallery-viewer,.shop) :is(img,.gallery-main-image,.gallery-side-image,#gallery-viewer-image,#gallery-viewer-side,#category-banner-image):is([hidden],:not([src]),[src=""]):not([data-keep-img]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25){display:none!important;opacity:0!important;border:0!important;outline:0!important;box-shadow:none!important}
+</style>
+<style id="ro-w3-41-cat-css">
+/* W3-41: аккуратная шапка возврата и крошки в #detail без обрезания по правому краю на <= 760 px и длинных товарах */
+@media (min-width:768px){
+ html body .shop #detail .catalog-location:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24){display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 16px!important;width:100%!important;max-width:100%!important;margin:8px 0 16px!important;box-sizing:border-box!important}
+ html body .shop #detail .catalog-location .catalog-back:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24){flex:0 0 auto!important;white-space:nowrap!important;max-width:100%!important;order:-1!important}
+ html body .shop #detail .catalog-location .crumbs:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24){flex:1 1 280px!important;min-width:0!important;max-width:100%!important;flex-wrap:wrap!important;align-items:center!important;column-gap:6px!important;row-gap:2px!important;min-height:36px!important;overflow:visible!important;white-space:normal!important}
+ html body .shop #detail .catalog-location .crumbs :is(a,span):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24){font-size:14px!important;line-height:20px!important;min-height:28px!important}
+ html body .shop #detail .catalog-location .crumbs [aria-current=page],
+ html body .shop #detail .catalog-location .crumbs>:last-child:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:break-word!important}
+}
+@media (max-width:767px){
+ html body .shop #detail .catalog-location:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24){display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:6px!important;width:100%!important;max-width:100%!important;margin:4px 0 12px!important;box-sizing:border-box!important}
+ html body .shop #detail .catalog-location .catalog-back:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24){flex:0 0 auto!important;align-self:flex-start!important;width:auto!important;max-width:100%!important;white-space:nowrap!important;order:-1!important}
+ html body .shop #detail .catalog-location .crumbs:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24){flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;flex-wrap:wrap!important;align-items:center!important;column-gap:6px!important;row-gap:2px!important;min-height:28px!important;margin:0!important;padding:0!important;overflow:visible!important;white-space:normal!important;box-sizing:border-box!important}
+ html body .shop #detail .catalog-location .crumbs :is(a,span):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24){font-size:14px!important;line-height:20px!important;min-height:24px!important;height:auto!important;padding:2px 0!important;max-width:100%!important;min-width:0!important}
+ html body .shop #detail .catalog-location .crumbs a:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24){display:inline-flex!important;align-items:center!important;white-space:nowrap!important}
+ html body .shop #detail .catalog-location .crumbs :is([aria-current=page],span:not([data-icon])),
+ html body .shop #detail .catalog-location .crumbs>:last-child:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24){display:inline!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;min-width:0!important;max-width:100%!important}
+ html body .shop #detail .catalog-location .crumbs svg,
+ html body .shop #detail .catalog-location .crumbs [data-icon=right]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24){flex:0 0 auto!important;width:14px!important;height:14px!important;min-height:14px!important;padding:0!important}
+}
+</style>
+<style id="ro-w4-35">
+/* W4-35 (18.12): карточки Каталога «Примерить» — светло-голубая кнопка (как «Посмотреть пример») */
+html body :is(button,.button,a).ro-card-try:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;background-color:#F4F9FA!important;background-image:none!important;border:1px solid #BCDDE2!important;color:#006B79!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
+html body :is(button,.button,a).ro-card-try::before:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36),html body :is(button,.button,a).ro-card-try::after:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background-image:none!important;box-shadow:none!important;opacity:0!important}
+@media (hover:hover){html body :is(button,.button,a).ro-card-try:hover:not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#EAF4F6!important;background-color:#EAF4F6!important;border-color:#7FB9C2!important;color:#006B79!important}}
+html body :is(button,.button,a).ro-card-try:active:not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#E2F1F3!important;background-color:#E2F1F3!important;border-color:#7FB9C2!important;color:#006B79!important}
+html body :is(button,.button,a).ro-card-try:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){outline:2px solid #0FA3AE!important;outline-offset:2px!important}
+html body :is(button,.button,a).ro-card-try:is(:disabled,[aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;border-color:#DCE9EC!important;color:#8FAEB4!important;opacity:1!important;cursor:default!important}
 </style>
 </body>
 </html>
@@ -34924,9 +34964,7 @@ html body #ui#ui .ctr .tb .tbt.w10dis svg{opacity:.7}
 /* 12. «1 клетка» – образец клетки, а не галочка */
 html body #ui#ui .ctr :has(>.scale){position:relative;z-index:3;background:#fff}
 html body #ui#ui .ctr .scale>i{background:#EEF5F6!important;border:1px solid #BCDDE2!important;border-radius:0!important}
-/* 14. телефон, Смета: нижняя панель – три места, «На плане» пустое */
-html body #ui#ui nav.mbar.w10m3{display:grid!important;grid-template-columns:repeat(3,1fr)!important}
-html body #ui#ui nav.mbar.w10m3>.w10gap{opacity:.4;pointer-events:none}
+/* 14. телефон, Смета (W10-26): в нижней панели ровно две активные кнопки без серой «На плане» */
 /* 15. «+ Окно / Дверь / Ниша» – 14/20 700 */
 /* 16. стены: без заливки строки, «Стена 1» 16/24 400 слева, поле 44 × 120 справа, между строками 12 */
 html body #ui#ui .walls .wrow{background:none!important;border:0!important;padding:0!important;margin:0 0 8px!important;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
@@ -35226,9 +35264,8 @@ html body #ui#ui.dev-m section.sheet>.sh:not(#z1):not(#z2):not(#z3):not(#z4):not
    var gb=ui.querySelector('.sub .crumbs>.ro-gsv-b');if(gb){var ph=ui.classList.contains('dev-m')&&!ui.classList.contains('dev-t'),want2=ph?'Войти':'Войдите, чтобы сохранить';[].forEach.call(gb.childNodes,function(n){if(n.nodeType===3&&n.textContent.trim()&&n.textContent!==want2)n.textContent=want2});if(gb.getAttribute('aria-label')!=='Войдите, чтобы сохранить')gb.setAttribute('aria-label','Войдите, чтобы сохранить')}
    /* W10-8: кнопка гостя не помещается (3D + «Реалистичный») – пересчитать короткую подпись W1-30 после раскладки, один раз на состояние */
    if(icb[0].style.marginLeft!==want){if(want)icb[0].style.setProperty('margin-left',want,'important');else icb[0].style.removeProperty('margin-left')}var bx=sv[0];if(bx&&bx.scrollWidth>bx.clientWidth+1&&t.dataset.w10gf!==String(t.clientWidth)+bx.textContent){t.dataset.w10gf=String(t.clientWidth)+bx.textContent;/*PM-14: сразу, без кадра с длинной подписью*/if(window.roW1Gfit)window.roW1Gfit();else setTimeout(function(){dispatchEvent(new Event('resize'))},0)}}}
-  /* телефон, Смета: три места внизу, «На плане» – неактивное */
-  var m=ui.querySelector('nav.mbar');if(m){var est=S.E&&S.E.stage==='est',has=m.querySelector('.w10gap');var vis=[].filter.call(m.children,function(b){return b.tagName==='BUTTON'&&b.offsetParent!==null&&!b.classList.contains('w10gap')}).length;
-   if(est&&!has&&vis===2){var tool=m.querySelector('[data-act=sheet-tools]');m.insertAdjacentHTML('afterbegin','<button type="button" class="w10gap" disabled aria-disabled="true" tabindex="-1">'+(tool?tool.innerHTML:'На плане')+'</button>');m.classList.add('w10m3')}else if(!est&&has){has.remove();m.classList.remove('w10m3')}}
+  /* телефон, Смета (W10-26): без .w10gap и .w10m3 – только «Настройки» и «ИИ-помощник» */
+  var m=ui.querySelector('nav.mbar');if(m){m.classList.remove('w10m3');var g=m.querySelector('.w10gap');if(g)g.remove()}
   /* шторка «На плане»: подзаголовок, повторяющий шапку шторки, не показываем */
   ui.querySelectorAll('section.sheet').forEach(function(sh){var h=sh.querySelector('.sh h3');if(!h)return;sh.querySelectorAll('.grp>h4').forEach(function(x){var hide=x.textContent.trim()===h.textContent.trim();if((x.style.display==='none')!==hide)x.style.display=hide?'none':''})});
   /* аудит 4.2: после «+ Окно / Дверь / Ниша» – «‹ Назад» к настройкам комнаты */
@@ -35519,7 +35556,13 @@ html body #ui .asklist:empty{display:none}
 /* W11-1: каталог в панели «Параметры» */
 /* PM-27 */
 html body #ui .pan>.tabs+.ro-w11-cat{margin-top:-10px}
-html body #ui section.sheet>.sh+.ro-w11-cat{margin-top:-4px}
+/* W11-36 (18.12): чистый стык .sh и фильтров при скролле на телефоне */
+html body #ui section.sheet>.sh+.ro-w11-cat{margin-top:4px}
+html body #ui#ui.dev-m:not(.dev-t) section.sheet:has(.ro-w11-cat)>.sh:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16){background:#fff!important;border-bottom:1px solid #E3E6EA!important;box-shadow:0 -16px 0 #fff!important}
+html body #ui.dev-m:not(.dev-t) section.sheet .ro-w11-cat .ro-w11-bar:not(.is-flt){position:sticky;top:var(--w11-bar-top,48px);z-index:30;margin:0 -16px;padding:6px 16px;background:#fff;border-bottom:1px solid transparent}
+html body #ui.dev-m:not(.dev-t) section.sheet .ro-w11-cat .ro-w11-bar.stuck:not(.is-flt){border-bottom-color:#E3E6EA;box-shadow:0 -2px 0 #fff}
+html body #ui.dev-m:not(.dev-t) section.sheet .ro-w11-bar .ro-w11-menu{left:16px;right:16px;max-height:min(360px,calc(100vh - 220px))}
+html body #ui.dev-m:not(.dev-t) section.sheet .ro-w11-fhead{top:var(--w11-bar-top,48px)}
 html body #ui .ro-w11-cat{display:flex;flex-direction:column;gap:10px}
 html body #ui .ro-w11-backrow{display:flex;align-items:center;min-height:28px;margin-bottom:-4px}
 html body #ui .ro-w11-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}
@@ -35584,7 +35627,7 @@ html body #ui .ro-w11-cat .empty.ro-w11-empty p{margin:0;font-size:14px;line-hei
   if(cur)h+='<div class="ro-w11-backrow"><button type="button" class="ro-w11-back" data-act="f-back">'+I('back')+'Назад</button></div>';
   h+='<div class="ro-w11-head"><h3 class="ro-w11-h">'+esc(nm)+'<span>'+fmtN(g.area)+' м²</span></h3></div>';
   h+='<div class="srow"><div class="sfield"><span class="sic" aria-hidden="true">'+I('search')+'</span><input id="f-q" data-m="fq" value="'+esc(F.q)+'" placeholder="Название или артикул" aria-label="Поиск в категории '+esc(F.cat)+'" autocomplete="off"><button type="button" class="go" data-act="f-search">Найти</button></div></div>';
-  h+='<div class="ro-w11-bar"><button type="button" class="ro-w11-dd" data-act="w11-cat" aria-expanded="'+!!F.w11c+'" aria-haspopup="listbox"><span>'+esc(String(F.q||'').trim()&&!F.w11qc?'Все категории':F.cat)+'</span>'+I('down')+'</button>'+
+  h+='<div class="ro-w11-bar'+(F.w11f?' is-flt':'')+'"><button type="button" class="ro-w11-dd" data-act="w11-cat" aria-expanded="'+!!F.w11c+'" aria-haspopup="listbox"><span>'+esc(String(F.q||'').trim()&&!F.w11qc?'Все категории':F.cat)+'</span>'+I('down')+'</button>'+
    '<button type="button" class="btn fbtn ro-w11-fb" data-act="w11-flt" aria-expanded="'+!!F.w11f+'">'+I('params')+'<span>Фильтры</span>'+(on.length?'<span class="fcnt">'+on.length+'</span>':'')+'</button>';
   if(F.w11c)h+='<div class="ro-w11-menu" role="listbox">'+(String(F.q||'').trim()?'<button type="button" role="option" data-act="w11-qall" aria-selected="'+!F.w11qc+'"><span>Все категории</span></button>':'')+CATS[kind].map(function(c){var cn=Object.keys(MAT).filter(function(id){var M=MAT[id];return M.cat===c&&M.ks.includes(kind)}).length;return '<button type="button" role="option" data-act="f-cat" data-c="'+esc(c)+'" aria-selected="'+(F.cat===c&&(!String(F.q||'').trim()||!!F.w11qc))+'"><span>'+esc(c)+'</span><em>'+cn+'</em></button>'}).join('')+'</div>';
   h+='</div>';
@@ -35620,6 +35663,23 @@ html body #ui .ro-w11-cat .empty.ro-w11-empty p{margin:0;font-size:14px;line-hei
   if(F.w11ic&&(!t.closest||!t.closest('#ui .ro-w11-menu, #ui [data-act="w11-ic"]'))){F.w11ic=false;ch=true}
   if(E.cp&&E.stage==='finish'&&(!t.closest||!t.closest('#ui .ro-w11-cpl, #ui [data-act="f-cp-dlg"]'))){E.cp=null;ch=true}
   if(ch)render()},true);
+ /* W11-36: точная привязка липкой панели фильтров под .sh в мобильной шторке */
+ function syncCatBar(){
+  var sh=document.querySelector('#ui.dev-m:not(.dev-t) section.sheet');
+  var bar=sh&&sh.querySelector('.ro-w11-cat .ro-w11-bar');
+  if(!bar)return;
+  var hdr=sh.querySelector(':scope>.sh');
+  var padT=parseFloat(getComputedStyle(sh).paddingTop)||0;
+  var hdrB=hdr?hdr.getBoundingClientRect().bottom:(sh.getBoundingClientRect().top+sh.clientTop+padT+48);
+  var top=Math.max(0,Math.round(hdrB-(sh.getBoundingClientRect().top+sh.clientTop+padT)));
+  sh.style.setProperty('--w11-bar-top',top+'px');
+  if(bar.classList.contains('is-flt')){bar.classList.remove('stuck');return}
+  bar.classList.toggle('stuck',sh.scrollTop>2&&bar.getBoundingClientRect().top<=hdrB+2);
+ }
+ var _fp36=finParams;finParams=function(){var r=_fp36.apply(this,arguments);requestAnimationFrame(syncCatBar);return r};
+ document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#ui.dev-m:not(.dev-t) section.sheet [data-act="w11-flt"]');if(!b)return;setTimeout(function(){var sh=document.querySelector('#ui.dev-m:not(.dev-t) section.sheet'),fb=sh&&sh.querySelector('.ro-w11-fbox'),bar=sh&&sh.querySelector('.ro-w11-bar');if(fb&&sh&&bar){var hdr=sh.querySelector(':scope>.sh');var hb=hdr?hdr.getBoundingClientRect().bottom:0;var bt=bar.getBoundingClientRect().top;if(bt<hb||fb.getBoundingClientRect().top>sh.getBoundingClientRect().bottom-80)sh.scrollTop=Math.max(0,sh.scrollTop+(bt-hb));syncCatBar()}},0)},true);
+ document.addEventListener('scroll',function(e){if(e.target&&e.target.matches&&e.target.matches('#ui section.sheet'))syncCatBar()},true);
+ window.addEventListener('resize',syncCatBar);
 }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',W111);else W111();
 })();
@@ -40220,6 +40280,147 @@ html body #ui#ui .ro-pm15-hint:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(
  init();
 })();
 <%/script>
+<style id="ro-w5-72-css">
+/* W5-72: плотная нижняя маска #EEF5F6 под .est-foot и её скруглениями на <=1199 px без изменения высоты (~53 px на <=700 px) */
+@media (max-width:1199px){
+ html body #ui#ui.ro-w5-est .ed .ctr>.est-foot:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34){
+  box-shadow:0 -6px 16px rgba(21,42,75,.07),0 12px 0 #EEF5F6,0 10px 0 2px #EEF5F6!important
+ }
+}
+</style>
+<style id="ro-w10-26-css">
+/* W10-26 (18.12): Смета mbar без «На плане» (2 кнопки), гостевой баннер «Типовой планировки», единая «‹ Назад» в Нише */
+
+/* 1. Смета (телефон / планшет): в нижней панели только «Настройки» и «ИИ-помощник» поровну, без серой «На плане» */
+html body #ui#ui:is(.ro-w5-est,.w10st-est) nav.mbar:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body #ui#ui:is(.ro-w5-est,.w10st-est) nav.mbar>[data-act="sheet-tools"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22),
+html body #ui#ui nav.mbar>.w10gap:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){display:none!important}
+
+/* 2. «Типовая планировка» для гостя: единая аккуратная карточка в стиле сайта (#F4F9FA + 1px #BCDDE2 + r12 + фирменная «Войти») */
+html body #ui#ui .w10steps .w10ft.w10early:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){margin:8px 8px 12px!important;padding:12px 14px!important;border:1px solid #BCDDE2!important;border-radius:12px!important;background:#F4F9FA!important;display:flex!important;flex-direction:column!important;gap:10px!important;box-sizing:border-box!important}
+html body #ui#ui .rsw-sheet .w10steps .w10ft.w10early:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){margin:10px 4px 12px!important;padding:14px 16px!important;gap:12px!important}
+html body #ui#ui .w10steps .w10ft.w10early .w10early-hd:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){display:flex!important;align-items:flex-start!important;gap:10px!important;min-width:0!important}
+html body #ui#ui .w10steps .w10ft.w10early .w10early-ic:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){flex:none!important;width:32px!important;height:32px!important;border-radius:8px!important;background:#FFFFFF!important;border:1px solid #BCDDE2!important;color:#006B79!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin-top:1px!important;box-sizing:border-box!important}
+html body #ui#ui .w10steps .w10ft.w10early .w10early-ic svg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){width:18px!important;height:18px!important}
+html body #ui#ui .w10steps .w10ft.w10early .w10early-tx:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){min-width:0!important;flex:1 1 auto!important;display:flex!important;flex-direction:column!important;gap:2px!important}
+html body #ui#ui .w10steps .w10ft.w10early .w10early-t:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){display:block!important;margin:0!important;font:600 14px/20px Manrope,system-ui,-apple-system,sans-serif!important;color:#152A4B!important}
+html body #ui#ui .w10steps .w10ft.w10early .w10info:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#566273!important;font:400 13px/18px Manrope,system-ui,-apple-system,sans-serif!important}
+html body #ui#ui .w10steps .w10ft.w10early .btn[data-act="login-open"]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){width:100%!important;height:40px!important;min-height:40px!important;padding:0 16px!important;border:1px solid #BCDDE2!important;border-radius:8px!important;background-color:#19CBD8!important;background-image:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 52%)!important;background-origin:padding-box!important;background-clip:padding-box!important;background-repeat:no-repeat!important;color:#152A4B!important;font:600 14px/20px Manrope,system-ui,-apple-system,sans-serif!important;box-shadow:0 1px 2px rgba(21,42,75,.10),0 2px 6px -2px rgba(16,140,150,.22)!important;text-decoration:none!important;cursor:pointer!important;box-sizing:border-box!important;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+@media (hover:hover){
+ html body #ui#ui .w10steps .w10ft.w10early .btn[data-act="login-open"]:hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){background-color:#14BDC9!important;border-color:#7FB9C2!important;color:#152A4B!important;text-decoration:none!important}
+}
+html body #ui#ui .w10steps .w10ft.w10early .btn[data-act="login-open"]:active:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){background-color:#10AAB5!important;background-image:none!important;border-color:#7FB9C2!important;box-shadow:inset 0 1px 2px rgba(10,80,90,.25)!important}
+html body #ui#ui .w10steps .w10ft.w10early .btn[data-act="login-open"]:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){outline:2px solid #0FA3AE!important;outline-offset:2px!important}
+
+/* Шаг 2 «Типовой планировки» для гостя: согласованная подпись под схемой и кнопка 40 px */
+html body #ui#ui .w10steps .w10ft:not(.w10early) .w10info:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){margin:0!important;padding:10px 12px!important;border:1px solid #BCDDE2!important;border-radius:10px!important;background:#F4F9FA!important;color:#152A4B!important;font:400 13px/18px Manrope,system-ui,-apple-system,sans-serif!important}
+html body #ui#ui .w10steps .rsw-nt:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){font-size:14px!important;line-height:20px!important;font-weight:600!important;color:#152A4B!important}
+
+/* 3. Планировка (Ниша / Окно / Дверь): единая кнопка «‹ Назад» сверху (#BCDDE2 / #006B79, r8, 32 px, без прыжков) */
+html body #ui#ui h3.w10oph:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin-top:0!important;margin-bottom:0!important;min-width:0!important}
+html body #ui#ui .w10opbk:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;height:32px!important;min-height:32px!important;margin:0!important;padding:0 12px 0 8px!important;border:1px solid #BCDDE2!important;border-radius:8px!important;background:#FFFFFF!important;color:#006B79!important;font:600 14px/20px Manrope,system-ui,-apple-system,sans-serif!important;text-decoration:none!important;white-space:nowrap!important;box-sizing:border-box!important;cursor:pointer!important;transition:background-color .15s ease,border-color .15s ease}
+html body #ui#ui .w10opbk svg:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){width:16px!important;height:16px!important;flex:none!important}
+@media (hover:hover){
+ html body #ui#ui .w10opbk:hover:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){background:#F4F9FA!important;border-color:#7FB9C2!important;color:#006B79!important;text-decoration:none!important}
+}
+html body #ui#ui .w10opbk:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22){outline:2px solid #0FA3AE!important;outline-offset:2px!important}
+</style>
+<script id="ro-w10-26">
+/* W10-26 (18.12): чистый mbar в Смете (2 кнопки) + гостевая плашка Типовой планировки + синхронная «‹ Назад» в Нише/Окне/Двери */
+(function(){if(window.__w1026)return;window.__w1026=1;
+ var ui=document.getElementById('ui');
+ function SV(p){return '<svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+ var USR='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+
+ function syncMbar(){
+  if(!ui)ui=document.getElementById('ui');
+  if(!ui)return;
+  var est=false;
+  try{est=!!(typeof S!=='undefined'&&S&&S.page==='editor'&&S.E&&S.E.stage==='est')}catch(e){}
+  ui.classList.toggle('w10st-est',est);
+  var m=ui.querySelector('nav.mbar');
+  if(m){
+   m.classList.remove('w10m3');
+   m.querySelectorAll('.w10gap').forEach(function(g){g.remove()});
+  }
+ }
+
+ function enhanceEarly(){
+  if(!ui)ui=document.getElementById('ui');
+  if(!ui)return;
+  ui.querySelectorAll('.w10steps .w10ft.w10early').forEach(function(box){
+   if(box.dataset.w1026)return;
+   box.dataset.w1026='1';
+   var btn=box.querySelector('button[data-act="login-open"]');
+   if(btn&&!btn.classList.contains('pri'))btn.classList.add('pri');
+   if(!box.querySelector('.w10early-hd')){
+    var p=box.querySelector('.w10info');
+    var hd=document.createElement('div');
+    hd.className='w10early-hd';
+    hd.innerHTML='<span class="w10early-ic" aria-hidden="true">'+USR+'</span><div class="w10early-tx"><b class="w10early-t">Типовая планировка – это новый объект</b><p class="w10info" role="note">Войдите, чтобы добавить его. Текущий объект сохранится.</p></div>';
+    if(p)p.replaceWith(hd);
+    else box.insertBefore(hd,box.firstChild);
+   }
+  });
+ }
+
+ function ensureOpBack(){
+  if(!ui)ui=document.getElementById('ui');
+  if(!ui)return;
+  try{
+   if(typeof S==='undefined'||!S||S.page!=='editor'||!S.E||S.E.stage!=='plan')return;
+   var E=S.E;
+   var isOp=(E.sel&&E.sel.t==='op')||(E.tool&&/^(win|door|niche)$/.test(E.tool));
+   if(!isOp)return;
+   ui.querySelectorAll('aside.pan:not(:has(>.ptitle)),section.sheet:not([aria-label="Инструменты"])').forEach(function(pn){
+    if(pn.querySelector('.w10opbk'))return;
+    if(!pn.querySelector('[id^="f-form-"]'))return;
+    var h=[].filter.call(pn.querySelectorAll('h3'),function(x){return !x.closest('.sh')})[0]||pn.querySelector('.fld,.row2');
+    if(!h)return;
+    var bk='<button type="button" class="w10opbk" data-w10="opbk" aria-label="Назад к параметрам комнаты">'+SV('<path d="m15 18-6-6 6-6"/>')+'Назад</button>';
+    if(h.tagName==='H3'){h.classList.add('w10oph');h.insertAdjacentHTML('beforeend',bk)}
+    else h.insertAdjacentHTML('beforebegin',bk);
+   });
+  }catch(e){}
+ }
+
+ /* Клик по «‹ Назад» в Нише / Окне / Двери сбрасывает и выбор, и черновик */
+ window.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest&&e.target.closest('#ui [data-w10="opbk"]');
+  if(!b)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  try{
+   if(typeof S!=='undefined'&&S&&S.E){
+    S.E.sel=null;S.E.add=null;S.E.tool=null;S.E.form=null;S.E.errs={};S.E.kb=false;
+    if(typeof render==='function')render();
+   }
+  }catch(x){}
+ },true);
+
+ function tick(){
+  try{syncMbar()}catch(e){}
+  try{enhanceEarly()}catch(e){}
+  try{ensureOpBack()}catch(e){}
+ }
+
+ if(typeof render==='function'){
+  var _r=render;
+  render=function(){var res=_r.apply(this,arguments);tick();return res};
+ }
+ addEventListener('resize',tick);
+ if(ui)new MutationObserver(tick).observe(ui,{childList:true,subtree:true});
+ tick();
+})();
+<%/script>
+<style id="ro-w4-35">
+/* W4-35 (18.12): Конструктор: Отделка «Примерить» + Мебель «Разместить» — светло-голубая кнопка (как «Посмотреть пример») */
+html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;background-color:#F4F9FA!important;background-image:none!important;border:1px solid #BCDDE2!important;color:#006B79!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
+html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl)::before:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36),html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl)::after:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background-image:none!important;box-shadow:none!important;opacity:0!important}
+@media (hover:hover){html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl):hover:not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#EAF4F6!important;background-color:#EAF4F6!important;border-color:#7FB9C2!important;color:#006B79!important}}
+html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl):active:not(:disabled):not([aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#E2F1F3!important;background-color:#E2F1F3!important;border-color:#7FB9C2!important;color:#006B79!important}
+html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl):focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){outline:2px solid #0FA3AE!important;outline-offset:2px!important}
+html body #ui#ui .ro-w11-t .ac :is(.btn[data-act="f-try"],.btn[data-act="f-apply-now"],.btn[data-act="w11-ptry"],.btn.ro-w12-pl):is(:disabled,[aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;border-color:#DCE9EC!important;color:#8FAEB4!important;opacity:1!important;cursor:default!important}
+</style>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
