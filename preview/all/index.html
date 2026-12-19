@@ -10089,6 +10089,42 @@ html body :is(button,.button,a).ro-card-try:is(:disabled,[aria-disabled=true]):n
 }
 }
 </style>
+<style id="ro-pm-compact-interiors">
+@layer ro-pm-compact-interiors {
+  #design-app .ro-w2-banner {
+    padding: 32px !important;
+    column-gap: 24px;
+  }
+  #design-app .ro-w2-hlead {
+    margin-top: 16px;
+  }
+  #design-app .ro-w2-hlist {
+    gap: 12px;
+    margin-block: 12px 24px !important;
+  }
+  @media (max-width: 700px) {
+    #design-app .ro-w2-banner {
+      padding: 18px 16px !important;
+    }
+    #design-app .ro-w2-hlead {
+      margin-top: 12px;
+    }
+    #design-app .ro-w2-hvis {
+      margin-top: 12px !important;
+    }
+    #design-app .ro-w2-hshow > img {
+      aspect-ratio: 3 / 2 !important;
+    }
+    #design-app .ro-w2-hlist {
+      gap: 8px;
+      margin-bottom: 16px !important;
+    }
+    #design-app .ro-w2-hlist li span {
+      white-space: normal;
+    }
+  }
+}
+</style>
 </body></html>
 </script>
 <script type="text/x-ro-module" id="mod-catalog"><!doctype html>
@@ -16584,8 +16620,7 @@ function renderCartRow({item,quantity,selected,issue}) {
 function renderFullCart() {
   if (typeof renderAnalogStep==='function' && new URLSearchParams(activeRoute).get('step')==='analogs' && cart===shopperCart && analogStepLines().length) { renderAnalogStep(); return; }
   const items = [...cart.values()];
-  const continueShopping = '<span aria-hidden="true"></span>'; /* в каталог ведёт «Открыть каталог»; обёртка заголовка остаётся — тот же отступ */
-  const heading = transactionHeading('Корзина','',continueShopping);
+  const heading = '<div class="cart-heading"><h1 tabindex="-1">Корзина</h1></div>';
   const undo = '';
   const issue = items.some(entry=>entry.issue) ? '<div class="cart-issue" role="alert"><strong>Изменилось наличие</strong><span>Этот товар останется в корзине. Доступные позиции можно оформить.</span></div>' : '';
   transaction.innerHTML = `<div class="cart-page">${heading}${issue}${typeof estNoticeHtml==='function' ? estNoticeHtml() : ''}<div class="transaction-layout cart-layout">
