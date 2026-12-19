@@ -9122,7 +9122,7 @@ html body #design-app .ro-w2-hchip:not(#w21a):not(#w21b):not(#w21c):not(#w21d):n
  function show(i){var d=F[i];return '<a class="ro-w2-hshow" href="#" data-w2-path="/design/'+d.id+'" aria-label="'+esc(d.n)+'"><img src="'+d.i+'" alt="" loading="lazy"></a>'}
  /* Вид как у блока «ИИ-помощник» на главной (Алина 27.11 18:02/18:06: один вариант баннера): метка-строка 12 caps, заголовок, описание, 3 пункта с контурными иконками, кнопка; справа – карусель вместо видео */
  function html(){return '<div class="ro-w2-hhead"><p class="ro-w2-hkicker">Готовые интерьеры</p><h2 id="ro-w2-bt">Ремонт как с картинки</h2></div>'+
-  '<p class="ro-w2-hlead">Лучшие дизайнерские решения для гостиной, кухни, спальни и ванной. Примерьте любой на свою квартиру – смета будет готова за пару минут.</p>'+
+  '<p class="ro-w2-hlead">Примерьте готовый интерьер в своей комнате и получите смету за пару минут.</p>'+
   '<div class="ro-w2-hvis" role="region" aria-roledescription="карусель" aria-label="Популярные интерьеры"><div class="ro-w2-hframe"><div class="ro-w2-hslide">'+show(cur)+'</div><div class="ro-w2-hinfo" aria-live="polite">'+card(cur)+'</div></div>'+
   '<div class="ro-w2-hnav" role="group" aria-label="Листать интерьеры"><button type="button" class="ro-w2-harr is-prev" data-w2-step="-1" aria-label="Предыдущий интерьер">'+chev+'</button><span class="ro-w2-hpos" aria-live="polite">'+(cur+1)+' / '+F.length+'</span><button type="button" class="ro-w2-harr" data-w2-step="1" aria-label="Следующий интерьер">'+chev+'</button></div></div>'+
   '<ul class="ro-w2-hlist"><li>'+'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'+'<span>Выберите свою планировку из готовых</span></li><li>'+'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>'+'<span>С размерами поможет ИИ-помощник</span></li><li>'+'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>'+'<span>Смета и заказ в пару кликов</span></li></ul>'+
@@ -10092,35 +10092,58 @@ html body :is(button,.button,a).ro-card-try:is(:disabled,[aria-disabled=true]):n
 <style id="ro-pm-compact-interiors">
 @layer ro-pm-compact-interiors {
   #design-app .ro-w2-banner {
-    padding: 32px !important;
+    padding: 24px !important;
     column-gap: 24px;
   }
+  #design-app .ro-w2-hkicker {
+    margin-bottom: 4px !important;
+  }
   #design-app .ro-w2-hlead {
-    margin-top: 16px;
+    margin-top: 8px !important;
   }
   #design-app .ro-w2-hlist {
-    gap: 12px;
-    margin-block: 12px 24px !important;
+    gap: 6px;
+    margin-block: 10px 12px !important;
   }
-  @media (max-width: 700px) {
+  #design-app .ro-w2-hlist li span {
+    white-space: normal;
+  }
+  #design-app .ro-w2-hgo {
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+  @media (min-width: 1101px) {
     #design-app .ro-w2-banner {
-      padding: 18px 16px !important;
-    }
-    #design-app .ro-w2-hlead {
-      margin-top: 12px;
+      grid-template-rows: repeat(4, max-content);
+      align-content: start;
     }
     #design-app .ro-w2-hvis {
-      margin-top: 12px !important;
+      display: block;
+      align-self: start !important;
+      margin-top: 0 !important;
     }
+    #design-app .ro-w2-hframe,
+    #design-app .ro-w2-hslide {
+      height: auto;
+    }
+    #design-app .ro-w2-hshow {
+      height: auto;
+      aspect-ratio: 16 / 9 !important;
+    }
+  }
+  @media (max-width: 1100px) {
+    #design-app .ro-w2-hvis {
+      margin-top: 8px !important;
+    }
+  }
+  @media (max-width: 767px) {
+    #design-app .ro-w2-banner {
+      padding: 14px !important;
+    }
+  }
+  @media (max-width: 700px) {
     #design-app .ro-w2-hshow > img {
       aspect-ratio: 3 / 2 !important;
-    }
-    #design-app .ro-w2-hlist {
-      gap: 8px;
-      margin-bottom: 16px !important;
-    }
-    #design-app .ro-w2-hlist li span {
-      white-space: normal;
     }
   }
 }
