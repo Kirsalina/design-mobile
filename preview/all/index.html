@@ -14136,20 +14136,7 @@ html body .shop .bank-switch{justify-self:start;margin-top:12px;min-height:44px;
   <main id="main" tabindex="-1">
 <div id="unpaid-strip" class="wrap unpaid-strip" role="status" hidden></div>
 <section id="overview" class="wrap retail-home" aria-labelledby="overview-title">
-  <h1 id="overview-title" class="sr-only" tabindex="-1">Каталог материалов</h1>
-      <section class="assistant-hero" aria-labelledby="assistant-title">
-        <div class="assistant-hero-copy">
-          <h2 id="assistant-title">В ремонте десятки решений. Помощник возьмёт их на себя</h2>
-          <p>Не нужно чертить, считать и помнить о мелочах вроде клея. Скажите, что хотите, и помощник сделает остальное.</p>
-          <ul class="assistant-points">
-            <li><span data-icon="mic"></span>Можно просто сказать голосом</li>
-            <li><span data-icon="ask"></span>Сам спросит, если чего-то не хватает</li>
-            <li><span data-icon="calc"></span>Подберёт материалы и посчитает, сколько купить</li>
-          </ul>
-          <a class="button" href="../Сдача/index.html#f-ai" target="_top">Начать с помощником</a>
-        </div>
-        <img class="assistant-hero-image" src="../../assets/1c223a1e2980.webp" width="440" height="440" alt="ИИ-помощник на телефоне: человек голосом описывает спальню, помощник уточняет и предлагает два ламината с ценой за упаковку" decoding="async">
-      </section>
+  <h1 id="overview-title" tabindex="-1">Каталог материалов</h1>
       <div id="featured-grid" hidden></div><div id="department-grid" hidden></div>
   <div class="campaign">
         <div class="campaign-side">
@@ -14168,6 +14155,20 @@ html body .shop .bank-switch{justify-self:start;margin-top:12px;min-height:44px;
   </section>
 
   <div id="department-shelves"></div>
+
+      <section class="assistant-hero" aria-labelledby="assistant-title">
+        <div class="assistant-hero-copy">
+          <h2 id="assistant-title">В ремонте десятки решений. Помощник возьмёт их на себя</h2>
+          <p>Не нужно чертить, считать и помнить о мелочах вроде клея. Скажите, что хотите, и помощник сделает остальное.</p>
+          <ul class="assistant-points">
+            <li><span data-icon="mic"></span>Можно просто сказать голосом</li>
+            <li><span data-icon="ask"></span>Сам спросит, если чего-то не хватает</li>
+            <li><span data-icon="calc"></span>Подберёт материалы и посчитает, сколько купить</li>
+          </ul>
+          <a class="button" href="../Сдача/index.html#f-ai" target="_top">Начать с помощником</a>
+        </div>
+        <img class="assistant-hero-image" src="../../assets/1c223a1e2980.webp" width="440" height="440" alt="ИИ-помощник на телефоне: человек голосом описывает спальню, помощник уточняет и предлагает два ламината с ценой за упаковку" decoding="async">
+      </section>
 
 
   <section class="retail-section" aria-labelledby="guides-title">
@@ -18845,11 +18846,11 @@ post({type:'ready'});
    if(t==='Стройматериалы'&&prepSrc&&im.getAttribute('src')!==prepSrc){im.src=prepSrc;im.style.objectPosition='50% 50%'}
    if(a[i].closest('#department-shelves'))roImgs[t]=im.getAttribute('src')}}
  new MutationObserver(fixImgs).observe(document.documentElement,{childList:true,subtree:true});
- /* «Весь каталог» – вторым блоком, тем же баннером, что разделы */
- function allBanner(){var hero=document.querySelector('#overview .assistant-hero');if(!hero||document.getElementById('dept-all'))return;
+ /* «Весь каталог» — сразу после плиток категорий */
+ function allBanner(){var campaign=document.querySelector('#overview .campaign');if(!campaign||document.getElementById('dept-all'))return;
   var s=document.createElement('section');s.className='retail-section shop-department ro-allsec';s.id='dept-all';s.setAttribute('aria-labelledby','dept-title-all');
   s.innerHTML='<div class="category-banner department-banner"><div class="category-copy"><h2 id="dept-title-all" tabindex="-1">Весь каталог</h2><p>Перейдите в любую категорию, чтобы найти нужные материалы, или воспользуйтесь поиском.</p><a class="text-link" href="#all=1" data-route>Весь раздел '+icon('arrow')+'</a></div><img src="'+assets['surface-prep']+'" alt="" loading="lazy"></div>';
-  hero.after(s)}
+  campaign.after(s)}
  allBanner();
  try{if(typeof renderShelf==='function')renderShelf()}catch(e){}
  try{if(typeof renderDepartments==='function')renderDepartments()}catch(e){}
@@ -21936,10 +21937,11 @@ html body .shop .filter-title .link-button:not(#z1):not(#z2):not(#z3):not(#z4):n
 /* W4-22 (10.12) – отзыв Алины 17:03. Только вид. */
 /* 1. Одна шкала отступов между разделами: 64 (телефон 48) – главная, каталог, «Готовые интерьеры» */
 html body .shop #ro-w2 :is(.ro-w2-feat,.ro-w2-sec):not(#z1):not(#z2):not(#z3):not(#z4){margin-top:64px!important}
-html body .shop #overview .campaign:not(#z1):not(#z2):not(#z3):not(#z4){margin-top:64px!important}
+/* W3-43: заголовок витрины над входами в категории. */
+html body .shop #overview .campaign:not(#z1):not(#z2):not(#z3):not(#z4){margin-top:24px!important}
 @media (max-width:767px){
 html body .shop #ro-w2 :is(.ro-w2-feat,.ro-w2-sec):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-top:48px!important}
-html body .shop #overview .campaign:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-top:48px!important}
+html body .shop #overview .campaign:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-top:16px!important}
 /* 2. Поиск на телефоне: поле и «Найти» по центру строки, как на остальных страницах (на главной были на 2 px ниже) */
 html body #design-app form.search:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){padding-top:0!important;padding-bottom:0!important}
 }
@@ -37827,9 +37829,20 @@ html body #ui#ui .ro-w11-cover-cat .ro-w11-fhead > .ro-w11-show {
  position:static;box-shadow:none
 }
 html body #ui .ro-pm15 .ro-pm15-p {white-space:normal;overflow:visible}
-html body #ui .ro-pm15-status {display:block;min-height:18px;font-size:13px;line-height:18px}
 @media (700px < width < 1200px) {
  html body #ui .ro-pm15 .ro-pm15-foot {position:static;margin-top:12px}
+}
+</style>
+<style id="ro-w11-38-css">
+html body #ui .ro-pm15-save:disabled:not(.is-saved) {opacity:.55;cursor:default}
+html body #ui .ro-pm15-ri:has([aria-invalid="true"]) {border-color:#B54A48!important}
+html body #ui.dev-m:not(.dev-t) .ro-pm15-ri input {font-size:16px}
+html body #ui#ui.dev-m:not(.dev-t) section.sheet.ro-pm15-on.ro-pm15-keyboard:not(#z1):not(#z2) {
+ position:fixed!important;top:var(--pm15-vtop)!important;bottom:var(--pm15-vbottom)!important;
+ height:auto!important;max-height:none!important;transition:none!important
+}
+html body #ui.dev-m:not(.dev-t) section.sheet.ro-pm15-on .ro-pm15s {
+ min-height:0
 }
 </style>
 <style id="ro-pm-15-css">
@@ -37909,8 +37922,8 @@ html body #ui .ro-pm15-an svg{width:18px;height:18px}
 /* нижняя панель */
 html body #ui .ro-pm15-foot{position:sticky;bottom:0;z-index:20;margin-top:auto;padding:12px 0 4px;border-top:1px solid #E3E6EA;background:#fff;box-shadow:0 16px 0 #fff,0 32px 0 #fff;display:flex;align-items:center}
 html body #ui#ui .ro-pm15-save{flex:1;min-width:0;height:44px;min-height:44px;margin:0;padding:0 14px;border:1px solid transparent;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 14px/20px Manrope,system-ui,sans-serif;color:#152A4B;background:#19CBD8!important;background-image:linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 52%)!important;box-shadow:0 1px 2px rgba(21,42,75,.14),0 4px 10px -4px rgba(16,140,150,.35)!important;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s}
-@media (hover:hover){html body #ui#ui .ro-pm15-save:not(.saved):hover{background-color:#14BDC9!important}}
-html body #ui#ui .ro-pm15-save.saved{border-color:#19CBD8!important;background:#EDF6F7!important;background-image:none!important;box-shadow:none!important;color:#006B79!important}
+@media (hover:hover){html body #ui#ui .ro-pm15-save:not(:disabled):hover{background-color:#14BDC9!important}}
+html body #ui#ui .ro-pm15-save.is-saved{border-color:#19CBD8!important;background:#EDF6F7!important;background-image:none!important;box-shadow:none!important;color:#006B79!important}
 html body #ui#ui .ro-pm15-save svg{width:18px;height:18px;stroke-width:2.2}
 /* «Аналоги»: 2 колонки равной высоты, цена в 2 строки без выезда, дельта на плашке фото, ровная 2px рамка ::after */
 html body #ui .ro-pm15-ag{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;padding-bottom:16px;align-items:stretch}
@@ -38044,16 +38057,18 @@ html body #ui#ui .ro-pm15-acard .ac .now{display:flex;align-items:center;justify
    .map(function(l){return Object.assign({},l,{objectTotals:totals})})
    .sort(function(a,b){return ((a.role==='need'?0:100)+ord(a))-((b.role==='need'?0:100)+ord(b))});
  }
- var ST=window.roPM15={scr:null,key:'',x:{},rp:null,altOrd:null,d:{},sw:{},res:null,saved:false};
+ var ST=window.roPM15={scr:null,key:'',x:{},rp:null,altOrd:null,d:{},sw:{},res:null,badReserve:null,saved:false};
  var savedTm=0,topRaf=0,topTm=0,restRaf=0,restTm=0;
  function stopTop(){if(topRaf){cancelAnimationFrame(topRaf);topRaf=0}if(topTm){clearTimeout(topTm);topTm=0}}
  function stopRest(){if(restRaf){cancelAnimationFrame(restRaf);restRaf=0}if(restTm){clearTimeout(restTm);restTm=0}}
  function clearSaved(){if(savedTm){clearTimeout(savedTm);savedTm=0}ST.saved=false}
  function syncSaveStatus(L,c){
-  var status=document.querySelector('#ui .ro-pm15-status');
-  if(status)status.textContent=diff(L,c).any?'Есть изменения':'';
   var btn=document.querySelector('#ui .ro-pm15-save');
-  if(btn&&!ST.saved){btn.classList.remove('saved');btn.textContent='Сохранить в смету'}
+  if(!btn)return;
+  btn.disabled=ST.saved||ST.badReserve!==null||!diff(L,c).any;
+  btn.classList.toggle('is-saved',ST.saved);
+  var label=ST.saved?'Сохранено':'Сохранить в смету';
+  if(btn.textContent!==label)btn.innerHTML=ST.saved?CKS+label:label;
  }
  function key(){var E=S.E,F=E&&E.fin;return (E&&E.ref?E.ref.join('-'):'')+':'+(F?F.surf+':'+(F.target||'base'):'')}
  function cur(){
@@ -38063,7 +38078,7 @@ html body #ui#ui .ro-pm15-acard .ac .now{display:flex;align-items:center;justify
   var id=targetMatId(E,F.surf,t);if(!id||!MAT[id])return null;
   return {E:E,k:F.surf,t:t};
  }
- function resetDraft(){ST.d={};ST.sw={};ST.res=null}
+ function resetDraft(){ST.d={};ST.sw={};ST.res=null;ST.badReserve=null}
  function reset(){ST.scr=null;ST.x={};ST.rp=null;ST.altOrd=null;clearSaved();resetDraft()}
  function dOn(l){return ST.d.hasOwnProperty(l.id)?ST.d[l.id]:!!l.on}
  function dSku(l){return ST.sw.hasOwnProperty(l.id)?ST.sw[l.id]:(l.eff||base(l))}
@@ -38187,7 +38202,7 @@ html body #ui#ui .ro-pm15-acard .ac .now{display:flex;align-items:center;justify
   return '<div class="ro-pm15-res" data-pm15-resbox="1" data-k="'+esc(c.k)+'" data-t="'+esc(String(c.t))+'">'+
    '<div class="ro-pm15-rh">'+
     '<b>Запас материала</b>'+
-    '<label class="ro-pm15-ri" for="ro-pm15-rin"><input id="ro-pm15-rin" class="ro-pm15-rin" type="text" inputmode="numeric" autocomplete="off" value="'+esc(String(r))+'" aria-label="Запас материала в процентах"><span>%</span></label>'+
+    '<label class="ro-pm15-ri" for="ro-pm15-rin"><input id="ro-pm15-rin" class="ro-pm15-rin" type="text" inputmode="numeric" autocomplete="off" value="'+esc(ST.badReserve===null?String(r):ST.badReserve)+'"'+(ST.badReserve===null?'':' aria-invalid="true"')+' aria-label="Запас материала в процентах"><span>%</span></label>'+
    '</div>'+
    '<p class="ro-pm15-hint">'+esc(hint)+'</p>'+
    '<div class="ro-pm15-ctr">'+
@@ -38214,8 +38229,8 @@ html body #ui#ui .ro-pm15-acard .ac .now{display:flex;align-items:center;justify
  function grpHTML(g,title,L){if(!L.length)return '';var n=L.filter(dOn).length,c=n===L.length?' on':n?' mix':'';
   return '<div class="ro-pm15-g" data-pm15-grpwrap="'+g+'"><button type="button" class="ro-pm15-ck'+c+'" data-pm15-g="'+g+'" role="checkbox" aria-checked="'+(c===' on'?'true':c?'mixed':'false')+'" aria-label="'+title+': выбрать все">'+(c===' on'?CK:'')+'</button><b>'+title+'</b></div>'+L.map(rowHTML).join('')}
  function footHTML(L,c){
-  var sv=!!ST.saved;
-  return '<div class="ro-pm15-foot"><span class="ro-pm15-status" role="status">'+(diff(L,c).any?'Есть изменения':'')+'</span><button type="button" class="ro-pm15-save'+(sv?' saved':'')+'" data-pm15-save="1">'+(sv?(CKS+'Сохранено'):'Сохранить в смету')+'</button></div>';
+  var sv=ST.saved,off=sv||ST.badReserve!==null||!diff(L,c).any;
+  return '<div class="ro-pm15-foot"><button type="button" class="ro-pm15-save'+(sv?' is-saved':'')+'" data-pm15-save="1"'+(off?' disabled':'')+'>'+(sv?(CKS+'Сохранено'):'Сохранить в смету')+'</button></div>';
  }
  function surfParts(c){
   var sName='';try{sName=surfName(c.k)}catch(e){}
@@ -38381,13 +38396,10 @@ html body #ui#ui .ro-pm15-acard .ac .now{display:flex;align-items:center;justify
  function markSaved(){
   ST.saved=true;
   if(savedTm)clearTimeout(savedTm);
-  var btn=document.querySelector('#ui .ro-pm15-save');
-  if(btn){btn.classList.add('saved');btn.innerHTML=CKS+'Сохранено'}
   savedTm=setTimeout(function(){
    ST.saved=false;savedTm=0;
-   var b2=document.querySelector('#ui .ro-pm15-save');
-   if(b2){b2.classList.remove('saved');b2.textContent='Сохранить в смету'}
-  },3000);
+   var c=cur();if(c&&ST.scr==='list')syncSaveStatus(lines(c.E,c.k,c.t),c);
+  },2000);
  }
  function toast(t){
   document.querySelectorAll('.ro-pm15-toast').forEach(function(x){x.remove()});
@@ -38445,15 +38457,65 @@ html body #ui#ui .ro-pm15-acard .ac .now{display:flex;align-items:center;justify
   document.addEventListener('keydown',kd,true);document.body.appendChild(o);
   setTimeout(function(){var b=o.querySelector('.ro-pm15-ok');if(b)b.focus()},0);
  }
+ /* In the bundled iframe, the top-level visual viewport follows the keyboard. */
+ var keyboardViewport=window, keyboardFrame=null, keyboardSheet=null;
+ try{
+  if(window.frameElement&&window.parent.visualViewport){
+   keyboardViewport=window.parent;keyboardFrame=window.frameElement;
+  }
+ }catch(e){}
+ var vv=keyboardViewport.visualViewport;
+ function fitReserveKeyboard(){
+  var field=document.activeElement;
+  var focused=field&&field.classList.contains('ro-pm15-rin');
+  var sheet=phone()&&document.querySelector('#ui section.sheet.ro-pm15-on');
+  if(!sheet||sheet!==keyboardSheet){
+   if(keyboardSheet)keyboardSheet.classList.remove('ro-pm15-keyboard');
+   keyboardSheet=null;
+  }
+  if(!sheet||!vv)return;
+  var frameTop=keyboardFrame?keyboardFrame.getBoundingClientRect().top:0;
+  var top=Math.max(0,vv.offsetTop-frameTop);
+  var bottom=Math.min(innerHeight,vv.offsetTop+vv.height-frameTop);
+  var keyboard=vv.scale<=1.05&&keyboardViewport.innerHeight-vv.height>80;
+  if(!keyboard||(!focused&&!keyboardSheet)){
+   sheet.classList.remove('ro-pm15-keyboard');keyboardSheet=null;return;
+  }
+  sheet.style.setProperty('--pm15-vtop',top+'px');
+  sheet.style.setProperty('--pm15-vbottom',Math.max(0,innerHeight-bottom)+'px');
+  sheet.classList.add('ro-pm15-keyboard');
+  keyboardSheet=sheet;
+  if(!focused)return;
+  var box=field.getBoundingClientRect(),hd=sheet.querySelector('.ro-pm15-hd');
+  var edge=hd?hd.getBoundingClientRect().bottom:top;
+  var dock=sheet.querySelector('.ro-pm15-foot');
+  var fieldBottom=Math.min(bottom,dock?dock.getBoundingClientRect().top:bottom)-8;
+  if(box.top<edge+8)sheet.scrollTop+=box.top-edge-8;
+  else if(box.bottom>fieldBottom)sheet.scrollTop+=box.bottom-fieldBottom;
+ }
+ if(vv){
+  vv.addEventListener('resize',fitReserveKeyboard);
+  vv.addEventListener('scroll',fitReserveKeyboard);
+  document.addEventListener('focusin',function(e){
+   if(e.target.classList.contains('ro-pm15-rin'))requestAnimationFrame(fitReserveKeyboard);
+  });
+ }
  /* ввод % запаса */
  function reserveInput(t,finalize){
   var c=cur();if(!c)return;
   var L=lines(c.E,c.k,c.t),sr=savedRes(c.E,c.k,c.t);
-  var raw=t.value.trim().replace(/^−/,'-'),match=raw.match(/^[+-]?\d+/);
-  var n=match?Math.max(0,Math.min(50,Number(match[0]))):sr;
-  if(match||finalize)t.value=String(n);
-  ST.res=n===sr?null:n;
-  syncPillActive(n,c,L);
+  var raw=t.value.trim().replace(/^−/,'-');
+  var valid=/^[+-]?\d+$/.test(raw)&&Number.isFinite(Number(raw));
+  ST.badReserve=valid?null:t.value;
+  if(valid){
+   var n=resClamp(raw,sr);
+   if(finalize||n!==Number(raw))t.value=String(n);
+   ST.res=n===sr?null:n;
+   t.removeAttribute('aria-invalid');
+   syncPillActive(n,c,L);
+  }else{
+   t.setAttribute('aria-invalid','true');
+  }
   syncSaveStatus(L,c);
  }
  document.addEventListener('input',function(e){
@@ -38466,7 +38528,7 @@ html body #ui#ui .ro-pm15-acard .ac .now{display:flex;align-items:center;justify
   if(e.key==='Escape'){
    e.preventDefault();e.stopPropagation();
    t.dataset.esc='1';
-   var c=cur();if(c){ST.res=null;var sr=savedRes(c.E,c.k,c.t);var L=lines(c.E,c.k,c.t);t.value=String(sr);syncPillActive(sr,c,L);syncSaveStatus(L,c)}
+   var c=cur();if(c){ST.res=null;ST.badReserve=null;t.removeAttribute('aria-invalid');var sr=savedRes(c.E,c.k,c.t);var L=lines(c.E,c.k,c.t);t.value=String(sr);syncPillActive(sr,c,L);syncSaveStatus(L,c)}
    t.blur();
   }
  },true);
@@ -38491,14 +38553,15 @@ html body #ui#ui .ro-pm15-acard .ac .now{display:flex;align-items:center;justify
   }
   if(t.hasAttribute('data-pm15-back')){
    if(ST.scr==='alt'){ST.scr='list';ST.altOrd=null;window.__pm15Nav=1;try{render()}finally{window.__pm15Nav=0}forceTop();return}
-   if(diff(L,c).any&&!window.confirm('Есть несохранённые изменения. Выйти без сохранения?'))return;
+   if((ST.badReserve!==null||diff(L,c).any)&&!window.confirm('Есть несохранённые изменения. Выйти без сохранения?'))return;
    reset();window.__pm15Nav=1;try{render()}finally{window.__pm15Nav=0}return;
   }
   if(t.hasAttribute('data-pm15-pill')){
    clearSaved();
    var v=+t.getAttribute('data-pm15-pill'),sr=savedRes(c.E,c.k,c.t);
    ST.res=(v===sr)?null:v;
-   var rin=document.getElementById('ro-pm15-rin');if(rin)rin.value=String(v);
+   var rin=document.getElementById('ro-pm15-rin');if(rin){rin.value=String(v);rin.removeAttribute('aria-invalid')}
+   ST.badReserve=null;
    syncPillActive(v,c,L);syncSaveStatus(L,c);return;
   }
   if(t.hasAttribute('data-pm15-x')){
@@ -38554,15 +38617,16 @@ html body #ui#ui .ro-pm15-acard .ac .now{display:flex;align-items:center;justify
   }
   if(t.hasAttribute('data-pm15-save')){
    var df=diff(L,c);
-   if(!df.any){markSaved();return}
-   confirmModal(df,L,c,function(){
+   if(t.disabled||ST.badReserve!==null||!df.any)return;
+   var save=function(){
     var sc2=snapScrollers();
     commitChanges(E,c.k,c.t,df);
     resetDraft();
-    ST.saved=true;
-    render();restoreScrollers(sc2);
     markSaved();
-   });
+    render();restoreScrollers(sc2);
+   };
+   if(df.del.length||df.sw.length)confirmModal(df,L,c,save);
+   else save();
   }
  },true);
  var _r=render;render=function(){var prev=ST.scr,x=_r.apply(this,arguments);try{draw();if((ST.scr==='alt'||ST.scr==='list')&&prev!==ST.scr)forceTop()}catch(e){console.error(e)}return x};
@@ -40407,7 +40471,7 @@ html body #ui#ui.ro-w5-est .estimate-group:not(.ro-w5-tools)>.ro-w5-k+.ro-w5-k:n
 .ro-w12-toast>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (min-width:600px){.ro-w12-toast{bottom:28px}}
 html body #ui#ui.dev-m:not(.dev-t) .ro-pm15-foot:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
- position:sticky!important;bottom:-16px!important;z-index:20!important;margin:12px -16px -16px!important;width:calc(100% + 32px)!important;padding:10px 16px 12px!important;border-top:1px solid #BCDDE2!important;background:#fff!important;box-shadow:0 -6px 16px rgba(21,42,75,.07)!important;box-sizing:border-box!important
+ position:sticky!important;bottom:-16px!important;z-index:20!important;margin:8px -16px -16px!important;width:calc(100% + 32px)!important;padding:8px 16px!important;border-top:1px solid #BCDDE2!important;background:#fff!important;box-shadow:0 -6px 16px rgba(21,42,75,.07)!important;box-sizing:border-box!important
 }
 html body #ui#ui .ro-pm15-hd:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32){
  box-shadow:-16px 0 0 #fff,16px 0 0 #fff,0 -10px 0 #fff!important
