@@ -24963,7 +24963,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var t=[M.v?pNb(M.v):'',M.pack?(typeof pPack==='function'?pPack(M.pack):M.pack):'',l.eff].filter(Boolean).join(', ');return t.charAt(0).toUpperCase()+t.slice(1)}
  function row(l){var tg=l.swapped?'<span class="pbadge">Аналог</span>':'';
   return '<div class="ro-w5-r'+(l.on?'':' off')+'"><input type="checkbox" id="eon-'+l.id+'" data-m="eon" data-k="'+l.id+'"'+(l.on?' checked':'')+' aria-label="В смету: '+esc(l.name)+'">'+
-   '<span class="ro-w5-th" aria-hidden="true">'+pthumb(l.eff,'w5'+sid(l.id),32)+'</span>'+
+   '<span class="ro-w5-th" aria-hidden="true">'+pthumb(l.eff,'w5'+sid(l.id),48)+'</span>'+
    '<div class="ro-w5-t"><button type="button" class="ro-w5-n" data-act="ro-kit-det" data-id="'+l.id+'" title="'+esc(l.name)+'">'+pNb(esc(l.name))+'</button><span class="ro-w5-w">'+(l.swapped?'<span class="ro-w5-an">Аналог</span>':'')+kFor(l)+(l._gs&&l._gs.length>1?', '+forWhom(l).toLowerCase():'')+'</span></div>'+
    '<span class="ro-w5-q">'+qtyH(l.buy)+'</span><b class="ro-w5-s"'+(l.on?'':' aria-label="Не в смете, добавит '+R0(l.sum)+'"')+'>'+(l.on?'':'+\u00a0')+R0(l.sum)+'</b></div>'}
  function grp(own,key,title,R){if(!R.length)return '';var on=R.filter(function(l){return l.on}).length,id='w5g-'+sid(own.id)+'-'+key;
@@ -25004,7 +25004,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var Rs=b.R.filter(function(l){return l.role==='need'}).concat(b.R.filter(function(l){return l.role!=='need'}));
     return ord.length<2?'<div class="ro-w5-gl">'+Rs.map(row).join('')+'</div>':grp2(sid(g)+'-m-'+sid(key),t,Rs)}).join('')})}
  function prepBox(g,R){return box(g+':prep','Черновые материалы',R,function(){return '<div class="ro-w5-gl">'+R.map(row).join('')+'</div>'},1)}
- function toolBox(R){return box('tools','Инструмент',R,function(){return grp2('tools-a','Выбрать все',R)})}
+ function toolBox(R){return box('tools','Инструмент',R,function(){return '<div class="ro-w5-gl">'+R.map(row).join('')+'</div>'},1)}
  function prepDesc(R){var nm=[],gs=[];R.forEach(function(l){var w=String(l.name||'').split(/[\s«]/)[0].toLowerCase();if(w&&nm.indexOf(w)<0)nm.push(w);(l._gs||[]).forEach(function(g){if(gs.indexOf(g)<0)gs.push(g)})});
   gs=GORD.filter(function(g){return gs.indexOf(g)>=0});var t=nm.join(', ');t=t.charAt(0).toUpperCase()+t.slice(1);return t+(gs.length?' – для '+andList2(gs.map(function(g){return GW[g]})):'')}
  /* S7 (Алина 26.11 09:37): выбор комнаты – в самой смете. Смета одной комнаты = расчёт так, как будто включена только она
@@ -25061,7 +25061,7 @@ document.addEventListener('DOMContentLoaded',function(){
    /*PM-15*/return a+g+body+mountBox(g,G.fin.concat(G.mount))+prepBox(g,G.prep)+end});
   if(KS.tool.length){var ton=KS.tool.filter(function(l){return l.on}),tsm=ton.reduce(function(x,l){return x+(l.sum||0)},0);
    var tall=ton.length===KS.tool.length,tpart=ton.length&&!tall;
-   var tg='<section class="estimate-group ro-w5-tools"><h4 class="eg"><span>Инструмент</span><small>'+R0(tsm)+'</small></h4><div class="ro-w5-k ro-w5-tk"><div id="w5b-tools">'+grp2('tools-a','Выбрать все',KS.tool)+'</div></div></section>';var li=h.lastIndexOf('</section>');if(li>=0)h=h.slice(0,li+10)+tg+h.slice(li+10)}
+   var tg='<section class="estimate-group ro-w5-tools">'+toolBox(KS.tool)+'</section>';var li=h.lastIndexOf('</section>');if(li>=0)h=h.slice(0,li+10)+tg+h.slice(li+10)}
   /* W5-31 (Алина 30.11 16:51): две карточки одного вида вместо «Выбрать всё»: «Отделка» (покрытия + обязательное для монтажа) и «Черновые материалы».
      Справа: если что-то отмечено – сумма отмеченного, если ничего – «+ полная сумма». Галочка: всё – отмечена, часть – «частично» (–), ничего – пустая. */
   function w5card(id,m,title,desc,R,cls){if(!R.length)return '';var on=R.filter(function(l){return l.on}),full=R.reduce(function(x,l){return x+(l.sum||0)},0),os=on.reduce(function(x,l){return x+(l.sum||0)},0),all=on.length===R.length,part=on.length&&!all;
@@ -40979,6 +40979,20 @@ html body #ui#ui .w10opbk:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(
     border-radius: 2px !important;
   }
 }
+</style>
+<style id="ro-w5-75">
+/* W5-75: отступ последней строки на ПК, единые фото 48/40 в строках, аккуратный блок Инструмента */
+@media (min-width:701px){
+ html body #ui#ui.ro-w5-est .estimate-list .estimate-group>article.estimate-product:last-child:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35){padding-bottom:10px!important}
+ html body #ui#ui.ro-w5-est .estimate-list .estimate-group .ro-w5-gl>.ro-w5-r>.ro-w5-th:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35){width:48px!important;height:48px!important;flex-basis:48px!important;align-self:center!important;box-sizing:border-box!important;overflow:hidden!important}
+ html body #ui#ui.ro-w5-est .estimate-list .estimate-group .ro-w5-gl>.ro-w5-r:not(.ro-w5-zz):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35){grid-template-columns:22px 48px minmax(0,1fr) 120px 110px 40px!important;column-gap:12px!important;padding:10px 14px!important;min-height:68px!important;box-sizing:border-box!important;align-items:center!important}
+}
+@media (max-width:700px){
+ html body #ui#ui.ro-w5-est .estimate-list .estimate-group .ro-w5-gl>.ro-w5-r>.ro-w5-th:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35){width:40px!important;height:40px!important;flex-basis:40px!important;align-self:center!important;box-sizing:border-box!important;overflow:hidden!important}
+ html body #ui#ui.ro-w5-est .estimate-list .estimate-group .ro-w5-gl>.ro-w5-r:not(.ro-w5-zz):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35){grid-template-columns:22px 40px minmax(0,1fr) auto 32px!important;column-gap:8px!important;padding:12px 12px 12px 16px!important;min-height:64px!important;box-sizing:border-box!important;align-items:center!important}
+}
+html body #ui#ui.ro-w5-est .estimate-list .estimate-group .ro-w5-gl>.ro-w5-r>.ro-w5-th>*:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35){width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+html body #ui#ui.ro-w5-est .estimate-group.ro-w5-tools>.ro-w5-k:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35){border-top:0!important;background:#fff!important}
 </style>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
