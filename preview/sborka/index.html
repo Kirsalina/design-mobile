@@ -14136,7 +14136,20 @@ html body .shop .bank-switch{justify-self:start;margin-top:12px;min-height:44px;
   <main id="main" tabindex="-1">
 <div id="unpaid-strip" class="wrap unpaid-strip" role="status" hidden></div>
 <section id="overview" class="wrap retail-home" aria-labelledby="overview-title">
-  <h1 id="overview-title" tabindex="-1">Каталог материалов</h1>
+  <h1 id="overview-title" class="sr-only" tabindex="-1">Каталог материалов</h1>
+      <section class="assistant-hero" aria-labelledby="assistant-title">
+        <div class="assistant-hero-copy">
+          <h2 id="assistant-title">В ремонте десятки решений. Помощник возьмёт их на себя</h2>
+          <p>Не нужно чертить, считать и помнить о мелочах вроде клея. Скажите, что хотите, и помощник сделает остальное.</p>
+          <ul class="assistant-points">
+            <li><span data-icon="mic"></span>Можно просто сказать голосом</li>
+            <li><span data-icon="ask"></span>Сам спросит, если чего-то не хватает</li>
+            <li><span data-icon="calc"></span>Подберёт материалы и посчитает, сколько купить</li>
+          </ul>
+          <a class="button" href="../Сдача/index.html#f-ai" target="_top">Начать с помощником</a>
+        </div>
+        <img class="assistant-hero-image" src="../../assets/1c223a1e2980.webp" width="440" height="440" alt="ИИ-помощник на телефоне: человек голосом описывает спальню, помощник уточняет и предлагает два ламината с ценой за упаковку" decoding="async">
+      </section>
       <div id="featured-grid" hidden></div><div id="department-grid" hidden></div>
   <div class="campaign">
         <div class="campaign-side">
@@ -14155,20 +14168,6 @@ html body .shop .bank-switch{justify-self:start;margin-top:12px;min-height:44px;
   </section>
 
   <div id="department-shelves"></div>
-
-      <section class="assistant-hero" aria-labelledby="assistant-title">
-        <div class="assistant-hero-copy">
-          <h2 id="assistant-title">В ремонте десятки решений. Помощник возьмёт их на себя</h2>
-          <p>Не нужно чертить, считать и помнить о мелочах вроде клея. Скажите, что хотите, и помощник сделает остальное.</p>
-          <ul class="assistant-points">
-            <li><span data-icon="mic"></span>Можно просто сказать голосом</li>
-            <li><span data-icon="ask"></span>Сам спросит, если чего-то не хватает</li>
-            <li><span data-icon="calc"></span>Подберёт материалы и посчитает, сколько купить</li>
-          </ul>
-          <a class="button" href="../Сдача/index.html#f-ai" target="_top">Начать с помощником</a>
-        </div>
-        <img class="assistant-hero-image" src="../../assets/1c223a1e2980.webp" width="440" height="440" alt="ИИ-помощник на телефоне: человек голосом описывает спальню, помощник уточняет и предлагает два ламината с ценой за упаковку" decoding="async">
-      </section>
 
 
   <section class="retail-section" aria-labelledby="guides-title">
@@ -18846,11 +18845,11 @@ post({type:'ready'});
    if(t==='Стройматериалы'&&prepSrc&&im.getAttribute('src')!==prepSrc){im.src=prepSrc;im.style.objectPosition='50% 50%'}
    if(a[i].closest('#department-shelves'))roImgs[t]=im.getAttribute('src')}}
  new MutationObserver(fixImgs).observe(document.documentElement,{childList:true,subtree:true});
- /* «Весь каталог» — сразу после плиток категорий */
- function allBanner(){var campaign=document.querySelector('#overview .campaign');if(!campaign||document.getElementById('dept-all'))return;
+ /* «Весь каталог» – вторым блоком, тем же баннером, что разделы */
+ function allBanner(){var hero=document.querySelector('#overview .assistant-hero');if(!hero||document.getElementById('dept-all'))return;
   var s=document.createElement('section');s.className='retail-section shop-department ro-allsec';s.id='dept-all';s.setAttribute('aria-labelledby','dept-title-all');
   s.innerHTML='<div class="category-banner department-banner"><div class="category-copy"><h2 id="dept-title-all" tabindex="-1">Весь каталог</h2><p>Перейдите в любую категорию, чтобы найти нужные материалы, или воспользуйтесь поиском.</p><a class="text-link" href="#all=1" data-route>Весь раздел '+icon('arrow')+'</a></div><img src="'+assets['surface-prep']+'" alt="" loading="lazy"></div>';
-  campaign.after(s)}
+  hero.after(s)}
  allBanner();
  try{if(typeof renderShelf==='function')renderShelf()}catch(e){}
  try{if(typeof renderDepartments==='function')renderDepartments()}catch(e){}
@@ -21937,11 +21936,10 @@ html body .shop .filter-title .link-button:not(#z1):not(#z2):not(#z3):not(#z4):n
 /* W4-22 (10.12) – отзыв Алины 17:03. Только вид. */
 /* 1. Одна шкала отступов между разделами: 64 (телефон 48) – главная, каталог, «Готовые интерьеры» */
 html body .shop #ro-w2 :is(.ro-w2-feat,.ro-w2-sec):not(#z1):not(#z2):not(#z3):not(#z4){margin-top:64px!important}
-/* W3-43: заголовок витрины над входами в категории. */
-html body .shop #overview .campaign:not(#z1):not(#z2):not(#z3):not(#z4){margin-top:24px!important}
+html body .shop #overview .campaign:not(#z1):not(#z2):not(#z3):not(#z4){margin-top:64px!important}
 @media (max-width:767px){
 html body .shop #ro-w2 :is(.ro-w2-feat,.ro-w2-sec):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-top:48px!important}
-html body .shop #overview .campaign:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-top:16px!important}
+html body .shop #overview .campaign:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5){margin-top:48px!important}
 /* 2. Поиск на телефоне: поле и «Найти» по центру строки, как на остальных страницах (на главной были на 2 px ниже) */
 html body #design-app form.search:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6){padding-top:0!important;padding-bottom:0!important}
 }
@@ -26649,7 +26647,7 @@ const nicheSVG=(q,k,fill,ink,col,extra)=>{const L=p=>p.join(','),sw=WT*k;let s=`
  else if(ink)s+=`<polyline points="${pl}" fill="none" stroke="${ink}" stroke-width="${sw.toFixed(2)}" stroke-linejoin="miter" stroke-linecap="square" ${extra||''}/>`;return s};
 const nicheDp=(E,i,u0,u1)=>E.ops.reduce((m,o)=>o.kind==='niche'&&+o.wall===i&&N(o.off)<u1&&N(o.off)+N(o.w)>u0?Math.max(m,N(o.depth)||0):m,0);
 /* Мебель не запрещает двигать дверь: на планировке её не видно. О помехе сообщает предупреждение, а не ошибка. */
-const doorFur=(E,f)=>((f.swing||'il')[0]==='o')?null:E.fur.items.find(it=>doorHits(E,it,{kind:'door',wall:+f.wall,off:N(f.off),w:N(f.w),swing:f.swing||'il'}))||null;
+const doorFur=(E,f)=>(f.swing||'il')!=='il'?null:E.fur.items.find(it=>doorHits(E,it,{kind:'door',wall:+f.wall,off:N(f.off),w:N(f.w)}))||null;
 function doorBlock(E,f){
  const off=N(f.off),r=N(f.w),pts=swingPts(E,f);
  if(pts.some(p=>!inPoly(p[0],p[1],E.pts)))return 'мешает стена';
@@ -27558,8 +27556,8 @@ const FWID=[['','Любая'],['100','До 100 см'],['200','До 200 см']],F
 let FID=100;
 const FIC={sofa:'fi-sofa',sofac:'fi-sofa',bed:'fi-bed',ward:'fi-ward',chair:'fi-chair',table:'fi-table',coffee:'fi-coffee',stool:'fi-chair',chest:'fi-chest',bath:'fi-bath',sink:'fi-sink',wc:'fi-wc',wash:'fi-wash',lamp:'fi-lamp',plant:'fi-plant',rug:'fi-rug',tvst:'fi-chest',kbase:'fi-chest',kwall:'fi-ward',kcol:'fi-ward',rtable:'fi-table',nstand:'fi-chest',vanity:'fi-sink',pend:'fi-lamp',mirror:'fi-plant',rad:'fi-wash',rrug:'fi-rug'};
 function doorHits(E,it,p){
- const sg=p.swing||'il';if(it.flat||p.kind!=='door'||sg[0]==='o')return false;const cs=corners(it),w=wall(E,p.wall),rt=sg[1]==='r',dx=rt?-w.d[0]:w.d[0],dy=rt?-w.d[1]:w.d[1],ax=w.a[0]+w.d[0]*(p.off+(rt?p.w:0)),ay=w.a[1]+w.d[1]*(p.off+(rt?p.w:0));
- for(let r=.2;r<=1.001;r+=.2)for(let t=0;t<=90;t+=10){const c=Math.cos(t*Math.PI/180)*p.w*r,q=Math.sin(t*Math.PI/180)*p.w*r,x=ax+dx*c+w.n[0]*q,y=ay+dy*c+w.n[1]*q;if(inQuad(x,y,cs))return true}
+ if(it.flat||p.kind!=='door'||(p.swing||'il')[0]==='o')return false;const cs=corners(it),w=wall(E,p.wall),ax=w.a[0]+w.d[0]*p.off,ay=w.a[1]+w.d[1]*p.off;
+ for(let r=.2;r<=1.001;r+=.2)for(let t=0;t<=90;t+=10){const c=Math.cos(t*Math.PI/180)*p.w*r,q=Math.sin(t*Math.PI/180)*p.w*r,x=ax+w.d[0]*c+w.n[0]*q,y=ay+w.d[1]*c+w.n[1]*q;if(inQuad(x,y,cs))return true}
  return false;
 }
 const doorHit=(E,it)=>E.ops.find(p=>doorHits(E,it,p))||null;
@@ -32016,8 +32014,8 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
   if(CL.st==='ready')return IC+'<span class="t">Открыть</span>';
   return IC+'<span class="t">Реалистичный</span>'}
  function menu(){
-  if(CL.st==='conn')return '<p class="h">Подключаем реалистичный вид</p><p class="d">Обычно до 2 минут. Когда будет готово, кнопка станет «Открыть». Пока можно работать в обычном 3D.</p><div class="a"><button type="button" class="btn s40" data-cl="off">Отменить</button></div>';
-  if(CL.st==='queue')return '<p class="h">Вы в очереди: '+CL.pos+'-й</p><p class="d">Обычно до 2 минут. Когда будет готово, кнопка станет «Открыть». Пока можно работать в обычном 3D.</p><div class="a"><button type="button" class="btn s40" data-cl="off">Отменить</button></div>';
+  if(CL.st==='conn')return '<p class="h">Готовим реалистичный вид</p><p class="d">Реалистичный вид покажет вашу комнату с выбранной отделкой и мебелью. Когда он будет готов, нажмите «Открыть». Пока можно продолжать работу в 3D.</p><div class="a"><button type="button" class="btn s40" data-cl="off">Отменить</button></div>';
+  if(CL.st==='queue')return '<p class="h">Готовим реалистичный вид</p><p class="d"><strong>Место в очереди: '+CL.pos+'.</strong> Реалистичный вид покажет вашу комнату с выбранной отделкой и мебелью. Когда он будет готов, нажмите «Открыть». Пока можно продолжать работу в 3D.</p><div class="a"><button type="button" class="btn s40" data-cl="off">Отменить</button></div>';
   if(CL.st==='ready')return '<p class="h">Реалистичный вид готов</p><div class="a"><button type="button" class="btn s40 pri" data-cl="show">Открыть</button><button type="button" class="btn s40" data-cl="off">Отменить</button></div>';
   return ''}
  function lock(){ui.querySelectorAll('.ro-lock-note').forEach(function(n){n.remove()});return;
@@ -35449,7 +35447,7 @@ html body #ui#ui.dev-m section.sheet>.sh:not(#z1):not(#z2):not(#z3):not(#z4):not
  function row(k,icon,name,sub,extra){return '<button type="button" class="rsw-it w10act" data-w10="'+k+'"><span class="rsw-pic">'+icon+'</span><span class="rsw-tx"><span class="rsw-n"><span class="rsw-nt">'+esc(name)+'</span></span>'+(sub?'<span class="rsw-s">'+esc(sub)+'</span>':'')+'</span>'+(extra||'')+'</button>'}
  function stepHtml(){var A=APT||[];
   if(W.step==='o1'){var cur=S.E&&S.E.ref?S.E.ref[0]:S.cur;return '<div class="w10hd"><button type="button" data-w10="back" aria-label="Назад к комнатам">'+BK+'</button><b>Все объекты</b></div>'+S.objs.map(function(o,i){var n=(o.rooms||[]).length;return '<button type="button" class="rsw-it" role="option" aria-selected="'+(i===cur)+'" data-w10="obj:'+i+'"><span class="rsw-tx"><span class="rsw-n"><span class="rsw-nt">'+esc(o.name)+'</span></span><span class="rsw-s">'+(n?n+' '+(typeof roomsWord==='function'?roomsWord(n):'комн.'):'Комнат пока нет')+'</span></span>'+AR+'</button>'}).join('')}
-  if(W.step==='o2'){var o=S.objs[W.oi];if(!o){W.step='o1';return stepHtml()}var ri=S.E&&S.E.ref&&S.E.ref[0]===W.oi?S.E.ref[1]:-1;return '<div class="w10hd"><button type="button" data-w10="back" aria-label="Назад к объектам">'+BK+'</button><b>'+esc(o.name)+'</b></div>'+((o.rooms||[]).length?o.rooms.map(function(r,i){return '<button type="button" class="rsw-it" role="option" aria-selected="'+(i===ri)+'" data-w10="oroom:'+i+'"><span class="rsw-tx"><span class="rsw-n"><span class="rsw-nt">'+esc(r.name)+'</span></span>'+(r.area?'<span class="rsw-s">'+esc(String(r.area).replace('.',','))+' м²</span>':'')+'</span>'+(i===ri?CK:'')+'</button>'}).join(''):'<div class="w10-empty-obj"><p class="w10info">В этом объекте пока нет комнат</p><button type="button" class="btn pri w10-create-rm" data-w10="o2add">Создать комнату</button></div>')}
+  if(W.step==='o2'){var o=S.objs[W.oi];if(!o){W.step='o1';return stepHtml()}var ri=S.E&&S.E.ref&&S.E.ref[0]===W.oi?S.E.ref[1]:-1;return '<div class="w10hd"><button type="button" data-w10="back" aria-label="Назад к объектам">'+BK+'</button><b>'+esc(o.name)+'</b></div>'+((o.rooms||[]).length?o.rooms.map(function(r,i){return '<button type="button" class="rsw-it" role="option" aria-selected="'+(i===ri)+'" data-w10="oroom:'+i+'"><span class="rsw-tx"><span class="rsw-n"><span class="rsw-nt">'+esc(r.name)+'</span></span>'+(r.area?'<span class="rsw-s">'+esc(String(r.area).replace('.',','))+' м²</span>':'')+'</span>'+(i===ri?CK:'')+'</button>'}).join(''):'<div class="w10-empty-obj"><p class="w10-empty-title"><span aria-hidden="true">'+DOOR+'</span>В этом объекте пока нет комнат</p><p class="w10info">Создайте первую комнату, чтобы начать планировку.</p><button type="button" class="btn pri w10-create-rm" data-w10="o2add">Создать комнату</button></div>')}
   if(W.step===1)return '<div class="w10hd"><button type="button" data-w10="back" aria-label="Назад к комнатам">'+BK+'</button><b>Типовая планировка</b></div>'+(gBlk()?'<div class="w10ft w10early"><p class="w10info" role="note">Типовая планировка – это новый объект. Войдите, чтобы добавить его. Текущий объект сохранится.</p><button type="button" class="btn" data-act="login-open">Войти</button></div>':'')+A.map(function(a){return row('ser:'+a[0],'',a[1],a[2],AR)}).join('');
   var a=A.find(function(x){return x[0]===W.a});if(!a){W.step=1;return stepHtml()}var vs=a[4]||[];if(!W.v&&vs[0])W.v=vs[0][0];
   var sch='';try{sch=aptScheme(a[0],W.v)}catch(e){}
@@ -41021,6 +41019,54 @@ html body #ui#ui .ro-pm15-e:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6
 html body #ui#ui.ro-cl-real .ro-lock-note:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37){display:none!important}
 html body #ui#ui.ro-cl-real :is(.grid-c>aside.pan,section.sheet) :is(input,select,textarea,.fld,.sw,button,[role=slider],label):not([disabled]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37){pointer-events:auto!important;opacity:1!important}
 html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-menu],[data-act*=more],[data-act=fu-add],[data-act=fu-menu]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37){pointer-events:auto!important;opacity:1!important}
+</style>
+<style id="ro-pm-constructor-feedback">
+@layer ro-w4-37 {
+  @media (min-width: 1200px) {
+    #ui:not(.dev-m) .sub.ro-w8-26-row > .in {
+      padding-inline-start: 16px !important;
+    }
+  }
+  #ui#ui.ro-w5-est .estimate-list :is(.estimate-th, .ro-w5-th),
+  #ui#ui.ro-w5-est .estimate-list :is(.estimate-th, .ro-w5-th) > * {
+    border-radius: 4px !important;
+  }
+  #ui#ui .ed .tb .sw > .ro-cl-s {
+    border-radius: 4px !important;
+  }
+  #ui#ui .ro-cl-m {
+    border-radius: 6px !important;
+  }
+  #ui .w10steps .w10-empty-obj {
+    display: grid !important;
+    justify-items: start;
+    gap: 10px !important;
+    margin: 8px 4px 4px;
+    padding: 12px !important;
+    border: 1px solid #D5E6E9;
+    border-radius: 6px;
+    background: #F4F9FA;
+  }
+  #ui .w10-empty-obj .w10-empty-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #152A4B;
+    font: 600 14px/20px Manrope, system-ui, sans-serif;
+  }
+  #ui .w10-empty-obj .w10-empty-title svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: #006B79;
+  }
+  #ui .w10steps .w10-empty-obj .w10info {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+  }
+}
 </style>
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
