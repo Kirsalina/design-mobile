@@ -32014,8 +32014,8 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
   if(CL.st==='ready')return IC+'<span class="t">Открыть</span>';
   return IC+'<span class="t">Реалистичный</span>'}
  function menu(){
-  if(CL.st==='conn')return '<p class="h">Готовим реалистичный вид</p><p class="d">Покажем вашу комнату с выбранной отделкой и мебелью. Пока можно работать в 3D. Когда вид будет готов, нажмите «Открыть».</p><div class="a"><button type="button" class="btn s40" data-cl="off">Отменить</button></div>';
-  if(CL.st==='queue')return '<p class="h">Готовим реалистичный вид</p><p class="d"><strong>Место в очереди: '+CL.pos+'.</strong> Покажем вашу комнату с выбранной отделкой и мебелью. Пока можно работать в 3D. Когда вид будет готов, нажмите «Открыть».</p><div class="a"><button type="button" class="btn s40" data-cl="off">Отменить</button></div>';
+  if(CL.st==='conn')return '<p class="h">Готовим реалистичный вид</p><p class="d">Вы увидите свою комнату с выбранной отделкой и мебелью — с реалистичным светом и текстурами материалов.</p><p class="d">Пока можно продолжать работу в 3D. Когда вид будет готов, нажмите «Открыть».</p><div class="a"><button type="button" class="btn s40" data-cl="off">Отменить</button></div>';
+  if(CL.st==='queue')return '<p class="h">Готовим реалистичный вид</p><p class="d">Вы увидите свою комнату с выбранной отделкой и мебелью — с реалистичным светом и текстурами материалов.</p><p class="d"><strong>Место в очереди: '+CL.pos+'.</strong> Пока можно продолжать работу в 3D. Когда вид будет готов, нажмите «Открыть».</p><div class="a"><button type="button" class="btn s40" data-cl="off">Отменить</button></div>';
   if(CL.st==='ready')return '<p class="h">Реалистичный вид готов</p><div class="a"><button type="button" class="btn s40 pri" data-cl="show">Открыть</button><button type="button" class="btn s40" data-cl="off">Отменить</button></div>';
   return ''}
  function lock(){ui.querySelectorAll('.ro-lock-note').forEach(function(n){n.remove()});return;
