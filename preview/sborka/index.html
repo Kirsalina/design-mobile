@@ -20101,7 +20101,7 @@ html body :is(#ro-w2,#detail) .catalog-location .ro-w2-back[hidden]:not(#w24a):n
  function isUser(){try{return !!localStorage.getItem('ro-user')}catch(e){return false}}
  function objects(){if(window.RO_W2_OBJECTS)return window.RO_W2_OBJECTS;var o=null;try{var v=localStorage.getItem('remonline-site-v1');if(v){var d=JSON.parse(v);if(d&&d.S&&Array.isArray(d.S.objs))o=d.S.objs}}catch(e){}
   if(!o)return isUser()?[{name:'Квартира на улице Мира',rooms:['Гостиная','Кухня','Санузел'],areas:[18.2,9.1,4.3]}]:[];
-  return o.filter(function(x){return x&&x.name}).map(function(x){return{name:x.name,rooms:(x.rooms||[]).map(function(r){return r.name}),areas:(x.rooms||[]).map(function(r){return r.area||0})}})}
+  return o.flatMap(function(x,index){return x&&x.name?[{index:index,name:x.name,rooms:(x.rooms||[]).map(function(r){return r.name}),areas:(x.rooms||[]).map(function(r){return r.area||0})}]:[]})}
  var GUEST_ROOMS=10; /* Алина 25.11: гость – один объект, до 10 комнат */
  function roomName(base,obj){if(!obj)return base;var used=obj.rooms.filter(function(n){return n===base||n.indexOf(base+' ')===0}).length;return used?base+' '+(used+1):base}
  /* Окно (Алина 25.11, 15:36): комната всегда внутри объекта.
@@ -20166,10 +20166,10 @@ html body :is(#ro-w2,#detail) .catalog-location .ro-w2-back[hidden]:not(#w24a):n
    else{var c=f.querySelector('input[name=obj]:checked')||f.elements.objName;if(c)c.focus()}
    label()}
   function needLogin(){var v=objVal();if(user)return false;if(v==='new')return O.length>0;if(step===1)return false;var o=O[+v];return roomVal()==='new'&&o.rooms.length>=GUEST_ROOMS}
-  function label(){go.textContent=needLogin()?'Войти':step===1?'Далее':roomVal()!=='new'?'Применить к комнате':'Открыть';
+  function label(){go.textContent=needLogin()?'Войти':step===1?'Далее':roomVal()!=='new'?'Примерить на свою комнату':'Открыть';
    /* Алина 26.11: интерьер на свою комнату – предупредить, что отделка заменится */
    var w=f.querySelector('.ro-w2-warn'),v=objVal(),rv=roomVal(),o=v!=='new'&&v!=null?O[+v]:null;
-   if(step===2&&o&&rv!=='new'&&rv!=null&&!needLogin()){w.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>'+'<span>Отделку стен, пола и потолка в этой комнате заменим на интерьер. Ваша мебель останется.</span>';w.hidden=false}else{w.hidden=true;w.innerHTML=''}}
+   if(step===2&&o&&rv!=='new'&&rv!=null&&!needLogin()){w.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>'+'<span>Сначала покажем интерьер. Отделка изменится только после «Применить дизайн». Ваша мебель останется.</span>';w.hidden=false}else{w.hidden=true;w.innerHTML=''}}
   f.addEventListener('change',function(e){if(e.target.name==='obj')drawSlot();else label()});
   function err(n,t){var e=f.querySelector('[data-err="'+n+'"]'),i=f.elements[n];if(!e)return;e.innerHTML=t?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>'+t:'';i.toggleAttribute('aria-invalid',!!t)}
   f.addEventListener('submit',function(e){e.preventDefault();
@@ -20177,11 +20177,16 @@ html body :is(#ro-w2,#detail) .catalog-location .ro-w2-back[hidden]:not(#w24a):n
    var v=objVal(),rv=roomVal();
    if(step===1){if(v==='new'&&!f.elements.objName.value.trim()){err('objName','Введите название объекта');f.elements.objName.focus();return}setStep(2);return}
    var o=v==='new'?null:O[+v];
-   go.setAttribute('aria-busy','true');go.textContent='Открываем…';
-   setTimeout(function(){dlg.close();go.removeAttribute('aria-busy');
+   if(go.disabled)return;
+   go.disabled=true;go.setAttribute('aria-busy','true');go.textContent='Открываем…';
+   setTimeout(function(){if(!dlg.open)return;dlg.close();go.removeAttribute('aria-busy');
     /* в конструктор (W1): новая комната по интерьеру или интерьер на свою комнату */
     var R=o?null:aptRooms(),rn=rv==='new'?roomName(base,o?o:(R?{rooms:R.map(function(r){return r[0]})}:null)):(o?o.rooms[+rv]:R[+rv][0]);
     var q=new URLSearchParams({design:d.id,obj:o?o.name:f.elements.objName.value.trim(),mode:rv==='new'?'new':'apply',room:rn});if(!o){q.set('newobj','1');if(aptVal())q.set('apt',aptVal())}
+    q.set('variants','1');q.set('entry',Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+    inFolder(d.folder).forEach(item=>q.append('variant',item.id));
+    if(o&&o.index!=null)q.set('objIndex',o.index);
+    if(rv!=='new')q.set('roomIndex',rv);
     if(typeof RO_POST==='function')RO_POST({type:'nav',path:'/objects?'+q.toString()})},600)});
   dlg.querySelector('[data-w2-x]').addEventListener('click',function(){dlg.close()});
   drawSlot();setStep(1);dlg.showModal();dlg.querySelector('h2').focus();
@@ -20206,7 +20211,7 @@ addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a
   var path;
   if(t.id==='try-on-open'){var v=typeof activeVariant!=='undefined'&&activeVariant;if(!v||!v.sku)return;path='/room?sku='+encodeURIComponent(v.sku)+'&w1back=1'}
   else if(t.dataset&&t.dataset.roTry){path='/room?sku='+encodeURIComponent(t.dataset.roTry)+'&w1back=1'}
-  else path='/ctor?w1design='+encodeURIComponent(t.dataset.w2Open)+'&w1back=1';
+  else return; // W2 owns the design room selector and hands off its ordered folder.
   e.preventDefault();e.stopImmediatePropagation();RO_POST({type:'nav',path:path});
  },true);
 })();
@@ -22616,7 +22621,312 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
 </body>
 </html>
 </script>
-<script type="text/x-ro-module" id="mod-ctor"><!doctype html><html lang="ru"><head><style id="ro-w8-6-wait">html.ro-w8-wait #ui{visibility:hidden!important}</style><script id="ro-w8-6-wait-js">(function(){try{if(localStorage.getItem('ro-w8-goobj')==='1'&&/^#\/objects/.test(top.location.hash||'')){document.documentElement.classList.add('ro-w8-wait');setTimeout(function(){document.documentElement.classList.remove('ro-w8-wait')},1500)}}catch(e){}})();<%/script><style id="ro-pm5-css">html.ro-pm5-ptr .ro-pm5-nofv{outline:none!important}:is(form.search,form.gsearch,.sfield){cursor:text;touch-action:manipulation!important}:is(form.search,form.gsearch,.sfield) input{-webkit-user-select:text!important;user-select:text!important;touch-action:manipulation!important;font-size:16px!important}:is(form.search,form.gsearch,.sfield) :is(.sic,[data-icon="search"],ui-icon[name="search"],svg.icon){pointer-events:none!important}</style><script id="ro-pm5-js">
+<script type="text/x-ro-module" id="mod-ctor"><!doctype html><html lang="ru"><head>
+<script id="ro-w1-design-variants">
+/* Rendering may read this session; the editor and its serialized records never contain it. */
+const designVariants = (() => {
+ let trial=null, pending=null, version=0;
+ const roomKeys=new WeakMap();
+ const resumeViews=new WeakSet();
+ const copy=value=>structuredClone(value);
+ const currentRoom=E=>S.objs[E.ref?.[0]]?.rooms[E.ref?.[1]];
+ function roomKey(room){
+  if(!roomKeys.has(room))roomKeys.set(room,room.id||Symbol('room'));
+  return roomKeys.get(room);
+ }
+ function belongs(session,E){
+  const room=currentRoom(E);
+  return !!(room&&session.room===room&&session.roomKey===roomKey(room));
+ }
+ function current(E=S.E){
+  return trial&&S.page==='editor'&&belongs(trial,E)&&trial.editor===E?trial:null;
+ }
+ function finishOnly(E){
+  const room=currentRoom(E);
+  if(!room)return;
+  const object=S.objs[E.ref[0]];
+  if(object.w10tmp)delete object.w10tmp;
+  room.fm=JSON.stringify(E.fin.mats);room.fin=JSON.stringify(E.fin);
+  room.hist=JSON.stringify(E.hist);room.fut=JSON.stringify(E.fut);
+  siteSave(true);
+ }
+ function mapped(E,session){
+  const id=session.ids[session.index];
+  const candidate=window.roW1DesignMats(E,{id,k:0});
+  const materials=copy(session.before);
+  let zonesSkipped=false,surfacesSkipped=false;
+  for(const [key,source] of Object.entries(candidate)){
+   if(key[0]==='w'&&+key.slice(1)>=4)continue;
+   if(!MAT[source.base]?.ks.split(/\s+/).includes(surfKind(key))){
+    surfacesSkipped=true;
+    continue;
+   }
+   const original=materials[key]||{base:null,dir:'along',zones:[]};
+   const finish={...original,base:source.base,dir:source.dir};
+   if(original.base!==finish.base)delete finish.res;
+   const model={...E,fin:{surf:key,mats:{[key]:finish}}};
+   for(const zone of source.zones){
+    const same=finish.zones.find(z=>z.from===zone.from&&z.h===zone.h);
+    const next=same?{...same,mat:zone.mat}:{...zone,
+     id:Math.max(0,...finish.zones.map(z=>+z.id||0))+1,
+     n:Math.max(0,...finish.zones.map(z=>+z.n||0))+1};
+    if(!MAT[next.mat]?.ks.split(/\s+/).includes(surfKind(key))||Object.keys(zval(model,next)).length){
+     zonesSkipped=true;
+     continue;
+    }
+    if(same){
+     if(same.mat!==next.mat)delete next.res;
+     Object.assign(same,next);
+    }else finish.zones.push(next);
+   }
+   materials[key]=finish;
+  }
+  const warnings=[
+   E.pts.length>4?'Стены с 5-й и дальше остались без изменений.':'',
+   zonesSkipped?'Несовместимые зоны не перенесены; зоны комнаты сохранены.':'',
+   surfacesSkipped?'Покрытия, не подходящие для поверхности, пропущены.':''
+  ].filter(Boolean);
+  return {version:session.version,materials,warning:warnings.join(' ')};
+ }
+ function begin(spec,E){
+  pending=null;
+  S.roIntTry=null;
+  if(E.dsgTry){
+   E.fin.mats=JSON.parse(E.dsgTry.orig);
+   delete E.dsgTry;
+  }
+  resumeViews.add(E);
+  trial={...spec,editor:E,before:copy(E.fin.mats),camera:copy(E.cam||{yaw:45,pitch:30}),
+   index:spec.ids.indexOf(spec.id),version:++version,compare:false,compact:false};
+  trial.result=mapped(E,trial);
+  S.rmenu=false;
+ }
+ function leave(next,onStay){
+  if(!current()&&!pending)return false;
+  if(document.querySelector('.w1dv-exit'))return true;
+  const dialog=document.createElement('dialog'), focused=document.activeElement;
+  dialog.className='w1dv-exit';
+  dialog.setAttribute('aria-labelledby','w1dv-exit-title');
+  dialog.innerHTML='<h2 id="w1dv-exit-title">Выйти из примерки?</h2><p>Неприменённый дизайн не сохранится.</p><div><button class="btn pri" type="button" autofocus>Продолжить примерку</button><button class="btn" type="button">Выйти без применения</button></div>';
+   const [stay,exit]=dialog.querySelectorAll('button');
+   const stayInTrial=()=>{
+    if(!dialog.isConnected)return;
+    dialog.close();dialog.remove();
+    onStay?.();focused?.focus({preventScroll:true});
+   };
+   stay.onclick=stayInTrial;
+   dialog.addEventListener('close',stayInTrial,{once:true});
+   dialog.addEventListener('cancel',event=>{event.preventDefault();stayInTrial()});
+   dialog.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    event.preventDefault();event.stopPropagation();stayInTrial();
+   });
+  exit.onclick=()=>{
+   trial=null;pending=null;DC=null;CPT.clear();
+   dialog.remove();
+   next();
+   if(document.querySelector('.w1dv-layout,.w1dv-plan'))render();
+  };
+   document.body.append(dialog);dialog.showModal();stay.focus({preventScroll:true});
+  return true;
+ }
+ function command(key){
+  const t=current();
+  if(!t)return;
+  if(key==='leave'){leave(()=>render());return}
+  if(key==='apply'){
+   if(t.compare||t.result.version!==t.version)return;
+   const E=S.E,label='дизайн «'+name(t)+'»';
+   histPush(E,{t:Date.now(),s:snap(E),label,finishOnly:true});
+   E.fut=[];E.fin.mats=t.result.materials;E.fin.dsg=null;
+   E.fin.mode='view';E.fin.tryMat=null;E.fin.tryDir=null;E.fin.roPick=null;
+   E.fin.zform=null;E.sheet=null;
+   trial=null;DC=null;CPT.clear();
+   E.saved='';E.status='Дизайн применён. Его можно отменить одним действием.';
+   finishOnly(E);render();
+   document.querySelector('#ui [data-act="undo"]:not([disabled])')?.focus({preventScroll:true});
+   return;
+  }
+  if(key==='zoom-in'||key==='zoom-out'){
+   const {vb}=cam3({...S.E,cam:t.camera});
+   camZoom(vb[0]+vb[2]/2,vb[1]+vb[3]/2,key==='zoom-in'?1/1.24:1.24);
+   return;
+  }
+  if(key==='before'||key==='after')t.compare=key==='before';
+  if(key==='compact')t.compact=!t.compact;
+  if(key==='prev'||key==='next'){
+   const index=t.index+(key==='prev'?-1:1);
+   if(index<0||index>=t.ids.length)return;
+   t.index=index;t.compare=false;t.version=++version;
+   t.result=mapped(S.E,t);
+  }
+  render();
+  const nodes=[...document.querySelectorAll('[data-w1dv]')];
+  const focused=nodes.find(b=>b.dataset.w1dv===key&&!b.disabled)||nodes.find(b=>b.dataset.w1dv==='compact');
+  focused?.focus({preventScroll:true});
+ }
+ function name(t){
+  const title=window.RO_W1_DSG[t.ids[t.index]].n;
+  return title.match(/«([^»]+)»/)?.[1]||title;
+ }
+ function page(E,t){
+  const shown=copy(t.compare?t.before:t.result.materials);
+  const scene={...E,cam:t.camera,fin:{...E.fin,mats:shown,mode:'view',surf:null},
+   fur:{...E.fur,ghost:null,sel:null}};
+  const btn=(key,label,text,extra='')=>`<button type="button" data-w1dv="${key}" aria-label="${label}" ${extra}>${text}</button>`;
+  const mobile=matchMedia('(max-width:700px)').matches;
+  const title=esc(name(t)),position=`${t.index+1}/${t.ids.length}`;
+  const nameWithPosition=`<span>${title}</span><span>${position}${mobile?(t.compact?' ⌃':' ⌄'):''}</span>`;
+  return `<div class="w1dv-layout">
+  <section class="w1dv-stage" aria-label="Предпросмотр дизайна">
+   <div class="w1dv-toolbar"><b>3D</b><div class="w1dv-select" role="group" aria-label="Сравнение отделки">
+    ${btn('before','До: моя комната','До · моя комната',`aria-pressed="${t.compare}"`)}
+    ${btn('after','После','После',`aria-pressed="${!t.compare}"`)}
+   </div><div class="w1dv-zoom">${btn('zoom-out','Уменьшить','−')}${btn('zoom-in','Увеличить','+')}</div></div>
+   <div class="plan">${isoFur(scene)}</div>
+  </section>
+  <aside class="w1dv-panel" aria-label="Варианты дизайна" ${mobile&&t.compact?'data-compact':''}>
+   <h2>Примерка дизайна</h2><div class="w1dv-nav">
+    ${btn('prev','Предыдущий дизайн','‹',t.index===0?'disabled':'')}
+    ${mobile?btn('compact',`${t.compact?'Развернуть варианты':'Свернуть варианты'}: ${title}, ${position}`,nameWithPosition,`class="w1dv-name" aria-expanded="${!t.compact}" title="${title}"`):`<p class="w1dv-name" role="status" title="${title}">${nameWithPosition}</p>`}
+    ${btn('next','Следующий дизайн','›',t.index===t.ids.length-1?'disabled':'')}
+   </div><div class="w1dv-more">
+    <p role="status">${t.compare?'Показана исходная отделка.':'Показана новая отделка. Комната ещё не изменилась.'}</p>
+    ${t.result.warning?`<p role="status">${esc(t.result.warning)}</p>`:''}
+    ${btn('apply','Применить дизайн','Применить дизайн',`class="btn pri" ${t.compare?'disabled':''}`)}
+    ${btn('leave','Выйти из примерки','Выйти из примерки','class="btn"')}
+   </div>
+  </aside></div>`;
+ }
+ function mountSize(){
+  const layout=document.querySelector('#ui .w1dv-layout');
+  if(layout){
+   const ui=document.getElementById('ui');
+   layout.style.setProperty('--w1dv-top',`${layout.getBoundingClientRect().top-ui.getBoundingClientRect().top}px`);
+  }
+ }
+ function planNotice(E){
+  return pending&&belongs(pending,E)?'<p class="w1dv-plan" role="status">Завершите планировку, затем откройте «Отделку» для примерки дизайна.</p>':'';
+ }
+ function matchAt(items,index,name){
+  if(index!=null&&items[index]?.name===name)return Number(index);
+  const hits=items.map((item,i)=>item.name===name?i:-1).filter(i=>i>=0);
+  return hits.length===1?hits[0]:-1;
+ }
+ function missingRoom(){
+  S.page='objects';render();
+  const msg=document.createElement('p');
+  msg.className='status';msg.setAttribute('role','alert');
+  msg.textContent='Не удалось найти выбранную комнату. Выберите её заново в каталоге.';
+  document.querySelector('#ui .pg')?.prepend(msg);
+  canonical();
+  return true;
+ }
+ function canonical(){
+  window.roW1VariantsCanonical();
+ }
+ function route(q){
+  const id=q.get('design'),mode=q.get('mode'),token=q.get('entry');
+  const designs=window.RO_W1_DSG;
+  const ids=[...new Set(q.getAll('variant'))].filter(key=>designs?.[key]?.type===designs?.[id]?.type);
+  if(!designs?.[id]||!ids.includes(id)||!['new','apply'].includes(mode))return missingRoom();
+  if(S.auth!=='user')guestForVariants();
+  if(S.page==='editor'&&S.E.saving===true&&S.E.closed)syncRoom(S);
+  const resume=mode==='new'&&token?S.objs.findIndex(o=>o.rooms?.some(r=>r.designEntry===token)):-1;
+  const on=q.get('obj')||'Моя квартира',rn=q.get('room')||'Комната';
+  let oi=resume>=0?resume:matchAt(S.objs,q.get('objIndex'),on);
+  if(oi<0&&q.get('newobj')==='1'&&(!S.anon||!S.objs.length)){
+   const [series,variation]=(q.get('apt')||'').split('|');
+   const rooms=series&&APT.some(a=>a[0]===series)?aptRooms(series,variation):[];
+   S.objs.push({name:on,rooms});oi=S.objs.length-1;
+  }
+  if(oi<0)return missingRoom();
+  const rooms=S.objs[oi].rooms;
+  if(mode==='new'){
+   let ri=resume>=0?rooms.findIndex(r=>r.designEntry===token):-1;
+   if(ri<0){
+    if(S.anon&&rooms.length>=10)return missingRoom();
+    let title=rn;
+    for(let i=2;rooms.some(r=>r.name===title);i++)title=rn+' '+i;
+    const room=window.roW1Room(id,title);
+    room.designEntry=token;
+    rooms.push(room);ri=rooms.length-1;
+   }
+   loadRoom(S,oi,ri);S.rmenu=false;S.E.sheet=null;
+   render();siteSave(true);canonical();return true;
+  }
+  const ri=matchAt(rooms,q.get('roomIndex'),rn);
+  if(ri<0)return missingRoom();
+  const room=rooms[ri],same=S.page==='editor'&&currentRoom(S.E)===room;
+  if(!same)loadRoom(S,oi,ri);
+  const E=S.E,spec={id,ids,room,roomKey:roomKey(room)};
+  if(!E.closed||E.pts.length<3){
+   pending=spec;
+   E.stage='plan';E.status='Сначала завершите планировку, затем откройте «Отделку» для примерки дизайна.';
+   E.rtab='params';if(S.dev==='m')E.sheet='params';
+  }else begin(spec,E);
+  render();canonical();mountSize();return true;
+ }
+ function finishHistory(E,state){
+  const {fm,idsg}=JSON.parse(state);
+  E.fin.mats=fm;E.fin.dsg=idsg;
+  finishOnly(E);
+ }
+ function resumeView(E){
+  if(!resumeViews.has(E))return false;
+  resumeViews.delete(E);return true;
+ }
+ function guard(action,data){
+  if(!current()&&!pending)return false;
+  if(action==='stage'&&+data.s===1)return false;
+  if((action==='room-go'||action==='room-open')&&Number(data.i)===S.E.ref?.[1]&&S.cur===S.E.ref?.[0])return false;
+  return ['stage','room-go','room-open','room-add','ro-gnew','ro-w8-new','nav','login-open','undo','redo','hist-go','hist-redo','ai-send','ai-opt'].includes(action);
+ }
+ function install(){
+  const baseAct=act;
+  act=function(action,el,ev){
+   const data=el?.dataset||{};
+   if(current()&&action==='stage'&&+data.s===1)return;
+   if(current()&&['room-go','room-open'].includes(action)&&!guard(action,data)){S.rmenu=false;render();return}
+   if(guard(action,data)){leave(()=>act(action,el));return}
+   const result=baseAct.apply(this,arguments);
+   if(pending&&S.page==='editor'&&belongs(pending,S.E)&&S.E.stage==='finish'&&S.E.closed){
+    begin(pending,S.E);render();canonical();
+   }
+   return result;
+  };
+  const baseRender=render;
+  render=function(){
+   const result=baseRender.apply(this,arguments);
+   mountSize();return result;
+  };
+  addEventListener('resize',mountSize);
+ }
+ addEventListener('click',e=>{
+  const button=e.target.closest?.('[data-w1dv]');
+  if(button&&current()){e.preventDefault();e.stopImmediatePropagation();command(button.dataset.w1dv);return}
+  if(!current()&&!pending)return;
+  const node=e.target.closest?.('[data-w10],[data-act]');
+  if(!node)return;
+  const action=node.dataset.act,data=node.dataset,w10=data.w10||'';
+  const switchesRoom=/^(oroom:|nroom:|o2add$|nadd$|take$)/.test(w10);
+  if(action==='stage'&&+data.s===1&&current()){e.stopImmediatePropagation();return}
+  if(switchesRoom||guard(action,data)){
+   e.preventDefault();e.stopImmediatePropagation();
+   leave(()=>node.click());
+  }
+ },true);
+ addEventListener('keydown',e=>{
+  const dialog=document.querySelector('.w1dv-exit[open]');
+  if(e.key==='Escape'&&dialog){e.preventDefault();e.stopImmediatePropagation();dialog.close()}
+ },true);
+ // Wait until the stock editor and its add-ons have installed their action wrappers.
+ addEventListener('DOMContentLoaded',()=>queueMicrotask(install),{once:true});
+ window.roW1VariantsLeave=leave;
+ return {current,page,route,finishHistory,planNotice,resumeView};
+})();
+<%/script>
+<style id="ro-w8-6-wait">html.ro-w8-wait #ui{visibility:hidden!important}</style><script id="ro-w8-6-wait-js">(function(){try{if(localStorage.getItem('ro-w8-goobj')==='1'&&/^#\/objects/.test(top.location.hash||'')){document.documentElement.classList.add('ro-w8-wait');setTimeout(function(){document.documentElement.classList.remove('ro-w8-wait')},1500)}}catch(e){}})();<%/script><style id="ro-pm5-css">html.ro-pm5-ptr .ro-pm5-nofv{outline:none!important}:is(form.search,form.gsearch,.sfield){cursor:text;touch-action:manipulation!important}:is(form.search,form.gsearch,.sfield) input{-webkit-user-select:text!important;user-select:text!important;touch-action:manipulation!important;font-size:16px!important}:is(form.search,form.gsearch,.sfield) :is(.sic,[data-icon="search"],ui-icon[name="search"],svg.icon){pointer-events:none!important}</style><script id="ro-pm5-js">
 /* PM-5: фокус после мыши/пальца без обводки; короткая подсказка поиска на телефоне; пустая отправка помощника */
 (function(){if(window.__roPm5)return;window.__roPm5=1;var H=document.documentElement;
 function ptr(){if(!H.classList.contains('ro-pm5-ptr'))H.classList.add('ro-pm5-ptr')} /* ro-w3-22 */function kb(e){if(e.key==='Tab'||e.key.indexOf('Arrow')===0){H.classList.remove('ro-pm5-ptr');document.querySelectorAll('.ro-pm5-nofv').forEach(function(x){x.classList.remove('ro-pm5-nofv')})}}
@@ -26652,7 +26962,7 @@ const histPush=(E,x)=>{if(typeof AI_ON!=='undefined'&&AI_ON)x.ai=1;E.hist.push(x
 const commit=(E,label)=>{histPush(E,{t:Date.now(),s:snap(E),label});E.fut=[];autosave(E)};
 let svT=0;
 function syncRoom(s){
- const E=s.E;if(!E.ref||!s.objs[E.ref[0]]||!E.closed)return;
+ const E=s.E;if(designVariants.current(E))return;if(!E.ref||!s.objs[E.ref[0]]||!E.closed)return;
  const o=s.objs[E.ref[0]],r=o.rooms[E.ref[1]];if(!r)return;
  s.activeRef=[...E.ref];
  r.st=Math.max(r.st||0,E.stage==='plan'?1:2);r.stage=E.stage;
@@ -26691,6 +27001,9 @@ function loadRoom(s,oi,ri){
  if(r.hist)E.hist=JSON.parse(r.hist);if(r.fut)E.fut=JSON.parse(r.fut);
  if(r.chat)E.chat=JSON.parse(r.chat);if(r.rtab)E.rtab=r.rtab;
  E.fin.mode='view';E.fin.zform=null;E.fin.zerrs={};
+ if(r.st===0&&!r.pts){
+  E.mode='own';E.closed=false;E.pts=[];E.ops=[];E.cnt={win:0,door:0,niche:0};E.stage='plan';
+ }
 }
 /* When a wall is picked for a new opening, place it in the first free spot from the middle so «Добавить» works without typing. */
 function autoOff(E,f){if(f.off!==''&&f.off!=null)return;const L=wlen(E,+f.wall),w=N(f.w);if(!(w>0&&w<=L))return;
@@ -26786,8 +27099,8 @@ function histHTML(){
  h+=F.slice().reverse().map((f,j)=>row(f.label,f.t,'Вернуть','hist-redo',j+1,'fu',f.ai)).join(''); /* «Сейчас» наверху, отменённые — внизу */
  return `<ol class="hl">${h}</ol>`;
 }
-function undo(E){if(!E.hist.length){E.status='Отменять нечего.';return}E.fit=true;const h=E.hist.pop(),hx=h.x?cpSwap(S,E,h.x):undefined;E.fut.push({t:h.t,s:snap(E),label:h.label,ai:h.ai,x:hx});load(E,h.s);if(E.fin)delete E.fin.roWallNote;autosave(E);E.status=`Отменено: ${h.label}.`;E.saved=''}
-function redo(E){if(!E.fut.length){E.status='Повторять нечего.';return}E.fit=true;const f=E.fut.pop(),fx2=f.x?cpSwap(S,E,f.x):undefined;histPush(E,{t:f.t,s:snap(E),label:f.label,ai:f.ai,x:fx2});load(E,f.s);if(E.fin)delete E.fin.roWallNote;autosave(E);E.status=`Возвращено: ${f.label}.`;E.saved=''}
+function undo(E){if(!E.hist.length){E.status='Отменять нечего.';return}E.fit=true;const h=E.hist.pop(),hx=h.x?cpSwap(S,E,h.x):undefined;E.fut.push({t:h.t,s:snap(E),label:h.label,ai:h.ai,x:hx,finishOnly:h.finishOnly});if(h.finishOnly)designVariants.finishHistory(E,h.s);else{load(E,h.s);if(E.fin)delete E.fin.roWallNote;autosave(E)}E.status=`Отменено: ${h.label}.`;E.saved=''}
+function redo(E){if(!E.fut.length){E.status='Повторять нечего.';return}E.fit=true;const f=E.fut.pop(),fx2=f.x?cpSwap(S,E,f.x):undefined;histPush(E,{t:f.t,s:snap(E),label:f.label,ai:f.ai,x:fx2,finishOnly:f.finishOnly});if(f.finishOnly)designVariants.finishHistory(E,f.s);else{load(E,f.s);if(E.fin)delete E.fin.roWallNote;autosave(E)}E.status=`Возвращено: ${f.label}.`;E.saved=''}
 /* Проёмы привязаны к номеру стены и отступу от её начала. Когда порядок точек меняется (разворот, удаление точки или стены), привязка пересчитывается; проёмы исчезнувших стен убираются. */
 const drawing=E=>E.phase==='create'||!E.closed;
 /* В сохранённой комнате отделка привязана к номеру стены так же, как проёмы: при перенумерации стен она переезжает вместе с ними. */
@@ -27163,8 +27476,8 @@ function rmItems(E,o,isEst,eAll,curI){const rl=o.rooms,stN={plan:'Планиро
   h+=it(i,r.name,sub,pts.length>2?thumb(pts,36,36,ref):'',!eAll&&i===curI,false)});
  return h}
 function editorPage(){
- const E=S.E,mob=S.dev==='m',o=S.objs[S.cur];
- const stages=`<div class="stages">${['Планировка','Отделка','Мебель','Смета'].map((t,i)=>`<button type="button" class="stg" data-act="stage" data-s="${i}" ${i===({plan:0,finish:1,fur:2,est:3}[E.stage])?'aria-current="step"':''} ${E.phase==='create'&&i>0&&!E.closed?'disabled':''}>${t}</button>`).join('')}</div>`;
+ const E=S.E,mob=S.dev==='m',o=S.objs[S.cur],trial=designVariants.current(E);
+ const stages=`<div class="stages">${['Планировка','Отделка','Мебель','Смета'].map((t,i)=>`<button type="button" class="stg" data-act="stage" data-s="${i}" ${i===({plan:0,finish:1,fur:2,est:3}[trial?'finish':E.stage])?'aria-current="step"':''} ${E.phase==='create'&&i>0&&!E.closed?'disabled':''}>${t}</button>`).join('')}</div>`;
  const tabs=`<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="${E.rtab==='params'}" data-act="rt-p">${I('params')}Параметры</button><button type="button" role="tab" aria-selected="${E.rtab==='ai'}" data-act="rt-a">${I('ai')}ИИ-помощник</button></div>`;
  const rname=E.phase==='create'?String(E.nameDraft??'').trim():E.name;
  const rlist=E.phase==='edit'&&E.ref&&o&&o.rooms.length>0?o.rooms:null,stN={plan:'Планировка',finish:'Отделка',fur:'Мебель',est:'Смета'},isEst=E.stage==='est',eAll=isEst&&E.est.room==null&&!!(rlist&&rlist.length),curI=isEst&&E.est.room!=null?E.est.room:(E.ref?E.ref[1]:-1),rlab=eAll?'Все комнаты':(rlist&&rlist[curI]?rlist[curI].name:rname);
@@ -27172,9 +27485,11 @@ function editorPage(){
  const bk=false/* W1-45: «Назад» в конструкторе убран (Алина 08:30, п.8) */?`<button type="button" class="ro-w1-bk" aria-label="Назад к ${window.roW1Back.kind==='design'?'интерьеру':'товару'}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Назад</span></button>`:'';
  const wideRoomSwitch=innerWidth>=1024;
  const top=`<div class="sub${wideRoomSwitch?' ro-w8-26-row':''}${bk?' ro-w1-hasbk':''}"><div class="in">${!wideRoomSwitch?(bk?`<div class="ro-w1-bkrow">${bk}${crumb}</div>`:crumb)+stages:bk+stages+crumb}</div></div>`;
- if(!mob)return `${top}<div class="ed"><div class="grid-c"><aside class="pan" aria-label="Инструменты"><p class="ptitle">${I('tools')}Инструменты</p>${toolsHTML()}</aside><section class="ctr">${centerHTML()}</section><aside class="pan">${tabs}${E.rtab==='ai'?chatHTML():paramsHTML()}</aside></div></div>`;
+ if(trial)return top+designVariants.page(E,trial);
+ const notice=designVariants.planNotice(E);
+ if(!mob)return `${top}${notice}<div class="ed"><div class="grid-c"><aside class="pan" aria-label="Инструменты"><p class="ptitle">${I('tools')}Инструменты</p>${toolsHTML()}</aside><section class="ctr">${centerHTML()}</section><aside class="pan">${tabs}${E.rtab==='ai'?chatHTML():paramsHTML()}</aside></div></div>`;
  const sh=E.sheet,title={tools:'Инструменты',params:'Параметры',ai:'ИИ-помощник',hist:'История изменений',filters:'Категории и фильтры'}[sh];
- return `${top}<div class="ed"><section class="ctr">${centerHTML()}</section></div>
+ return `${top}${notice}<div class="ed"><section class="ctr">${centerHTML()}</section></div>
  ${sh?`<section class="sheet${E.kb?' kb':''}${E.phase==='create'&&sh==='tools'?' crt':''}" aria-label="${title}"><div class="sh"><h3>${title}</h3><button type="button" class="icb" style="border:0" data-act="sheet-x" aria-label="Закрыть панель">${I('x')}</button></div>${sh==='tools'?toolsHTML():sh==='filters'?toolsHTML()+filterApply():sh==='ai'?chatHTML():sh==='hist'?histHTML():paramsHTML()}</section>`:''}
  ${E.kb?`<div class="kbd" aria-hidden="true">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k=>`<span class="${k===','||k==='⌫'?'fn':''}">${k}</span>`).join('')}</div>`:''}
  <nav class="mbar" aria-label="Панели"><button type="button" data-act="sheet-tools" aria-expanded="${sh==='tools'}">${I('tools')}Инструменты</button><button type="button" data-act="sheet-params" aria-expanded="${sh==='params'}">${I('params')}Параметры</button><button type="button" data-act="sheet-ai" aria-expanded="${sh==='ai'}">${I('ai')}ИИ-помощник</button></nav>`}
@@ -29103,8 +29418,8 @@ function faceWall(E,i){if(!(i<E.pts.length))return;const c=E.cam||(E.cam={yaw:45
 function isoSVG(){return roomIso(S.E,{})}
 function isoFin(){return roomIso(S.E,{mats:true,click:true})}
 const corners=it=>{const [fw,fd]=fp(it),cx=it.x+fw/2,cy=it.y+fd/2,r=it.rot*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[[-it.w/2,-it.d/2],[it.w/2,-it.d/2],[it.w/2,it.d/2],[-it.w/2,it.d/2]].map(p=>[cx+p[0]*c-p[1]*s,cy+p[0]*s+p[1]*c])};
-function isoFur(){
- const E=S.E,F=E.fur;
+function isoFur(E=S.E){
+ const F=E.fur;
  return roomIso(E,{mats:true,extra:(C,pts)=>{
   const items=furZOrder(F.items.concat(F.ghost?[F.ghost]:[]).slice().sort((a,c)=>(c.flat-a.flat)||(C.dep(a.x+fp(a)[0]/2,a.y+fp(a)[1]/2)-C.dep(c.x+fp(c)[0]/2,c.y+fp(c)[1]/2))));
   return items.map(it=>{
@@ -29137,14 +29452,14 @@ document.addEventListener('pointerup',()=>{
  NOCLK=Date.now();if(!d.moved){furAct('u-rot',{id:d.it.id});render();return}render()});
 let DC=null;const CPT=new Map();
 /* Масштаб 3D: колесо мыши или два пальца, приближение идёт к точке под указателем. Вращение — одним пальцем или мышью. */
-const camZoom=(cx,cy,f)=>{const E=S.E,c=E.cam||(E.cam={yaw:45,pitch:30}),C=cam3(E),v=C.vb,v0=C.v0,z0=Math.max(1,Math.min(4,c.z||1)),z=Math.max(1,Math.min(4,z0/f));if(Math.abs(z-z0)<1e-4)return;const r=z0/z,mx=v0[2]/2*(1-1/z),my=v0[3]/2*(1-1/z);c.z=z;c.ox=Math.max(-mx,Math.min(mx,cx-(cx-(v[0]+v[2]/2))*r-(v0[0]+v0[2]/2)));c.oy=Math.max(-my,Math.min(my,cy-(cy-(v[1]+v[3]/2))*r-(v0[1]+v0[3]/2)));rafRender()};
+const camZoom=(cx,cy,f)=>{const E=S.E,trial=designVariants.current(E),c=trial?.camera||E.cam||(E.cam={yaw:45,pitch:30}),C=cam3({...E,cam:c}),v=C.vb,v0=C.v0,z0=Math.max(1,Math.min(4,c.z||1)),z=Math.max(1,Math.min(4,z0/f));if(Math.abs(z-z0)<1e-4)return;const r=z0/z,mx=v0[2]/2*(1-1/z),my=v0[3]/2*(1-1/z);c.z=z;c.ox=Math.max(-mx,Math.min(mx,cx-(cx-(v[0]+v[2]/2))*r-(v0[0]+v0[2]/2)));c.oy=Math.max(-my,Math.min(my,cy-(cy-(v[1]+v[3]/2))*r-(v0[1]+v0[3]/2)));rafRender()};
 document.addEventListener('wheel',ev=>{const sv=ev.target.closest&&ev.target.closest('svg[data-cam]');if(!sv)return;ev.preventDefault();const q=svgPt(sv,ev);camZoom(q.x,q.y,Math.exp(ev.deltaY*(ev.ctrlKey?.012:.0025)))},{passive:false});
-document.addEventListener('pointerdown',ev=>{const sv=ev.target.closest&&ev.target.closest('svg[data-cam]');if(!sv)return;if(ev.isPrimary)CPT.clear();/* W1-55 */CPT.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});const c=S.E.cam||(S.E.cam={yaw:45,pitch:30});
+document.addEventListener('pointerdown',ev=>{const sv=ev.target.closest&&ev.target.closest('svg[data-cam]');if(!sv)return;if(ev.isPrimary)CPT.clear();/* W1-55 */CPT.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});const c=designVariants.current()?.camera||S.E.cam||(S.E.cam={yaw:45,pitch:30});
  if(CPT.size===2){const [a,b]=[...CPT.values()];DC={pinch:true,d:Math.hypot(a.x-b.x,a.y-b.y),moved:true};return}
  DC={x:ev.clientX,y:ev.clientY,yaw:c.yaw,pitch:c.pitch,moved:false}});
 document.addEventListener('pointermove',ev=>{if(CPT.has(ev.pointerId))CPT.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});if(!DC)return;
  if(DC.pinch){if(CPT.size<2)return;const sv=document.querySelector('#ui svg[data-cam]'),[a,b]=[...CPT.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(!sv||!d)return;const m=svgPt(sv,{clientX:(a.x+b.x)/2,clientY:(a.y+b.y)/2});camZoom(m.x,m.y,DC.d/d);DC.d=d;return}
- const dx=ev.clientX-DC.x,dy=ev.clientY-DC.y;if(!DC.moved&&Math.abs(dx)+Math.abs(dy)<5)return;DC.moved=true;const c=S.E.cam;c.yaw=((DC.yaw+dx*.5)%360+360)%360;c.pitch=Math.max(12,Math.min(75,DC.pitch+dy*.3));rafRender()});
+ const dx=ev.clientX-DC.x,dy=ev.clientY-DC.y;if(!DC.moved&&Math.abs(dx)+Math.abs(dy)<5)return;DC.moved=true;const c=designVariants.current()?.camera||S.E.cam;c.yaw=((DC.yaw+dx*.5)%360+360)%360;c.pitch=Math.max(12,Math.min(75,DC.pitch+dy*.3));rafRender()});
 const camEnd=ev=>{CPT.delete(ev.pointerId);if(!DC)return;if(DC.moved)NOCLK=Date.now();if(!DC.pinch||CPT.size<2)DC=null};
 document.addEventListener('pointerup',camEnd);document.addEventListener('pointercancel',camEnd);
 
@@ -31935,6 +32250,9 @@ fit=function(){const w=$('#wrap'),u=$('#ui');if(!w||!u)return;const W=w.clientWi
   u.style.width=W+'px';u.style.transform='scale('+sc+')';u.style.marginLeft=Math.max(0,(w.clientWidth-W*sc)/2)+'px';u.style.height=Math.ceil(innerHeight/sc)+'px';w.style.height=innerHeight+'px'};
 addEventListener('resize',()=>fit());
 const pathOf=()=>S.page==='gate'?'/ctor':S.page==='objects'?'/objects':'/room/'+(S.E&&S.E.ref?S.E.ref.join('-'):'new')+'/'+((S.E&&S.E.stage)||'plan');
+window.roW1VariantsCanonical=()=>{
+ lastPath=pathOf();post({type:'url',path:lastPath,replace:true});
+};
 /* общий счётчик корзины в шапке конструктора */
 function badge(){
   const btns=[...document.querySelectorAll('#ui header .ut,#ui header .icb')].filter(b=>/Корзина/.test(b.textContent+' '+(b.getAttribute('aria-label')||'')));
@@ -31993,6 +32311,7 @@ function applyFinRet(path){
  }catch(e){}
 }
 function route(path,q,under,w8Entry){
+  if(path==='/objects'&&q.get('variants')==='1')return designVariants.route(q);
   if(window.roW1Entry&&window.roW1Entry(path,q))return;
   lastR=path;
   const full=path+(q.toString()?'?'+q:'');
@@ -33125,6 +33444,7 @@ html body #ui.dev-m section.sheet .pcard.cv .cv-a{margin-top:12px}
    E.status=ex>0?'Интерьер применён. Стены '+E.pts.map(function(p,i){return i}).filter(function(i){return !nm['w'+i].base}).map(function(i){return i+1}).join(', ')+' без покрытия – выберите для них покрытие.':'Интерьер применён. Чтобы вернуть как было, нажмите «Отменить действие».';autosave(E)}
   else E.status='Примерка интерьера отменена. Комната не изменилась.';if(S.dev==='m')E.sheet=null}
  window.roW1DsgStart=dsgStart;
+ window.roW1DesignMats=dsgMats;
  /* W1-41: интерьер на «Вся комната» – данные для API (DSG – здесь) */
  window.roW1IntData=function(){return DSG};
  /* автосохранение во время примерки пишет прежнюю отделку */
@@ -34235,6 +34555,7 @@ html body #ui#ui:not(#ro-w6-a):not(#ro-w6-b):not(#ro-w6-c):not(#ro-w6-d):not(#ro
   return !!(o&&o.name==='Квартира на улице Мира'&&Array.isArray(o.rooms)&&o.rooms.length===3&&o.rooms.every(function(r){
    return r&&Object.keys(r).every(function(k){return ['name','key','area','st'].indexOf(k)>=0})}));
  }
+ window.guestForVariants=guest;
  function guest(){
   var u=null,d=null;try{u=JSON.parse(localStorage.getItem('ro-user')||'null');d=JSON.parse(localStorage.getItem('remonline-site-v1')||'null')}catch(x){}
   if(u&&u.phone){S.auth='user';S.anon=false;return}
@@ -39313,6 +39634,8 @@ html body #ui .ro-w11-red.w10opdel{align-self:flex-start}
  function set3(E){E.view='3d';face(E)}
  function selKey(E){try{var F=E.fin||{},U=E.fur||{},s=E.sel||{};return E.stage+'|'+(E.stage==='finish'?F.surf:E.stage==='plan'?(s.t||'')+':'+(s.id!=null?s.id:s.i):E.stage==='fur'?U.sel:'')}catch(x){return ''}}
  function pre(){var E=ed();if(!E){LE=null;return}
+  if(designVariants.current(E))return;
+  if(designVariants.resumeView(E)){INT=false;BLK=false;TMP=tmp(E);LE=E;LST=E.stage;LSK=selKey(E);LV=E.view;return}
   if(VW==null)VW=E.view==='3d'?'3d':'2d';
   var t=tmp(E),fresh=E!==LE||E.stage!==LST;
   if(fresh){if(!t){if(VW==='3d'&&can3d(E))set3(E);else if(VW==='2d')E.view='2d'}}
@@ -41192,6 +41515,50 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
   box-sizing: border-box;
 }
 </style>
+
+<style id="ro-w1-design-variants-css">
+#ui .w1dv-panel{background:#fff;color:#152a4b;padding:16px;display:grid;gap:12px;align-content:start}
+#ui .w1dv-panel h2{font-size:18px;line-height:24px;margin:0}
+#ui .w1dv-panel p{font-size:14px;line-height:20px;margin:0;color:#566273}
+#ui .w1dv-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}
+#ui .w1dv-nav>button,#ui .w1dv-zoom>button{height:44px;min-width:44px;border:1px solid #c8d6db;border-radius:12px;background:#fff;color:#152a4b;font-size:20px;cursor:pointer}
+#ui .w1dv-nav>button:disabled{opacity:.42;cursor:default}
+#ui .w1dv-nav .w1dv-name{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 6px;font:700 14px/18px Manrope,system-ui,sans-serif;background:#e8f3f4;color:#006b79;min-width:0}
+#ui .w1dv-name>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#ui .w1dv-name>span:last-child{flex:none;white-space:nowrap}
+#ui .w1dv-panel[data-compact] .w1dv-more{display:none}
+#ui .w1dv-more{display:grid;gap:8px}
+#ui .w1dv-stage .w1dv-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;padding:4px 0}
+#ui .w1dv-toolbar>b{font-size:15px}
+#ui .w1dv-select{display:inline-flex;gap:2px;border-radius:12px;padding:3px;background:#fff}
+#ui .w1dv-select>button{min-height:38px;border:0;border-radius:9px;background:#fff;padding:0 8px;font:700 13px/18px Manrope,system-ui,sans-serif;color:#152a4b;cursor:pointer}
+#ui .w1dv-select>button[aria-pressed=true]{background:#006b79;color:white}
+#ui .w1dv-zoom{margin-left:auto;display:flex;gap:6px}
+#ui .w1dv-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,310px);gap:16px;padding:12px 16px;max-width:1440px;margin:auto}
+#ui .w1dv-stage{min-width:0;background:#edf4f5;border-radius:16px;padding:8px;display:flex;flex-direction:column}
+#ui .w1dv-stage .plan{position:relative;min-height:0;flex:1;touch-action:none;overflow:hidden;background:transparent}
+#ui .w1dv-plan{margin:6px 16px;font-size:14px;line-height:20px;color:#566273}
+#ui .w1dv-stage .plan>svg[data-cam]{display:block;width:100%;height:100%;min-height:0}
+#ui .w1dv-layout .w1dv-stage{height:clamp(340px,calc(100dvh - 176px),820px)}
+#ui .w1dv-layout>.w1dv-panel{border:1px solid #dce4e8;border-radius:16px;align-self:start}
+#ui .w1dv-layout>.w1dv-panel .w1dv-name{cursor:default}
+dialog.w1dv-exit{max-width:min(390px,calc(100vw - 32px));box-sizing:border-box;border:1px solid #dce4e8;border-radius:16px;padding:20px;color:#152a4b}
+dialog.w1dv-exit::backdrop{background:#152a4b66}
+dialog.w1dv-exit h2{font-size:18px;margin:0 0 8px}
+dialog.w1dv-exit p{margin:0 0 16px}
+dialog.w1dv-exit div{display:grid;gap:8px}
+@media(max-width:700px){
+ #ui .w1dv-layout{display:flex;flex-direction:column;gap:0;padding:4px 8px 0;height:calc(100% - var(--w1dv-top,112px));min-height:0}
+ #ui .w1dv-layout .w1dv-stage{height:auto;flex:1;min-height:100px}
+ #ui .w1dv-layout>.w1dv-panel{width:100%;padding:8px;box-sizing:border-box;gap:8px;max-height:44dvh;overflow:auto}
+ #ui .w1dv-panel .w1dv-name{cursor:pointer}
+ #ui .w1dv-name>span:first-child{white-space:nowrap}
+ #ui .w1dv-panel h2{display:none}
+ #ui .w1dv-stage .w1dv-toolbar{gap:5px}
+ #ui .w1dv-select>button{padding:0 6px}
+}
+</style>
+
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
@@ -49864,8 +50231,15 @@ function openOver(um,accPath){
   setWhere('account');
 }
 function closeOver(){const u=overMod;if(!u)return null;overMod=null;const f=frames.account;if(f){f.classList.remove('ro-over');f.hidden=true;post('account',{type:'overlay',on:false})}if(!RO.user)broadcast({type:'login:closed'},'account');return u}
+let variantNavDepth=0;
 function apply(hash,opts={}){
-  lastApplied=hash;
+  if(!opts.fromModule&&curMod==='ctor'&&hash!==lastApplied&&location.hash===hash){
+    const from=lastApplied,fromDepth=variantNavDepth;
+    const backBy=opts.back&&typeof history.state?.i==='number'?fromDepth-depth():0;
+    const keep=()=>{if(backBy)history.go(backBy);else history.replaceState({i:fromDepth},'',from)};
+    if(frames.ctor?.contentWindow.roW1VariantsLeave?.(()=>apply(hash,opts),keep))return;
+  }
+  lastApplied=hash;variantNavDepth=depth();
   const prevRoute=RO.route;
   let {path,q}=parse(hash), mod=moduleOf(path);
   if(mod==='info404'){mod='info';path='/404'}
@@ -49894,6 +50268,7 @@ function apply(hash,opts={}){
 }
 function nav(hash,opts={}){
   if(!hash)return; if(!hash.startsWith('#'))hash='#'+hash;
+  if(curMod==='ctor'&&!opts.fromModule&&hash!==lastApplied&&frames.ctor?.contentWindow.roW1VariantsLeave?.(()=>nav(hash,opts)))return;
   if(hash!==location.hash){try{opts.replace?history.replaceState({i:depth()},'',hash):history.pushState({i:depth()+1},'',hash)}catch(e){location.hash=hash;return}}
   apply(hash,opts);
 }
