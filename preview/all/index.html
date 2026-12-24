@@ -8873,6 +8873,9 @@ window.RO_UNPAID=function(){try{var a=JSON.parse(localStorage.getItem('remonline
 (function(){ if(window.parent===window)return;
 const post=RO_POST;
 window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href');
+  if(href==='#ctor-objects'){
+    e.preventDefault();e.stopImmediatePropagation();post({type:'nav',path:'/ctor'});return;
+  } /* W8-27: обычный вход в редактор */
   let dest=homeDestinations[href];
   if(href==='#new-room'&&/Создать комнату/.test(a.textContent)){e.preventDefault();e.stopImmediatePropagation();post({type:'nav',path:'/ctor?new=room'});return} /* 23.11: «Создать комнату» – гость без объекта: «Создайте свой интерьер»; есть объект – «Мои объекты» с окном новой комнаты */
   if(href==='#projects')dest=constructorPage+'#obj-one';
@@ -10015,28 +10018,51 @@ html body :is(button,.button,a).ro-card-try:active:not(:disabled):not([aria-disa
 html body :is(button,.button,a).ro-card-try:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){outline:2px solid #0FA3AE!important;outline-offset:2px!important}
 html body :is(button,.button,a).ro-card-try:is(:disabled,[aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;border-color:#DCE9EC!important;color:#8FAEB4!important;opacity:1!important;cursor:default!important}
 </style>
-<style id="ro-w4-36">
+<style id="ro-w4-41">
 @layer ro-w4-36 {
-
-:is(#design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try]):not(:disabled, [aria-disabled="true"]) {
-  background: #F4F9FA !important;
-  border: 1px solid #BCDDE2 !important;
-  color: #006B79 !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  filter: none !important;
-}
-@media (hover: hover) {
-  :is(#design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try]):not(:disabled, [aria-disabled="true"]):hover {
-    background-color: #EAF4F6 !important;
-    border-color: #7FB9C2 !important;
+  #design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try]:not(:disabled, [aria-disabled="true"]) {
+    --ro-try-fill: #13B4D3;
+    --ro-try-hover: #0FA5C3;
+    --ro-try-active: #0C94B0;
+    background-color: var(--ro-try-fill) !important;
+    background-image: linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 52%) !important;
+    background-origin: padding-box !important;
+    background-clip: padding-box !important;
+    background-repeat: no-repeat !important;
+    border-color: var(--ro-line) !important;
+    color: var(--ro-ink) !important;
+    font-weight: var(--ro-btn-weight, 600) !important;
+    box-shadow: var(--ro-shadow-primary, 0 1px 2px rgba(21,42,75,.10), 0 2px 6px -2px rgba(16,140,150,.22)) !important;
+    text-shadow: none !important;
+    filter: none !important;
   }
-}
-:is(#design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try]):not(:disabled, [aria-disabled="true"]):active {
-  background-color: #E2F1F3 !important;
-  border-color: #7FB9C2 !important;
-}
-:is(#design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try])::before { content: none !important; }
+  @media (hover: hover) {
+    #design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try]:not(:disabled, [aria-disabled="true"]):hover {
+      background-color: var(--ro-try-hover) !important;
+      background-image: linear-gradient(180deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 52%) !important;
+      border-color: var(--ro-line-hover) !important;
+    }
+  }
+  #design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try]:not(:disabled, [aria-disabled="true"]):active {
+    background-color: var(--ro-try-active) !important;
+    background-image: none !important;
+    border-color: var(--ro-line-hover) !important;
+    box-shadow: inset 0 1px 2px rgba(10,80,90,.25) !important;
+  }
+  #design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try]:not(:disabled, [aria-disabled="true"]):focus-visible {
+    box-shadow: none !important;
+  }
+  #design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try]:is(:disabled, [aria-disabled="true"]) {
+    background-color: var(--ro-wash) !important;
+    background-image: none !important;
+    border-color: var(--ro-line) !important;
+    color: var(--ro-disabled) !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  /* The gradient provides the highlight; don't stack a second pseudo-layer. */
+  #design-app .product-card .product-action:has([data-product]) .try-btn[data-ro-try]::before { content: none !important; }
 }
 </style>
 <style id="ro-w4-37">
@@ -14112,7 +14138,7 @@ html body .shop .bank-switch{justify-self:start;margin-top:12px;min-height:44px;
     <a class="brand" href="../../home/index.html" target="_top" aria-label="RemOnLine, главная"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=" alt=""><span>RemOnLine</span></a>
     <nav aria-label="Основная навигация">
       <a class="nv" href="#" data-route aria-current="page">Каталог материалов</a>
-      <a class="nv" href="../Сдача/index.html#obj-one" target="_top">Создать свой интерьер</a>
+      <a class="nv" href="#/ctor" target="_top">Создать свой интерьер</a>
       <a class="nv" href="../Сдача/index.html#obj-one" target="_top">Мои объекты</a>
     </nav>
     <div class="util">
@@ -14123,7 +14149,7 @@ html body .shop .bank-switch{justify-self:start;margin-top:12px;min-height:44px;
   <nav class="mmenu" id="main-menu" aria-label="Основная навигация" hidden>
     <a class="nv" href="../../home/index.html" target="_top"><span data-icon="home"></span>Главная</a>
     <a class="nv" href="#" data-route aria-current="page"><span data-icon="grid"></span>Каталог материалов</a>
-    <a class="nv" href="../Сдача/index.html#obj-one" target="_top"><span data-icon="ruler"></span>Создать свой интерьер</a>
+    <a class="nv" href="#/ctor" target="_top"><span data-icon="ruler"></span>Создать свой интерьер</a>
     <a class="nv" href="../Сдача/index.html#obj-one" target="_top"><span data-icon="folder"></span>Мои объекты</a>
   </nav>
 </div>
@@ -14279,7 +14305,7 @@ html body .shop .bank-switch{justify-self:start;margin-top:12px;min-height:44px;
     <section id="detail" class="wrap detail" hidden></section>
     <section id="transaction" class="wrap transaction" hidden></section>
   </main>
-  <footer class="shop-footer footer"><div class="wrap shop-footer-grid"><div><p class="footer-name"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=" alt=""><span>RemOnLine</span></p><p>Тольятти</p></div><nav aria-label="Материалы"><h2>Каталог материалов</h2><div class="footer-catalog-links"><a href="#list=1" data-route>Весь каталог</a><a href="#list=1&amp;type=Обои" data-route>Обои</a><a href="#list=1&amp;type=Краска" data-route>Краски</a><a href="#list=1&amp;surface=floor" data-route>Напольные покрытия</a><a href="#list=1&amp;project=tile" data-route>Плитка</a><a href="#list=1&amp;type=Грунтовка" data-route>Грунтовки</a><a href="#list=1&amp;type=Клей" data-route>Клей</a></div></nav><nav aria-label="Ваш ремонт"><h2>Ваш ремонт</h2><a href="../Сдача/index.html#obj-one" target="_top">Создать свой интерьер</a><a href="../Сдача/index.html#obj-one" target="_top">Мои объекты</a><a href="#order=1&amp;case=history" data-route>Мои заказы</a></nav><nav aria-label="Покупателям"><h2>Покупателям</h2><a href="../info/index.html#/info/delivery" target="_top">Доставка</a><a href="../info/index.html#/info/payment" target="_top">Оплата</a><a href="../info/index.html#/info/returns" target="_top">Возврат и обмен</a><a href="../info/index.html#/info/contacts" target="_top">Контакты</a></nav></div><div class="wrap shop-footer-legal"><span>© RemOnLine, 2026</span><a href="../info/index.html#/info/offer" target="_top">Публичная оферта</a><a href="../info/index.html#/info/privacy" target="_top">Политика обработки персональных данных</a></div></footer>
+  <footer class="shop-footer footer"><div class="wrap shop-footer-grid"><div><p class="footer-name"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=" alt=""><span>RemOnLine</span></p><p>Тольятти</p></div><nav aria-label="Материалы"><h2>Каталог материалов</h2><div class="footer-catalog-links"><a href="#list=1" data-route>Весь каталог</a><a href="#list=1&amp;type=Обои" data-route>Обои</a><a href="#list=1&amp;type=Краска" data-route>Краски</a><a href="#list=1&amp;surface=floor" data-route>Напольные покрытия</a><a href="#list=1&amp;project=tile" data-route>Плитка</a><a href="#list=1&amp;type=Грунтовка" data-route>Грунтовки</a><a href="#list=1&amp;type=Клей" data-route>Клей</a></div></nav><nav aria-label="Ваш ремонт"><h2>Ваш ремонт</h2><a href="#/ctor" target="_top">Создать свой интерьер</a><a href="../Сдача/index.html#obj-one" target="_top">Мои объекты</a><a href="#order=1&amp;case=history" data-route>Мои заказы</a></nav><nav aria-label="Покупателям"><h2>Покупателям</h2><a href="../info/index.html#/info/delivery" target="_top">Доставка</a><a href="../info/index.html#/info/payment" target="_top">Оплата</a><a href="../info/index.html#/info/returns" target="_top">Возврат и обмен</a><a href="../info/index.html#/info/contacts" target="_top">Контакты</a></nav></div><div class="wrap shop-footer-legal"><span>© RemOnLine, 2026</span><a href="../info/index.html#/info/offer" target="_top">Публичная оферта</a><a href="../info/index.html#/info/privacy" target="_top">Политика обработки персональных данных</a></div></footer>
   <p class="sr-only" role="status" id="cart-status"></p>
 </div>
 <dialog id="filter-dialog" aria-labelledby="filter-dialog-title">
@@ -22446,8 +22472,52 @@ html body .product-card-actions:has([data-add]) .ro-card-try:active:not(:disable
 html body .product-card-actions:has([data-add]) .ro-card-try:focus-visible:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){outline:2px solid #0FA3AE!important;outline-offset:2px!important}
 html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-disabled=true]):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36){background:#F4F9FA!important;border-color:#DCE9EC!important;color:#8FAEB4!important;opacity:1!important;cursor:default!important}
 </style>
-<style id="ro-w4-36">
-@layer ro-w4-36 { .product-card-actions:has([data-add]) .ro-card-try::before { content: none !important; } }
+<style id="ro-w4-41">
+@layer ro-w4-36 {
+  .product-card-actions:has([data-add]) .ro-card-try:not(:disabled, [aria-disabled="true"]) {
+    --ro-try-fill: #13B4D3;
+    --ro-try-hover: #0FA5C3;
+    --ro-try-active: #0C94B0;
+    background-color: var(--ro-try-fill) !important;
+    background-image: linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 52%) !important;
+    background-origin: padding-box !important;
+    background-clip: padding-box !important;
+    background-repeat: no-repeat !important;
+    border-color: var(--ro-line) !important;
+    color: var(--ro-ink) !important;
+    font-weight: var(--ro-btn-weight, 600) !important;
+    box-shadow: var(--ro-shadow-primary, 0 1px 2px rgba(21,42,75,.10), 0 2px 6px -2px rgba(16,140,150,.22)) !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+  @media (hover: hover) {
+    .product-card-actions:has([data-add]) .ro-card-try:not(:disabled, [aria-disabled="true"]):hover {
+      background-color: var(--ro-try-hover) !important;
+      background-image: linear-gradient(180deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 52%) !important;
+      border-color: var(--ro-line-hover) !important;
+    }
+  }
+  .product-card-actions:has([data-add]) .ro-card-try:not(:disabled, [aria-disabled="true"]):active {
+    background-color: var(--ro-try-active) !important;
+    background-image: none !important;
+    border-color: var(--ro-line-hover) !important;
+    box-shadow: inset 0 1px 2px rgba(10,80,90,.25) !important;
+  }
+  .product-card-actions:has([data-add]) .ro-card-try:not(:disabled, [aria-disabled="true"]):focus-visible {
+    box-shadow: none !important;
+  }
+  .product-card-actions:has([data-add]) .ro-card-try:is(:disabled, [aria-disabled="true"]) {
+    background-color: var(--ro-wash) !important;
+    background-image: none !important;
+    border-color: var(--ro-line) !important;
+    color: var(--ro-disabled) !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  /* The gradient provides the highlight; don't stack a second pseudo-layer. */
+  .product-card-actions:has([data-add]) .ro-card-try::before { content: none !important; }
+}
 </style>
 <style id="ro-w4-37">
 @layer ro-w4-37 {
@@ -31873,7 +31943,7 @@ function badge(){
     if(units){const s=document.createElement('span');s.className='cartn';s.setAttribute('aria-hidden','true');s.textContent=units;b.appendChild(s)}});
 }
 /* «Мои объекты» — тот же подвал, что в «Моих заказах» и «Моих данных» (снят с кабинета, в теневом DOM — стили конструктора не мешают) */
-const FT="<style>:host{display:block;--line:#e3e6ea;--muted:#566273;--paper:#fff;font-family:Manrope, Arial, sans-serif;color:rgb(21, 42, 75);font-size:16px;line-height:1.5}\n* { box-sizing: border-box; }\nh1, h2, h3, p, dl, dd { margin: 0px; }\na { color: inherit; text-underline-offset: 4px; }\n.wrap { width: min(1248px, 100% - 48px); margin-inline: auto; }\nh2 { font-size: 28px; line-height: 1.25; letter-spacing: -0.025em; font-weight: 600; }\n.footer { border-top: 1px solid var(--line); background: rgb(244, 243, 239); }\n.footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding-block: 24px; font-size: 14px; color: var(--muted); }\n@media (max-width: 700px) {.wrap { width: calc(100% - 32px); }}\n.wrap { width: min(1248px, 100% - 96px); }\nh1, h2 { font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; }\n.footer .wrap { padding-block: 32px; align-items: center; }\n@media (max-width: 1100px) {.wrap { width: calc(100% - 48px); }}\n@media (max-width: 700px) {.wrap { width: calc(100% - 32px); }}\n@media (max-width: 700px) {h1, h2 { font-size: 28px; }}\n.shop-footer { background: var(--paper); border-top: 1px solid var(--line); padding: 32px 0px; }\n.shop-footer .shop-footer-grid { display: grid; grid-template-columns: 1fr 1.7fr 1fr 1fr; align-items: start; gap: 24px 40px; padding-block: 0px; }\n.shop-footer-grid nav { display: flex; flex-direction: column; min-width: 0px; }\n.shop-footer-grid .footer-name { display: flex; align-items: center; gap: 8px; margin: 0px 0px 8px; font-size: 24px; font-weight: 700; letter-spacing: -1px; }\n.footer-name img { width: 32px; height: 32px; }\n.shop-footer-grid > div > p + p { color: var(--muted); font-size: 14px; }\n.shop-footer h2 { font-size: 13px; line-height: 20px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 0px 0px 8px; }\n.shop-footer nav a { display: flex; align-items: center; min-height: 40px; text-decoration: none; font-size: 15px; line-height: 24px; }\n.footer-catalog-links { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); column-gap: 24px; }\n.shop-footer a { overflow-wrap: anywhere; }\n@media (max-width: 1100px) {.shop-footer .shop-footer-grid { grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 24px 16px; }}\n@media (max-width: 1100px) {.shop-footer-grid > div:first-child, .shop-footer nav:first-of-type { grid-column: 1 / -1; }}\n@media (max-width: 1100px) {.shop-footer nav a { min-height: 44px; }}\n@media (max-width: 320px) {.shop-footer-grid, .footer-catalog-links { grid-template-columns: 1fr; }}\n.footer-name span { line-height: 29px !important; }\n.shop-footer :is(a, .link-button), .mobile-menu a, nav[aria-label] a:not(.button) { font-size: 16px !important; line-height: 24px !important; }\n.shop-footer h2 { font-size: 14px !important; line-height: 20px !important; letter-spacing: 0px !important; text-transform: none !important; font-weight: 700 !important; color: rgb(86, 98, 115) !important; }\n.shop-footer nav a { color: rgb(86, 98, 115); font-size: 16px !important; line-height: 24px !important; }\n.shop-footer .shop-footer-legal { flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 32px; padding-top: 16px; border-top: 1px solid rgb(227, 230, 234); font-size: 14px; line-height: 21px; color: rgb(86, 98, 115); display: flex !important; grid-template-columns: none !important; justify-content: flex-start !important; text-align: left !important; }\n.shop-footer .shop-footer-legal a { text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; color: rgb(86, 98, 115) !important; font-size: 14px !important; line-height: 21px !important; }\n@media (max-width: 700px) {.shop-footer .shop-footer-legal { flex-direction: column; gap: 0px; align-items: flex-start !important; }}\n@media (max-width: 700px) {.shop-footer-legal a { min-height: 44px; }}\n@media (max-width: 700px) {.shop-footer-legal span { padding: 12px 0px 4px; }}\n@media (max-width: 700px) {.shop-footer .shop-footer-legal a { min-height: 44px !important; }}\n@media (max-width: 700px) {.shop-footer .shop-footer-legal a { min-height: 44px !important; }}\n.shop-footer :is(a, .link-button), .mobile-menu a, nav[aria-label] a:not(.button) { font-size: 16px !important; line-height: 24px !important; }\n.shop-footer { padding-bottom: 24px !important; }\n.shop-footer .shop-footer-legal { gap: 0px 24px !important; align-items: flex-start !important; padding-bottom: 0px !important; }\n.shop-footer .shop-footer-legal > * { display: inline-flex !important; align-items: center !important; min-height: 44px !important; margin: 0px !important; padding: 0px !important; }</style><footer class=\"shop-footer footer\"><div class=\"wrap shop-footer-grid\"><div><p class=\"footer-name\"><img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=\" alt=\"\"><span>RemOnLine</span></p><p>Тольятти</p></div><nav aria-label=\"Материалы\"><h2>Каталог материалов</h2><div class=\"footer-catalog-links\"><a data-nav=\"/catalog?list=1\" target=\"_top\" href=\"../catalog/index-8.html#list=1\">Весь каталог</a><a data-nav=\"/catalog?list=1&amp;type=Обои\" target=\"_top\" href=\"../catalog/index-8.html#list=1&amp;type=Обои\">Обои</a><a data-nav=\"/catalog?list=1&amp;type=Краска\" target=\"_top\" href=\"../catalog/index-8.html#list=1&amp;type=Краска\">Краски</a><a data-nav=\"/catalog?list=1&amp;surface=floor\" target=\"_top\" href=\"../catalog/index-8.html#list=1&amp;surface=floor\">Напольные покрытия</a><a data-nav=\"/catalog?list=1&amp;project=tile\" target=\"_top\" href=\"../catalog/index-8.html#list=1&amp;project=tile\">Плитка</a><a data-nav=\"/catalog?list=1&amp;type=Грунтовка\" target=\"_top\" href=\"../catalog/index-8.html#list=1&amp;type=Грунтовка\">Грунтовки</a><a data-nav=\"/catalog?list=1&amp;type=Клей\" target=\"_top\" href=\"../catalog/index-8.html#list=1&amp;type=Клей\">Клей</a></div></nav><nav aria-label=\"Ваш ремонт\"><h2>Ваш ремонт</h2><a data-nav=\"/objects\" href=\"../Сдача/index.html#obj-one\" target=\"_top\">Создать свой интерьер</a><a data-nav=\"/objects\" href=\"../Сдача/index.html#obj-one\" target=\"_top\">Мои объекты</a><a data-nav=\"/account/orders\" target=\"_top\" href=\"../catalog/index-8.html#order=1\">Мои заказы</a></nav><nav aria-label=\"Покупателям\"><h2>Покупателям</h2><a data-nav=\"/info/delivery\" href=\"../info/index.html#/info/delivery\" target=\"_top\">Доставка</a><a data-nav=\"/info/payment\" href=\"../info/index.html#/info/payment\" target=\"_top\">Оплата</a><a data-nav=\"/info/returns\" href=\"../info/index.html#/info/returns\" target=\"_top\">Возврат и обмен</a><a data-nav=\"/info/contacts\" href=\"../info/index.html#/info/contacts\" target=\"_top\">Контакты</a></nav></div><div class=\"wrap shop-footer-legal\"><span>© RemOnLine, 2026</span><a data-nav=\"/info/offer\" href=\"../info/index.html#/info/offer\" target=\"_top\">Публичная оферта</a><a data-nav=\"/info/privacy\" href=\"../info/index.html#/info/privacy\" target=\"_top\">Политика обработки персональных данных</a></div></footer>";let ftHost=null;
+const FT="<style>:host{display:block;--line:#e3e6ea;--muted:#566273;--paper:#fff;font-family:Manrope, Arial, sans-serif;color:rgb(21, 42, 75);font-size:16px;line-height:1.5}\n* { box-sizing: border-box; }\nh1, h2, h3, p, dl, dd { margin: 0px; }\na { color: inherit; text-underline-offset: 4px; }\n.wrap { width: min(1248px, 100% - 48px); margin-inline: auto; }\nh2 { font-size: 28px; line-height: 1.25; letter-spacing: -0.025em; font-weight: 600; }\n.footer { border-top: 1px solid var(--line); background: rgb(244, 243, 239); }\n.footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding-block: 24px; font-size: 14px; color: var(--muted); }\n@media (max-width: 700px) {.wrap { width: calc(100% - 32px); }}\n.wrap { width: min(1248px, 100% - 96px); }\nh1, h2 { font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; }\n.footer .wrap { padding-block: 32px; align-items: center; }\n@media (max-width: 1100px) {.wrap { width: calc(100% - 48px); }}\n@media (max-width: 700px) {.wrap { width: calc(100% - 32px); }}\n@media (max-width: 700px) {h1, h2 { font-size: 28px; }}\n.shop-footer { background: var(--paper); border-top: 1px solid var(--line); padding: 32px 0px; }\n.shop-footer .shop-footer-grid { display: grid; grid-template-columns: 1fr 1.7fr 1fr 1fr; align-items: start; gap: 24px 40px; padding-block: 0px; }\n.shop-footer-grid nav { display: flex; flex-direction: column; min-width: 0px; }\n.shop-footer-grid .footer-name { display: flex; align-items: center; gap: 8px; margin: 0px 0px 8px; font-size: 24px; font-weight: 700; letter-spacing: -1px; }\n.footer-name img { width: 32px; height: 32px; }\n.shop-footer-grid > div > p + p { color: var(--muted); font-size: 14px; }\n.shop-footer h2 { font-size: 13px; line-height: 20px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 0px 0px 8px; }\n.shop-footer nav a { display: flex; align-items: center; min-height: 40px; text-decoration: none; font-size: 15px; line-height: 24px; }\n.footer-catalog-links { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); column-gap: 24px; }\n.shop-footer a { overflow-wrap: anywhere; }\n@media (max-width: 1100px) {.shop-footer .shop-footer-grid { grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 24px 16px; }}\n@media (max-width: 1100px) {.shop-footer-grid > div:first-child, .shop-footer nav:first-of-type { grid-column: 1 / -1; }}\n@media (max-width: 1100px) {.shop-footer nav a { min-height: 44px; }}\n@media (max-width: 320px) {.shop-footer-grid, .footer-catalog-links { grid-template-columns: 1fr; }}\n.footer-name span { line-height: 29px !important; }\n.shop-footer :is(a, .link-button), .mobile-menu a, nav[aria-label] a:not(.button) { font-size: 16px !important; line-height: 24px !important; }\n.shop-footer h2 { font-size: 14px !important; line-height: 20px !important; letter-spacing: 0px !important; text-transform: none !important; font-weight: 700 !important; color: rgb(86, 98, 115) !important; }\n.shop-footer nav a { color: rgb(86, 98, 115); font-size: 16px !important; line-height: 24px !important; }\n.shop-footer .shop-footer-legal { flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 32px; padding-top: 16px; border-top: 1px solid rgb(227, 230, 234); font-size: 14px; line-height: 21px; color: rgb(86, 98, 115); display: flex !important; grid-template-columns: none !important; justify-content: flex-start !important; text-align: left !important; }\n.shop-footer .shop-footer-legal a { text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; color: rgb(86, 98, 115) !important; font-size: 14px !important; line-height: 21px !important; }\n@media (max-width: 700px) {.shop-footer .shop-footer-legal { flex-direction: column; gap: 0px; align-items: flex-start !important; }}\n@media (max-width: 700px) {.shop-footer-legal a { min-height: 44px; }}\n@media (max-width: 700px) {.shop-footer-legal span { padding: 12px 0px 4px; }}\n@media (max-width: 700px) {.shop-footer .shop-footer-legal a { min-height: 44px !important; }}\n@media (max-width: 700px) {.shop-footer .shop-footer-legal a { min-height: 44px !important; }}\n.shop-footer :is(a, .link-button), .mobile-menu a, nav[aria-label] a:not(.button) { font-size: 16px !important; line-height: 24px !important; }\n.shop-footer { padding-bottom: 24px !important; }\n.shop-footer .shop-footer-legal { gap: 0px 24px !important; align-items: flex-start !important; padding-bottom: 0px !important; }\n.shop-footer .shop-footer-legal > * { display: inline-flex !important; align-items: center !important; min-height: 44px !important; margin: 0px !important; padding: 0px !important; }</style><footer class=\"shop-footer footer\"><div class=\"wrap shop-footer-grid\"><div><p class=\"footer-name\"><img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=\" alt=\"\"><span>RemOnLine</span></p><p>Тольятти</p></div><nav aria-label=\"Материалы\"><h2>Каталог материалов</h2><div class=\"footer-catalog-links\"><a data-nav=\"/catalog?list=1\" target=\"_top\" href=\"../catalog/index-8.html#list=1\">Весь каталог</a><a data-nav=\"/catalog?list=1&amp;type=Обои\" target=\"_top\" href=\"../catalog/index-8.html#list=1&amp;type=Обои\">Обои</a><a data-nav=\"/catalog?list=1&amp;type=Краска\" target=\"_top\" href=\"../catalog/index-8.html#list=1&amp;type=Краска\">Краски</a><a data-nav=\"/catalog?list=1&amp;surface=floor\" target=\"_top\" href=\"../catalog/index-8.html#list=1&amp;surface=floor\">Напольные покрытия</a><a data-nav=\"/catalog?list=1&amp;project=tile\" target=\"_top\" href=\"../catalog/index-8.html#list=1&amp;project=tile\">Плитка</a><a data-nav=\"/catalog?list=1&amp;type=Грунтовка\" target=\"_top\" href=\"../catalog/index-8.html#list=1&amp;type=Грунтовка\">Грунтовки</a><a data-nav=\"/catalog?list=1&amp;type=Клей\" target=\"_top\" href=\"../catalog/index-8.html#list=1&amp;type=Клей\">Клей</a></div></nav><nav aria-label=\"Ваш ремонт\"><h2>Ваш ремонт</h2><a data-nav=\"/ctor\" href=\"#/ctor\" target=\"_top\">Создать свой интерьер</a><a data-nav=\"/objects\" href=\"../Сдача/index.html#obj-one\" target=\"_top\">Мои объекты</a><a data-nav=\"/account/orders\" target=\"_top\" href=\"../catalog/index-8.html#order=1\">Мои заказы</a></nav><nav aria-label=\"Покупателям\"><h2>Покупателям</h2><a data-nav=\"/info/delivery\" href=\"../info/index.html#/info/delivery\" target=\"_top\">Доставка</a><a data-nav=\"/info/payment\" href=\"../info/index.html#/info/payment\" target=\"_top\">Оплата</a><a data-nav=\"/info/returns\" href=\"../info/index.html#/info/returns\" target=\"_top\">Возврат и обмен</a><a data-nav=\"/info/contacts\" href=\"../info/index.html#/info/contacts\" target=\"_top\">Контакты</a></nav></div><div class=\"wrap shop-footer-legal\"><span>© RemOnLine, 2026</span><a data-nav=\"/info/offer\" href=\"../info/index.html#/info/offer\" target=\"_top\">Публичная оферта</a><a data-nav=\"/info/privacy\" href=\"../info/index.html#/info/privacy\" target=\"_top\">Политика обработки персональных данных</a></div></footer>";let ftHost=null;
 function foot(){const u=document.getElementById('ui');if(!u)return;if(S.page!=='objects'&&S.page!=='gate'){if(ftHost)ftHost.remove();return}if(!ftHost){ftHost=document.createElement('div');ftHost.className='ro-ft';ftHost.attachShadow({mode:'open'}).innerHTML=FT+'<style>.shop-footer{padding-top:32px!important;padding-bottom:24px!important}.shop-footer .shop-footer-legal{row-gap:0!important;column-gap:24px!important;align-items:flex-start!important;padding-bottom:0!important}.shop-footer .shop-footer-legal>*{display:inline-flex!important;align-items:center!important;min-height:44px!important;margin:0!important;padding:0!important;font-size:14px!important;line-height:21px!important;font-variant-numeric:normal!important}.shop-footer-grid nav a{padding-top:0!important;padding-bottom:0!important}.shop-footer .footer-name,.shop-footer .footer-name span{color:#566273!important;font-size:24px!important;line-height:29px!important;font-weight:700!important}@media (min-width:1101px){.shop-footer .shop-footer-grid{grid-template-columns:1fr 1.7fr 1fr 1fr!important;gap:24px 40px!important}}</style>';ftHost.addEventListener('click',e=>{const x=e.composedPath().find(n=>n.tagName==='A');if(!x)return;e.preventDefault();post({type:'nav',url:x.getAttribute('href')})})}if(ftHost.parentNode!==u||u.lastElementChild!==ftHost)u.appendChild(ftHost)}
 /* Г11: на ПК в «Смете» выбор «Все комнаты / комната» — в шапке сметы, на месте 2D/3D других этапов */
 function estSw(){return;/* Р89 (18.11): «Все комнаты» – снова справа в верхнем ряду, как в исходном дизайне (не переносим в ряд сметы) */if(S.dev!=='d'||S.page!=='editor'&&S.page!=='room'&&!(S.E&&S.E.stage))return;const E=S.E;if(!E||E.stage!=='est')return;const tb=document.querySelector('#ui .tb.estimate-toolbar'),r=document.querySelector('#ui .sub .rsw');if(!tb||!r)return;r.classList.add('rsw-tb');tb.insertBefore(r,tb.firstChild);document.querySelector('#ui .sub')?.classList.add('sub-est')}
@@ -41068,6 +41138,54 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
   }
 }
 </style>
+<style id="ro-w10-28-center-stages">
+@media (min-width: 1024px) {
+  html body #ui#ui .sub.ro-w8-26-row > .in {
+    justify-content: flex-start !important;
+  }
+  html body #ui#ui .sub.ro-w8-26-row > .in > .crumbs {
+     flex: 0 0 var(--ro-w10-switcher-width, 200px);
+  }
+  html body #ui#ui .sub.ro-w8-26-row > .in > .crumbs > .rsw,
+  html body #ui#ui .sub.ro-w8-26-row > .in > .crumbs > .rsw > .rsw-b {
+    width: 100%;
+  }
+  html body #ui#ui .sub.ro-w8-26-row .rsw-b.w10rb > svg:last-child {
+    margin-inline-start: auto;
+  }
+}
+
+/* Use the plan grid on every stage, including the wider estimate:
+   editor padding (16px) + side panel (272px / 360px) + gap (12px). */
+@layer ro-w4-37 {
+   @media (min-width: 1200px) {
+     #ui:not(.dev-m) .sub.ro-w8-26-row > .in {
+       --ro-w10-switcher-width: clamp(168px, calc(168px + (100vw - 1200px) / 4), 200px);
+       max-width: none !important;
+       padding-inline: calc(16px + 272px + 12px) calc(16px + 360px + 12px) !important;
+     }
+     #ui:not(.dev-m) .sub.ro-w8-26-row .stages > .stg {
+       padding-inline: clamp(9px, calc(9px + (100vw - 1200px) / 20), 16px) !important;
+     }
+   }
+   @media (1200px <= width < 1280px) {
+     #ui:not(.dev-m) .sub.ro-w8-26-row > .in {
+       padding-inline-end: calc(16px + 320px + 12px) !important;
+     }
+   }
+   @media (1200px <= width < 1340px) {
+     #ui:not(.dev-m) .sub.ro-w8-26-row .rsw-b.w10rb {
+       gap: 6px !important;
+       padding-inline: 10px !important;
+     }
+   }
+   @media (min-width: 1280px) {
+     #ui:not(.dev-m) .sub.ro-w8-26-row > .in {
+       --ro-w10-switcher-width: clamp(176px, calc(100vw - 1104px), 200px);
+     }
+   }
+}
+</style>
 <style id="ro-pm-compact-realistic-card">
 #ui .ed .tb > .ro-cl-m {
   width: min(336px, calc(100vw - 32px), 100%);
@@ -45212,7 +45330,7 @@ html body details.faq-item summary:active{background:#EEF5F6!important}
     <a data-nav="/" class="brand" href="../../home/index.html" target="_top" aria-label="RemOnLine, главная"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=" alt=""><span>RemOnLine</span></a>
     <nav aria-label="Основная навигация">
       <a data-nav="/catalog" target="_top" class="nv" href="../catalog/index-8.html#">Каталог материалов</a>
-      <a data-nav="/objects" class="nv" href="../Сдача/index.html#obj-one" target="_top">Создать свой интерьер</a>
+      <a data-nav="/ctor" class="nv" href="#/ctor" target="_top">Создать свой интерьер</a>
       <a data-nav="/objects" class="nv" href="../Сдача/index.html#obj-one" target="_top">Мои объекты</a>
     </nav>
     <div class="util">
@@ -45223,7 +45341,7 @@ html body details.faq-item summary:active{background:#EEF5F6!important}
   <nav class="mmenu" id="main-menu" aria-label="Основная навигация" hidden>
     <a data-nav="/" class="nv" href="../../home/index.html" target="_top"><span data-icon="home"></span>Главная</a>
     <a data-nav="/catalog" target="_top" class="nv" href="../catalog/index-8.html#"><span data-icon="grid"></span>Каталог материалов</a>
-    <a data-nav="/objects" class="nv" href="../Сдача/index.html#obj-one" target="_top"><span data-icon="ruler"></span>Создать свой интерьер</a>
+    <a data-nav="/ctor" class="nv" href="#/ctor" target="_top"><span data-icon="ruler"></span>Создать свой интерьер</a>
     <a data-nav="/objects" class="nv" href="../Сдача/index.html#obj-one" target="_top"><span data-icon="folder"></span>Мои объекты</a>
   </nav>
 </div>
@@ -45234,7 +45352,7 @@ html body details.faq-item summary:active{background:#EEF5F6!important}
   <nav class="search-suggestions" id="search-suggestions" aria-label="Подсказки поиска" hidden></nav>
 </div>
   <main id="main" tabindex="-1"><section id="transaction" class="wrap transaction" aria-live="polite"></section></main>
-  <footer class="shop-footer footer"><div class="wrap shop-footer-grid"><div><p class="footer-name"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=" alt=""><span>RemOnLine</span></p><p>Тольятти</p></div><nav aria-label="Материалы"><h2>Каталог материалов</h2><div class="footer-catalog-links"><a data-nav="/catalog?list=1" target="_top" href="../catalog/index-8.html#list=1">Весь каталог</a><a data-nav="/catalog?list=1&amp;type=Обои" target="_top" href="../catalog/index-8.html#list=1&amp;type=Обои">Обои</a><a data-nav="/catalog?list=1&amp;type=Краска" target="_top" href="../catalog/index-8.html#list=1&amp;type=Краска">Краски</a><a data-nav="/catalog?list=1&amp;surface=floor" target="_top" href="../catalog/index-8.html#list=1&amp;surface=floor">Напольные покрытия</a><a data-nav="/catalog?list=1&amp;project=tile" target="_top" href="../catalog/index-8.html#list=1&amp;project=tile">Плитка</a><a data-nav="/catalog?list=1&amp;type=Грунтовка" target="_top" href="../catalog/index-8.html#list=1&amp;type=Грунтовка">Грунтовки</a><a data-nav="/catalog?list=1&amp;type=Клей" target="_top" href="../catalog/index-8.html#list=1&amp;type=Клей">Клей</a></div></nav><nav aria-label="Ваш ремонт"><h2>Ваш ремонт</h2><a data-nav="/objects" href="../Сдача/index.html#obj-one" target="_top">Создать свой интерьер</a><a data-nav="/objects" href="../Сдача/index.html#obj-one" target="_top">Мои объекты</a><a data-nav="/account/orders" target="_top" href="../catalog/index-8.html#order=1">Мои заказы</a></nav><nav aria-label="Покупателям"><h2>Покупателям</h2><a data-nav="/info/delivery" href="../info/index.html#/info/delivery" target="_top">Доставка</a><a data-nav="/info/payment" href="../info/index.html#/info/payment" target="_top">Оплата</a><a data-nav="/info/returns" href="../info/index.html#/info/returns" target="_top">Возврат и обмен</a><a data-nav="/info/contacts" href="../info/index.html#/info/contacts" target="_top">Контакты</a></nav></div><div class="wrap shop-footer-legal"><span>© RemOnLine, 2026</span><a data-nav="/info/offer" href="../info/index.html#/info/offer" target="_top">Публичная оферта</a><a data-nav="/info/privacy" href="../info/index.html#/info/privacy" target="_top">Политика обработки персональных данных</a></div></footer>
+  <footer class="shop-footer footer"><div class="wrap shop-footer-grid"><div><p class="footer-name"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=" alt=""><span>RemOnLine</span></p><p>Тольятти</p></div><nav aria-label="Материалы"><h2>Каталог материалов</h2><div class="footer-catalog-links"><a data-nav="/catalog?list=1" target="_top" href="../catalog/index-8.html#list=1">Весь каталог</a><a data-nav="/catalog?list=1&amp;type=Обои" target="_top" href="../catalog/index-8.html#list=1&amp;type=Обои">Обои</a><a data-nav="/catalog?list=1&amp;type=Краска" target="_top" href="../catalog/index-8.html#list=1&amp;type=Краска">Краски</a><a data-nav="/catalog?list=1&amp;surface=floor" target="_top" href="../catalog/index-8.html#list=1&amp;surface=floor">Напольные покрытия</a><a data-nav="/catalog?list=1&amp;project=tile" target="_top" href="../catalog/index-8.html#list=1&amp;project=tile">Плитка</a><a data-nav="/catalog?list=1&amp;type=Грунтовка" target="_top" href="../catalog/index-8.html#list=1&amp;type=Грунтовка">Грунтовки</a><a data-nav="/catalog?list=1&amp;type=Клей" target="_top" href="../catalog/index-8.html#list=1&amp;type=Клей">Клей</a></div></nav><nav aria-label="Ваш ремонт"><h2>Ваш ремонт</h2><a data-nav="/ctor" href="#/ctor" target="_top">Создать свой интерьер</a><a data-nav="/objects" href="../Сдача/index.html#obj-one" target="_top">Мои объекты</a><a data-nav="/account/orders" target="_top" href="../catalog/index-8.html#order=1">Мои заказы</a></nav><nav aria-label="Покупателям"><h2>Покупателям</h2><a data-nav="/info/delivery" href="../info/index.html#/info/delivery" target="_top">Доставка</a><a data-nav="/info/payment" href="../info/index.html#/info/payment" target="_top">Оплата</a><a data-nav="/info/returns" href="../info/index.html#/info/returns" target="_top">Возврат и обмен</a><a data-nav="/info/contacts" href="../info/index.html#/info/contacts" target="_top">Контакты</a></nav></div><div class="wrap shop-footer-legal"><span>© RemOnLine, 2026</span><a data-nav="/info/offer" href="../info/index.html#/info/offer" target="_top">Публичная оферта</a><a data-nav="/info/privacy" href="../info/index.html#/info/privacy" target="_top">Политика обработки персональных данных</a></div></footer>
   <p class="sr-only" role="status" id="cart-status"></p>
 </div>
 
@@ -48098,7 +48216,7 @@ html body details.faq-item summary:active{background:#EEF5F6!important}
     <a class="brand" href="../../home/index.html" target="_top" data-nav="/" aria-label="RemOnLine, главная"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=" alt=""><span>RemOnLine</span></a>
     <nav aria-label="Основная навигация">
       <a class="nv" href="../catalog/index-8.html" target="_top" data-nav="/catalog">Каталог материалов</a>
-      <a class="nv" href="../Сдача/index.html" target="_top" data-nav="/objects">Создать свой интерьер</a>
+      <a class="nv" href="#/ctor" target="_top" data-nav="/ctor">Создать свой интерьер</a>
       <a class="nv" href="../Сдача/index.html#obj-one" target="_top" data-nav="/objects">Мои объекты</a>
     </nav>
     <div class="util">
@@ -48109,7 +48227,7 @@ html body details.faq-item summary:active{background:#EEF5F6!important}
   <nav class="mmenu" id="main-menu" aria-label="Меню" hidden>
     <a class="nv" href="../../home/index.html" target="_top" data-nav="/"><span data-icon="home"></span>Главная</a>
     <a class="nv" href="../catalog/index-8.html" target="_top" data-nav="/catalog"><span data-icon="grid"></span>Каталог материалов</a>
-    <a class="nv" href="../Сдача/index.html" target="_top" data-nav="/objects"><span data-icon="ruler"></span>Создать свой интерьер</a>
+    <a class="nv" href="#/ctor" target="_top" data-nav="/ctor"><span data-icon="ruler"></span>Создать свой интерьер</a>
     <a class="nv" href="../Сдача/index.html#obj-one" target="_top" data-nav="/objects"><span data-icon="folder"></span>Мои объекты</a>
   </nav>
 </div>
@@ -48117,7 +48235,7 @@ html body details.faq-item summary:active{background:#EEF5F6!important}
 <div class="wrap offline" id="offline" role="status" hidden><p class="warn"><span data-icon="alert-circle"></span><span>Нет связи. Введённое сохранено.</span><button class="link-action" type="button" data-offline-retry>Повторить</button></p></div>
 <main id="main" tabindex="-1"></main>
 
-<footer class="shop-footer"><div class="wrap shop-footer-grid"><div><p class="footer-name"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=" alt=""><span>RemOnLine</span></p><p>Тольятти</p></div><nav aria-label="Материалы"><h2>Каталог материалов</h2><div class="footer-catalog-links"><a href="../catalog/index-8.html#list=1" target="_top" data-nav="/catalog?list=1">Весь каталог</a><a href="../catalog/index-8.html#list=1&amp;type=Обои" target="_top" data-nav="/catalog?list=1&type=Обои">Обои</a><a href="../catalog/index-8.html#list=1&amp;type=Краска" target="_top" data-nav="/catalog?list=1&type=Краска">Краски</a><a href="../catalog/index-8.html#list=1&amp;surface=floor" target="_top" data-nav="/catalog?list=1&surface=floor">Напольные покрытия</a><a href="../catalog/index-8.html#list=1&amp;project=tile" target="_top" data-nav="/catalog?list=1&project=tile">Плитка</a><a href="../catalog/index-8.html#list=1&amp;type=Грунтовка" target="_top" data-nav="/catalog?list=1&type=Грунтовка">Грунтовки</a><a href="../catalog/index-8.html#list=1&amp;type=Клей" target="_top" data-nav="/catalog?list=1&type=Клей">Клей</a></div></nav><nav aria-label="Ваш ремонт"><h2>Ваш ремонт</h2><a href="../Сдача/index.html" target="_top" data-nav="/objects">Создать свой интерьер</a><a href="../Сдача/index.html#obj-one" target="_top" data-nav="/objects">Мои объекты</a><a href="../catalog/index-8.html#order=1" target="_top" data-nav="/account/orders">Мои заказы</a></nav><nav aria-label="Покупателям"><h2>Покупателям</h2><a href="#/info/delivery" data-route>Доставка</a><a href="#/info/payment" data-route>Оплата</a><a href="#/info/returns" data-route>Возврат и обмен</a><a href="#/info/contacts" data-route>Контакты</a></nav></div><div class="wrap shop-footer-legal"><span>© RemOnLine, 2026</span><a href="#/info/offer" data-route>Публичная оферта</a><a href="#/info/privacy" data-route>Политика обработки персональных данных</a></div></footer>
+<footer class="shop-footer"><div class="wrap shop-footer-grid"><div><p class="footer-name"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjMTlDQkQ4IiBkPSJNODUuNCAxMS41Qzg4LjUgMTMuMyA4OS41IDE1LjggODUuOCAxOC4xTDI5IDUwLjZRMjUuOCA1Mi4xIDI1LjggNTZWODAuOVEyNS44IDgyLjcgMjMuNiA4My44TDE3LjQgODdRMTIuOSA4OS41IDEwLjMgODUuMUM2LjUgNzguOSA0LjYgNzIuNSA0LjYgNjYuM1Y1Mi40QzQuNiAzMS40IDI5LjYgNC4xIDU3LjcgNC4xQzY3LjkgNC4xIDc3LjIgNi41IDg1LjQgMTEuNVoiLz4KICA8cGF0aCBmaWxsPSIjMjFBN0Y5IiBkPSJNOTQuNCAxOS4xQzEwNy4zIDI5LjUgMTE0LjYgNDMuNSAxMTQuNiA1OS4xQzExNC42IDcwIDExMS44IDgwLjYgMTA1LjcgODguNVExMDMuOSA5MSAxMDEuNCA4OS42TDk0LjMgODUuNlE5Mi4xIDg0LjQgOTIuMSA4MS41VjUyUTkyLjEgNTAuMSA5MC40IDQ5TDY3LjIgMzRRNjUuNCAzMi45IDY3LjIgMzEuOUw5MiAxOC45UTkzLjMgMTguMiA5NC40IDE5LjFaIi8+CiAgPHBhdGggZmlsbD0iIzIxQTdGOSIgZD0iTTYxLjkgNzEuNjVMOTcuNCA5MC42NVExMDEuMSA5Mi41NSA5OSA5NS4zNUM4OC45IDEwNy4xIDc0LjggMTE0IDU5LjggMTE0QzQyLjQgMTE0IDI4LjEgMTA3LjYgMTcuNSA5NS44UTE0LjUgOTIuNiAxOC4zIDkwLjZMNTcuMiA3MS42NVE1OS41IDcwLjU1IDYxLjkgNzEuNjVaIi8+Cjwvc3ZnPgo=" alt=""><span>RemOnLine</span></p><p>Тольятти</p></div><nav aria-label="Материалы"><h2>Каталог материалов</h2><div class="footer-catalog-links"><a href="../catalog/index-8.html#list=1" target="_top" data-nav="/catalog?list=1">Весь каталог</a><a href="../catalog/index-8.html#list=1&amp;type=Обои" target="_top" data-nav="/catalog?list=1&type=Обои">Обои</a><a href="../catalog/index-8.html#list=1&amp;type=Краска" target="_top" data-nav="/catalog?list=1&type=Краска">Краски</a><a href="../catalog/index-8.html#list=1&amp;surface=floor" target="_top" data-nav="/catalog?list=1&surface=floor">Напольные покрытия</a><a href="../catalog/index-8.html#list=1&amp;project=tile" target="_top" data-nav="/catalog?list=1&project=tile">Плитка</a><a href="../catalog/index-8.html#list=1&amp;type=Грунтовка" target="_top" data-nav="/catalog?list=1&type=Грунтовка">Грунтовки</a><a href="../catalog/index-8.html#list=1&amp;type=Клей" target="_top" data-nav="/catalog?list=1&type=Клей">Клей</a></div></nav><nav aria-label="Ваш ремонт"><h2>Ваш ремонт</h2><a href="#/ctor" target="_top" data-nav="/ctor">Создать свой интерьер</a><a href="../Сдача/index.html#obj-one" target="_top" data-nav="/objects">Мои объекты</a><a href="../catalog/index-8.html#order=1" target="_top" data-nav="/account/orders">Мои заказы</a></nav><nav aria-label="Покупателям"><h2>Покупателям</h2><a href="#/info/delivery" data-route>Доставка</a><a href="#/info/payment" data-route>Оплата</a><a href="#/info/returns" data-route>Возврат и обмен</a><a href="#/info/contacts" data-route>Контакты</a></nav></div><div class="wrap shop-footer-legal"><span>© RemOnLine, 2026</span><a href="#/info/offer" data-route>Публичная оферта</a><a href="#/info/privacy" data-route>Политика обработки персональных данных</a></div></footer>
 <section class="cookies" id="cookies" aria-label="Cookies" hidden><p>Мы используем cookies, чтобы сайт работал и сохранял корзину. Подробнее в <a class="text-link inline" href="#/info/privacy" data-route>политике обработки персональных данных</a>.</p><button class="button" type="button" data-cookies-ok>Принять</button></section>
 <p class="sr-only" role="status" id="route-status"></p>
 </div>
