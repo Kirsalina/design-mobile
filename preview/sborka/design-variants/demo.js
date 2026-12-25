@@ -5,14 +5,36 @@ window.addEventListener('DOMContentLoaded', () => {
   const copy = value => structuredClone(value);
   const standardRender = render;
   const standardAct = act;
-  const catalog = [
-    ['Мокко', 'liv-mocha-1.webp', 'KR-D11', 'KR-D10'],
-    ['Оливковая', '75fbbb6487de.webp', 'KR-D04', 'KR-D04'],
-    ['Светлая', 'c8f12a628526.webp', 'OB-D04', 'OB-D04'],
-    ['Тёмный дуб', '97637cf44d3d.webp', 'KR-D03', 'KR-D03'],
-    ['Графит', '0991e2e588f1.webp', 'OB-D05', 'OB-D05'],
+  const params = new URLSearchParams(location.search);
+  const known = window.RO_W1_DSG;
+  const offered = params.getAll('variant').flatMap(raw => {
+    try {
+      const [id, name, photo] = JSON.parse(raw);
+      if (Object.hasOwn(known, id) && typeof name === 'string' && /^[\w-]+\.(webp|png|jpe?g)$/i.test(photo)) {
+        return [[id, name, photo]];
+      }
+    } catch {}
+    return [];
+  });
+  const catalog = offered.length ? offered : [
+    ['liv-mocha', 'Мокко', 'liv-mocha-1.webp'],
+    ['liv-olive', 'Оливковая', '75fbbb6487de.webp'],
+    ['liv-light', 'Светлая', 'c8f12a628526.webp'],
+    ['liv-oak', 'Тёмный дуб', '97637cf44d3d.webp'],
+    ['liv-graphite', 'Графит', '0991e2e588f1.webp'],
   ];
-  const room = roW1Room('liv-mocha', 'Гостиная');
+  const folder = offered.length && params.get('folder') || 'Гостиная';
+  const from = params.get('from') || '';
+  const sourceRoute = /^#\/(?:designs(?:\/[a-z-]+)?|design\/[a-z-]+)$/.test(from) ? from : '#/designs';
+  const site = new URL('../', location.href);
+  site.searchParams.set('design-preview', '1');
+  const goToSite = (hash = sourceRoute) => {
+    site.hash = hash;
+    location.assign(site.href);
+  };
+  let catalogIndex = Math.max(0, catalog.findIndex(([id]) => id === params.get('design')));
+  const room = roW1Room(catalog[catalogIndex][0], folder);
+  const finishes = catalog.map(([id]) => JSON.parse(roW1Room(id, folder).fm));
   S.auth = 'user';
   S.anon = true;
   S.objs = [{ name: 'Моя квартира', rooms: [room] }];
@@ -20,7 +42,6 @@ window.addEventListener('DOMContentLoaded', () => {
   S.E.view = '3d';
   S.E.fin.surf = null;
   let editor = S.E;
-  let catalogIndex = 0;
   const results = [];
   let resultIndex = -1;
   let mode = 'catalog';
@@ -41,11 +62,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const selection = () => {
     if (mode === 'ai') return results[resultIndex]?.view;
     if (mode !== 'catalog') return null;
-    const state = copy(catalogBase);
-    Object.entries(state.mats).forEach(([key, surface]) => {
-      if (/^w\d+$/.test(key)) surface.base = catalog[catalogIndex][key === 'w0' ? 2 : 3];
-    });
-    return state;
+    return { mats: copy(finishes[catalogIndex]), items: copy(catalogBase.items) };
   };
   let catalogBase = view();
   const mobile = () => S.dev === 'm';
@@ -56,15 +73,15 @@ window.addEventListener('DOMContentLoaded', () => {
     const ai = mode === 'ai';
     const list = ai ? results : catalog;
     const index = ai ? resultIndex : catalogIndex;
-    const title = ai ? 'Вариант ИИ' : catalog[index][0];
-    const photo = ai ? '' : `<img src="../../../assets/${catalog[index][1]}" alt="">`;
+    const title = ai ? 'Вариант ИИ' : esc(catalog[index][1]);
+    const photo = ai ? '' : `<img src="../../../assets/${catalog[index][2]}" alt="">`;
     return `<section class="dv-card" aria-label="Варианты дизайна">
       <div class="dv-row">${photo}<div class="dv-title"><strong>${title}</strong>
-      <small>${ai ? 'Результаты ИИ' : 'Гостиные'} · ${index + 1} из ${list.length}</small></div>
+      <small>${ai ? 'Результаты ИИ' : esc(folder)} · ${index + 1} из ${list.length}</small></div>
       <div class="dv-arrows">
         ${btn('prev', '<span aria-hidden="true">‹</span><span class="sr">Предыдущий вариант</span>', '', index === 0)}
         ${btn('next', '<span aria-hidden="true">›</span><span class="sr">Следующий вариант</span>', '', index === list.length - 1)}
-      </div>${btn('close', '<span aria-hidden="true">×</span><span class="sr">Закрыть примерку</span>')}</div>
+      </div>${btn('close', '<span aria-hidden="true">×</span><span class="sr">Вернуться к готовым интерьерам</span>')}</div>
       <div class="dv-actions">${btn('generate', 'Изменить с ИИ', 'pri')}${btn('apply', 'Применить к комнате')}</div>
       ${ai ? btn('return', origin === 'catalog' ? 'К готовым вариантам' : 'К исходному виду') : ''}
     </section>`;
@@ -86,6 +103,11 @@ window.addEventListener('DOMContentLoaded', () => {
 
   function paint() {
     if (S.E !== editor || editor.stage !== 'finish') return;
+    const controls = $('#ui .hd');
+    if (controls && !controls.querySelector('[data-dv-action="site"]')) {
+      controls.querySelector('.brand')?.setAttribute('aria-label', 'Выйти из демо на главную');
+      controls.insertAdjacentHTML('afterend', '<div class="dv-back"><button type="button" data-dv-action="site">‹ К готовым интерьерам</button><span>Демопроба</span></div>');
+    }
     const ai = mobile() ? editor.sheet === 'ai' : editor.rtab === 'ai';
     const host = mobile() ? $('#ui .sheet') : $('#ui .grid-c>.pan:last-child');
     if (ai && host) {
@@ -124,7 +146,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (mobile() && editor.sheet !== 'params') {
       if (!editor.sheet) $('#ui .mbar')?.insertAdjacentHTML('beforebegin', `<div class="dv-compact">
         ${btn('prev', '‹', '', (mode === 'ai' ? resultIndex : catalogIndex) === 0)}
-        ${btn('open', mode === 'ai' ? 'Варианты ИИ' : catalog[catalogIndex][0])}
+        ${btn('open', mode === 'ai' ? 'Варианты ИИ' : esc(catalog[catalogIndex][1]))}
         ${btn('next', '›', '', mode === 'ai' ? resultIndex >= results.length - 1 : catalogIndex >= catalog.length - 1)}</div>`);
       return;
     }
@@ -278,11 +300,31 @@ window.addEventListener('DOMContentLoaded', () => {
         active = mode === 'catalog';
         openCard();
         break;
-      case 'close': active = false; generator = false; editor.sheet = null; render(); break;
+      case 'close':
+      case 'site': goToSite(); break;
     }
+  }
+  function siteTarget(element) {
+    if (element.classList.contains('brand')) return '#/';
+    const label = element.textContent.trim() || element.getAttribute('aria-label') || '';
+    if (label.startsWith('Готовые интерьеры')) return sourceRoute;
+    if (label.startsWith('Корзина')) return '#/cart';
+    if (label.startsWith('Кабинет') || element.dataset.act === 'login-open') return '#/account';
+    return {
+      home: '#/', cat: '#/catalog', ctor: '#/ctor',
+      objs: '#/objects', account: '#/account', cart: '#/cart',
+    }[element.dataset.to];
   }
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-dv-action]');
+    const native = event.target.closest('#ui :is(.hd, .mmenu) :is([data-act="nav"], [data-act="login-open"])');
+    const target = native && siteTarget(native);
+    if (target) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      goToSite(target);
+      return;
+    }
     if (!button && !(generator && event.target.closest('[data-act="ai-send"]'))) return;
     event.preventDefault();
     event.stopImmediatePropagation();

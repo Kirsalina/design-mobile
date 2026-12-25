@@ -7012,7 +7012,7 @@ function siteBoot(){
  document.body.insertBefore(bar,document.body.firstChild);
  let saved=null;try{saved=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
  if(saved&&saved.S&&saved.S.E){S=saved.S;window.__tab=!!saved.tab}else{S=siteBase();window.__tab=false}
- window.__dev=S.dev;try{history.replaceState(null,'',location.pathname)}catch(e){}
+ window.__dev=S.dev;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  render();
 }
 let estChT=0,estChSig=null;
