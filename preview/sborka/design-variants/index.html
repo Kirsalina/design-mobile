@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Варианты дизайна — макет RemOnLine</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #152a4b;
+      background: #eef5f6;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    main { max-width: 1272px; margin: auto; padding: 20px 12px 32px; }
+    h1 { margin: 0; font-size: 24px; }
+    header p { margin: 4px 0 16px; color: #566273; }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    a { color: #006b79; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; }
+    .frames {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 20px;
+      margin-top: 12px;
+    }
+    figure { margin: 0; }
+    figcaption { margin-bottom: 8px; font-weight: 600; }
+    img { display: block; width: 100%; height: auto; border: 1px solid #bcdde2; border-radius: 8px; }
+    .desktop { margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Варианты дизайна</h1>
+      <p>Макеты для просмотра. Кнопки на кадрах не нажимаются.</p>
+      <nav aria-label="Кадры">
+        <a href="#card">Карточка</a>
+        <a href="#request">Запрос к ИИ</a>
+        <a href="#result">Результат</a>
+        <a href="#desktop">ПК</a>
+      </nav>
+    </header>
+    <section class="frames" aria-label="Телефон">
+      <figure id="card">
+        <figcaption>1. Карточка варианта</figcaption>
+        <picture>
+          <source media="(max-width: 375px)" srcset="360-card.png">
+          <img src="393-card.png" alt="3D-комната и карточка «Мокко» со стрелками и кнопкой «Изменить с ИИ»">
+        </picture>
+      </figure>
+      <figure id="request">
+        <figcaption>2. Запрос в помощнике</figcaption>
+        <picture>
+          <source media="(max-width: 375px)" srcset="360-request.png">
+          <img src="393-request.png" alt="3D-комната над полувысотной панелью с запросом к ИИ">
+        </picture>
+      </figure>
+      <figure id="result">
+        <figcaption>3. Результат в той же комнате</figcaption>
+        <picture>
+          <source media="(max-width: 375px)" srcset="360-answer.png">
+          <img src="393-answer.png" alt="Обновлённая комната и ответ помощника с кнопкой «Применить»">
+        </picture>
+      </figure>
+    </section>
+    <figure id="desktop" class="desktop">
+      <figcaption>ПК — карточка рядом с 3D</figcaption>
+      <a href="1440-card.png">
+        <img src="1440-card.png" loading="lazy" alt="Конструктор на ПК: 3D в центре, карточка примерки справа">
+      </a>
+    </figure>
+  </main>
+</body>
+</html>
