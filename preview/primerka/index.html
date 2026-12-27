@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Примерка интерьеров — макеты после аудита (25.12)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f7f8; color: #16232b; line-height: 1.45; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    .sub { color: #566873; font-size: 14px; margin: 0 0 20px; }
+    .sec { background: #fff; border: 1px solid #e1e8ec; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .sec h2 { font-size: 15px; margin: 0 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+    figure { margin: 0; }
+    figcaption { font-size: 13px; color: #566873; margin-bottom: 8px; font-weight: 500; }
+    img { display: block; width: 100%; height: auto; border: 1px solid #e1e8ec; border-radius: 6px; background: #fff; }
+    .phone img { max-width: 393px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Примерка интерьеров — новый дизайн после аудита (25.12)</h1>
+    <p class="sub">Статичные макеты поверх принятого Конструктора («Отделка → Настройки → Вся комната»). Отдельное превью — Сборка и Preview All не затронуты.</p>
+
+    <div class="sec">
+      <h2>ПК (1440 px)</h2>
+      <figure>
+        <figcaption>Штатная правая панель «Настройки → Вся комната»: крупное фото + «Открыть интерьер ↗», стрелки, «Изменить с ИИ» и «Применить»</figcaption>
+        <img src="desktop.png" alt="ПК — правая панель примерки интерьера">
+      </figure>
+    </div>
+
+    <div class="sec">
+      <h2>Телефон (360 и 393 px)</h2>
+      <div class="grid">
+        <figure class="phone">
+          <figcaption>360 px — свёрнутая плавающая карточка над 3D</figcaption>
+          <img src="compact.png" alt="Телефон 360 — свёрнутая карточка">
+        </figure>
+        <figure class="phone">
+          <figcaption>393 px — раскрытая шторка «Настройки»</figcaption>
+          <img src="expanded.png" alt="Телефон 393 — раскрытая шторка">
+        </figure>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
