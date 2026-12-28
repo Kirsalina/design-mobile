@@ -42929,8 +42929,8 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur {
   clip-path: inset(0 0 -24px 0);
 }
 #ui .ro-pf-composer {
-  box-shadow: 0 -4px 16px rgba(21, 42, 75, .08) !important;
-  clip-path: inset(-24px 0 0 0);
+  box-shadow: 0 -4px 14px rgba(21, 42, 75, .055) !important;
+  clip-path: inset(-18px 0 0 0);
 }
 #ui .ro-pf-pay-done {
   background: #FFFFFF !important; border: 0 !important; padding: 18px 8px 12px !important; gap: 10px !important;
@@ -44271,10 +44271,9 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur {
               : '') +
           '</div></div>';
         } else {
-          var gridIds = pf.aiOrder.slice().reverse();
-          if (pf.activeVarId && gridIds.indexOf(pf.activeVarId) > 0) {
-            gridIds = [pf.activeVarId].concat(gridIds.filter(function(x) { return x !== pf.activeVarId; }));
-          }
+          var gridIds = (pf.galOrder && pf.galOrder.length === pf.aiOrder.length)
+            ? pf.galOrder.filter(function(x) { return pf.aiVars[x]; })
+            : pf.aiOrder.slice().reverse();
           galViewHTML = '<div class="ro-pf-galview"><div class="ro-pf-galscroll">' +
             '<div class="ro-pf-ghead"><h4>Мои варианты</h4><span>' + vCountTotal + '</span></div>' +
             '<div class="ro-pf-ggrid">' +
@@ -44696,8 +44695,17 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur {
             pf.galDetailId = null;
             pf.ringOpen = false;
             pf._galReset = true;
-            if (pf.myVarsOpen && isMob()) pf.aiMin = false;
-            if (!pf.myVarsOpen) pf._scrollBot = true;
+            if (pf.myVarsOpen) {
+              var ord = pf.aiOrder.slice().reverse();
+              if (pf.activeVarId && ord.indexOf(pf.activeVarId) > 0) {
+                ord = [pf.activeVarId].concat(ord.filter(function(x) { return x !== pf.activeVarId; }));
+              }
+              pf.galOrder = ord;
+              if (isMob()) pf.aiMin = false;
+            } else {
+              pf._scrollBot = true;
+              pf._keepScroll = null;
+            }
             render();
             return;
           }
@@ -44776,6 +44784,10 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur {
             return;
           }
 
+          if (pf && (a === 'rt-a' || a === 'sheet-a' || a === 'sheet-ai')) {
+            pf._scrollBot = true;
+            pf._keepScroll = null;
+          }
           if (pf && (a === 'stage' || a === 'undo' || a === 'redo' || a === 'f-surf' || a === 'room-open')) {
             pf.browseHistIdx = -1;
             pf.catMenuOpen = false;
