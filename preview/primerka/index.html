@@ -41339,12 +41339,14 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
 #ui#ui .ro-pf-dditem[aria-selected="true"] { background: #EDF6F7 !important; color: #006B79 !important; font-weight: 600 !important; }
 #ui#ui .ro-pf-dditem svg { width: 14px !important; height: 14px !important; color: #006B79; flex: none; }
 
-/* Architectural Moodboard Fallback (replaces tricolor stripes) */
+/* Architectural Interior Photo — real 16:10 photo proportion on desktop & mobile! */
 #ui .ro-pf-photo {
   position: relative;
   flex: none;
   width: 100%;
-  height: 112px;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  min-height: 150px;
   border-radius: 6px;
   overflow: hidden;
   background: #F4F7F9;
@@ -41663,6 +41665,26 @@ html body #ui#ui:not(.dev-m) .ed > .grid-c > aside.pan.ro-pf-aipan {
   box-sizing: border-box;
 }
 #ui .ro-pf-load-row { display: flex; align-items: center; gap: 8px; }
+#ui .ro-pf-load-ic { width: 15px; height: 15px; color: #0E9AA7; flex: none; display: inline-flex; animation: roPfPulse 1.4s ease-in-out infinite; }
+#ui .ro-pf-load-ic svg { width: 15px; height: 15px; }
+@keyframes roPfPulse { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+#ui .ro-pf-load-steps { display: flex; flex-direction: column; gap: 4px; padding-left: 2px; }
+#ui .ro-pf-load-st { display: flex; align-items: center; gap: 6px; font: 400 12px/16px Manrope, system-ui, sans-serif; color: #7A8594; }
+#ui .ro-pf-load-st.done { color: #152A4B; }
+#ui .ro-pf-load-st.act { color: #006B79; font-weight: 500; }
+#ui .ro-pf-load-st i { width: 6px; height: 6px; border-radius: 50%; background: #CBD5DC; flex: none; display: block; }
+#ui .ro-pf-load-st.done i { background: #19CBD8; }
+#ui .ro-pf-load-st.act i { background: #19CBD8; animation: roPfBounce 1.1s infinite ease-in-out; }
+#ui .ro-pf-ai-backbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex: 0 0 auto; padding-bottom: 4px;
+}
+#ui .ro-pf-ai-backbtn {
+  display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 2px 0;
+  color: #006B79; font: 500 13px/18px Manrope, system-ui, sans-serif; cursor: pointer; white-space: nowrap;
+}
+#ui .ro-pf-ai-backbtn:hover { color: #152A4B; }
+#ui .ro-pf-ai-backbtn svg { width: 15px; height: 15px; flex: none; }
 #ui .ro-pf-dots { display: inline-flex; gap: 3px; }
 #ui .ro-pf-dots i {
   width: 6px; height: 6px; border-radius: 50%; background: #19CBD8; display: block;
@@ -41758,7 +41780,7 @@ html body #ui#ui .ro-pf-diff-badge {
 #ui .ro-pf-res-tx { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #ui .ro-pf-res-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding-top: 6px; border-top: 1px solid #EEF2F5;
+  padding-top: 2px; border-top: 0;
 }
 #ui .ro-pf-res-applied {
   display: inline-flex;
@@ -41916,8 +41938,8 @@ html body #ui#ui .ro-pf-in:focus-visible {
   max-height: none !important;
   z-index: 45 !important;
 }
-#ui#ui.dev-m section.sheet.ro-pf-half::before,
-#ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
+html body #ui#ui.dev-m section.sheet.ro-pf-half::before,
+html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
   display: none !important;
   content: none !important;
 }
@@ -42014,8 +42036,8 @@ html body #ui#ui .ro-pf-in:focus-visible {
       prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
       next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
       down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
-      rot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>',
-      ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>',
+      rot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>',
+      ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1L12 3z"/></svg>',
       mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0"/><path d="M12 17v5M8 22h8"/></svg>',
       send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
       check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
@@ -42316,9 +42338,9 @@ html body #ui#ui .ro-pf-in:focus-visible {
       E.rtab = 'ai';
       if (isMob()) E.sheet = 'ai';
       if (keepView === '3d') E.view = '3d';
-      pf._scrollBot = true;
+      pf._scrollBot = pf.aiMsgs.length > 0;
       render();
-      scrollThreadBottom();
+      if (pf.aiMsgs.length > 0) scrollThreadBottom();
       setTimeout(function() {
         var inp = document.getElementById('ro-pf-ai-in');
         if (inp) try { inp.focus({ preventScroll: true }); } catch (e) {}
@@ -42431,23 +42453,23 @@ html body #ui#ui .ro-pf-in:focus-visible {
       pf.aiBusy = true;
       if (!opts.isRetry) pf.aiMsgs.push({ w: 'u', text: prompt });
       var loadIdx = pf.aiMsgs.length;
-      pf.aiMsgs.push({ w: 'loading', text: 'Анализирую комнату…', pct: 28 });
+      pf.aiMsgs.push({ w: 'loading', step: 0, text: 'Генерирую дизайн комнаты…', pct: 28 });
       pf._scrollBot = true;
       render();
       set3DScan(true);
 
       // Smooth 3-phase ChatGPT/Gemini generation (~2.1s total; fast enough for E2E, tangible for users!)
-      var tPhase = window.__roPfFast ? 180 : 700;
+      var tPhase = window.__roPfFast ? 180 : 750;
 
       setTimeout(function() {
         if (!S.E || S.E !== E) return;
-        pf.aiMsgs[loadIdx] = { w: 'loading', text: 'Подбираю материалы и мебель…', pct: 64 };
+        pf.aiMsgs[loadIdx] = { w: 'loading', step: 1, text: 'Генерирую дизайн комнаты…', pct: 64 };
         pf._scrollBot = true;
         render();
 
         setTimeout(function() {
           if (!S.E || S.E !== E) return;
-          pf.aiMsgs[loadIdx] = { w: 'loading', text: 'Обновляю 3D-вид…', pct: 92 };
+          pf.aiMsgs[loadIdx] = { w: 'loading', step: 2, text: 'Генерирую дизайн комнаты…', pct: 92 };
           pf._scrollBot = true;
           render();
 
@@ -42618,6 +42640,7 @@ html body #ui#ui .ro-pf-in:focus-visible {
             E.fin.mats = nextMats;
             E.fur.items = nextFur;
             E.fin.dsg = null;
+            E.view = '3d';
             E.saved = '';
             if (typeof autosave === 'function') autosave(E);
 
@@ -42852,8 +42875,16 @@ html body #ui#ui .ro-pf-in:focus-visible {
       } else {
         threadItems = pf.aiMsgs.map(function(m, i) {
           if (m.w === 'loading') {
+            var st = typeof m.step === 'number' ? m.step : 0;
+            var stepLabels = ['Анализирую размеры и свет', 'Подбираю материалы и мебель', 'Обновляю 3D-комнату'];
             return '<div class="ro-pf-loading" role="status">' +
-              '<div class="ro-pf-load-row"><span class="ro-pf-dots"><i></i><i></i><i></i></span><span>' + escH(m.text) + '</span></div>' +
+              '<div class="ro-pf-load-row"><span class="ro-pf-load-ic">' + IC.ai + '</span><span>' + escH(m.text || 'Генерирую дизайн комнаты…') + '</span></div>' +
+              '<div class="ro-pf-load-steps">' +
+                stepLabels.map(function(lb, idx) {
+                  var cls = idx < st ? 'done' : (idx === st ? 'act' : '');
+                  return '<span class="ro-pf-load-st ' + cls + '"><i></i>' + escH(lb) + '</span>';
+                }).join('') +
+              '</div>' +
               '<div class="ro-pf-load-bar"><i style="width:' + (m.pct || 35) + '%"></i></div>' +
             '</div>';
           }
@@ -42888,8 +42919,8 @@ html body #ui#ui .ro-pf-in:focus-visible {
                 '</div>'
               : '';
             var footHTML = isCur
-              ? '<div class="ro-pf-res-foot"><span class="ro-pf-res-cur">Сейчас на плане</span></div>'
-              : '<div class="ro-pf-res-foot"><button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Вернуть этот вариант</button></div>';
+              ? '<div class="ro-pf-res-foot"><span class="ro-pf-res-cur">Показан в 3D</span></div>'
+              : '<div class="ro-pf-res-foot"><button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Показать этот вариант в 3D</button></div>';
             return '<div class="ro-pf-rescard">' +
               '<p class="ro-pf-res-lead">' + escH(m.lead) + '</p>' +
               prevStrip +
@@ -42923,14 +42954,14 @@ html body #ui#ui .ro-pf-in:focus-visible {
           '</div>'
         : '';
 
-      // Single clean progress bar inside popover — "1 генерация" wording + Login CTA for guest
+      // Single clean progress bar inside popover — clear "генерация комнаты" wording + Login CTA for guest
       var ringPopHTML = pf.ringOpen
         ? '<div class="ro-pf-ring-pop" role="dialog" aria-label="Лимит бесплатных генераций">' +
-            '<p class="ro-pf-rpop-title">Генерации дизайна: ' + qn + ' из ' + FREE_MAX + '</p>' +
+            '<p class="ro-pf-rpop-title">Генерации комнаты: ' + qn + ' из ' + FREE_MAX + '</p>' +
             '<div class="ro-pf-rpop-bar"><i style="width:' + Math.round((qn / FREE_MAX) * 100) + '%"></i></div>' +
             '<div class="ro-pf-rpop-lines">' +
-              '<span><b>1 генерация</b> — полное обновление дизайна комнаты в 3D</span>' +
-              '<span><b>Бесплатно</b> — обычные вопросы и возврат варианта</span>' +
+              '<span><b>1 генерация</b> — создание или обновление дизайна комнаты в 3D</span>' +
+              '<span><b>Бесплатно</b> — вопросы в чате и переключение между вариантами</span>' +
               (S && S.anon ? '<span>Войдите, чтобы снять ограничения и сохранить проект</span>' : '') +
             '</div>' +
             (qn <= 0
@@ -42942,7 +42973,7 @@ html body #ui#ui .ro-pf-in:focus-visible {
 
       var composerHTML = '<div class="ro-pf-composer">' +
         '<div class="ro-pf-cmp">' +
-          '<button type="button" class="ro-pf-ringbtn" data-act="pf-ring-toggle" aria-expanded="' + (!!pf.ringOpen) + '" title="Генерации дизайна: осталось ' + qn + ' из ' + FREE_MAX + '">' +
+          '<button type="button" class="ro-pf-ringbtn" data-act="pf-ring-toggle" aria-expanded="' + (!!pf.ringOpen) + '" title="Генерации комнаты: осталось ' + qn + ' из ' + FREE_MAX + '">' +
             ringSVG(qn, FREE_MAX, 20) + '<span>' + qn + '/' + FREE_MAX + '</span>' +
           '</button>' +
           '<input id="ro-pf-ai-in" class="ro-pf-in" type="text" value="' + escH(pf.aiInput) + '" placeholder="' + (pf.aiMic ? 'Слушаю…' : 'Напишите сообщение…') + '" autocomplete="off">' +
@@ -42951,10 +42982,17 @@ html body #ui#ui .ro-pf-in:focus-visible {
         '</div>' +
       '</div>';
 
+      var backLabel = (pf.cardOpen && pf.presetId && dsgMap()[pf.presetId]) ? ('К интерьеру «' + shortName(pf.presetId) + '»') : 'К готовым интерьерам';
+      var deskBackHTML = (!isMob() && pf.cardOpen && pf.presetId)
+        ? '<div class="ro-pf-ai-backbar"><button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + escH(backLabel) + '</button></div>'
+        : '';
+
       var mobHeadHTML = isMob()
         ? '<div class="ro-pf-handlebar" data-act="pf-ai-fs" role="button" aria-label="' + (pf.aiFull ? 'Свернуть ИИ-помощник' : 'Развернуть ИИ-помощник') + '"><i></i></div>' +
           '<div class="ro-pf-ai-mhead">' +
-            '<h3>ИИ-помощник</h3>' +
+            (pf.cardOpen && pf.presetId
+              ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + escH(shortName(pf.presetId)) + '</button>'
+              : '<h3>ИИ-помощник</h3>') +
             '<button type="button" class="ro-pf-ai-mclose" data-act="sheet-x" aria-label="Закрыть панель">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
             '</button>' +
@@ -42963,6 +43001,7 @@ html body #ui#ui .ro-pf-in:focus-visible {
 
       return '<div class="ro-pf-aiwrap">' +
         mobHeadHTML +
+        deskBackHTML +
         vbarHTML +
         '<div class="ro-pf-aithread" aria-live="polite">' + threadItems + '</div>' +
         paywallHTML +
@@ -43041,6 +43080,13 @@ html body #ui#ui .ro-pf-in:focus-visible {
           if (a === 'pf-toggle-exp' && pf) { pf.mobExpanded = !pf.mobExpanded; render(); return; }
           if (a === 'pf-open-surf' && d.surf) { selectSurfaceInCtor(d.surf); return; }
           if (a === 'pf-ai-edit' || a === 'pf-ai-scratch') { openAIMode(); return; }
+          if (a === 'pf-ai-back' && E && pf) {
+            pf.ringOpen = false;
+            E.rtab = 'params';
+            if (isMob()) E.sheet = 'params';
+            render();
+            return;
+          }
           if (a === 'pf-ai-fs' && pf) { pf.aiFull = !pf.aiFull; pf._scrollBot = true; render(); return; }
           if (a === 'pf-ring-toggle' && pf) { pf.ringOpen = !pf.ringOpen; render(); return; }
           if (a === 'pf-login' && pf) {
@@ -43243,7 +43289,7 @@ html body #ui#ui .ro-pf-in:focus-visible {
               } else {
                 sh.style.setProperty('top', 'auto', 'important');
                 sh.style.setProperty('height', 'auto', 'important');
-                sh.style.setProperty('max-height', '40dvh', 'important');
+                sh.style.setProperty('max-height', '34dvh', 'important');
                 sh.style.removeProperty('z-index');
               }
             } else if (pf.aiFull) {
