@@ -42565,6 +42565,58 @@ html body #ui#ui .ctr .plan > svg.gz {
 }
 html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px !important; width: 48px !important; height: 48px !important; }
 
+/* v21: audit fixes */
+#ui .ro-pf-load-steps { display: none !important; }
+#ui .ro-pf-aithread { padding: 2px 6px 16px 0; }
+#ui .ro-pf-galscroll { padding-bottom: 16px; }
+#ui .ro-pf-vcard, #ui .ro-pf-vcard.is-cur { border: 0; box-shadow: none; padding: 0; background: none; gap: 8px; }
+#ui .ro-pf-res-rows { gap: 6px; }
+html body #ui#ui .ro-pf-res-row {
+  padding: 7px 10px; gap: 10px; border: 1px solid #E1E8EC; border-radius: 6px; background: #FFFFFF;
+}
+html body #ui#ui .ro-pf-res-th { width: 36px; height: 36px; border-radius: 4px; }
+#ui .ro-pf-res-zn { font: 400 12px/16px Manrope, system-ui, sans-serif; color: #566273; }
+#ui .ro-pf-res-nm { font: 500 13px/18px Manrope, system-ui, sans-serif; color: #152A4B; }
+html body #ui#ui .ro-pf-limit-msg {
+  align-self: flex-start; max-width: 94%; padding: 9px 12px; gap: 10px; border-radius: 6px;
+  background: #F7F9FA; border: 1px solid #E1E8EC; box-shadow: none;
+}
+html body #ui#ui .ro-pf-limit-msg b { font-weight: 600; }
+html body #ui#ui .ro-pf-limit-cta { height: 38px !important; }
+#ui .ro-pf-paidn { color: #006B79; font-weight: 700; }
+#ui .ro-pf-ghead { display: flex; align-items: baseline; gap: 6px; margin: 0 0 10px; }
+#ui .ro-pf-ghead h4 { margin: 0; font: 600 15px/20px Manrope, system-ui, sans-serif; color: #152A4B; }
+#ui .ro-pf-ghead span { font: 500 13px/18px Manrope, system-ui, sans-serif; color: #566273; }
+html body #ui#ui .ro-pf-gnav { width: 36px; height: 36px; border-radius: 4px; box-shadow: 0 4px 16px rgba(21, 42, 75, .07); }
+html body #ui#ui .ro-pf-gnav:disabled { opacity: .35; pointer-events: none; }
+#ui .ro-pf-gdet-cur { background: #F4F7F9; color: #152A4B; }
+/* payment modal: system radii, fits 360px, Cart-like bank step */
+#ui .ro-pf-paymod { border-radius: 6px; max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+#ui.dev-m .ro-pf-paymod { border-radius: 6px 6px 0 0; max-height: calc(100dvh - 16px); padding-top: 0; }
+#ui.dev-m .ro-pf-paymod-hd { position: sticky; top: 0; z-index: 2; background: #FFFFFF; padding: 16px 0 10px; }
+#ui .ro-pf-bankstep { display: flex; flex-direction: column; gap: 12px; }
+#ui .ro-pf-bank-m { margin: 0; font: 400 13px/18px Manrope, system-ui, sans-serif; color: #566273; }
+#ui .ro-pf-bankstep h4 { margin: 0; font: 600 16px/22px Manrope, system-ui, sans-serif; color: #152A4B; }
+#ui .ro-pf-banklist { display: flex; flex-direction: column; border: 1px solid #E1E8EC; border-radius: 6px; overflow: hidden; }
+html body #ui#ui .ro-pf-banklist button {
+  display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 14px; border: 0; border-top: 1px solid #E1E8EC;
+  background: #FFFFFF; color: #152A4B; font: 500 14px/20px Manrope, system-ui, sans-serif; text-align: left; cursor: pointer;
+}
+html body #ui#ui .ro-pf-banklist button:first-child { border-top: 0; }
+html body #ui#ui .ro-pf-banklist button:hover { background: #F4F7F9; }
+#ui .ro-pf-banklist button > span:nth-child(2) { flex: 1 1 auto; }
+#ui .ro-pf-banklist button svg { width: 16px; height: 16px; color: #566273; }
+#ui .ro-pf-bank-logo {
+  width: 28px; height: 28px; border-radius: 4px; background: #EEF8F9; color: #006B79;
+  display: grid; place-items: center; font: 700 13px/1 Manrope, system-ui, sans-serif;
+}
+html body #ui#ui .ro-pf-pay-link {
+  align-self: center; border: 0; background: none; padding: 4px 0; color: #006B79; cursor: pointer;
+  font: 500 13px/18px Manrope, system-ui, sans-serif;
+}
+html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
+#ui .ro-pf-pay-st small { font: 400 13px/18px Manrope, system-ui, sans-serif; color: #566273; }
+
 /* Hide any prices inside "Вся комната" catalog tiles */
 #ui .ro-w11-rc .ro-w11-t .pr { display: none !important; }
 </style>
@@ -42711,6 +42763,8 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
     var FREE_MAX = 5;
     var liveGenCount = 0;
     if (typeof window.__roPfQuota !== 'number') window.__roPfQuota = FREE_MAX;
+    if (typeof window.__roPfPaid !== 'number') window.__roPfPaid = 0;
+    function quotaFree() { return Math.max(0, window.__roPfQuota - window.__roPfPaid); }
 
     function getPF(E) {
       if (!E) return null;
@@ -42968,7 +43022,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
       return rows;
     }
 
-    var RE_DESIGN = /(стен|пол|потол|светл|ярч|темн|сканд|тепл|уют|беж|бел|сер|зелен|олив|шалфе|графит|лофт|классик|минимал|дерев|дуб|ясен|обои|обоев|краск|плитк|ламинат|керамогран|панел|рейк|диван|кресл|стол|шкаф|кроват|мебел|убр|удал|добав|постав|поменя|сдела|перекрас|обнов|дизайн|интерьер|стил|цвет|отделк|покрыт|контраст|спокойн|акцент|фартук|мокко|шоколад|мят|предлож|вариант|удив|друг|рандом|случайн|ещ[её]|нов(ый|ую|ое|ые))/;
+    var RE_DESIGN = /(^|[^а-яa-z])(стен|пол(?:ы|а|у|ом)?(?![а-я])|потол|светл|ярч|темн|сканд|тепл|уют|беж|бел(?:ый|ая|ое|ые|ее|ых|ым|ую)(?![а-я])|сер(?:ый|ая|ое|ые|ее|ых|ым|ую)(?![а-я])|зелен|олив|шалфе|графит|лофт|классик|минимал|дерев|дуб|ясен|обои|обоев|краск|покрас|перекрас|плитк|ламинат|керамогран|панел|рейк|диван|кресл|мебел|убер|убр|удал|добав|постав|поменя|замени|сдела[йт]|обнов|дизайн|интерьер|стил|цвет|отделк|покрыт|контраст|спокойн|акцент|фартук|мокко|шоколад|мят|предлож|удив|рандом|случайн|другой|другую|друго[ейм])/;
 
     function set3DScan() { /* intentionally no cyan overlay over 3D constructor */ }
     function pfQrSvg() {
@@ -43003,9 +43057,11 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
       if (!prompt || pf.aiBusy) return;
 
       var low = prompt.toLowerCase().replace(/ё/g, 'е');
-      var isErrorTest = !opts.skipError && /ошибк/.test(low);
+      var isErrorTest = !opts.skipError && !!window.__roPfDemoErr && /ошибк/.test(low);
       var isAmbigFur = !opts.skipClarify && /мебел/.test(low) && !/(уб[еи]?р|удал|добав|постав|остав|диван|кресл|стол|шкаф)/.test(low);
-      var isDesignIntent = opts.forceDesign || isErrorTest || isAmbigFur || RE_DESIGN.test(low);
+      var isQuestion = /\?\s*$/.test(prompt) || /^(как|сколько|где|почему|зачем|когда|кто|можно ли|что так|что ты|что умее|что може|покажи мои|мои вариант)(?![а-я])/.test(low);
+      var hasCmd = /(^|[^а-я])(сдела[йт]|поменя|замени|перекрас|покрас|добав|постав|убер|убр|удал|предлож|подбер|хочу|давай|верни)/.test(low);
+      var isDesignIntent = opts.forceDesign || isErrorTest || isAmbigFur || (RE_DESIGN.test(low) && !(isQuestion && !hasCmd));
 
       pf.ringOpen = false;
       pf.myVarsOpen = false;
@@ -43014,10 +43070,16 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
       if (!isDesignIntent) {
         pf.aiMsgs.push({ w: 'u', text: prompt });
         var reply;
-        if (/^(привет|здравств|добр|хай|hello|hi)\b/.test(low)) {
+        if (/^(привет|здравств|добр|хай|hello|hi)(?![а-яa-z])/.test(low)) {
           reply = 'Привет! Расскажите, как обновить комнату — например, сделать стены светлее, поменять пол или убрать диван.';
+        } else if (/(вариант|генерац|лимит)/.test(low)) {
+          reply = 'Все созданные варианты лежат в кнопке «Мои варианты» под полем ввода, вернуться к любому можно бесплатно. Новый вариант комнаты тратит 1 генерацию, сверх бесплатных — 199 ₽.';
+        } else if (/(умее|можешь|умеешь)/.test(low)) {
+          reply = 'Меняю отделку стен, пола и потолка, подбираю палитру и стиль, добавляю или убираю диван и кресло. Результат сразу показываю в 3D со списком материалов.';
         } else if (/(доставк|стоит|цена|сколько|оплат|корзин|смет)/.test(low)) {
           reply = 'Стоимость материалов считается автоматически во вкладке «Смета», там же можно добавить всё в корзину. А здесь напишите, что поменять в отделке или мебели.';
+        } else if (/(пол|стен|потол|цвет|материал|обои|ламинат|краск|плитк)/.test(low)) {
+          reply = 'Проще показать на вашей комнате: напишите, например, «пол светлее» или «стены в тёплый беж», и я обновлю комнату в 3D.';
         } else {
           reply = 'Не совсем понял, что изменить в комнате. Напишите, например, какой стиль, цвет стен или мебель вы хотите.';
         }
@@ -43039,7 +43101,16 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
         return;
       }
 
+      if (/(^|[^а-я])(стол|столик|шкаф|кроват|тумб|комод|стул)/.test(low) && !/(диван|кресл)/.test(low) && !/(стен|пол(?:ы|а|у|ом)?(?![а-я])|потол|обои|краск|ламинат|цвет|стил|сканд|светл|темн|графит|олив|тепл)/.test(low)) {
+        pf.aiMsgs.push({ w: 'u', text: prompt });
+        pf.aiMsgs.push({ w: 'a', text: 'Пока я умею добавлять и убирать диван и кресло. Другую мебель можно расставить во вкладке «Мебель».', chips: ['Поставить диван', 'Поставить кресло'] });
+        pf._scrollBot = true;
+        render();
+        return;
+      }
+
       if (!isErrorTest && !isAmbigFur && !opts.paidUnlock && window.__roPfQuota <= 0) {
+        pf.aiMsgs = pf.aiMsgs.filter(function(x) { return x.w !== 'limit'; });
         pf.aiMsgs.push({ w: 'u', text: prompt });
         pf.aiMsgs.push({ w: 'limit', pendingPrompt: prompt });
         pf._scrollBot = true;
@@ -43047,15 +43118,30 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
         return;
       }
 
-      var isFurOnly = /(уб[еи]?р\S*\s+диван|удал\S*\s+диван|без\s+диван|добав\S*\s+диван|постав\S*\s+диван|верн\S*\s+диван|добав\S*\s+кресл|постав\S*\s+кресл)/.test(low) &&
+      var isFurOnly = /(уб[еи]?р\S*\s+(\S+\s+)?кресл|удал\S*\s+(\S+\s+)?кресл|без\s+кресл|уб[еи]?р\S*\s+диван|удал\S*\s+диван|без\s+диван|добав\S*\s+диван|постав\S*\s+диван|верн\S*\s+диван|добав\S*\s+кресл|постав\S*\s+кресл)/.test(low) &&
         !/(стен|пол|потол|светл|ярч|темн|сканд|тепл|уют|беж|бел|сер|зелен|олив|графит|лофт|обои|краск|ламинат|цвет|отделк|стил)/.test(low);
+
+      if (isFurOnly && /(уб[еи]?р|удал|без\s)/.test(low) && !/(добав|постав)/.test(low)) {
+        var wantChair = /кресл/.test(low);
+        var hasSofaNow = (E.fur && E.fur.items || []).some(function(it) { return wantChair ? (it.t === 'chair' || it.t === 'armchair') : (it.t === 'sofa' || it.t === 'sofac'); });
+        if (!hasSofaNow) {
+          pf.aiMsgs.push({ w: 'u', text: prompt });
+          pf.aiMsgs.push({ w: 'a', text: (wantChair ? 'Кресла' : 'Дивана') + ' на плане сейчас нет, убирать нечего. Могу поставить его или обновить отделку.', chips: [wantChair ? 'Поставить кресло' : 'Поставить диван', 'Стены светлее, пол оставить'] });
+          pf._scrollBot = true;
+          render();
+          return;
+        }
+      }
 
       pf.aiPaywall = null;
       pf.aiBusy = true;
       liveGenCount++;
       var spentNow = false;
+      var spentPaid = false;
       if (!opts.paidUnlock && !isErrorTest && window.__roPfQuota > 0) {
+        spentPaid = quotaFree() <= 0;
         window.__roPfQuota--;
+        if (spentPaid) window.__roPfPaid = Math.max(0, window.__roPfPaid - 1);
         spentNow = true;
         syncQuotaDOM();
       }
@@ -43065,7 +43151,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
       }
       if (!opts.isRetry) pf.aiMsgs.push({ w: 'u', text: prompt });
       var loadIdx = pf.aiMsgs.length;
-      pf.aiMsgs.push({ w: 'loading', step: 0, furOnly: isFurOnly, text: isFurOnly ? 'Обновляю расстановку…' : 'Генерирую дизайн комнаты…', pct: 28 });
+      pf.aiMsgs.push({ w: 'loading', step: 0, furOnly: isFurOnly, text: isFurOnly ? 'Расставляю мебель…' : 'Обновляю комнату в 3D…', pct: 28 });
       pf._scrollBot = true;
       render();
       set3DScan(true);
@@ -43075,12 +43161,12 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
 
       setTimeout(function() {
         if (!S.E || S.E !== E) { liveGenCount = Math.max(0, liveGenCount - 1); pf.aiBusy = false; return; }
-        pf.aiMsgs[loadIdx] = { w: 'loading', step: 1, furOnly: isFurOnly, text: isFurOnly ? 'Обновляю расстановку…' : 'Генерирую дизайн комнаты…', pct: 64 };
+        pf.aiMsgs[loadIdx] = { w: 'loading', step: 1, furOnly: isFurOnly, text: isFurOnly ? 'Расставляю мебель…' : 'Обновляю комнату в 3D…', pct: 64 };
         updateLoadingInPlace(1, 64);
 
         setTimeout(function() {
           if (!S.E || S.E !== E) { liveGenCount = Math.max(0, liveGenCount - 1); pf.aiBusy = false; return; }
-          pf.aiMsgs[loadIdx] = { w: 'loading', step: 2, furOnly: isFurOnly, text: isFurOnly ? 'Обновляю расстановку…' : 'Генерирую дизайн комнаты…', pct: 92 };
+          pf.aiMsgs[loadIdx] = { w: 'loading', step: 2, furOnly: isFurOnly, text: isFurOnly ? 'Расставляю мебель…' : 'Обновляю комнату в 3D…', pct: 92 };
           updateLoadingInPlace(2, 92);
 
           setTimeout(function() {
@@ -43090,7 +43176,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
             set3DScan(false);
 
             if (isErrorTest) {
-              if (spentNow) window.__roPfQuota = Math.min(FREE_MAX, window.__roPfQuota + 1);
+              if (spentNow) { window.__roPfQuota += 1; if (spentPaid) window.__roPfPaid += 1; syncQuotaDOM(); }
               pf.aiMsgs[loadIdx] = {
                 w: 'err',
                 text: 'Не удалось обновить комнату. Попробуйте ещё раз.',
@@ -43118,10 +43204,11 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
             var nextFur = JSON.parse(JSON.stringify(E.fur.items));
 
             var keepFloor = /(пол\s+остав|остав\S*\s+пол|не\s+трога\S*\s+пол|а\s+пол\s+остав)/.test(low);
-            var keepSofa = /(диван\s+остав|остав\S*\s+диван|мебел\S*\s+остав)/.test(low);
+            var keepSofa = /((^|[^а-я])остав\S*\s+(диван|мебел)|диван\s+остав|мебел\S*\s+остав)/.test(low);
             var removeSofa = /(уб[еи]?р\S*\s+диван|удал\S*\s+диван|без\s+диван)/.test(low);
             var addSofa = !removeSofa && !keepSofa && /(добав\S*\s+диван|постав\S*\s+диван|верн\S*\s+диван|хочу\s+диван|нужен\s+диван)/.test(low);
-            var addChair = /(добав\S*\s+кресл|постав\S*\s+кресл|кресл)/.test(low);
+            var removeChair = /(уб[еи]?р\S*\s+(\S+\s+)?кресл|удал\S*\s+(\S+\s+)?кресл|без\s+кресл)/.test(low);
+            var addChair = !removeChair && /(добав|постав|хочу|нужн)\S*\s+(\S+\s+)?кресл/.test(low);
 
             var curW0 = (nextMats.w0 && nextMats.w0.base) || '';
             var wallMain, wallAccent, floorMat, ceilMat;
@@ -43131,7 +43218,8 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
             var furRows = [];
 
             if (!isFurOnly) {
-            if (/сканд/.test(low)) {
+            var pk = /зелен|олив|шалфе|мят|природ/.test(low) ? 'olive' : (/темн|графит|лофт|контраст|шоколад/.test(low) ? 'dark' : (/сканд/.test(low) ? 'scandi' : (/светл|бел|воздуш|ярч/.test(low) ? 'light' : (/тепл|уют|беж|дерев|дуб/.test(low) ? 'warm' : ''))));
+            if (pk === 'scandi') {
               wallMain = pickSKU(['KR-D01', 'OB-D04', 'KR-006'], curW0);
               wallAccent = wallMain;
               floorMat = pickSKU(['LM-D01', 'LM-201', 'LM-D06'], nextMats.floor.base);
@@ -43140,7 +43228,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
               leadText = keepFloor
                 ? 'Готово! Оформил комнату в светлом скандинавском стиле и сохранил ваш пол:'
                 : 'Готово! Подобрал светлую скандинавскую палитру для стен и пола:';
-            } else if (/светл|бел|воздуш|ярч/.test(low)) {
+            } else if (pk === 'light') {
               wallMain = pickSKU(['KR-D01', 'OB-D04', 'KR-006'], curW0);
               wallAccent = wallMain;
               floorMat = pickSKU(['LM-D01', 'LM-201', 'LM-D06'], nextMats.floor.base);
@@ -43149,21 +43237,21 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
               leadText = keepFloor
                 ? 'Готово! Сделал стены светлее и сохранил ваш пол:'
                 : 'Готово! Обновил комнату в светлых оттенках:';
-            } else if (/тепл|уют|беж|дерев|дуб/.test(low)) {
+            } else if (pk === 'warm') {
               wallMain = pickSKU(['KR-D10', 'OB-103'], curW0);
               wallAccent = pickSKU(['SP-D01', 'KR-D10'], wallMain);
               floorMat = pickSKU(['LM-D02', 'LM-D07'], nextMats.floor.base);
               ceilMat = pickSKU(['NT-D02', 'NT-01'], nextMats.ceil.base);
               histLabel = 'Тёплый уют';
               leadText = 'Готово! Сделал комнату теплее с натуральными фактурами и акцентной стеной:';
-            } else if (/темн|графит|лофт|контраст|шоколад/.test(low)) {
+            } else if (pk === 'dark') {
               wallMain = pickSKU(['OB-D05', 'KR-D03', 'KR-D11'], curW0);
               wallAccent = pickSKU(['KR-D11', 'OB-D05'], wallMain);
               floorMat = pickSKU(['LM-202', 'LM-D04'], nextMats.floor.base);
               ceilMat = pickSKU(['NT-D03', 'NT-01'], nextMats.ceil.base);
               histLabel = 'Контрастный графит';
               leadText = 'Готово! Добавил глубокую контрастную палитру:';
-            } else if (/зелен|олив|шалфе|природ|мят/.test(low)) {
+            } else if (pk === 'olive') {
               wallMain = pickSKU(['KR-D04', 'KR-005', 'OB-D03'], curW0);
               wallAccent = wallMain;
               floorMat = pickSKU(['LM-D06', 'LM-D02'], nextMats.floor.base);
@@ -43192,6 +43280,17 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
             }
             }
 
+            var saysFloor = /(^|[^а-я])пол(?:ы|а|у|ом)?(?![а-я])/.test(low);
+            var saysWalls = /(стен|обои|обоев|краск|покрас|перекрас)/.test(low);
+            var saysWhole = /(комнат|интерьер|стил|сканд|дизайн|палитр|рандом|случайн|удив|предлож)/.test(low) || /потол/.test(low);
+            if (!isFurOnly && !keepFloor && saysFloor && !saysWalls && !saysWhole && floorMat) {
+              wallMain = null; ceilMat = null;
+              histLabel = 'Новый пол';
+              leadText = 'Готово! Поменял только пол, стены и потолок оставил прежними:';
+            } else if (!isFurOnly && saysWalls && !saysFloor && !saysWhole && wallMain) {
+              floorMat = null; ceilMat = null;
+              leadText = 'Готово! Обновил стены, пол и потолок оставил прежними:';
+            }
             if (wallMain) {
               for (var wi = 0; wi < E.pts.length; wi++) {
                 nextMats['w' + wi] = { base: wi === 0 ? wallAccent : wallMain, dir: 'along', zones: [] };
@@ -43245,6 +43344,18 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
                 }
               }
             }
+            if (removeChair) {
+              var blc = nextFur.length;
+              nextFur = nextFur.filter(function(it) { return it.t !== 'chair' && it.t !== 'armchair'; });
+              if (nextFur.length < blc) {
+                if (!leadText) leadText = 'Готово! Убрал кресло:';
+                histLabel = 'Убрано кресло';
+                furRows.push({ kind: 'rem', label: 'Кресло убрано' });
+              } else {
+                if (!leadText) leadText = 'Кресла на плане сейчас нет, убирать нечего.';
+                furRows.push({ kind: 'warn', label: 'Кресла в комнате не было' });
+              }
+            }
             if (addChair) {
               var tempE = { pts: E.pts, ops: E.ops, fur: { items: nextFur } };
               var ch = typeof mkItem === 'function' ? mkItem('chair', 40, 40, 0) : null;
@@ -43264,6 +43375,16 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
             }
             if (keepSofa) {
               furRows.push({ kind: 'keep', label: 'Мебель оставлена на месте' });
+            }
+
+            var furChanged = furRows.some(function(r) { return r.kind === 'add' || r.kind === 'rem'; });
+            if (isFurOnly && !furChanged) {
+              if (spentNow) { window.__roPfQuota += 1; if (spentPaid) window.__roPfPaid += 1; syncQuotaDOM(); }
+              pf.aiMsgs[loadIdx] = { w: 'a', text: leadText || 'Не получилось изменить мебель. Попробуйте сформулировать иначе.' };
+              pf._scrollBot = true;
+              window.__roPfForceRender = 1;
+              try { render(); } finally { window.__roPfForceRender = 0; }
+              return;
             }
 
             if (!leadText) leadText = 'Готово! Обновил комнату под ваш запрос:';
@@ -43342,6 +43463,11 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
       var th = document.querySelector('#ui .ro-pf-aithread');
       pf._keepScroll = th ? th.scrollTop : null;
       pf.browseHistIdx = -1;
+      if (typeof commit === 'function') {
+        if (typeof AI_ON !== 'undefined') AI_ON++;
+        try { commit(E, 'ИИ: вернуть «' + (v.label || 'вариант') + '»'); } catch (eC) {} finally { if (typeof AI_ON !== 'undefined') AI_ON--; }
+        if (E.hist && E.hist.length) E.hist[E.hist.length - 1].ai = true;
+      }
       E.fin.mats = JSON.parse(JSON.stringify(v.mats));
       E.fur.items = JSON.parse(JSON.stringify(v.fur));
       E.fin.dsg = null;
@@ -43380,7 +43506,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
       var denom = Math.max(FREE_MAX, qn);
       var btn = document.querySelector('#ui .ro-pf-ringbtn');
       if (btn) {
-        btn.innerHTML = ringSVG(qn, denom, 20) + '<span>' + qn + '/' + denom + '</span>';
+        btn.innerHTML = ringSVG(quotaFree(), FREE_MAX, 20) + '<span>' + quotaFree() + '/' + FREE_MAX + (window.__roPfPaid > 0 ? ' <b class="ro-pf-paidn">+' + window.__roPfPaid + '</b>' : '') + '</span>';
         btn.title = 'Генерации комнаты: доступно ' + qn;
       }
     }
@@ -43475,7 +43601,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
 
       var titleRowHTML = '<div class="ro-pf-title-row">' +
         (isMob()
-          ? '<div class="ro-pf-mth">' + moodboardHTML(E, mats) + (photo ? '<img src="' + escH(photo) + '" alt="" style="opacity:0" onload="this.style.opacity=1" onerror="this.remove()">' : '') + '</div>'
+          ? '<div class="ro-pf-mth">' + (photo ? '<img src="' + escH(photo) + '" alt="" style="opacity:0" onload="this.style.opacity=1" onerror="this.remove()">' : moodboardHTML(E, mats)) + '</div>'
           : '') +
         '<div class="ro-pf-title-col">' +
           '<h3 class="ro-pf-title">' + escH(title) + '</h3>' +
@@ -43498,7 +43624,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
           '</div>';
 
       var photoHTML = '<div class="ro-pf-photo">' +
-        (photo ? '<img src="' + escH(photo) + '" alt="" style="opacity:0;transition:opacity .12s" onload="this.style.opacity=1" onerror="this.remove()">' : moodboardHTML(E, mats)) +
+        (photo ? '<img src="' + escH(photo) + '" alt="" style="opacity:0;transition:opacity .12s" onload="this.style.opacity=1" onerror="var p=this.parentNode;this.remove();if(p)p.style.display=\'none\'">' : moodboardHTML(E, mats)) +
       '</div>';
 
       var guestHTML = '';
@@ -43550,15 +43676,15 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
 
       var threadItems = '';
       if (!pf.aiMsgs.length) {
-        var examples = ['Стены светлее, пол оставить', 'Светлый сканди', 'Поставить диван', 'Предложи свой вариант'];
+        var examples = ['Стены светлее, пол оставить', 'Светлый сканди', 'Поставить диван', 'Предложите свой вариант'];
         var curName = (pf.cardOpen && pf.presetId && dsgMap()[pf.presetId]) ? shortName(pf.presetId) : '';
         var welcomeTxt = curName
-          ? ('Сейчас выбран интерьер «' + curName + '». Напишите, что хочется изменить — обновлю комнату в 3D и покажу материалы.')
-          : 'Напишите, что хочется изменить в комнате — обновлю отделку и мебель в 3D и покажу материалы.';
+          ? ('Сейчас выбран интерьер «' + curName + '». Опишите, что изменить, и я обновлю комнату в 3D и подберу материалы.')
+          : 'Опишите, что изменить в комнате, и я обновлю отделку и мебель в 3D и подберу материалы.';
         threadItems =
           '<div class="ro-pf-msg a">' + escH(welcomeTxt) + '</div>' +
           '<div class="ro-pf-empty-ex">' +
-            '<span class="ro-pf-empty-ex-lbl">Например:</span>' +
+            '<span class="ro-pf-empty-ex-lbl">Попробуйте:</span>' +
             examples.map(function(ex) {
               return '<button type="button" class="ro-pf-ex-btn" data-act="pf-ai-quick" data-q="' + escH(ex) + '" ' + (pf.aiBusy ? 'disabled' : '') + '><span>' + escH(ex) + '</span>' + IC.arrowR + '</button>';
             }).join('') +
@@ -43567,8 +43693,8 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
         threadItems = pf.aiMsgs.map(function(m, i) {
           if (m.w === 'limit') {
             return '<div class="ro-pf-limit-msg">' +
-              '<p>5 бесплатных генераций использованы. Можно создать дополнительный вариант комнаты за 199 ₽ — базовые вопросы и возврат к созданным вариантам остаются бесплатными.</p>' +
-              '<button type="button" class="ro-pf-limit-cta" data-act="pf-pay-modal" data-idx="' + i + '" data-q="' + escH(m.pendingPrompt || '') + '">Создать ещё вариант — 199 ₽</button>' +
+              '<p><b>Бесплатные генерации закончились.</b> Новый вариант комнаты стоит 199 ₽. Вопросы и возврат к своим вариантам остаются бесплатными.</p>' +
+              '<button type="button" class="ro-pf-limit-cta" data-act="pf-pay-modal" data-idx="' + i + '" data-q="' + escH(m.pendingPrompt || '') + '">Создать вариант за 199 ₽</button>' +
             '</div>';
           }
           if (m.w === 'loading') {
@@ -43577,7 +43703,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
               ? ['Анализирую планировку', 'Проверяю расстановку и проходы', 'Обновляю 3D-вид']
               : ['Анализирую комнату и свет', 'Подбираю материалы и палитру', 'Обновляю 3D-вид'];
             return '<div class="ro-pf-loading" role="status">' +
-              '<div class="ro-pf-load-row"><span class="ro-pf-load-ic">' + IC.ai + '</span><span>' + escH(m.text || 'Генерирую дизайн комнаты…') + '</span></div>' +
+              '<div class="ro-pf-load-row"><span class="ro-pf-load-ic">' + IC.ai + '</span><span>' + escH(m.text || 'Обновляю комнату в 3D…') + '</span></div>' +
               '<div class="ro-pf-load-steps">' +
                 stepLabels.map(function(lb, idx) {
                   var cls = idx < st ? 'done' : (idx === st ? 'act' : '');
@@ -43656,20 +43782,22 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
 
       var paywallHTML = '';
 
-      var denom = Math.max(FREE_MAX, qn);
+      var denom = FREE_MAX;
+      var qFree = quotaFree(), qPaid = window.__roPfPaid;
       var rpopTitle = qn <= 0
-        ? 'Бесплатные генерации закончились'
-        : (qn > FREE_MAX ? ('Доступно генераций: ' + qn) : ('Осталось ' + qn + ' из ' + FREE_MAX + ' генераций'));
+        ? 'Генерации закончились'
+        : (qFree > 0 ? ('Осталось ' + qFree + ' из ' + FREE_MAX + ' бесплатных генераций') : ('Оплаченных генераций: ' + qPaid));
       var ringPopHTML = pf.ringOpen
         ? '<div class="ro-pf-ring-pop" role="dialog" aria-label="Генерации комнаты">' +
             '<p class="ro-pf-rpop-title">' + rpopTitle + '</p>' +
-            '<div class="ro-pf-rpop-bar"><i style="width:' + Math.round((qn / denom) * 100) + '%"></i></div>' +
+            '<div class="ro-pf-rpop-bar"><i style="width:' + Math.round((qFree / FREE_MAX) * 100) + '%"></i></div>' +
             '<div class="ro-pf-rpop-lines">' +
-              '<span><b>Обновление комнаты в 3D</b> — 1 генерация</span>' +
-              '<span><b>Вопросы и выбор версий</b> — бесплатно</span>' +
-              '<span><b>Дополнительная генерация</b> — 199 ₽</span>' +
+              '<span><b>Новый вариант комнаты в 3D</b> — 1 генерация</span>' +
+              '<span><b>Вопросы и возврат к вариантам</b> — бесплатно</span>' +
+              (qPaid > 0 && qFree > 0 ? '<span><b>Оплачено дополнительно</b> — ' + qPaid + '</span>' : '') +
+              (qFree <= 1 ? '<span><b>Сверх бесплатных</b> — 199 ₽ за генерацию</span>' : '') +
             '</div>' +
-            (qn <= 0 ? '<button type="button" class="ro-pf-rpop-login" data-act="pf-rpop-pay">Купить генерации — 199 ₽</button>' : '') +
+            (qn <= 0 ? '<button type="button" class="ro-pf-rpop-login" data-act="pf-rpop-pay">Купить генерации</button>' : '') +
           '</div>'
         : '';
 
@@ -43680,7 +43808,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
           '<div class="ro-pf-cmp-bar">' +
             '<div class="ro-pf-cmp-l">' +
               '<button type="button" class="ro-pf-ringbtn" data-act="pf-ring-toggle" aria-expanded="' + (!!pf.ringOpen) + '" title="Генерации комнаты: доступно ' + qn + '">' +
-                ringSVG(qn, denom, 20) + '<span>' + qn + '/' + denom + '</span>' +
+                ringSVG(quotaFree(), FREE_MAX, 20) + '<span>' + quotaFree() + '/' + FREE_MAX + (window.__roPfPaid > 0 ? ' <b class="ro-pf-paidn">+' + window.__roPfPaid + '</b>' : '') + '</span>' +
               '</button>' +
               (pf.aiOrder.length >= 1
                 ? '<button type="button" class="ro-pf-galbtn' + (pf.myVarsOpen ? ' is-on' : '') + '" data-act="pf-myvars-toggle" aria-pressed="' + (!!pf.myVarsOpen) + '">' + IC.grid + '<span>Мои варианты</span><b>' + pf.aiOrder.length + '</b></button>'
@@ -43701,21 +43829,22 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
         if (galDet) {
           var dv = pf.aiVars[galDet];
           var dIdx = pf.aiOrder.indexOf(galDet);
+          var rIdx = pf.aiOrder.slice().reverse().indexOf(galDet);
           var dCur = pf.activeVarId === galDet;
           var dMats = buildMaterialsList(E, dv.mats);
           galViewHTML = '<div class="ro-pf-galview"><div class="ro-pf-galscroll">' +
             '<div class="ro-pf-gdet-stage">' +
               (dv.snap ? dv.snap : moodboardHTML(E, dv.mats)) +
               (dCur ? '<span class="ro-pf-gbadge">На плане</span>' : '') +
-              '<button type="button" class="ro-pf-gnav is-l" data-act="pf-gal-step" data-dir="-1" ' + (dIdx > 0 ? '' : 'disabled') + ' aria-label="Предыдущий вариант">' + IC.prev + '</button>' +
-              '<button type="button" class="ro-pf-gnav is-r" data-act="pf-gal-step" data-dir="1" ' + (dIdx < vCountTotal - 1 ? '' : 'disabled') + ' aria-label="Следующий вариант">' + IC.next + '</button>' +
+              '<button type="button" class="ro-pf-gnav is-l" data-act="pf-gal-step" data-dir="-1" ' + (rIdx > 0 ? '' : 'disabled') + ' aria-label="Предыдущий вариант">' + IC.prev + '</button>' +
+              '<button type="button" class="ro-pf-gnav is-r" data-act="pf-gal-step" data-dir="1" ' + (rIdx < vCountTotal - 1 ? '' : 'disabled') + ' aria-label="Следующий вариант">' + IC.next + '</button>' +
             '</div>' +
             '<div class="ro-pf-gdet-head">' +
               '<h4>' + escH(dv.label || 'Вариант комнаты') + '</h4>' +
               (dv.prompt && String(dv.prompt).trim().toLowerCase() !== String(dv.label || '').trim().toLowerCase() ? '<p>«' + escH(dv.prompt) + '»</p>' : '') +
             '</div>' +
             (dCur
-              ? '<div class="ro-pf-gdet-cur">' + IC.check + '<span>Сейчас на плане</span></div>'
+              ? '<div class="ro-pf-gdet-cur"><span>Сейчас на плане</span></div>'
               : '<button type="button" class="ro-pf-gdet-apply" data-act="pf-ai-restore" data-vid="' + escH(galDet) + '">Вернуть этот вариант</button>') +
             (dMats.length
               ? '<h5 class="ro-pf-gdet-sec">Материалы</h5><div class="ro-pf-res-rows">' +
@@ -43732,6 +43861,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
           '</div></div>';
         } else {
           galViewHTML = '<div class="ro-pf-galview"><div class="ro-pf-galscroll">' +
+            '<div class="ro-pf-ghead"><h4>Мои варианты</h4><span>' + vCountTotal + '</span></div>' +
             '<div class="ro-pf-ggrid">' +
               pf.aiOrder.slice().reverse().map(function(vid) {
                 var tv = pf.aiVars[vid];
@@ -43758,7 +43888,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
         : ((pf.cardOpen && pf.presetId)
             ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + '<span>' + escH(backLabel) + '</span></button>'
             : '');
-      var headTitle = pf.myVarsOpen && !galDet ? '<span class="ro-pf-ai-htitle">Мои варианты</span>' : '';
+      var headTitle = '';
       var deskBackHTML = (!isMob() && headBackBtn)
         ? '<div class="ro-pf-ai-backbar">' + headBackBtn + headTitle + '</div>'
         : '';
@@ -43778,7 +43908,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
 
       var payModalHTML = '';
       if (pf.payModal) {
-        var pm = pf.payMethod || 'sbp';
+        var pm = pf.payMethod || 'card';
         var pmSt = pf.payModal.status || 'form';
         var pmQty = Math.max(1, Math.min(20, parseInt(pf.payModal.qty, 10) || 1));
         var pmSum = pmQty * 199;
@@ -43787,7 +43917,34 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
         if (pmSt === 'processing') {
           pmBody = '<div class="ro-pf-pay-st"><div class="ro-pf-pay-spin"></div><span>Проверяем оплату…</span></div>';
         } else if (pmSt === 'done') {
-          pmBody = '<div class="ro-pf-pay-st"><div class="ro-pf-pay-ok">' + IC.check + '</div><span>Оплата ' + pmSum + ' ₽ прошла — добавлено ' + pmQty + ' ' + pmWord + '</span></div>';
+          pmBody = '<div class="ro-pf-pay-st"><div class="ro-pf-pay-ok">' + IC.check + '</div><span>Оплата прошла</span><small>Генераций добавлено: ' + pmQty + '</small></div>';
+        } else if (pmSt === 'bank') {
+          var sumTx = String(pmSum).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽';
+          if (pm === 'sbp') {
+            pmBody = isMob()
+              ? '<div class="ro-pf-bankstep"><p class="ro-pf-bank-m">Оплата через СБП, ' + sumTx + '</p><h4>Выберите банк</h4>' +
+                  '<div class="ro-pf-banklist">' +
+                    ['СберБанк', 'Т-Банк', 'Альфа-Банк', 'ВТБ', 'Другой банк'].map(function(bn) {
+                      return '<button type="button" data-act="pf-pay-bank" data-b="' + escH(bn) + '"><span class="ro-pf-bank-logo" aria-hidden="true">' + escH(bn.charAt(0)) + '</span><span>' + escH(bn) + '</span>' + IC.next + '</button>';
+                    }).join('') +
+                  '</div>' +
+                  '<button type="button" class="ro-pf-pay-link" data-act="pf-pay-back">Выбрать другой способ</button></div>'
+              : '<div class="ro-pf-bankstep"><p class="ro-pf-bank-m">Оплата через СБП, ' + sumTx + '</p>' +
+                  '<div class="ro-pf-qrwrap">' + pfQrSvg() + '<span>Наведите камеру телефона на код и подтвердите оплату в приложении банка</span></div>' +
+                  '<button type="button" class="ro-pf-pay-go" data-act="pf-pay-submit">Я оплатил</button>' +
+                  '<button type="button" class="ro-pf-pay-link" data-act="pf-pay-back">Выбрать другой способ</button></div>';
+          } else {
+            pmBody = '<div class="ro-pf-bankstep"><p class="ro-pf-bank-m">Оплата картой, ' + sumTx + '</p>' +
+              '<div class="ro-pf-card-f">' +
+                '<input type="text" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-number" placeholder="Номер карты">' +
+                '<div class="ro-pf-card-row">' +
+                  '<input type="text" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-exp" placeholder="ММ / ГГ">' +
+                  '<input type="password" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC">' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="ro-pf-pay-go" data-act="pf-pay-submit">Оплатить ' + sumTx + '</button>' +
+              '<button type="button" class="ro-pf-pay-link" data-act="pf-pay-back">Выбрать другой способ</button></div>';
+          }
         } else {
           var methodBody = '';
           if (pm === 'sbp') {
@@ -43833,7 +43990,6 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
               '<button type="button" class="ro-pf-pay-opt' + (pm === 'card' ? ' is-sel' : '') + '" data-act="pf-pay-m" data-m="card"><span class="ro-pf-pay-otx"><b>Банковская карта</b><span>Visa, Mastercard, МИР</span></span></button>' +
               '<button type="button" class="ro-pf-pay-opt' + (pm === 'sbp' ? ' is-sel' : '') + '" data-act="pf-pay-m" data-m="sbp"><span class="ro-pf-pay-otx"><b>СБП</b><span>Через приложение банка</span></span></button>' +
             '</div>' +
-            methodBody +
             '<div class="ro-pf-ord-total"><span>К оплате</span><b>' + fmtR(pmSum) + '</b></div>' +
             '<button type="button" class="ro-pf-pay-go" data-act="pf-pay-submit">Оплатить ' + fmtR(pmSum) + '</button>';
         }
@@ -43841,7 +43997,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
           '<div class="ro-pf-paymod">' +
             '<div class="ro-pf-paymod-hd">' +
               '<h3>Оплата генерации</h3>' +
-              (pmSt === 'form'
+              (pmSt === 'form' || pmSt === 'bank'
                 ? '<button type="button" class="ro-pf-paymod-x" data-act="pf-pay-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>'
                 : '') +
             '</div>' +
@@ -43949,13 +44105,13 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
           if (a === 'pf-rpop-pay' && pf) {
             pf.ringOpen = false;
             var hasZero = window.__roPfQuota <= 0;
-            pf.payModal = { status: 'form', idx: -1, qty: 1, q: hasZero ? (pf.aiInput.trim() || 'Предложи свой вариант') : '', autoRun: hasZero };
+            pf.payModal = { status: 'form', idx: -1, qty: 1, q: pf.aiInput.trim(), autoRun: hasZero && !!pf.aiInput.trim() };
             render();
             return;
           }
           if (a === 'pf-pay-modal' && pf) {
             pf.ringOpen = false;
-            pf.payModal = { status: 'form', idx: parseInt(d.idx, 10), qty: 1, q: d.q || 'Предложи свой вариант', autoRun: true };
+            pf.payModal = { status: 'form', idx: parseInt(d.idx, 10), qty: 1, q: d.q || 'Предложите свой вариант', autoRun: true };
             render();
             return;
           }
@@ -43967,6 +44123,16 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
           }
           if (a === 'pf-pay-close' && pf) {
             pf.payModal = null;
+            render();
+            return;
+          }
+          if (a === 'pf-pay-back' && pf && pf.payModal) {
+            pf.payModal.status = 'form';
+            render();
+            return;
+          }
+          if (a === 'pf-pay-submit' && pf && pf.payModal && pf.payModal.status === 'form') {
+            pf.payModal.status = 'bank';
             render();
             return;
           }
@@ -43988,16 +44154,17 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
                 var shouldRun = !!pmInfo.autoRun && !!pendQ;
                 pf.payModal = null;
                 window.__roPfQuota += boughtQty;
+                window.__roPfPaid += boughtQty;
                 syncQuotaDOM();
                 if (shouldRun) {
-                  var msgOk = 'Оплата ' + boughtSum + ' ₽ прошла — добавлено ' + boughtQty + ' ' + bWord + ', запускаю генерацию.';
+                  var msgOk = 'Оплата прошла, генераций добавлено: ' + boughtQty + '. Запускаю генерацию.';
                   if (mIdx >= 0 && pf.aiMsgs[mIdx]) pf.aiMsgs[mIdx] = { w: 'a', text: msgOk };
                   else pf.aiMsgs.push({ w: 'a', text: msgOk });
                   pf._scrollBot = true;
                   render();
                   handleUnifiedChatSend(pendQ, { forceDesign: true, isRetry: true });
                 } else {
-                  pf.aiMsgs.push({ w: 'a', text: 'Оплата ' + boughtSum + ' ₽ прошла — добавлено ' + boughtQty + ' ' + bWord + '. Доступно: ' + window.__roPfQuota + '.' });
+                  pf.aiMsgs.push({ w: 'a', text: 'Оплата прошла, генераций добавлено: ' + boughtQty + '. Можно продолжать.' });
                   pf._scrollBot = true;
                   render();
                 }
@@ -44047,13 +44214,18 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
           }
           if (a === 'pf-gal-step' && pf) {
             var gdir = parseInt(d.dir, 10) || 0;
-            var gci = pf.aiOrder.indexOf(pf.galDetailId);
+            var gOrd = pf.aiOrder.slice().reverse();
+            var gci = gOrd.indexOf(pf.galDetailId);
             var gni = gci + gdir;
-            if (gci >= 0 && gni >= 0 && gni < pf.aiOrder.length) {
-              pf.galDetailId = pf.aiOrder[gni];
+            if (gci >= 0 && gni >= 0 && gni < gOrd.length) {
+              pf.galDetailId = gOrd[gni];
               render();
             }
             return;
+          }
+          if (a === 'pf-pay-bank' && pf && d.b && pf.payModal && pf.payModal.status === 'bank') {
+            pf.payBank = d.b;
+            return act('pf-pay-submit', el, ev);
           }
           if (a === 'pf-pay-bank' && pf && d.b) {
             pf.payBank = d.b;
@@ -44077,7 +44249,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
           }
           if (a === 'pf-pay-confirm' && pf) {
             var ci = parseInt(d.idx, 10);
-            var pendQ = d.q || 'Предложи свой вариант';
+            var pendQ = d.q || 'Предложите свой вариант';
             if (pf.aiMsgs[ci]) {
               pf.aiMsgs[ci] = { w: 'a', text: 'Оплата 199 ₽ прошла успешно — запускаю генерацию комнаты.' };
             }
@@ -44089,7 +44261,7 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
             return;
           }
           if (a === 'pf-pay-go' && pf) {
-            var pend = d.q || pf.aiPaywall || 'Предложи свой вариант';
+            var pend = d.q || pf.aiPaywall || 'Предложите свой вариант';
             pf.aiPaywall = null;
             handleUnifiedChatSend(pend, { paidUnlock: true, forceDesign: true, isRetry: true });
             return;
@@ -44102,6 +44274,19 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
             if (a === 'f-surf') pf.cardOpen = false;
           }
 
+          if (pf && (a === 'undo' || a === 'redo')) {
+            var rUR = _ac.apply(this, arguments);
+            try {
+              var curJ = JSON.stringify(S.E.fin.mats);
+              var matchV = null;
+              for (var vi = 0; vi < pf.aiOrder.length; vi++) {
+                var vv = pf.aiVars[pf.aiOrder[vi]];
+                if (vv && JSON.stringify(vv.mats) === curJ) matchV = vv.id;
+              }
+              if (matchV !== pf.activeVarId) { pf.activeVarId = matchV; render(); }
+            } catch (eUR) {}
+            return rUR;
+          }
           return _ac.apply(this, arguments);
           } finally {
             window.__roPfForceRender = 0;
@@ -44224,10 +44409,8 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
     });
     document.addEventListener('keydown', function(ev) {
       if (ev.target && ev.target.id === 'ro-pf-ai-in' && ev.key === 'Enter' && !ev.isComposing && !ev.shiftKey) {
-        if (!isMob()) {
-          ev.preventDefault();
-          act('pf-ai-gen', ev.target, ev);
-        }
+        ev.preventDefault();
+        act('pf-ai-gen', ev.target, ev);
       }
     });
 
@@ -44291,8 +44474,14 @@ html body #ui#ui.dev-m .ctr .plan > svg.gz { right: 6px !important; bottom: 6px 
       document.querySelectorAll('#ui img').forEach(function(im) {
         if (!im.dataset.pfErr) {
           im.dataset.pfErr = '1';
-          im.addEventListener('error', function() { this.remove(); });
+          var hideBroken = function() {
+            var pp = im.parentNode;
+            im.remove();
+            if (pp && pp.classList && pp.classList.contains('ro-pf-photo')) pp.style.display = 'none';
+          };
+          im.addEventListener('error', hideBroken);
           if (im.complete && im.naturalWidth > 0) im.style.opacity = '1';
+          else if (im.complete && im.naturalWidth === 0) hideBroken();
         }
       });
 
