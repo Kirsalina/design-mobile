@@ -42343,9 +42343,23 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
   top: auto !important;
   bottom: calc(100% + 6px) !important;
 }
-#ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-ddopen,
-#ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-ddopen .ro-pf-mbody {
+#ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-ddopen {
   overflow: visible !important;
+}
+#ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-ddopen .ro-pf-mbody {
+  overflow: hidden !important;
+}
+#ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-ddopen .ro-pf-head {
+  position: relative;
+  z-index: 60;
+}
+#ui#ui.dev-m section.sheet.ro-pf-half:not(.ro-pf-exp).ro-pf-ddopen .ro-pf-ddmenu {
+  position: fixed !important;
+  right: 14px !important;
+  left: auto !important;
+  top: auto !important;
+  bottom: calc(34dvh + 74px) !important;
+  z-index: 80 !important;
 }
 #ui#ui.dev-m section.sheet.ro-pf-half > .sh { display: none !important; }
 #ui .ro-pf-handlebar {
@@ -42617,6 +42631,66 @@ html body #ui#ui .ro-pf-pay-link {
 html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
 #ui .ro-pf-pay-st small { font: 400 13px/18px Manrope, system-ui, sans-serif; color: #566273; }
 
+/* v22: uniform assistant bubbles, compact half-AI header, interior-style variant cards, #19CBD8 payment selection */
+#ui .ro-pf-msg.a { width: 92%; max-width: 92%; box-sizing: border-box; background: #F4F7F9; border: 1px solid #E1E8EC; }
+#ui .ro-pf-rescard {
+  align-self: flex-start; width: 92%; max-width: 92%; box-sizing: border-box;
+  padding: 10px 12px; border-radius: 6px; background: #F4F7F9; border: 1px solid #E1E8EC; gap: 8px;
+}
+#ui .ro-pf-limit-msg { width: 92%; max-width: 92%; box-sizing: border-box; background: #F4F7F9; }
+#ui .ro-pf-res-foot { display: flex; align-items: center; justify-content: flex-start; margin-top: 2px; }
+#ui .ro-pf-res-prev { background: #FFFFFF; border: 1px solid #E1E8EC; }
+
+/* Compact mobile half-sheet AI header so chat has more breathing room */
+#ui#ui.dev-m section.sheet.ro-pf-aihalf.ro-pf-aimin .ro-pf-handlebar { min-height: 12px; padding: 4px 0 0; }
+#ui#ui.dev-m section.sheet.ro-pf-aihalf.ro-pf-aimin .ro-pf-ai-mhead { min-height: 30px; padding: 0 8px 4px 12px; }
+
+/* Variant cards in «Мои варианты» styled like ready-made interior cards */
+#ui .ro-pf-ggrid { gap: 10px; }
+#ui .ro-pf-gtile {
+  display: flex; flex-direction: column; min-width: 0; border-radius: 6px;
+  border: 1px solid #E1E8EC; background: #FFFFFF; overflow: hidden;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+#ui .ro-pf-gtile.is-cur { border-color: #19CBD8; box-shadow: inset 0 0 0 1px #19CBD8; }
+html body #ui#ui .ro-pf-gtile-img {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; margin: 0;
+  border: 0; border-bottom: 1px solid #E1E8EC; border-radius: 0; background: #FAFBFD; overflow: hidden; cursor: pointer; box-shadow: none;
+}
+#ui .ro-pf-gtile-body { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
+html body #ui#ui .ro-pf-gtile-txt {
+  display: flex; flex-direction: column; gap: 1px; padding: 0; margin: 0; border: 0;
+  background: none; text-align: left; cursor: pointer; box-shadow: none; min-width: 0;
+}
+#ui .ro-pf-gtile-q { margin-top: 0; font: 400 11.5px/15px Manrope, system-ui, sans-serif; color: #566273; }
+html body #ui#ui .ro-pf-gtile-btn {
+  width: 100%; height: 30px; border: 1px solid #C7D4DC; border-radius: 4px; background: #FFFFFF;
+  color: #152A4B; font: 500 12px/1 Manrope, system-ui, sans-serif; cursor: pointer; box-shadow: none;
+}
+html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4FAFB; color: #006B79; }
+#ui .ro-pf-gtile-cur {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 30px; border-radius: 4px;
+  background: #EEF8F9; color: #006B79; font: 600 12px/1 Manrope, system-ui, sans-serif;
+}
+
+/* Payment modal: brand light-teal #19CBD8 selection, clean cart row, top-left Back */
+html body #ui#ui .ro-pf-pay-opt { border-color: #E1E8EC !important; background: #FFFFFF !important; box-shadow: none !important; }
+html body #ui#ui .ro-pf-pay-opt.is-sel {
+  border-color: #19CBD8 !important; background: #F2FBFC !important;
+  box-shadow: inset 0 0 0 1px #19CBD8 !important;
+}
+html body #ui#ui .ro-pf-pay-topback {
+  display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0; border: 0;
+  background: none; color: #006B79; font: 500 14px/20px Manrope, system-ui, sans-serif; cursor: pointer; box-shadow: none;
+}
+html body #ui#ui .ro-pf-pay-topback svg { width: 16px; height: 16px; }
+html body #ui#ui .ro-pf-pay-topback:hover { color: #152A4B; }
+#ui .ro-pf-pcart {
+  grid-template-columns: 48px minmax(0, 1fr); gap: 6px 12px; padding: 12px 0;
+}
+#ui .ro-pf-pcart-media { width: 48px; height: 48px; }
+#ui .ro-pf-pcart-buy { justify-content: space-between; padding-left: 60px; margin-top: 6px; }
+
 /* Hide any prices inside "Вся комната" catalog tiles */
 #ui .ro-w11-rc .ro-w11-t .pr { display: none !important; }
 </style>
@@ -42763,8 +42837,8 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
     var FREE_MAX = 5;
     var liveGenCount = 0;
     if (typeof window.__roPfQuota !== 'number') window.__roPfQuota = FREE_MAX;
-    if (typeof window.__roPfPaid !== 'number') window.__roPfPaid = 0;
-    function quotaFree() { return Math.max(0, window.__roPfQuota - window.__roPfPaid); }
+    if (typeof window.__roPfTotal !== 'number') window.__roPfTotal = FREE_MAX;
+    function quotaTotal() { return Math.max(FREE_MAX, window.__roPfTotal, window.__roPfQuota); }
 
     function getPF(E) {
       if (!E) return null;
@@ -43137,11 +43211,8 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
       pf.aiBusy = true;
       liveGenCount++;
       var spentNow = false;
-      var spentPaid = false;
       if (!opts.paidUnlock && !isErrorTest && window.__roPfQuota > 0) {
-        spentPaid = quotaFree() <= 0;
         window.__roPfQuota--;
-        if (spentPaid) window.__roPfPaid = Math.max(0, window.__roPfPaid - 1);
         spentNow = true;
         syncQuotaDOM();
       }
@@ -43176,7 +43247,7 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
             set3DScan(false);
 
             if (isErrorTest) {
-              if (spentNow) { window.__roPfQuota += 1; if (spentPaid) window.__roPfPaid += 1; syncQuotaDOM(); }
+              if (spentNow) { window.__roPfQuota += 1; syncQuotaDOM(); }
               pf.aiMsgs[loadIdx] = {
                 w: 'err',
                 text: 'Не удалось обновить комнату. Попробуйте ещё раз.',
@@ -43379,7 +43450,7 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
 
             var furChanged = furRows.some(function(r) { return r.kind === 'add' || r.kind === 'rem'; });
             if (isFurOnly && !furChanged) {
-              if (spentNow) { window.__roPfQuota += 1; if (spentPaid) window.__roPfPaid += 1; syncQuotaDOM(); }
+              if (spentNow) { window.__roPfQuota += 1; syncQuotaDOM(); }
               pf.aiMsgs[loadIdx] = { w: 'a', text: leadText || 'Не получилось изменить мебель. Попробуйте сформулировать иначе.' };
               pf._scrollBot = true;
               window.__roPfForceRender = 1;
@@ -43503,11 +43574,11 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
 
     function syncQuotaDOM() {
       var qn = window.__roPfQuota;
-      var denom = Math.max(FREE_MAX, qn);
+      var tot = quotaTotal();
       var btn = document.querySelector('#ui .ro-pf-ringbtn');
       if (btn) {
-        btn.innerHTML = ringSVG(quotaFree(), FREE_MAX, 20) + '<span>' + quotaFree() + '/' + FREE_MAX + (window.__roPfPaid > 0 ? ' <b class="ro-pf-paidn">+' + window.__roPfPaid + '</b>' : '') + '</span>';
-        btn.title = 'Генерации комнаты: доступно ' + qn;
+        btn.innerHTML = ringSVG(qn, tot, 20) + '<span>' + qn + '/' + tot + '</span>';
+        btn.title = 'Генерации комнаты: осталось ' + qn + ' из ' + tot;
       }
     }
 
@@ -43676,7 +43747,7 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
 
       var threadItems = '';
       if (!pf.aiMsgs.length) {
-        var examples = ['Стены светлее, пол оставить', 'Светлый сканди', 'Поставить диван', 'Предложите свой вариант'];
+        var examples = ['Сделай стены светлее, пол оставь', 'Сделай комнату светлой и уютной', 'Поставь диван', 'Предложи свой вариант'];
         var curName = (pf.cardOpen && pf.presetId && dsgMap()[pf.presetId]) ? shortName(pf.presetId) : '';
         var welcomeTxt = curName
           ? ('Сейчас выбран интерьер «' + curName + '». Опишите, что изменить, и я обновлю комнату в 3D и подберу материалы.')
@@ -43752,18 +43823,15 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
                 '</div>'
               : '';
             var actHTML = isCur
-              ? '<span class="ro-pf-vbadge">На плане</span>'
-              : '<button type="button" class="ro-pf-vapply" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Вернуть этот вариант</button>';
+              ? '<div class="ro-pf-res-foot"><span class="ro-pf-vbadge">На плане</span></div>'
+              : '<div class="ro-pf-res-foot"><button type="button" class="ro-pf-vapply" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Вернуть этот вариант</button></div>';
             return '<div class="ro-pf-rescard">' +
               '<p class="ro-pf-res-lead">' + escH(m.lead) + '</p>' +
               '<div class="ro-pf-vcard' + (isCur ? ' is-cur' : '') + '">' +
-                '<div class="ro-pf-vhead">' +
-                  '<div class="ro-pf-vinfo"><p class="ro-pf-vname">' + escH(vTitle) + '</p></div>' +
-                  actHTML +
-                '</div>' +
                 prevStrip +
                 finHTML +
                 furHTML +
+                actHTML +
               '</div>' +
             '</div>';
           }
@@ -43782,20 +43850,18 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
 
       var paywallHTML = '';
 
-      var denom = FREE_MAX;
-      var qFree = quotaFree(), qPaid = window.__roPfPaid;
+      var totQ = quotaTotal();
       var rpopTitle = qn <= 0
         ? 'Генерации закончились'
-        : (qFree > 0 ? ('Осталось ' + qFree + ' из ' + FREE_MAX + ' бесплатных генераций') : ('Оплаченных генераций: ' + qPaid));
+        : ('Осталось ' + qn + ' из ' + totQ + ' генераций');
       var ringPopHTML = pf.ringOpen
         ? '<div class="ro-pf-ring-pop" role="dialog" aria-label="Генерации комнаты">' +
             '<p class="ro-pf-rpop-title">' + rpopTitle + '</p>' +
-            '<div class="ro-pf-rpop-bar"><i style="width:' + Math.round((qFree / FREE_MAX) * 100) + '%"></i></div>' +
+            '<div class="ro-pf-rpop-bar"><i style="width:' + Math.round((qn / totQ) * 100) + '%"></i></div>' +
             '<div class="ro-pf-rpop-lines">' +
-              '<span><b>Новый вариант комнаты в 3D</b> — 1 генерация</span>' +
-              '<span><b>Вопросы и возврат к вариантам</b> — бесплатно</span>' +
-              (qPaid > 0 && qFree > 0 ? '<span><b>Оплачено дополнительно</b> — ' + qPaid + '</span>' : '') +
-              (qFree <= 1 ? '<span><b>Сверх бесплатных</b> — 199 ₽ за генерацию</span>' : '') +
+              '<span><b>1 генерация</b> — обновление комнаты в 3D</span>' +
+              '<span><b>Бесплатно</b> — вопросы в чате и возврат к прошлым вариантам</span>' +
+              (qn <= 0 ? '<span>Дополнительные генерации — 199 ₽ за штуку</span>' : '') +
             '</div>' +
             (qn <= 0 ? '<button type="button" class="ro-pf-rpop-login" data-act="pf-rpop-pay">Купить генерации</button>' : '') +
           '</div>'
@@ -43808,10 +43874,10 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
           '<div class="ro-pf-cmp-bar">' +
             '<div class="ro-pf-cmp-l">' +
               '<button type="button" class="ro-pf-ringbtn" data-act="pf-ring-toggle" aria-expanded="' + (!!pf.ringOpen) + '" title="Генерации комнаты: доступно ' + qn + '">' +
-                ringSVG(quotaFree(), FREE_MAX, 20) + '<span>' + quotaFree() + '/' + FREE_MAX + (window.__roPfPaid > 0 ? ' <b class="ro-pf-paidn">+' + window.__roPfPaid + '</b>' : '') + '</span>' +
+                ringSVG(qn, quotaTotal(), 20) + '<span>' + qn + '/' + quotaTotal() + '</span>' +
               '</button>' +
               (pf.aiOrder.length >= 1
-                ? '<button type="button" class="ro-pf-galbtn' + (pf.myVarsOpen ? ' is-on' : '') + '" data-act="pf-myvars-toggle" aria-pressed="' + (!!pf.myVarsOpen) + '">' + IC.grid + '<span>Мои варианты</span><b>' + pf.aiOrder.length + '</b></button>'
+                ? '<button type="button" class="ro-pf-galbtn' + (pf.myVarsOpen ? ' is-on' : '') + '" data-act="pf-myvars-toggle" aria-pressed="' + (!!pf.myVarsOpen) + '">' + IC.grid + '<span>Варианты</span><b>' + pf.aiOrder.length + '</b></button>'
                 : '') +
             '</div>' +
             '<div class="ro-pf-cmp-r">' +
@@ -43867,13 +43933,23 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
                 var tv = pf.aiVars[vid];
                 if (!tv) return '';
                 var cur = pf.activeVarId === vid;
-                return '<button type="button" class="ro-pf-gtile' + (cur ? ' is-cur' : '') + '" data-act="pf-gal-pick" data-vid="' + escH(vid) + '">' +
-                  '<span class="ro-pf-gtile-img">' + (tv.snap ? tv.snap : moodboardHTML(E, tv.mats)) +
+                var vNum = pf.aiOrder.indexOf(vid) + 1;
+                var roomNm = (E && E.name) ? E.name : 'Комната';
+                return '<div class="ro-pf-gtile' + (cur ? ' is-cur' : '') + '">' +
+                  '<button type="button" class="ro-pf-gtile-img" data-act="pf-gal-pick" data-vid="' + escH(vid) + '" aria-label="Открыть вариант ' + vNum + '">' +
+                    (tv.snap ? tv.snap : moodboardHTML(E, tv.mats)) +
                     (cur ? '<span class="ro-pf-gbadge">На плане</span>' : '') +
-                  '</span>' +
-                  '<span class="ro-pf-gtile-nm">' + escH(tv.label || 'Вариант комнаты') + '</span>' +
-                  ((tv.prompt && String(tv.prompt).trim().toLowerCase() !== String(tv.label || '').trim().toLowerCase()) ? '<span class="ro-pf-gtile-q">' + escH(tv.prompt) + '</span>' : '<span class="ro-pf-gtile-q">&nbsp;</span>') +
-                '</button>';
+                  '</button>' +
+                  '<div class="ro-pf-gtile-body">' +
+                    '<button type="button" class="ro-pf-gtile-txt" data-act="pf-gal-pick" data-vid="' + escH(vid) + '">' +
+                      '<span class="ro-pf-gtile-nm">Вариант ' + vNum + '</span>' +
+                      '<span class="ro-pf-gtile-q">' + escH(roomNm) + '</span>' +
+                    '</button>' +
+                    (cur
+                      ? '<span class="ro-pf-gtile-cur">На плане</span>'
+                      : '<button type="button" class="ro-pf-gtile-btn" data-act="pf-ai-restore" data-vid="' + escH(vid) + '">Вернуть</button>') +
+                  '</div>' +
+                '</div>';
               }).join('') +
             '</div>' +
           '</div></div>';
@@ -43928,11 +44004,10 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
                       return '<button type="button" data-act="pf-pay-bank" data-b="' + escH(bn) + '"><span class="ro-pf-bank-logo" aria-hidden="true">' + escH(bn.charAt(0)) + '</span><span>' + escH(bn) + '</span>' + IC.next + '</button>';
                     }).join('') +
                   '</div>' +
-                  '<button type="button" class="ro-pf-pay-link" data-act="pf-pay-back">Выбрать другой способ</button></div>'
+                  '</div>'
               : '<div class="ro-pf-bankstep"><p class="ro-pf-bank-m">Оплата через СБП, ' + sumTx + '</p>' +
                   '<div class="ro-pf-qrwrap">' + pfQrSvg() + '<span>Наведите камеру телефона на код и подтвердите оплату в приложении банка</span></div>' +
-                  '<button type="button" class="ro-pf-pay-go" data-act="pf-pay-submit">Я оплатил</button>' +
-                  '<button type="button" class="ro-pf-pay-link" data-act="pf-pay-back">Выбрать другой способ</button></div>';
+                  '<button type="button" class="ro-pf-pay-go" data-act="pf-pay-submit">Я оплатил</button></div>';
           } else {
             pmBody = '<div class="ro-pf-bankstep"><p class="ro-pf-bank-m">Оплата картой, ' + sumTx + '</p>' +
               '<div class="ro-pf-card-f">' +
@@ -43942,8 +44017,7 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
                   '<input type="password" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC">' +
                 '</div>' +
               '</div>' +
-              '<button type="button" class="ro-pf-pay-go" data-act="pf-pay-submit">Оплатить ' + sumTx + '</button>' +
-              '<button type="button" class="ro-pf-pay-link" data-act="pf-pay-back">Выбрать другой способ</button></div>';
+              '<button type="button" class="ro-pf-pay-go" data-act="pf-pay-submit">Оплатить ' + sumTx + '</button></div>';
           }
         } else {
           var methodBody = '';
@@ -43972,9 +44046,9 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
             '<article class="ro-pf-pcart">' +
               '<span class="ro-pf-pcart-media" aria-hidden="true">' + IC.ai + '</span>' +
               '<div class="ro-pf-pcart-name">' +
-                '<strong>Генерация комнаты в 3D</strong>' +
-                '<span class="meta">ИИ-помощник, новый вариант интерьера</span>' +
-                '<span class="meta">' + fmtR(199) + ' за шт.</span>' +
+                '<strong>Дополнительная генерация</strong>' +
+                '<span class="meta">Новый вариант дизайна комнаты в 3D</span>' +
+                '<span class="meta">' + fmtR(199) + ' за генерацию</span>' +
               '</div>' +
               '<div class="ro-pf-pcart-buy">' +
                 '<div class="ro-pf-stepper">' +
@@ -43996,7 +44070,9 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
         payModalHTML = '<div class="ro-pf-payovl" role="dialog" aria-modal="true" aria-label="Оплата генерации">' +
           '<div class="ro-pf-paymod">' +
             '<div class="ro-pf-paymod-hd">' +
-              '<h3>Оплата генерации</h3>' +
+              (pmSt === 'bank'
+                ? '<button type="button" class="ro-pf-pay-topback" data-act="pf-pay-back">' + IC.back + '<span>Назад</span></button>'
+                : '<h3>Оплата генерации</h3>') +
               (pmSt === 'form' || pmSt === 'bank'
                 ? '<button type="button" class="ro-pf-paymod-x" data-act="pf-pay-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>'
                 : '') +
@@ -44154,18 +44230,13 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
                 var shouldRun = !!pmInfo.autoRun && !!pendQ;
                 pf.payModal = null;
                 window.__roPfQuota += boughtQty;
-                window.__roPfPaid += boughtQty;
+                window.__roPfTotal = Math.max(FREE_MAX, window.__roPfQuota);
+                pf.aiMsgs = pf.aiMsgs.filter(function(x) { return x.w !== 'limit'; });
                 syncQuotaDOM();
                 if (shouldRun) {
-                  var msgOk = 'Оплата прошла, генераций добавлено: ' + boughtQty + '. Запускаю генерацию.';
-                  if (mIdx >= 0 && pf.aiMsgs[mIdx]) pf.aiMsgs[mIdx] = { w: 'a', text: msgOk };
-                  else pf.aiMsgs.push({ w: 'a', text: msgOk });
-                  pf._scrollBot = true;
                   render();
                   handleUnifiedChatSend(pendQ, { forceDesign: true, isRetry: true });
                 } else {
-                  pf.aiMsgs.push({ w: 'a', text: 'Оплата прошла, генераций добавлено: ' + boughtQty + '. Можно продолжать.' });
-                  pf._scrollBot = true;
                   render();
                 }
               }, window.__roPfFast ? 100 : 750);
@@ -44196,6 +44267,7 @@ html body #ui#ui .ro-pf-pay-link:hover { color: #152A4B; }
             pf.galDetailId = null;
             pf.ringOpen = false;
             pf._galReset = true;
+            if (pf.myVarsOpen && isMob()) pf.aiMin = false;
             if (!pf.myVarsOpen) pf._scrollBot = true;
             render();
             return;
