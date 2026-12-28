@@ -41818,7 +41818,7 @@ html body #ui#ui .ro-pf-diff-badge {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 62px;
+  bottom: 92px;
   z-index: 50;
   padding: 12px;
   border-radius: 6px;
@@ -41847,7 +41847,7 @@ html body #ui#ui .ro-pf-diff-badge {
 }
 #ui .ro-pf-rpop-login:hover { border-color: #152A4B; background: #EDF3F6; }
 
-/* Unified Native Composer — clean, no top divider line, neutral border */
+/* Unified 2-row ChatGPT/Gemini-style Composer — full-width multiline textarea + bottom toolbar */
 #ui .ro-pf-composer {
   flex: 0 0 auto;
   display: flex;
@@ -41859,16 +41859,17 @@ html body #ui#ui .ro-pf-diff-badge {
 }
 #ui .ro-pf-cmp {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 4px;
-  min-height: 46px;
-  padding: 4px 4px 4px 8px;
+  padding: 8px 8px 6px 10px;
   border: 1px solid #E1E8EC;
   border-radius: 6px;
   background: #FFFFFF;
   box-shadow: none;
   box-sizing: border-box;
-  transition: border-color .15s ease, box-shadow .15s ease;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  transition: border-color .15s ease;
 }
 #ui .ro-pf-cmp:hover { border-color: #C7D4DC; }
 #ui .ro-pf-cmp:focus-within {
@@ -41876,8 +41877,19 @@ html body #ui#ui .ro-pf-diff-badge {
   box-shadow: none !important;
   outline: none !important;
 }
+#ui .ro-pf-cmp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#ui .ro-pf-cmp-r {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
 #ui .ro-pf-ringbtn {
-  display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 6px 0 4px;
+  display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 6px 0 2px;
   border: 0; border-radius: 4px; background: transparent; color: #566273;
   font: 600 11px/14px Manrope, system-ui, sans-serif; font-variant-numeric: tabular-nums;
   cursor: pointer; flex: none;
@@ -41885,9 +41897,27 @@ html body #ui#ui .ro-pf-diff-badge {
 #ui .ro-pf-ringbtn:hover, #ui .ro-pf-ringbtn[aria-expanded="true"] { background: #EEF5F6; color: #152A4B; }
 #ui .ro-pf-ringbtn svg { width: 20px; height: 20px; flex: none; display: block; }
 html body #ui#ui .ro-pf-in {
-  flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 4px; border: 0 !important; background: transparent !important;
-  color: #152A4B; font: 400 13px/20px Manrope, system-ui, sans-serif; box-sizing: border-box;
-  outline: none !important; box-shadow: none !important; -webkit-appearance: none;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 22px !important;
+  max-height: 108px !important;
+  padding: 2px 2px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #152A4B !important;
+  font: 400 14px/20px Manrope, system-ui, sans-serif !important;
+  box-sizing: border-box !important;
+  resize: none !important;
+  overflow-y: auto !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-appearance: none !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  touch-action: manipulation !important;
+  pointer-events: auto !important;
 }
 html body #ui#ui .ro-pf-in:focus,
 html body #ui#ui .ro-pf-in:focus-visible {
@@ -42008,7 +42038,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
 #ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-aiwrap { padding: 0 12px 10px; box-sizing: border-box; gap: 6px; }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-ai-mhead { margin: 0 -12px; padding: 0 10px 8px 14px; }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-handlebar { margin: 0 -12px; }
-#ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-in { font-size: 16px !important; height: 38px; }
+#ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-in { font-size: 16px !important; line-height: 22px !important; min-height: 24px !important; }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-aithread { touch-action: pan-y; }
 
 /* Hide any prices inside "Вся комната" catalog tiles */
@@ -42973,12 +43003,16 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
 
       var composerHTML = '<div class="ro-pf-composer">' +
         '<div class="ro-pf-cmp">' +
-          '<button type="button" class="ro-pf-ringbtn" data-act="pf-ring-toggle" aria-expanded="' + (!!pf.ringOpen) + '" title="Генерации комнаты: осталось ' + qn + ' из ' + FREE_MAX + '">' +
-            ringSVG(qn, FREE_MAX, 20) + '<span>' + qn + '/' + FREE_MAX + '</span>' +
-          '</button>' +
-          '<input id="ro-pf-ai-in" class="ro-pf-in" type="text" value="' + escH(pf.aiInput) + '" placeholder="' + (pf.aiMic ? 'Слушаю…' : 'Напишите сообщение…') + '" autocomplete="off">' +
-          '<button type="button" class="ro-pf-mic' + (pf.aiMic ? ' rec' : '') + '" data-act="pf-ai-mic" aria-label="Голосовой ввод">' + IC.mic + '</button>' +
-          '<button type="button" class="ro-pf-sendarrow" data-act="pf-ai-gen" ' + (pf.aiBusy ? 'disabled' : '') + ' aria-label="Отправить">' + IC.send + '</button>' +
+          '<textarea id="ro-pf-ai-in" class="ro-pf-in" rows="1" enterkeyhint="send" placeholder="' + (pf.aiMic ? 'Слушаю…' : 'Напишите, что изменить в комнате…') + '" autocomplete="off">' + escH(pf.aiInput) + '</textarea>' +
+          '<div class="ro-pf-cmp-bar">' +
+            '<button type="button" class="ro-pf-ringbtn" data-act="pf-ring-toggle" aria-expanded="' + (!!pf.ringOpen) + '" title="Генерации комнаты: осталось ' + qn + ' из ' + FREE_MAX + '">' +
+              ringSVG(qn, FREE_MAX, 20) + '<span>' + qn + '/' + FREE_MAX + '</span>' +
+            '</button>' +
+            '<div class="ro-pf-cmp-r">' +
+              '<button type="button" class="ro-pf-mic' + (pf.aiMic ? ' rec' : '') + '" data-act="pf-ai-mic" aria-label="Голосовой ввод">' + IC.mic + '</button>' +
+              '<button type="button" class="ro-pf-sendarrow" data-act="pf-ai-gen" ' + (pf.aiBusy ? 'disabled' : '') + ' aria-label="Отправить">' + IC.send + '</button>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
       '</div>';
 
@@ -43168,15 +43202,76 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
       if (changed) render();
     });
 
+    function autoGrowInput(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      el.style.height = Math.min(Math.max(el.scrollHeight, 24), 108) + 'px';
+    }
+    function applyMobKeyboardOffset() {
+      if (!isMob()) return;
+      var sh = document.querySelector('#ui section.sheet.ro-pf-aihalf');
+      if (!sh) return;
+      var kb = 0;
+      try {
+        var pv = (window.parent && window.parent.visualViewport) || window.visualViewport;
+        var ph = (window.parent && window.parent.innerHeight) || window.innerHeight;
+        if (pv && ph) kb = Math.max(0, Math.round(ph - pv.height - pv.offsetTop));
+      } catch (e) {}
+      if (kb > 80) {
+        sh.style.setProperty('top', '56px', 'important');
+        sh.style.setProperty('bottom', kb + 'px', 'important');
+        sh.style.setProperty('height', 'auto', 'important');
+        sh.style.setProperty('max-height', 'none', 'important');
+        sh.style.setProperty('z-index', '60', 'important');
+      } else {
+        sh.style.setProperty('bottom', '68px', 'important');
+      }
+    }
+    try {
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', applyMobKeyboardOffset);
+        window.visualViewport.addEventListener('scroll', applyMobKeyboardOffset);
+      }
+      if (window.parent && window.parent !== window && window.parent.visualViewport) {
+        window.parent.visualViewport.addEventListener('resize', applyMobKeyboardOffset);
+        window.parent.visualViewport.addEventListener('scroll', applyMobKeyboardOffset);
+      }
+    } catch (e) {}
+
+    document.addEventListener('focusin', function(ev) {
+      if (ev.target && ev.target.id === 'ro-pf-ai-in' && isMob() && S && S.E) {
+        var pf = getPF(S.E);
+        pf.aiFull = true;
+        var sh = document.querySelector('#ui section.sheet.ro-pf-aihalf');
+        if (sh) {
+          sh.classList.add('ro-pf-aifull');
+          sh.style.setProperty('top', '56px', 'important');
+          sh.style.setProperty('height', 'auto', 'important');
+          sh.style.setProperty('max-height', 'none', 'important');
+          sh.style.setProperty('z-index', '45', 'important');
+        }
+        setTimeout(applyMobKeyboardOffset, 120);
+        setTimeout(function() { try { ev.target.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 200);
+      }
+    });
+    document.addEventListener('focusout', function(ev) {
+      if (ev.target && ev.target.id === 'ro-pf-ai-in' && isMob()) {
+        setTimeout(applyMobKeyboardOffset, 180);
+      }
+    });
+
     document.addEventListener('input', function(ev) {
       if (ev.target && ev.target.id === 'ro-pf-ai-in' && S.E) {
         getPF(S.E).aiInput = ev.target.value;
+        autoGrowInput(ev.target);
       }
     });
     document.addEventListener('keydown', function(ev) {
-      if (ev.target && ev.target.id === 'ro-pf-ai-in' && ev.key === 'Enter' && !ev.isComposing) {
-        ev.preventDefault();
-        act('pf-ai-gen', ev.target, ev);
+      if (ev.target && ev.target.id === 'ro-pf-ai-in' && ev.key === 'Enter' && !ev.isComposing && !ev.shiftKey) {
+        if (!isMob()) {
+          ev.preventDefault();
+          act('pf-ai-gen', ev.target, ev);
+        }
       }
     });
 
@@ -43324,6 +43419,8 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
         }
       }
 
+      var aiIn = document.getElementById('ro-pf-ai-in');
+      if (aiIn && aiIn.value) autoGrowInput(aiIn);
       if (pf._scrollBot) {
         pf._scrollBot = false;
         pf._keepScroll = null;
