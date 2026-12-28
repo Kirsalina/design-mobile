@@ -42871,6 +42871,49 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile .ro-pf-gtile-cur {
   font: 600 13px/18px Manrope, system-ui, sans-serif;
 }
 
+/* v27: unified #006B79 back buttons at same height, card validation errors, compact SBP header */
+html body #ui#ui .ro-pf-back,
+html body #ui#ui .ro-pf-ai-backbtn,
+html body #ui#ui .ro-pf-pay-topback {
+  display: inline-flex !important; align-items: center !important; gap: 4px !important;
+  height: 36px !important; min-height: 36px !important; padding: 0 !important; margin: 0 !important;
+  border: 0 !important; background: none !important; box-shadow: none !important;
+  color: #006B79 !important; font: 500 13px/18px Manrope, system-ui, sans-serif !important;
+  cursor: pointer !important;
+}
+html body #ui#ui .ro-pf-back:hover,
+html body #ui#ui .ro-pf-ai-backbtn:hover,
+html body #ui#ui .ro-pf-pay-topback:hover { color: #152A4B !important; }
+html body #ui#ui .ro-pf-back svg,
+html body #ui#ui .ro-pf-ai-backbtn svg,
+html body #ui#ui .ro-pf-pay-topback svg { width: 16px !important; height: 16px !important; flex: none !important; color: #006B79 !important; }
+#ui .ro-pf-head, #ui .ro-pf-ai-backbar { min-height: 36px !important; padding-top: 0 !important; align-items: center !important; }
+
+#ui .ro-pf-paymod { gap: 10px; }
+#ui.dev-m .ro-pf-paymod-hd { padding: 12px 0 4px !important; }
+#ui .ro-pf-sbp-badge {
+  width: 34px; height: 28px; border-radius: 6px; background: #EEF8F9; color: #006B79;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  font: 700 11px/1 Manrope, system-ui, sans-serif;
+}
+#ui .ro-pf-cardbadges span.is-on { border-color: #19CBD8; background: #EBF9FA; color: #006B79; }
+html body #ui#ui .ro-pf-card-in.is-err { border-color: #D93025 !important; box-shadow: inset 0 0 0 1px #D93025 !important; }
+#ui .ro-pf-cferr {
+  font: 500 11.5px/15px Manrope, system-ui, sans-serif; font-style: normal; color: #D93025;
+}
+
+/* v28: hover highlight on material rows inside chat & variant detail (matching ready-made interior card) */
+@media (hover: hover) {
+  html body #ui#ui .ro-pf-res-row:not(.is-static):hover {
+    border-color: #19CBD8 !important;
+    background: #F4FAFB !important;
+  }
+  html body #ui#ui .ro-pf-res-row:not(.is-static):hover .ro-pf-res-nm,
+  html body #ui#ui .ro-pf-res-row:not(.is-static):hover .ro-pf-mat-arr {
+    color: #006B79 !important;
+  }
+}
+
 /* Hide any prices inside "Вся комната" catalog tiles */
 #ui .ro-w11-rc .ro-w11-t .pr { display: none !important; }
 </style>
@@ -43369,7 +43412,7 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile .ro-pf-gtile-cur {
       }
 
       var isMoveWall = /(к\s+стен|подвин|передвин|сдвин|придвин|перемест|у\s+стен)/.test(low);
-      var isClearAllFur = /(уб[еи]?р|удал|очист)\S*\s+(вс[еёу]\s+)?мебел/.test(low);
+      var isClearAllFur = /((уб[еи]?р|удал|очист)\S*\s+(вс\S*\s+)?мебел|без\s+мебел)/.test(low);
       var hasAnyFur = isClearAllFur || /(диван|кресл|кроват|шкаф|столик|стол(?![ьк])|стул|комод|ванн|раковин|унитаз)/.test(low);
       var isFurOnly = (hasAnyFur || isMoveWall) &&
         !/(перекрас|покрас|обои|обоев|краск|ламинат|плитк|потол|пол(?:ы|а|у|ом)?(?![а-я])|светл|ярч|темн|сканд|тепл|уют|беж|бел(?:ый|ая|ое|ые)|сер(?:ый|ая|ое|ые)|зелен|олив|графит|лофт|цвет|отделк|стил)/.test(low);
@@ -44013,7 +44056,7 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile .ro-pf-gtile-cur {
           if (m.w === 'limit') {
             return '<div class="ro-pf-limit-msg">' +
               '<p><b>Бесплатные генерации закончились.</b> Новый вариант комнаты стоит 199 ₽. Вопросы и возврат к своим вариантам остаются бесплатными.</p>' +
-              '<button type="button" class="ro-pf-limit-cta" data-act="pf-pay-modal" data-idx="' + i + '" data-q="' + escH(m.pendingPrompt || '') + '">Создать вариант за 199 ₽</button>' +
+              '<button type="button" class="ro-pf-limit-cta" data-act="pf-pay-modal" data-idx="' + i + '" data-q="' + escH(m.pendingPrompt || '') + '">Купить генерации</button>' +
             '</div>';
           }
           if (m.w === 'loading') {
@@ -44177,10 +44220,14 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile .ro-pf-gtile-cur {
               : '') +
           '</div></div>';
         } else {
+          var gridIds = pf.aiOrder.slice().reverse();
+          if (pf.activeVarId && gridIds.indexOf(pf.activeVarId) > 0) {
+            gridIds = [pf.activeVarId].concat(gridIds.filter(function(x) { return x !== pf.activeVarId; }));
+          }
           galViewHTML = '<div class="ro-pf-galview"><div class="ro-pf-galscroll">' +
             '<div class="ro-pf-ghead"><h4>Мои варианты</h4><span>' + vCountTotal + '</span></div>' +
             '<div class="ro-pf-ggrid">' +
-              pf.aiOrder.slice().reverse().map(function(vid) {
+              gridIds.map(function(vid) {
                 var tv = pf.aiVars[vid];
                 if (!tv) return '';
                 var cur = pf.activeVarId === vid;
@@ -44263,32 +44310,46 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile .ro-pf-gtile-cur {
             };
             var selBank = pf.payModal.selBank || '';
             pmBody = (isMob() && !selBank)
-              ? '<div class="ro-pf-bankstep"><p class="ro-pf-bank-m">Оплата через СБП, ' + sumTx + '</p><h4>Выберите банк</h4>' +
+              ? '<div class="ro-pf-bankstep">' +
+                  '<div class="ro-pf-bank-hd">' +
+                    '<span class="ro-pf-sbp-badge" aria-hidden="true">СБП</span>' +
+                    '<div><b>Оплата через СБП</b><span>' + sumTx + '</span></div>' +
+                  '</div>' +
+                  '<h4>Выберите банк</h4>' +
                   '<div class="ro-pf-banklist">' +
                     ['СберБанк', 'Т-Банк', 'Альфа-Банк', 'ВТБ', 'Другой банк'].map(function(bn) {
                       return '<button type="button" data-act="pf-pay-bank" data-b="' + escH(bn) + '"><span class="ro-pf-bank-svg" aria-hidden="true">' + (bankLogos[bn] || '') + '</span><span>' + escH(bn) + '</span>' + IC.next + '</button>';
                     }).join('') +
                   '</div>' +
-                  '</div>'
+                '</div>'
               : '<div class="ro-pf-bankstep">' +
                   '<div class="ro-pf-bank-hd">' +
-                    (selBank && bankLogos[selBank] ? '<span class="ro-pf-bank-svg">' + bankLogos[selBank] + '</span>' : '') +
+                    (selBank && bankLogos[selBank] ? '<span class="ro-pf-bank-svg">' + bankLogos[selBank] + '</span>' : '<span class="ro-pf-sbp-badge" aria-hidden="true">СБП</span>') +
                     '<div><b>' + escH(selBank || 'Оплата через СБП') + '</b><span>' + sumTx + '</span></div>' +
                   '</div>' +
                   '<div class="ro-pf-qrwrap">' + pfQrSvg() + '<span>Отсканируйте QR-код камерой телефона или подтвердите в приложении банка</span><div class="ro-pf-qrwait"><span class="ro-pf-pay-spin sm"></span><span>Ждём подтверждение оплаты…</span></div></div>' +
                 '</div>';
           } else {
+            var ccN = pf.payModal.ccNum || '';
+            var ccE = pf.payModal.ccExp || '';
+            var ccC = pf.payModal.ccCvc || '';
+            var ccErr = pf.payModal.ccErr || {};
+            var d0 = ccN.replace(/\D/g, '').charAt(0);
             pmBody = '<div class="ro-pf-bankstep">' +
               '<div class="ro-pf-cardbox">' +
                 '<div class="ro-pf-cardbox-top">' +
                   '<span class="ro-pf-cardbox-sum">' + sumTx + '</span>' +
-                  '<div class="ro-pf-cardbadges"><span>МИР</span><span>Visa</span><span>MC</span></div>' +
+                  '<div class="ro-pf-cardbadges">' +
+                    '<span class="' + (d0 === '2' ? 'is-on' : '') + '">МИР</span>' +
+                    '<span class="' + (d0 === '4' ? 'is-on' : '') + '">Visa</span>' +
+                    '<span class="' + (d0 === '5' ? 'is-on' : '') + '">MC</span>' +
+                  '</div>' +
                 '</div>' +
                 '<div class="ro-pf-card-f">' +
-                  '<label class="ro-pf-cfl"><span>Номер карты</span><input type="text" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000"></label>' +
+                  '<label class="ro-pf-cfl"><span>Номер карты</span><input type="text" id="ro-pf-cc-num" class="ro-pf-card-in' + (ccErr.num ? ' is-err' : '') + '" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" value="' + escH(ccN) + '">' + (ccErr.num ? '<em class="ro-pf-cferr">' + escH(ccErr.num) + '</em>' : '') + '</label>' +
                   '<div class="ro-pf-card-row">' +
-                    '<label class="ro-pf-cfl"><span>Срок действия</span><input type="text" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-exp" placeholder="ММ / ГГ"></label>' +
-                    '<label class="ro-pf-cfl"><span>CVC</span><input type="password" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-csc" placeholder="•••"></label>' +
+                    '<label class="ro-pf-cfl"><span>Срок действия</span><input type="text" id="ro-pf-cc-exp" class="ro-pf-card-in' + (ccErr.exp ? ' is-err' : '') + '" inputmode="numeric" autocomplete="cc-exp" maxlength="7" placeholder="ММ / ГГ" value="' + escH(ccE) + '">' + (ccErr.exp ? '<em class="ro-pf-cferr">' + escH(ccErr.exp) + '</em>' : '') + '</label>' +
+                    '<label class="ro-pf-cfl"><span>CVC</span><input type="password" id="ro-pf-cc-cvc" class="ro-pf-card-in' + (ccErr.cvc ? ' is-err' : '') + '" inputmode="numeric" autocomplete="cc-csc" maxlength="3" placeholder="•••" value="' + escH(ccC) + '">' + (ccErr.cvc ? '<em class="ro-pf-cferr">' + escH(ccErr.cvc) + '</em>' : '') + '</label>' +
                   '</div>' +
                 '</div>' +
               '</div>' +
@@ -44500,6 +44561,29 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile .ro-pf-gtile-cur {
           }
           if (a === 'pf-pay-submit' && pf && pf.payModal) {
             var pmInfo = pf.payModal;
+            if (pmInfo.status === 'bank' && (pf.payMethod || 'card') === 'card') {
+              var nEl = document.getElementById('ro-pf-cc-num');
+              var eEl = document.getElementById('ro-pf-cc-exp');
+              var cEl = document.getElementById('ro-pf-cc-cvc');
+              var numV = (nEl ? nEl.value : (pmInfo.ccNum || '')).replace(/\D/g, '');
+              var expV = (eEl ? eEl.value : (pmInfo.ccExp || '')).replace(/\D/g, '');
+              var cvcV = (cEl ? cEl.value : (pmInfo.ccCvc || '')).replace(/\D/g, '');
+              var errs = {};
+              if (numV.length < 16) errs.num = 'Введите 16 цифр номера карты';
+              if (expV.length < 4) errs.exp = 'Укажите ММ / ГГ';
+              else {
+                var mm = parseInt(expV.slice(0, 2), 10), yy = parseInt(expV.slice(2, 4), 10);
+                if (mm < 1 || mm > 12) errs.exp = 'Месяц от 01 до 12';
+                else if (yy < 25) errs.exp = 'Карта просрочена';
+              }
+              if (cvcV.length < 3) errs.cvc = '3 цифры на обороте';
+              if (errs.num || errs.exp || errs.cvc) {
+                pmInfo.ccErr = errs;
+                render();
+                return;
+              }
+              pmInfo.ccErr = {};
+            }
             var boughtQty = Math.max(1, Math.min(99, parseInt(pmInfo.qty, 10) || 1));
             var boughtSum = boughtQty * 199;
             var bWord = boughtQty === 1 ? 'генерация' : (boughtQty >= 2 && boughtQty <= 4 ? 'генерации' : 'генераций');
@@ -44793,6 +44877,39 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile .ro-pf-gtile-cur {
             if (t1) t1.textContent = sum;
             if (t2) t2.textContent = sum;
             if (bGo) bGo.textContent = 'Оплатить ' + sum;
+          }
+        }
+      } else if (ev.target && (ev.target.id === 'ro-pf-cc-num' || ev.target.id === 'ro-pf-cc-exp' || ev.target.id === 'ro-pf-cc-cvc') && S.E) {
+        var pfC = getPF(S.E);
+        if (pfC && pfC.payModal) {
+          var dg = String(ev.target.value || '').replace(/\D/g, '');
+          if (ev.target.id === 'ro-pf-cc-num') {
+            dg = dg.slice(0, 16);
+            var fmt = dg.replace(/(.{4})/g, '$1 ').trim();
+            ev.target.value = fmt;
+            pfC.payModal.ccNum = fmt;
+            if (pfC.payModal.ccErr) delete pfC.payModal.ccErr.num;
+            ev.target.classList.remove('is-err');
+            var bgs = document.querySelectorAll('#ui .ro-pf-cardbadges span');
+            var d0 = dg.charAt(0);
+            if (bgs.length === 3) {
+              bgs[0].classList.toggle('is-on', d0 === '2');
+              bgs[1].classList.toggle('is-on', d0 === '4');
+              bgs[2].classList.toggle('is-on', d0 === '5');
+            }
+          } else if (ev.target.id === 'ro-pf-cc-exp') {
+            dg = dg.slice(0, 4);
+            var fmtE = dg.length > 2 ? (dg.slice(0, 2) + ' / ' + dg.slice(2)) : dg;
+            ev.target.value = fmtE;
+            pfC.payModal.ccExp = fmtE;
+            if (pfC.payModal.ccErr) delete pfC.payModal.ccErr.exp;
+            ev.target.classList.remove('is-err');
+          } else {
+            dg = dg.slice(0, 3);
+            ev.target.value = dg;
+            pfC.payModal.ccCvc = dg;
+            if (pfC.payModal.ccErr) delete pfC.payModal.ccErr.cvc;
+            ev.target.classList.remove('is-err');
           }
         }
       }
