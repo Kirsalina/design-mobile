@@ -41252,6 +41252,7 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
   align-items: center;
   gap: 4px;
   height: 36px;
+  flex: none;
   border: 0;
   background: none;
   padding: 0;
@@ -41263,16 +41264,17 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
 #ui .ro-pf-back:hover { color: #152A4B; }
 #ui .ro-pf-back svg { width: 16px; height: 16px; flex: none; }
 
-/* Custom RemOnLine Category Dropdown — fixed width from longest label ("Все интерьеры"), centered label */
+/* Custom RemOnLine Category Dropdown — scales with label + extra breathing room, never wraps */
 #ui .ro-pf-dd { position: relative; flex: none; }
 #ui .ro-pf-ddbtn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
   height: 36px;
-  width: 156px;
-  padding: 0 10px 0 14px;
+  width: auto;
+  min-width: 108px;
+  padding: 0 12px 0 14px;
   border: 1px solid #E1E8EC;
   border-radius: 6px;
   background: #FFFFFF;
@@ -41286,10 +41288,8 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
 #ui .ro-pf-ddbtn > span {
   flex: 1 1 auto;
   text-align: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-#ui.dev-m .ro-pf-ddbtn { width: 146px; padding: 0 8px 0 12px; }
 #ui .ro-pf-ddbtn:hover,
 #ui .ro-pf-ddbtn[aria-expanded="true"] { border-color: #19CBD8; background: #FAFDFE; }
 #ui .ro-pf-ddbtn svg {
@@ -41302,7 +41302,7 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
   right: 0;
   top: calc(100% + 4px);
   z-index: 40;
-  width: 156px;
+  width: max-content;
   min-width: 156px;
   padding: 4px;
   border: 1px solid #E1E8EC;
@@ -41314,7 +41314,6 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
   gap: 2px;
   box-sizing: border-box;
 }
-#ui.dev-m .ro-pf-ddmenu { width: 146px; min-width: 146px; }
 #ui#ui .ro-pf-dditem {
   display: flex !important;
   align-items: center !important;
@@ -41644,19 +41643,22 @@ html body #ui#ui:not(.dev-m) .ed > .grid-c > aside.pan.ro-pf-aipan {
 #ui .ro-pf-ex-btn:disabled { opacity: .45; cursor: default; }
 #ui .ro-pf-ex-btn svg { width: 14px; height: 14px; color: #7A8594; flex: none; }
 
-/* Multi-phase ChatGPT/Gemini-style loading bubble */
+/* Multi-phase ChatGPT/Gemini-style assistant message bubble */
 #ui .ro-pf-loading {
-  align-self: stretch;
+  align-self: flex-start;
+  width: 92%;
+  max-width: 94%;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   padding: 10px 12px;
   border-radius: 6px;
-  background: #F4FAFB;
-  border: 1px solid #DCECEF;
+  background: #F7F9FA;
+  border: 1px solid #E1E8EC;
   font: 500 13px/18px Manrope, system-ui, sans-serif;
   color: #152A4B;
   flex: 0 0 auto;
+  box-sizing: border-box;
 }
 #ui .ro-pf-load-row { display: flex; align-items: center; gap: 8px; }
 #ui .ro-pf-dots { display: inline-flex; gap: 3px; }
@@ -41670,8 +41672,17 @@ html body #ui#ui:not(.dev-m) .ed > .grid-c > aside.pan.ro-pf-aipan {
   0%, 80%, 100% { opacity: .3; transform: scale(.8); }
   40% { opacity: 1; transform: scale(1.1); }
 }
-#ui .ro-pf-load-bar { height: 3px; border-radius: 2px; background: #DCECEF; overflow: hidden; }
-#ui .ro-pf-load-bar i { display: block; height: 100%; background: #19CBD8; border-radius: 2px; transition: width .5s ease; }
+#ui .ro-pf-load-bar { height: 3px; border-radius: 2px; background: #E1E8EC; overflow: hidden; }
+#ui .ro-pf-load-bar i {
+  display: block; height: 100%; border-radius: 2px; transition: width .5s ease;
+  background: linear-gradient(90deg, #19CBD8 0%, #5CE1EB 50%, #19CBD8 100%);
+  background-size: 200% 100%;
+  animation: roPfShimmerBar 1.4s linear infinite;
+}
+@keyframes roPfShimmerBar {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
 
 /* Calm Result Card (neutral border, muted "Применено" badge, clear furniture diff) */
 #ui .ro-pf-rescard {
@@ -41686,7 +41697,7 @@ html body #ui#ui:not(.dev-m) .ed > .grid-c > aside.pan.ro-pf-aipan {
   flex: 0 0 auto;
 }
 #ui .ro-pf-res-lead { margin: 0; font: 400 13px/18px Manrope, system-ui, sans-serif; color: #152A4B; }
-#ui .ro-pf-res-sec { font: 600 11px/14px Manrope, system-ui, sans-serif; color: #7A8594; text-transform: uppercase; letter-spacing: .03em; margin-top: 2px; }
+#ui .ro-pf-res-sec { font: 600 12px/16px Manrope, system-ui, sans-serif; color: #566273; margin-top: 2px; }
 #ui .ro-pf-res-rows { display: flex; flex-direction: column; gap: 5px; }
 #ui .ro-pf-res-row {
   display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px;
@@ -41827,8 +41838,9 @@ html body #ui#ui .ro-pf-diff-badge {
 }
 #ui .ro-pf-cmp:hover { border-color: #C7D4DC; }
 #ui .ro-pf-cmp:focus-within {
-  border-color: #19CBD8;
-  box-shadow: 0 0 0 2px rgba(25, 203, 216, 0.16);
+  border-color: #94A3B8;
+  box-shadow: none !important;
+  outline: none !important;
 }
 #ui .ro-pf-ringbtn {
   display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 6px 0 4px;
@@ -41838,9 +41850,16 @@ html body #ui#ui .ro-pf-diff-badge {
 }
 #ui .ro-pf-ringbtn:hover, #ui .ro-pf-ringbtn[aria-expanded="true"] { background: #EEF5F6; color: #152A4B; }
 #ui .ro-pf-ringbtn svg { width: 20px; height: 20px; flex: none; display: block; }
-#ui .ro-pf-in {
-  flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 4px; border: 0; background: transparent;
-  color: #152A4B; font: 400 13px/20px Manrope, system-ui, sans-serif; box-sizing: border-box; outline: none;
+html body #ui#ui .ro-pf-in {
+  flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 4px; border: 0 !important; background: transparent !important;
+  color: #152A4B; font: 400 13px/20px Manrope, system-ui, sans-serif; box-sizing: border-box;
+  outline: none !important; box-shadow: none !important; -webkit-appearance: none;
+}
+html body #ui#ui .ro-pf-in:focus,
+html body #ui#ui .ro-pf-in:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
 }
 #ui .ro-pf-in::placeholder { color: #7A8594; }
 #ui .ro-pf-mic {
@@ -42349,12 +42368,14 @@ html body #ui#ui .ro-pf-diff-badge {
 
       setTimeout(function() {
         if (!S.E || S.E !== E) return;
-        pf.aiMsgs[loadIdx] = { w: 'loading', text: 'Подбираю отделку и мебель…', pct: 64 };
+        pf.aiMsgs[loadIdx] = { w: 'loading', text: 'Подбираю материалы и мебель…', pct: 64 };
+        pf._scrollBot = true;
         render();
 
         setTimeout(function() {
           if (!S.E || S.E !== E) return;
           pf.aiMsgs[loadIdx] = { w: 'loading', text: 'Обновляю 3D-вид…', pct: 92 };
+          pf._scrollBot = true;
           render();
 
           setTimeout(function() {
@@ -42527,7 +42548,7 @@ html body #ui#ui .ro-pf-diff-badge {
             E.saved = '';
             if (typeof autosave === 'function') autosave(E);
 
-            var varId = 'v' + (pf.aiOrder.length + 1);
+            var varId = 'v' + Date.now() + '_' + (pf.aiOrder.length + 1);
             pf.aiOrder.push(varId);
             pf.aiVars[varId] = {
               id: varId,
@@ -42561,6 +42582,8 @@ html body #ui#ui .ro-pf-diff-badge {
       var v = pf.aiVars[varId];
       if (!v) return;
 
+      var th = document.querySelector('#ui .ro-pf-aithread');
+      pf._keepScroll = th ? th.scrollTop : null;
       pf.browseHistIdx = -1;
       E.fin.mats = JSON.parse(JSON.stringify(v.mats));
       E.fur.items = JSON.parse(JSON.stringify(v.fur));
@@ -42739,20 +42762,7 @@ html body #ui#ui .ro-pf-diff-badge {
 
     function renderUnifiedAIPanel(E, pf) {
       var qn = window.__roPfQuota;
-
-      // Quiet variant switcher strip ONLY when >= 2 AI variants exist
       var vbarHTML = '';
-      if (pf.aiOrder.length >= 2) {
-        var vi = pf.aiOrder.indexOf(pf.activeVarId);
-        if (vi < 0) vi = pf.aiOrder.length - 1;
-        vbarHTML = '<div class="ro-pf-vbar">' +
-          '<span>Вариант ' + (vi + 1) + ' из ' + pf.aiOrder.length + '</span>' +
-          '<div class="ro-pf-vbar-nav">' +
-            '<button type="button" data-act="pf-vprev" ' + (vi > 0 ? '' : 'disabled') + ' aria-label="Предыдущий вариант">' + IC.prev + '</button>' +
-            '<button type="button" data-act="pf-vnext" ' + (vi < pf.aiOrder.length - 1 ? '' : 'disabled') + ' aria-label="Следующий вариант">' + IC.next + '</button>' +
-          '</div>' +
-        '</div>';
-      }
 
       var threadItems = '';
       if (!pf.aiMsgs.length) {
@@ -42777,7 +42787,7 @@ html body #ui#ui .ro-pf-diff-badge {
             var isCur = pf.activeVarId === m.varId;
             var fList = m.finishRows || m.rows || [];
             var finHTML = fList.length
-              ? '<div class="ro-pf-res-sec">Отделка</div><div class="ro-pf-res-rows">' +
+              ? '<div class="ro-pf-res-sec">Материалы</div><div class="ro-pf-res-rows">' +
                   fList.map(function(r, j) {
                     var th = '<span class="ro-pf-res-th" aria-hidden="true">' + (typeof pthumb === 'function' ? pthumb(r.sku, 'r' + i + '_' + j, 26) : '') + '</span>';
                     return '<button type="button" class="ro-pf-res-row" data-act="pf-open-surf" data-surf="' + escH(r.surf || 'floor') + '">' +
@@ -42800,13 +42810,13 @@ html body #ui#ui .ro-pf-diff-badge {
                 '</div>'
               : '';
             var footHTML = isCur
-              ? '<span class="ro-pf-res-applied">' + IC.check + 'Применено</span>'
-              : '<button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Вернуть</button>';
+              ? ''
+              : '<div class="ro-pf-res-foot"><button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Вернуть</button></div>';
             return '<div class="ro-pf-rescard">' +
               '<p class="ro-pf-res-lead">' + escH(m.lead) + '</p>' +
               finHTML +
               furHTML +
-              '<div class="ro-pf-res-foot">' + footHTML + '</div>' +
+              footHTML +
             '</div>';
           }
           var cls = m.w === 'u' ? 'u' : (m.w === 'err' ? 'err' : 'a');
@@ -43190,7 +43200,19 @@ html body #ui#ui .ro-pf-diff-badge {
 
       if (pf._scrollBot) {
         pf._scrollBot = false;
+        pf._keepScroll = null;
         scrollThreadBottom();
+      } else if (typeof pf._keepScroll === 'number') {
+        var ks = pf._keepScroll;
+        pf._keepScroll = null;
+        var thK = document.querySelector('#ui .ro-pf-aithread');
+        if (thK) {
+          thK.scrollTop = ks;
+          requestAnimationFrame(function() {
+            var thK2 = document.querySelector('#ui .ro-pf-aithread');
+            if (thK2) thK2.scrollTop = ks;
+          });
+        }
       }
     }
 
