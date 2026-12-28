@@ -41681,8 +41681,22 @@ html body #ui#ui:not(.dev-m) .ed > .grid-c > aside.pan.ro-pf-aipan {
 #ui .ro-pf-ai-backbar {
   position: relative; z-index: 3;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  flex: 0 0 auto; margin: 0 -12px; padding: 6px 12px 8px;
+  flex: 0 0 auto; min-height: 36px; margin: 0 -12px; padding: 4px 12px 6px;
   background: #FFFFFF; box-shadow: 0 4px 16px rgba(21, 42, 75, .07);
+}
+#ui .ro-pf-histbtn {
+  display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 8px;
+  border: 1px solid #E1E8EC; border-radius: 4px; background: #FFFFFF; color: #152A4B;
+  font: 500 12px/1 Manrope, system-ui, sans-serif; cursor: pointer; flex: none;
+  font-variant-numeric: tabular-nums;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+#ui .ro-pf-histbtn:hover { border-color: #19CBD8; background: #F4FAFB; color: #006B79; }
+#ui .ro-pf-histbtn svg { width: 13px; height: 13px; flex: none; color: #566273; }
+#ui .ro-pf-histbtn:hover svg { color: #006B79; }
+#ui .ro-pf-histcnt {
+  font: 500 12px/16px Manrope, system-ui, sans-serif; color: #566273;
+  font-variant-numeric: tabular-nums; flex: none;
 }
 #ui .ro-pf-ai-backbtn {
   display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 2px 0;
@@ -41720,14 +41734,53 @@ html body #ui#ui:not(.dev-m) .ed > .grid-c > aside.pan.ro-pf-aipan {
   align-self: stretch;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 6px;
-  border: 1px solid #E1E8EC;
-  background: #FFFFFF;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   flex: 0 0 auto;
 }
-#ui .ro-pf-res-lead { margin: 0; font: 400 13px/18px Manrope, system-ui, sans-serif; color: #152A4B; }
+#ui .ro-pf-res-lead { margin: 0; font: 400 13px/19px Manrope, system-ui, sans-serif; color: #152A4B; }
+#ui .ro-pf-vcard {
+  display: flex; flex-direction: column; gap: 8px; padding: 10px 12px;
+  border-radius: 6px; border: 1px solid #E1E8EC; background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(21, 42, 75, .04);
+}
+#ui .ro-pf-vcard.is-cur { border-color: #BFEAEF; }
+#ui .ro-pf-vhead {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+}
+#ui .ro-pf-vinfo {
+  flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+}
+#ui .ro-pf-vname {
+  margin: 0; font: 600 13.5px/18px Manrope, system-ui, sans-serif; color: #152A4B;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#ui .ro-pf-vsub {
+  margin: 0; font: 400 12px/16px Manrope, system-ui, sans-serif; color: #566273;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#ui .ro-pf-quad {
+  width: 44px; height: 44px; flex: none; display: grid; grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr; gap: 1.5px; padding: 1.5px; border-radius: 5px;
+  border: 1px solid #E1E8EC; background: #FFFFFF; overflow: hidden; box-sizing: border-box;
+}
+#ui .ro-pf-quad.is-lg { width: 52px; height: 52px; border-radius: 6px; }
+#ui .ro-pf-quad-c { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 2px; background: #F4F7F9; }
+#ui .ro-pf-quad-c svg { width: 100% !important; height: 100% !important; display: block; }
+#ui .ro-pf-vbadge {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px;
+  background: #E6F8FA; color: #006B79; font: 600 11.5px/1 Manrope, system-ui, sans-serif;
+  white-space: nowrap; flex: none;
+}
+#ui .ro-pf-vapply {
+  display: inline-flex; align-items: center; justify-content: center; height: 26px; padding: 0 10px;
+  border-radius: 4px; border: 1px solid #C8D6DF; background: #FFFFFF; color: #152A4B;
+  font: 500 12px/1 Manrope, system-ui, sans-serif; cursor: pointer; white-space: nowrap; flex: none;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+#ui .ro-pf-vapply:hover { border-color: #19CBD8; background: #F4FAFB; color: #006B79; }
 #ui .ro-pf-res-prev {
   position: relative;
   width: 100%;
@@ -41862,31 +41915,32 @@ html body #ui#ui .ro-pf-diff-badge {
 /* Limit Popover Card — anchored strictly above composer (NEVER overlaps textarea, exact composer width, crisp 4px radius) */
 #ui .ro-pf-ring-pop {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 12px;
+  right: 12px;
   bottom: calc(100% + 6px);
   z-index: 50;
-  width: 100%;
+  width: auto;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 12px 14px;
-  border-radius: 4px;
-  border: 1px solid #E1E8EC;
-  background: #F7F9FA;
-  box-shadow: 0 6px 18px rgba(21, 42, 75, .08);
+  padding: 14px;
+  border-radius: 6px;
+  border: 1px solid #D5E1E8;
+  background: #FFFFFF;
+  box-shadow: 0 10px 28px rgba(21, 42, 75, .14);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
-#ui .ro-pf-rpop-login {
-  width: 100%; height: 36px; margin-top: 2px; border: 0 !important; border-radius: 6px;
-  background: #19CBD8; color: #152A4B; font: 600 13px/1 Manrope, system-ui, sans-serif;
-  cursor: pointer; outline: none !important; box-shadow: none !important;
+html body #ui#ui .ro-pf-rpop-login {
+  width: 100% !important; height: 36px !important; margin-top: 2px !important; border: 0 !important; border-radius: 6px !important;
+  background: #19CBD8 !important; color: #152A4B !important; font: 600 13px/1 Manrope, system-ui, sans-serif !important;
+  cursor: pointer !important; outline: none !important; box-shadow: none !important;
   transition: background-color .15s ease;
 }
-#ui .ro-pf-rpop-login:hover,
-#ui .ro-pf-rpop-login:focus {
+html body #ui#ui .ro-pf-rpop-login:hover,
+html body #ui#ui .ro-pf-rpop-login:focus {
   background: #14B8C4 !important;
+  color: #152A4B !important;
   border: 0 !important;
   outline: none !important;
   box-shadow: none !important;
@@ -41906,16 +41960,19 @@ html body #ui#ui .ro-pf-diff-badge {
 #ui .ro-pf-card-aibar-nav button:disabled { opacity: .35; cursor: default; }
 #ui .ro-pf-card-aibar-nav button svg { width: 13px; height: 13px; }
 #ui .ro-pf-limit-msg {
-  align-self: stretch; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px;
-  border-radius: 6px; background: #F7F9FA; border: 1px solid #E1E8EC;
+  align-self: stretch; display: flex; flex-direction: column; gap: 10px; padding: 12px;
+  border-radius: 6px; background: #FFFFFF; border: 1px solid #D5E1E8;
+  box-shadow: 0 2px 8px rgba(21, 42, 75, .05);
   font: 400 13px/18px Manrope, system-ui, sans-serif; color: #152A4B; flex: 0 0 auto;
 }
 #ui .ro-pf-limit-msg p { margin: 0; }
-#ui .ro-pf-limit-cta {
-  width: 100%; height: 36px; border: 0; border-radius: 6px; background: #19CBD8; color: #152A4B;
-  font: 600 13px/1 Manrope, system-ui, sans-serif; cursor: pointer; outline: none !important; box-shadow: none !important;
+html body #ui#ui .ro-pf-limit-cta {
+  width: 100% !important; height: 38px !important; border: 0 !important; border-radius: 6px !important;
+  background: #19CBD8 !important; color: #152A4B !important;
+  font: 600 13px/1 Manrope, system-ui, sans-serif !important; cursor: pointer !important;
+  outline: none !important; box-shadow: none !important;
 }
-#ui .ro-pf-limit-cta:hover { background: #14B8C4; }
+html body #ui#ui .ro-pf-limit-cta:hover { background: #14B8C4 !important; color: #152A4B !important; }
 #ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-ring-pop {
   left: 0;
   right: 0;
@@ -41953,11 +42010,6 @@ html body #ui#ui .ro-pf-diff-badge {
   background: #FFFFFF;
   box-shadow: 0 -4px 16px rgba(21, 42, 75, .08);
 }
-#ui:not(.dev-m) .ro-pf-composer {
-  margin: 0;
-  padding: 8px 0 0;
-  box-shadow: 0 -4px 14px rgba(21, 42, 75, .06);
-}
 #ui .ro-pf-cmp-l {
   display: inline-flex;
   align-items: center;
@@ -41972,45 +42024,88 @@ html body #ui#ui .ro-pf-diff-badge {
 #ui .ro-pf-galbtn:hover, #ui .ro-pf-galbtn[aria-expanded="true"] { background: #EEF5F6; color: #006B79; }
 #ui .ro-pf-galbtn svg { width: 16px; height: 16px; flex: none; display: block; }
 
-/* Refined Variant Viewer Gallery (exact Ready-Made Interior Card language + full clickable Materials) */
+/* Version History List (2026 Figma / v0 / Claude Artifacts style — clean cards, 2x2 real material swatches, no auto-apply on inspect) */
 #ui .ro-pf-galview {
   flex: 1 1 0%; min-height: 0; display: flex; flex-direction: column; gap: 0; overflow: hidden;
 }
-#ui .ro-pf-galhd {
-  position: relative; z-index: 3; flex: 0 0 auto;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 4px 0 8px; background: #FFFFFF; box-shadow: 0 4px 12px rgba(21, 42, 75, .05);
-}
-#ui .ro-pf-galback {
-  display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 2px 0;
-  color: #006B79; font: 500 13px/18px Manrope, system-ui, sans-serif; cursor: pointer;
-}
-#ui .ro-pf-galback:hover { color: #152A4B; }
-#ui .ro-pf-galback svg { width: 15px; height: 15px; }
-#ui .ro-pf-galbody {
+#ui .ro-pf-verlist {
   flex: 1 1 0%; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
   scrollbar-width: thin; scrollbar-color: rgba(21, 42, 75, .16) transparent;
-  display: flex; flex-direction: column; gap: 10px; padding: 10px 2px 10px 0;
+  display: flex; flex-direction: column; gap: 8px; padding: 10px 2px 10px 0;
 }
-#ui .ro-pf-gal-stage {
-  width: 100%; aspect-ratio: 16 / 9; max-height: 156px; border-radius: 6px; overflow: hidden;
-  border: 1px solid #E1E8EC; background: #FAFBFD; display: flex; align-items: center; justify-content: center; flex: none;
+#ui .ro-pf-vitem {
+  display: flex; flex-direction: column; gap: 8px; padding: 10px;
+  border-radius: 6px; border: 1px solid #E1E8EC; background: #FFFFFF;
+  transition: border-color .15s ease, box-shadow .15s ease;
 }
-#ui .ro-pf-gal-stage svg { width: 100% !important; height: 100% !important; display: block; pointer-events: none; }
-#ui .ro-pf-gal-thumbs {
-  display: flex; gap: 6px; overflow-x: auto; flex: none; padding-bottom: 2px;
+#ui .ro-pf-vitem.is-cur {
+  border-color: #BFEAEF; border-left: 3px solid #19CBD8; background: #FAFDFE;
 }
-#ui .ro-pf-gal-th {
-  width: 56px; height: 40px; flex: none; padding: 2px; border-radius: 4px;
-  border: 1.5px solid #E1E8EC; background: #FAFBFD; cursor: pointer; overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
+#ui .ro-pf-vitem-top {
+  display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0;
 }
-#ui .ro-pf-gal-th.is-cur { border-color: #19CBD8; background: #EDF6F7; }
-#ui .ro-pf-gal-th svg { width: 100% !important; height: 100% !important; display: block; pointer-events: none; }
-#ui .ro-pf-gal-headrow {
+#ui .ro-pf-vitem-meta {
+  flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+}
+#ui .ro-pf-vitem-ttl {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  font: 600 13.5px/18px Manrope, system-ui, sans-serif; color: #152A4B;
+}
+#ui .ro-pf-vitem-num {
+  font: 600 11px/16px Manrope, system-ui, sans-serif; color: #566273;
+  background: #F0F4F7; padding: 0 5px; border-radius: 3px; flex: none;
+}
+#ui .ro-pf-vitem-nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ui .ro-pf-vitem-q {
+  font: 400 12px/16px Manrope, system-ui, sans-serif; color: #566273;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#ui .ro-pf-vitem-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 2px;
 }
-#ui .ro-pf-gal-headrow h4 { margin: 0; font: 600 16px/21px Manrope, system-ui, sans-serif; color: #152A4B; }
+#ui .ro-pf-vitem-exp {
+  display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0;
+  color: #566273; font: 500 12px/16px Manrope, system-ui, sans-serif; cursor: pointer;
+}
+#ui .ro-pf-vitem-exp:hover { color: #006B79; }
+#ui .ro-pf-vitem-mats {
+  display: flex; flex-direction: column; gap: 5px; padding-top: 6px;
+  border-top: 1px solid #EEF2F5;
+}
+
+/* Cart-style quantity stepper inside Payment Modal */
+#ui .ro-pf-qtybar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 6px; background: #F4F7F9; border: 1px solid #E1E8EC;
+}
+#ui .ro-pf-qtyl { display: flex; flex-direction: column; gap: 2px; }
+#ui .ro-pf-qtyl b { font: 600 13.5px/18px Manrope, system-ui, sans-serif; color: #152A4B; }
+#ui .ro-pf-qtyl span { font: 400 12px/16px Manrope, system-ui, sans-serif; color: #566273; }
+#ui .ro-pf-qtyctrl {
+  display: inline-flex; align-items: center; gap: 2px; background: #FFFFFF;
+  border: 1px solid #D5E1E8; border-radius: 6px; padding: 2px;
+}
+#ui .ro-pf-qtybtn {
+  width: 28px; height: 28px; border: 0; border-radius: 4px; background: transparent;
+  color: #152A4B; font: 600 16px/1 Manrope, system-ui, sans-serif; cursor: pointer;
+  display: grid; place-items: center;
+}
+#ui .ro-pf-qtybtn:hover:not(:disabled) { background: #EEF6F7; color: #006B79; }
+#ui .ro-pf-qtybtn:disabled { opacity: .35; cursor: default; }
+#ui .ro-pf-qtyval {
+  min-width: 26px; text-align: center; font: 600 13.5px/1 Manrope, system-ui, sans-serif;
+  color: #152A4B; font-variant-numeric: tabular-nums;
+}
+#ui .ro-pf-qtychips { display: flex; gap: 6px; }
+#ui .ro-pf-qchip {
+  flex: 1 1 0%; height: 30px; border: 1px solid #E1E8EC; border-radius: 4px;
+  background: #FFFFFF; color: #152A4B; font: 500 12px/1 Manrope, system-ui, sans-serif;
+  cursor: pointer; font-variant-numeric: tabular-nums;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+#ui .ro-pf-qchip:hover { border-color: #19CBD8; }
+#ui .ro-pf-qchip.is-sel { border-color: #19CBD8; background: #EBF9FA; color: #006B79; font-weight: 600; }
 
 /* Cart-Matched RemOnLine Payment Modal (real 25x25 qrSvg + Bank / Card radio cards) */
 #ui .ro-pf-payovl {
@@ -42080,11 +42175,13 @@ html body #ui#ui .ro-pf-diff-badge {
   box-sizing: border-box; outline: none;
 }
 #ui .ro-pf-card-in:focus { border-color: #19CBD8; }
-#ui .ro-pf-pay-go {
-  width: 100%; height: 44px; border: 0; border-radius: 6px; background: #19CBD8; color: #152A4B;
-  font: 600 14px/1 Manrope, system-ui, sans-serif; cursor: pointer;
+html body #ui#ui .ro-pf-pay-go {
+  width: 100% !important; height: 44px !important; border: 0 !important; border-radius: 6px !important;
+  background: #19CBD8 !important; color: #152A4B !important;
+  font: 600 14px/1 Manrope, system-ui, sans-serif !important; cursor: pointer !important;
+  outline: none !important; box-shadow: none !important;
 }
-#ui .ro-pf-pay-go:hover { background: #14B8C4; }
+html body #ui#ui .ro-pf-pay-go:hover { background: #14B8C4 !important; color: #152A4B !important; }
 #ui .ro-pf-pay-st {
   display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px 12px; text-align: center;
   font: 600 15px/20px Manrope, system-ui, sans-serif; color: #152A4B;
@@ -42273,16 +42370,23 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
 }
 #ui .ro-pf-ai-mhead {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 34px;
-  padding: 0 10px 6px 14px;
+  min-height: 36px;
+  padding: 0 8px 6px 12px;
+  margin: 0 -12px;
   border-bottom: 0;
   background: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(21, 42, 75, .07);
+  box-shadow: 0 4px 16px rgba(21, 42, 75, .07);
+  flex: none;
+}
+#ui .ro-pf-ai-mhead-r {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   flex: none;
 }
 #ui .ro-pf-ai-mhead h3 {
@@ -42296,7 +42400,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
 }
 #ui .ro-pf-ai-mclose svg { width: 18px; height: 18px; }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-aiwrap { padding: 0 12px 10px; box-sizing: border-box; gap: 6px; }
-#ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-ai-mhead { margin: 0 -12px 2px; padding: 6px 10px 6px 14px; }
+#ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-ai-mhead { margin: 0 -12px; padding: 0 8px 6px 12px; }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-handlebar { margin: 0 -12px; }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-in { font-size: 16px !important; line-height: 22px !important; min-height: 24px !important; }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-aithread { touch-action: pan-y; }
@@ -42336,6 +42440,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       arrowR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
       sofa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2M20 18v2"/></svg>',
       grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+      hist: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
       qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7M20 20h1"/></svg>'
     };
 
@@ -42791,6 +42896,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       if (!opts.paidUnlock && !isErrorTest && window.__roPfQuota > 0) {
         window.__roPfQuota--;
         spentNow = true;
+        syncQuotaDOM();
       }
       if (isMob()) {
         var actEl = document.activeElement;
@@ -42906,9 +43012,14 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
             } else if (!removeSofa && !addChair && !addSofa) {
               var vCount = pf.aiOrder.length;
               var pals = [
-                { l: 'Готово! Предложил спокойную светлую палитру с тёплым деревом на полу:', h: 'Светлая палитра', w: 'KR-D01', a: 'KR-D01', f: 'LM-D06', c: 'NT-01' },
-                { l: 'Готово! Подобрал мягкий оливковый оттенок стен и тёплый пол:', h: 'Оливковая палитра', w: 'KR-D04', a: 'KR-D04', f: 'LM-D02', c: 'NT-D02' },
-                { l: 'Готово! Собрал тёплый вариант со светлыми обоями и реечной акцентной стеной:', h: 'Тёплый акцент', w: 'OB-103', a: 'SP-D01', f: 'LM-D07', c: 'NT-D02' }
+                { l: 'Собрал светлую скандинавскую палитру с тёплым деревом на полу:', h: 'Светлый сканди', w: 'KR-D01', a: 'KR-D01', f: 'LM-D06', c: 'NT-01' },
+                { l: 'Добавил глубокую контрастную палитру с графитом и дымчатым дубом:', h: 'Контрастный графит', w: 'OB-D05', a: 'KR-D11', f: 'LM-D04', c: 'NT-D03' },
+                { l: 'Подобрал спокойный оливковый оттенок стен и натуральный пол:', h: 'Оливковый уют', w: 'KR-D04', a: 'KR-D04', f: 'LM-D02', c: 'NT-D02' },
+                { l: 'Собрал тёплый интерьер со светлыми обоями и акцентной стеной:', h: 'Тёплый акцент', w: 'OB-103', a: 'SP-D01', f: 'LM-D07', c: 'NT-D02' },
+                { l: 'Обновил комнату в спокойных песочных тонах с мягким контрастом:', h: 'Песочный минимализм', w: 'OB-D01', a: 'KR-D08', f: 'LM-D01', c: 'NT-D01' },
+                { l: 'Подобрал выразительное сочетание тёплого ореха и светлого камня:', h: 'Тёплый орех', w: 'OB-D02', a: 'KR-D03', f: 'LM-D03', c: 'NT-D01' },
+                { l: 'Сделал сдержанный современный интерьер с серыми стенами и светлым полом:', h: 'Серый минимализм', w: 'OB-D04', a: 'OB-D05', f: 'LM-D06', c: 'NT-01' },
+                { l: 'Предложил уютную природную палитру с шалфейным акцентом:', h: 'Шалфей и дуб', w: 'OB-D03', a: 'KR-D04', f: 'LM-D02', c: 'NT-D04' }
               ];
               var p = pals[vCount % pals.length];
               wallMain = pickSKU([p.w, 'KR-D01'], curW0);
@@ -43013,6 +43124,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
             pf.aiVars[varId] = {
               id: varId,
               label: histLabel,
+              prompt: prompt,
               summary: finishRows.map(function(r) { return r.label; }).concat(furRows.map(function(r) { return r.label; })).slice(0, 2).join(', '),
               mats: JSON.parse(JSON.stringify(nextMats)),
               fur: JSON.parse(JSON.stringify(nextFur))
@@ -43102,6 +43214,34 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       setTimeout(doScroll, 50);
     }
 
+    function syncQuotaDOM() {
+      var qn = window.__roPfQuota;
+      var denom = Math.max(FREE_MAX, qn);
+      var btn = document.querySelector('#ui .ro-pf-ringbtn');
+      if (btn) {
+        btn.innerHTML = ringSVG(qn, denom, 20) + '<span>' + qn + '/' + denom + '</span>';
+        btn.title = 'Генерации комнаты: доступно ' + qn;
+      }
+    }
+
+    function matQuadHTML(E, mats, uid, lg) {
+      var list = buildMaterialsList(E, mats);
+      var byZ = {};
+      for (var i = 0; i < list.length; i++) byZ[list[i].zone] = list[i].sku;
+      var skus = [
+        byZ['Стены'] || byZ['Акцентная стена'] || (list[0] && list[0].sku) || '',
+        byZ['Акцентная стена'] || byZ['Стены'] || (list[1] && list[1].sku) || '',
+        byZ['Пол'] || (list[2] && list[2].sku) || '',
+        byZ['Потолок'] || byZ['Стены'] || (list[3] && list[3].sku) || ''
+      ];
+      return '<div class="ro-pf-quad' + (lg ? ' is-lg' : '') + '" aria-hidden="true">' +
+        skus.map(function(sku, k) {
+          var th = (sku && typeof pthumb === 'function') ? pthumb(sku, uid + '_' + k, 28) : '';
+          return '<span class="ro-pf-quad-c">' + th + '</span>';
+        }).join('') +
+      '</div>';
+    }
+
     function ringSVG(rem, total, size) {
       var sz = size || 20, r = 7.5, c = 2 * Math.PI * r;
       var frac = Math.max(0, Math.min(1, rem / total));
@@ -43173,8 +43313,8 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       '</div>';
 
       var titleRowHTML = '<div class="ro-pf-title-row">' +
-        (isMob() && !pf.mobExpanded
-          ? '<div class="ro-pf-mth">' + (photo ? '<img src="' + escH(photo) + '" alt="" style="opacity:0;transition:opacity .12s" onload="this.style.opacity=1" onerror="this.remove()">' : moodboardHTML(E, mats)) + '</div>'
+        (isMob()
+          ? '<div class="ro-pf-mth">' + moodboardHTML(E, mats) + (photo ? '<img src="' + escH(photo) + '" alt="" onerror="this.remove()">' : '') + '</div>'
           : '') +
         '<div class="ro-pf-title-col">' +
           '<h3 class="ro-pf-title">' + escH(title) + '</h3>' +
@@ -43289,12 +43429,11 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
           if (m.w === 'result') {
             var isCur = pf.activeVarId === m.varId;
             var vObj = pf.aiVars && pf.aiVars[m.varId];
-            var prevStrip = vObj
-              ? '<div class="ro-pf-res-prev" aria-hidden="true">' + (vObj.snap ? vObj.snap : moodboardHTML(E, vObj.mats)) + '</div>'
-              : '';
+            var vTitle = (vObj && vObj.label) || 'Обновлённый интерьер';
+            var vQuad = vObj ? matQuadHTML(E, vObj.mats, 'rc' + i, false) : '';
             var fList = m.finishRows || m.rows || [];
             var finHTML = fList.length
-              ? '<div class="ro-pf-res-sec">Материалы</div><div class="ro-pf-res-rows">' +
+              ? '<div class="ro-pf-res-rows">' +
                   fList.map(function(r, j) {
                     var th = '<span class="ro-pf-res-th" aria-hidden="true">' + (typeof pthumb === 'function' ? pthumb(r.sku, 'r' + i + '_' + j, 26) : '') + '</span>';
                     return '<button type="button" class="ro-pf-res-row" data-act="pf-open-surf" data-surf="' + escH(r.surf || 'floor') + '">' +
@@ -43305,7 +43444,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
                 '</div>'
               : '';
             var furHTML = (m.furRows && m.furRows.length)
-              ? '<div class="ro-pf-res-sec">Мебель</div><div class="ro-pf-res-rows">' +
+              ? '<div class="ro-pf-res-rows">' +
                   m.furRows.map(function(r) {
                     var sym = r.kind === 'add' ? '+' : (r.kind === 'rem' ? '−' : (r.kind === 'warn' ? '!' : IC.sofa));
                     var rcls = r.kind === 'rem' ? ' is-rem' : (r.kind === 'warn' ? ' is-warn' : '');
@@ -43316,15 +43455,21 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
                   }).join('') +
                 '</div>'
               : '';
-            var footHTML = isCur
-              ? '<div class="ro-pf-res-foot"><span class="ro-pf-res-cur">Сейчас на плане</span></div>'
-              : '<div class="ro-pf-res-foot"><button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Вернуть этот вариант</button></div>';
+            var actHTML = isCur
+              ? '<span class="ro-pf-vbadge">На плане</span>'
+              : '<button type="button" class="ro-pf-vapply" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Применить</button>';
+            var vSub = (fList.length ? (fList.length + (fList.length === 1 ? ' материал' : (fList.length < 5 ? ' материала' : ' материалов'))) : 'Мебель на плане');
             return '<div class="ro-pf-rescard">' +
               '<p class="ro-pf-res-lead">' + escH(m.lead) + '</p>' +
-              prevStrip +
-              finHTML +
-              furHTML +
-              footHTML +
+              '<div class="ro-pf-vcard' + (isCur ? ' is-cur' : '') + '">' +
+                '<div class="ro-pf-vhead">' +
+                  vQuad +
+                  '<div class="ro-pf-vinfo"><p class="ro-pf-vname">' + escH(vTitle) + '</p><p class="ro-pf-vsub">' + escH(vSub) + '</p></div>' +
+                  actHTML +
+                '</div>' +
+                finHTML +
+                furHTML +
+              '</div>' +
             '</div>';
           }
           var cls = m.w === 'u' ? 'u' : (m.w === 'err' ? 'err' : 'a');
@@ -43342,26 +43487,18 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
 
       var paywallHTML = '';
 
-      // Single clean progress bar inside popover — honest unified 5-free + 199 ₽ rule
+      var denom = Math.max(FREE_MAX, qn);
       var ringPopHTML = pf.ringOpen
-        ? '<div class="ro-pf-ring-pop" role="dialog" aria-label="Лимит бесплатных генераций">' +
-            '<p class="ro-pf-rpop-title">Генерации комнаты: ' + qn + ' из ' + FREE_MAX + '</p>' +
-            '<div class="ro-pf-rpop-bar"><i style="width:' + Math.round((qn / FREE_MAX) * 100) + '%"></i></div>' +
+        ? '<div class="ro-pf-ring-pop" role="dialog" aria-label="Генерации комнаты">' +
+            '<p class="ro-pf-rpop-title">' + (qn > FREE_MAX ? ('Доступно генераций: ' + qn) : ('Генерации комнаты: ' + qn + ' из ' + FREE_MAX)) + '</p>' +
+            '<div class="ro-pf-rpop-bar"><i style="width:' + Math.round((qn / denom) * 100) + '%"></i></div>' +
             '<div class="ro-pf-rpop-lines">' +
-              '<span><b>1 генерация</b> — создание или обновление интерьера комнаты</span>' +
-              '<span><b>Бесплатно</b> — базовые вопросы в чате и переключение вариантов</span>' +
-              '<span><b>Далее</b> — 199 ₽ за дополнительную генерацию</span>' +
+              '<span><b>1 генерация</b> — создание или обновление интерьера в 3D</span>' +
+              '<span><b>Бесплатно</b> — вопросы в чате и переключение между версиями</span>' +
+              '<span><b>Докупить</b> — 199 ₽ за 1 генерацию, можно взять сразу несколько</span>' +
             '</div>' +
-            (qn <= 0
-              ? '<button type="button" class="ro-pf-rpop-login" data-act="pf-rpop-pay">Создать ещё вариант — 199 ₽</button>'
-              : '') +
+            '<button type="button" class="ro-pf-rpop-login" data-act="pf-rpop-pay">' + (qn <= 0 ? 'Купить генерации от 199 ₽' : 'Купить ещё генерации') + '</button>' +
           '</div>'
-        : '';
-
-      var galBtnHTML = pf.aiOrder.length >= 1
-        ? '<button type="button" class="ro-pf-galbtn" data-act="pf-myvars-toggle" aria-expanded="' + (!!pf.myVarsOpen) + '" title="Мои генерации">' +
-            IC.grid + '<span>' + pf.aiOrder.length + '</span>' +
-          '</button>'
         : '';
 
       var composerHTML = '<div class="ro-pf-composer">' +
@@ -43370,10 +43507,9 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
           '<textarea id="ro-pf-ai-in" class="ro-pf-in" rows="1" enterkeyhint="send" placeholder="' + (pf.aiMic ? 'Слушаю' : 'Напишите, что изменить в комнате') + '" autocomplete="off">' + escH(pf.aiInput) + '</textarea>' +
           '<div class="ro-pf-cmp-bar">' +
             '<div class="ro-pf-cmp-l">' +
-              '<button type="button" class="ro-pf-ringbtn" data-act="pf-ring-toggle" aria-expanded="' + (!!pf.ringOpen) + '" title="Генерации комнаты: осталось ' + qn + ' из ' + FREE_MAX + '">' +
-                ringSVG(qn, FREE_MAX, 20) + '<span>' + qn + '/' + FREE_MAX + '</span>' +
+              '<button type="button" class="ro-pf-ringbtn" data-act="pf-ring-toggle" aria-expanded="' + (!!pf.ringOpen) + '" title="Генерации комнаты: доступно ' + qn + '">' +
+                ringSVG(qn, denom, 20) + '<span>' + qn + '/' + denom + '</span>' +
               '</button>' +
-              galBtnHTML +
             '</div>' +
             '<div class="ro-pf-cmp-r">' +
               '<button type="button" class="ro-pf-mic' + (pf.aiMic ? ' rec' : '') + '" data-act="pf-ai-mic" aria-label="Голосовой ввод">' + IC.mic + '</button>' +
@@ -43385,77 +43521,82 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
 
       var galViewHTML = '';
       if (pf.myVarsOpen && pf.aiOrder.length >= 1) {
-        var gVid = (pf.galViewId && pf.aiVars[pf.galViewId]) ? pf.galViewId : (pf.activeVarId && pf.aiVars[pf.activeVarId] ? pf.activeVarId : pf.aiOrder[pf.aiOrder.length - 1]);
-        var gIdx = pf.aiOrder.indexOf(gVid);
-        if (gIdx < 0) { gIdx = pf.aiOrder.length - 1; gVid = pf.aiOrder[gIdx]; }
-        var gv = pf.aiVars[gVid];
-        var gCur = pf.activeVarId === gVid;
-        var gMats = gv ? buildMaterialsList(E, gv.mats) : [];
+        var revIds = pf.aiOrder.slice().reverse();
         galViewHTML = '<div class="ro-pf-galview">' +
-          '<div class="ro-pf-galhd">' +
-            '<button type="button" class="ro-pf-galback" data-act="pf-myvars-toggle">' + IC.back + 'В чат</button>' +
-            '<div class="ro-pf-card-aibar-nav">' +
-              '<button type="button" data-act="pf-gal-step" data-dir="-1" ' + (gIdx > 0 ? '' : 'disabled') + ' aria-label="Предыдущий вариант">' + IC.prev + '</button>' +
-              '<span>' + (gIdx + 1) + ' из ' + pf.aiOrder.length + '</span>' +
-              '<button type="button" data-act="pf-gal-step" data-dir="1" ' + (gIdx < pf.aiOrder.length - 1 ? '' : 'disabled') + ' aria-label="Следующий вариант">' + IC.next + '</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="ro-pf-galbody">' +
-            '<div class="ro-pf-gal-stage">' + (gv && gv.snap ? gv.snap : moodboardHTML(E, gv ? gv.mats : E.fin.mats)) + '</div>' +
-            (pf.aiOrder.length > 1
-              ? '<div class="ro-pf-gal-thumbs">' +
-                  pf.aiOrder.map(function(vid) {
-                    var tv = pf.aiVars[vid];
-                    if (!tv) return '';
-                    return '<button type="button" class="ro-pf-gal-th' + (vid === gVid ? ' is-cur' : '') + '" data-act="pf-gal-pick" data-vid="' + escH(vid) + '" aria-label="' + escH(tv.label || 'Вариант') + '">' +
-                      (tv.snap ? tv.snap : moodboardHTML(E, tv.mats)) +
-                    '</button>';
-                  }).join('') +
-                '</div>'
-              : '') +
-            '<div class="ro-pf-gal-headrow">' +
-              '<h4>' + escH((gv && gv.label) || 'Вариант комнаты') + '</h4>' +
-              (gCur
-                ? '<span class="ro-pf-res-cur">Сейчас на плане</span>'
-                : '<button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(gVid) + '">Вернуть этот вариант</button>') +
-            '</div>' +
-            (gMats.length
-              ? '<div class="ro-pf-changes">' +
-                  '<h4>Материалы</h4>' +
-                  '<div class="ro-pf-mat-groups">' +
-                    gMats.map(function(c, mi) {
-                      var th = '<span class="ro-pf-ch-th" aria-hidden="true">' + (typeof pthumb === 'function' ? pthumb(c.sku, 'gv' + mi, 36) : '') + '</span>';
-                      return '<div class="ro-pf-mat-grp">' +
-                        '<span class="ro-pf-mat-zone">' + escH(c.zone) + '</span>' +
-                        '<button type="button" class="ro-pf-mat-card" data-act="pf-open-surf" data-surf="' + escH(c.surf) + '">' + th +
-                          '<div class="ro-pf-ch-tx"><span class="ro-pf-ch-nm">' + escH(c.name) + '</span></div>' +
-                          '<span class="ro-pf-mat-arr" aria-hidden="true">' + IC.next + '</span>' +
-                        '</button>' +
-                      '</div>';
-                    }).join('') +
+          '<div class="ro-pf-verlist">' +
+            revIds.map(function(vid) {
+              var tv = pf.aiVars[vid];
+              if (!tv) return '';
+              var num = pf.aiOrder.indexOf(vid) + 1;
+              var isCurV = pf.activeVarId === vid;
+              var isExp = pf.galExpandId === vid;
+              var matsList = isExp ? buildMaterialsList(E, tv.mats) : [];
+              var subQ = tv.prompt || tv.summary || 'Обновление комнаты в 3D';
+              return '<div class="ro-pf-vitem' + (isCurV ? ' is-cur' : '') + '">' +
+                '<div class="ro-pf-vitem-top" data-act="pf-gal-pick" data-vid="' + escH(vid) + '">' +
+                  matQuadHTML(E, tv.mats, 'vh' + num, true) +
+                  '<div class="ro-pf-vitem-meta">' +
+                    '<div class="ro-pf-vitem-ttl"><span class="ro-pf-vitem-num">#' + num + '</span><span class="ro-pf-vitem-nm">' + escH(tv.label || 'Вариант комнаты') + '</span></div>' +
+                    '<div class="ro-pf-vitem-q">' + escH(subQ) + '</div>' +
                   '</div>' +
-                '</div>'
-              : '') +
+                '</div>' +
+                '<div class="ro-pf-vitem-foot">' +
+                  '<button type="button" class="ro-pf-vitem-exp" data-act="pf-gal-pick" data-vid="' + escH(vid) + '">' + (isExp ? 'Скрыть материалы' : 'Показать материалы') + '</button>' +
+                  (isCurV
+                    ? '<span class="ro-pf-vbadge">На плане</span>'
+                    : '<button type="button" class="ro-pf-vapply" data-act="pf-ai-restore" data-vid="' + escH(vid) + '">Применить</button>') +
+                '</div>' +
+                (isExp && matsList.length
+                  ? '<div class="ro-pf-vitem-mats">' +
+                      matsList.map(function(c, mi) {
+                        var th = '<span class="ro-pf-res-th" aria-hidden="true">' + (typeof pthumb === 'function' ? pthumb(c.sku, 'vhm' + num + '_' + mi, 26) : '') + '</span>';
+                        return '<button type="button" class="ro-pf-res-row" data-act="pf-open-surf" data-surf="' + escH(c.surf) + '">' +
+                          th + '<span class="ro-pf-res-tx">' + escH(c.zone + ': ' + c.name) + '</span>' +
+                          '<span class="ro-pf-mat-arr" aria-hidden="true">' + IC.next + '</span>' +
+                        '</button>';
+                      }).join('') +
+                    '</div>'
+                  : '') +
+              '</div>';
+            }).join('') +
           '</div>' +
         '</div>';
       }
 
-      var backLabel = (pf.cardOpen && pf.presetId && dsgMap()[pf.presetId]) ? ('К интерьеру «' + shortName(pf.presetId) + '»') : 'К готовым интерьерам';
-      var deskBackHTML = (!isMob() && pf.cardOpen && pf.presetId)
+      var vCountTotal = pf.aiOrder.length;
+      var vWord = vCountTotal === 1 ? 'вариант' : (vCountTotal >= 2 && vCountTotal <= 4 ? 'варианта' : 'вариантов');
+      var histToggleHTML = vCountTotal >= 1
+        ? (pf.myVarsOpen
+            ? '<span class="ro-pf-histcnt">' + vCountTotal + ' ' + vWord + '</span>'
+            : '<button type="button" class="ro-pf-histbtn" data-act="pf-myvars-toggle" title="История версий">' + IC.hist + '<span>История (' + vCountTotal + ')</span></button>')
+        : '';
+
+      var backLabel = (pf.cardOpen && pf.presetId && dsgMap()[pf.presetId]) ? ('К интерьеру «' + shortName(pf.presetId) + '»') : 'ИИ-помощник';
+      var deskBackHTML = !isMob() && ((pf.cardOpen && pf.presetId) || vCountTotal >= 1 || pf.myVarsOpen)
         ? '<div class="ro-pf-ai-backbar">' +
-            '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + '<span>' + escH(backLabel) + '</span></button>' +
+            (pf.myVarsOpen
+              ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-myvars-toggle">' + IC.back + '<span>В чат</span></button>'
+              : (pf.cardOpen && pf.presetId
+                  ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + '<span>' + escH(backLabel) + '</span></button>'
+                  : '<span class="ro-pf-histcnt" style="color:#152A4B;font-weight:600">ИИ-помощник</span>')) +
+            histToggleHTML +
           '</div>'
         : '';
 
       var mobHeadHTML = isMob()
         ? '<div class="ro-pf-handlebar" data-act="pf-ai-fs" role="button" aria-label="' + (pf.aiMin ? 'Развернуть ИИ-помощник' : 'Свернуть ИИ-помощник') + '"><i></i></div>' +
           '<div class="ro-pf-ai-mhead">' +
-            (pf.cardOpen && pf.presetId
-              ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + '<span>' + escH(backLabel) + '</span></button>'
-              : '<h3>ИИ-помощник</h3>') +
-            '<button type="button" class="ro-pf-ai-mclose" data-act="sheet-x" aria-label="Закрыть панель">' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
-            '</button>' +
+            (pf.myVarsOpen
+              ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-myvars-toggle">' + IC.back + '<span>В чат</span></button>'
+              : (pf.cardOpen && pf.presetId
+                  ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + '<span>' + escH(shortName(pf.presetId)) + '</span></button>'
+                  : '<h3>ИИ-помощник</h3>')) +
+            '<div class="ro-pf-ai-mhead-r">' +
+              histToggleHTML +
+              '<button type="button" class="ro-pf-ai-mclose" data-act="sheet-x" aria-label="Закрыть панель">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
+              '</button>' +
+            '</div>' +
           '</div>'
         : '';
 
@@ -43463,11 +43604,14 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       if (pf.payModal) {
         var pm = pf.payMethod || 'sbp';
         var pmSt = pf.payModal.status || 'form';
+        var pmQty = Math.max(1, Math.min(20, parseInt(pf.payModal.qty, 10) || 1));
+        var pmSum = pmQty * 199;
+        var pmWord = pmQty === 1 ? 'генерация' : (pmQty >= 2 && pmQty <= 4 ? 'генерации' : 'генераций');
         var pmBody = '';
         if (pmSt === 'processing') {
           pmBody = '<div class="ro-pf-pay-st"><div class="ro-pf-pay-spin"></div><span>Проверяем оплату…</span></div>';
         } else if (pmSt === 'done') {
-          pmBody = '<div class="ro-pf-pay-st"><div class="ro-pf-pay-ok">' + IC.check + '</div><span>Оплата 199 ₽ прошла</span></div>';
+          pmBody = '<div class="ro-pf-pay-st"><div class="ro-pf-pay-ok">' + IC.check + '</div><span>Оплата ' + pmSum + ' ₽ прошла — добавлено ' + pmQty + ' ' + pmWord + '</span></div>';
         } else {
           var methodBody = '';
           if (pm === 'sbp') {
@@ -43478,7 +43622,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
                     return '<button type="button" class="ro-pf-bankb' + (bSel === bn ? ' is-sel' : '') + '" data-act="pf-pay-bank" data-b="' + escH(bn) + '">' + escH(bn) + '</button>';
                   }).join('') +
                 '</div></div>'
-              : '<div class="ro-pf-pay-body"><div class="ro-pf-qrwrap">' + pfQrSvg() + '<span>Отсканируйте QR-код в приложении банка или нажмите «Оплатить 199 ₽»</span></div></div>';
+              : '<div class="ro-pf-pay-body"><div class="ro-pf-qrwrap">' + pfQrSvg() + '<span>Отсканируйте QR-код в приложении банка или нажмите «Оплатить ' + pmSum + ' ₽»</span></div></div>';
           } else {
             methodBody = '<div class="ro-pf-pay-body"><div class="ro-pf-card-f">' +
               '<input type="text" class="ro-pf-card-in" inputmode="numeric" placeholder="Номер карты  0000 0000 0000 0000" value="4276 •••• •••• 4812">' +
@@ -43489,13 +43633,25 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
             '</div></div>';
           }
           pmBody =
-            '<div class="ro-pf-paymod-sum"><span>Дополнительная генерация комнаты</span><b>199 ₽</b></div>' +
+            '<div class="ro-pf-qtybar">' +
+              '<div class="ro-pf-qtyl"><b>' + pmQty + ' ' + pmWord + '</b><span>199 ₽ за шт, итого ' + pmSum + ' ₽</span></div>' +
+              '<div class="ro-pf-qtyctrl">' +
+                '<button type="button" class="ro-pf-qtybtn" data-act="pf-pay-qty" data-q="' + (pmQty - 1) + '" ' + (pmQty <= 1 ? 'disabled' : '') + ' aria-label="Уменьшить">−</button>' +
+                '<span class="ro-pf-qtyval">' + pmQty + '</span>' +
+                '<button type="button" class="ro-pf-qtybtn" data-act="pf-pay-qty" data-q="' + (pmQty + 1) + '" ' + (pmQty >= 20 ? 'disabled' : '') + ' aria-label="Увеличить">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ro-pf-qtychips">' +
+              [1, 3, 5].map(function(n) {
+                return '<button type="button" class="ro-pf-qchip' + (pmQty === n ? ' is-sel' : '') + '" data-act="pf-pay-qty" data-q="' + n + '">' + n + ' шт — ' + (n * 199) + ' ₽</button>';
+              }).join('') +
+            '</div>' +
             '<div class="ro-pf-pay-opts">' +
               '<button type="button" class="ro-pf-pay-opt' + (pm === 'sbp' ? ' is-sel' : '') + '" data-act="pf-pay-m" data-m="sbp"><span class="ro-pf-pay-rad"></span><span class="ro-pf-pay-otx"><b>СБП</b><span>Через приложение банка</span></span></button>' +
               '<button type="button" class="ro-pf-pay-opt' + (pm === 'card' ? ' is-sel' : '') + '" data-act="pf-pay-m" data-m="card"><span class="ro-pf-pay-rad"></span><span class="ro-pf-pay-otx"><b>Банковская карта</b><span>Мир, Visa, Mastercard</span></span></button>' +
             '</div>' +
             methodBody +
-            '<button type="button" class="ro-pf-pay-go" data-act="pf-pay-submit">Оплатить 199 ₽</button>';
+            '<button type="button" class="ro-pf-pay-go" data-act="pf-pay-submit">Оплатить ' + pmSum + ' ₽</button>';
         }
         payModalHTML = '<div class="ro-pf-payovl" role="dialog" aria-modal="true" aria-label="Оплата генерации">' +
           '<div class="ro-pf-paymod">' +
@@ -43608,13 +43764,20 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
           }
           if (a === 'pf-rpop-pay' && pf) {
             pf.ringOpen = false;
-            pf.payModal = { status: 'form', idx: -1, q: pf.aiInput.trim() || 'Предложи свой вариант' };
+            var hasZero = window.__roPfQuota <= 0;
+            pf.payModal = { status: 'form', idx: -1, qty: hasZero ? 1 : 3, q: hasZero ? (pf.aiInput.trim() || 'Предложи свой вариант') : '', autoRun: hasZero };
             render();
             return;
           }
           if (a === 'pf-pay-modal' && pf) {
             pf.ringOpen = false;
-            pf.payModal = { status: 'form', idx: parseInt(d.idx, 10), q: d.q || 'Предложи свой вариант' };
+            pf.payModal = { status: 'form', idx: parseInt(d.idx, 10), qty: 1, q: d.q || 'Предложи свой вариант', autoRun: true };
+            render();
+            return;
+          }
+          if (a === 'pf-pay-qty' && pf && pf.payModal) {
+            var nq = Math.max(1, Math.min(20, parseInt(d.q, 10) || 1));
+            pf.payModal.qty = nq;
             render();
             return;
           }
@@ -43625,6 +43788,9 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
           }
           if (a === 'pf-pay-submit' && pf && pf.payModal) {
             var pmInfo = pf.payModal;
+            var boughtQty = Math.max(1, Math.min(20, parseInt(pmInfo.qty, 10) || 1));
+            var boughtSum = boughtQty * 199;
+            var bWord = boughtQty === 1 ? 'генерация' : (boughtQty >= 2 && boughtQty <= 4 ? 'генерации' : 'генераций');
             pmInfo.status = 'processing';
             render();
             setTimeout(function() {
@@ -43633,19 +43799,26 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
               render();
               setTimeout(function() {
                 if (!S.E || S.E !== E) return;
-                var pendQ = pmInfo.q || 'Предложи свой вариант';
+                var pendQ = pmInfo.q || '';
                 var mIdx = pmInfo.idx;
+                var shouldRun = !!pmInfo.autoRun && !!pendQ;
                 pf.payModal = null;
-                if (mIdx >= 0 && pf.aiMsgs[mIdx]) {
-                  pf.aiMsgs[mIdx] = { w: 'a', text: 'Оплата 199 ₽ прошла — запускаю генерацию комнаты.' };
+                window.__roPfQuota += boughtQty;
+                syncQuotaDOM();
+                if (shouldRun) {
+                  var msgOk = 'Оплата ' + boughtSum + ' ₽ прошла — добавлено ' + boughtQty + ' ' + bWord + ', запускаю генерацию.';
+                  if (mIdx >= 0 && pf.aiMsgs[mIdx]) pf.aiMsgs[mIdx] = { w: 'a', text: msgOk };
+                  else pf.aiMsgs.push({ w: 'a', text: msgOk });
+                  pf._scrollBot = true;
+                  render();
+                  handleUnifiedChatSend(pendQ, { forceDesign: true, isRetry: true });
                 } else {
-                  pf.aiMsgs.push({ w: 'a', text: 'Оплата 199 ₽ прошла — запускаю генерацию комнаты.' });
+                  pf.aiMsgs.push({ w: 'a', text: 'Оплата ' + boughtSum + ' ₽ прошла — добавлено ' + boughtQty + ' ' + bWord + '. Доступно: ' + window.__roPfQuota + '.' });
+                  pf._scrollBot = true;
+                  render();
                 }
-                pf._scrollBot = true;
-                render();
-                handleUnifiedChatSend(pendQ, { paidUnlock: true, forceDesign: true, isRetry: true });
               }, window.__roPfFast ? 100 : 750);
-            }, window.__roPfFast ? 150 : 1400);
+            }, window.__roPfFast ? 150 : 1200);
             return;
           }
           if (a === 'pf-ai-mic') { startVoiceDemo(); return; }
@@ -43674,8 +43847,8 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
             return;
           }
           if (a === 'pf-gal-pick' && pf && d.vid) {
-            pf.galViewId = d.vid;
-            restoreAIVariant(d.vid);
+            pf.galExpandId = (pf.galExpandId === d.vid) ? null : d.vid;
+            render();
             return;
           }
           if (a === 'pf-gal-step' && pf) {
@@ -43753,12 +43926,30 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
             // Never destroy the focused mobile textarea on background resize/MutationObserver!
             return;
           }
+          var restoreFocus = false, selS = 0, selE = 0;
+          if (!isMob() && actEl && actEl.id === 'ro-pf-ai-in') {
+            restoreFocus = true;
+            try { selS = actEl.selectionStart || 0; selE = actEl.selectionEnd || 0; } catch (e) {}
+          }
           var prevTh = document.querySelector('#ui .ro-pf-aithread');
           if (prevTh && S && S.E && S.E._pf && !S.E._pf._scrollBot && typeof S.E._pf._keepScroll !== 'number') {
             S.E._pf._keepScroll = prevTh.scrollTop;
           }
           var r = _rn.apply(this, arguments);
           try { syncUI(); } catch (e) {}
+          if (restoreFocus) {
+            var newIn = document.getElementById('ro-pf-ai-in');
+            if (newIn) {
+              try {
+                var curVal = (S && S.E && S.E._pf && typeof S.E._pf.aiInput === 'string') ? S.E._pf.aiInput : '';
+                if (newIn.value !== curVal) newIn.value = curVal;
+                newIn.focus({ preventScroll: true });
+                var cl = newIn.value.length;
+                newIn.setSelectionRange(Math.min(selS, cl), Math.min(selE, cl));
+                autoGrowInput(newIn);
+              } catch (e) {}
+            }
+          }
           return r;
         };
         render.__roPF = 1;
