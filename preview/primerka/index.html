@@ -41339,19 +41339,21 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
 #ui#ui .ro-pf-dditem[aria-selected="true"] { background: #EDF6F7 !important; color: #006B79 !important; font-weight: 600 !important; }
 #ui#ui .ro-pf-dditem svg { width: 14px !important; height: 14px !important; color: #006B79; flex: none; }
 
-/* Architectural Interior Photo — real 16:10 photo proportion on desktop & mobile! */
+/* Architectural Interior Photo — balanced 16:9 proportion on desktop & mobile */
 #ui .ro-pf-photo {
   position: relative;
   flex: none;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   height: auto;
-  min-height: 150px;
+  min-height: 136px;
+  max-height: 158px;
   border-radius: 6px;
   overflow: hidden;
   background: #F4F7F9;
   border: 1px solid #E1E8EC;
 }
+#ui.dev-m .ro-pf-photo { max-height: 184px; }
 #ui .ro-pf-photo img {
   position: absolute;
   inset: 0;
@@ -41681,7 +41683,8 @@ html body #ui#ui:not(.dev-m) .ed > .grid-c > aside.pan.ro-pf-aipan {
 }
 #ui .ro-pf-ai-backbtn {
   display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 2px 0;
-  color: #006B79; font: 500 13px/18px Manrope, system-ui, sans-serif; cursor: pointer; white-space: nowrap;
+  color: #006B79; font: 500 13px/18px Manrope, system-ui, sans-serif; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%;
 }
 #ui .ro-pf-ai-backbtn:hover { color: #152A4B; }
 #ui .ro-pf-ai-backbtn svg { width: 15px; height: 15px; flex: none; }
@@ -41855,6 +41858,9 @@ html body #ui#ui .ro-pf-diff-badge {
   right: 0;
   bottom: 92px;
   z-index: 50;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 12px;
   border-radius: 6px;
   border: 1px solid #E1E8EC;
@@ -41863,6 +41869,11 @@ html body #ui#ui .ro-pf-diff-badge {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-ring-pop {
+  left: 12px;
+  right: 12px;
+  width: auto;
 }
 #ui .ro-pf-rpop-title {
   margin: 0;
@@ -41997,7 +42008,7 @@ html body #ui#ui .ro-pf-in:focus-visible {
   background: #FFFFFF !important;
 }
 #ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-exp {
-  top: 56px !important;
+  top: 72px !important;
   bottom: 68px !important;
   height: auto !important;
   max-height: none !important;
@@ -42057,7 +42068,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
   transition: height .22s cubic-bezier(.2, .8, .2, 1);
 }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf.ro-pf-aifull {
-  top: 56px !important;
+  top: 72px !important;
   bottom: 68px !important;
   height: auto !important;
   max-height: none !important;
@@ -42116,7 +42127,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
       down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
       rot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>',
-      ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1L12 3z"/></svg>',
+      ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>',
       mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0"/><path d="M12 17v5M8 22h8"/></svg>',
       send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
       check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
@@ -42511,13 +42522,25 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         pf.aiMsgs.push({ w: 'u', text: prompt });
         var reply;
         if (/^(привет|здравств|добр|хай|hello|hi)\b/.test(low)) {
-          reply = 'Привет! Расскажите, как обновить комнату — например, сделать стены светлее, поменять пол или убрать диван. Обычные вопросы попытки не тратят.';
+          reply = 'Привет! Расскажите, как обновить комнату — например, сделать стены светлее, поменять пол или убрать диван.';
         } else if (/(доставк|стоит|цена|сколько|оплат|корзин|смет)/.test(low)) {
-          reply = 'Стоимость материалов считается автоматически во вкладке «Смета», там же можно добавить всё в корзину. А здесь напишите, что поменять в отделке или мебели — попытка не списалась.';
+          reply = 'Стоимость материалов считается автоматически во вкладке «Смета», там же можно добавить всё в корзину. А здесь напишите, что поменять в отделке или мебели.';
         } else {
-          reply = 'Не совсем понял, что изменить в комнате. Напишите, например, какой стиль, цвет стен или мебель вы хотите — попытка не списалась.';
+          reply = 'Не совсем понял, что изменить в комнате. Напишите, например, какой стиль, цвет стен или мебель вы хотите.';
         }
         pf.aiMsgs.push({ w: 'a', text: reply });
+        pf._scrollBot = true;
+        render();
+        return;
+      }
+
+      if (isAmbigFur) {
+        pf.aiMsgs.push({ w: 'u', text: prompt });
+        pf.aiMsgs.push({
+          w: 'a',
+          text: 'Уточните, пожалуйста, что сделать с мебелью: убрать диван, добавить кресло или поменять только отделку?',
+          chips: ['Убрать диван', 'Добавить кресло', 'Стены светлее, мебель оставить']
+        });
         pf._scrollBot = true;
         render();
         return;
@@ -42544,8 +42567,8 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       render();
       set3DScan(true);
 
-      // Smooth 3-phase ChatGPT/Gemini generation (~2.1s total; fast enough for E2E, tangible for users!)
-      var tPhase = window.__roPfFast ? 180 : 750;
+      // Tangible 3-phase generation (~4.5s total; fast 180ms in automated E2E)
+      var tPhase = window.__roPfFast ? 180 : 1500;
 
       setTimeout(function() {
         if (!S.E || S.E !== E) return;
@@ -43027,8 +43050,8 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
                 '</div>'
               : '';
             var footHTML = isCur
-              ? '<div class="ro-pf-res-foot"><span class="ro-pf-res-cur">Показан в 3D</span></div>'
-              : '<div class="ro-pf-res-foot"><button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Показать этот вариант в 3D</button></div>';
+              ? '<div class="ro-pf-res-foot"><span class="ro-pf-res-cur">Сейчас на плане</span></div>'
+              : '<div class="ro-pf-res-foot"><button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Вернуть</button></div>';
             return '<div class="ro-pf-rescard">' +
               '<p class="ro-pf-res-lead">' + escH(m.lead) + '</p>' +
               prevStrip +
@@ -43053,12 +43076,13 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       var paywallHTML = pf.aiPaywall
         ? '<div class="ro-pf-paywall" role="region" aria-label="Дополнительная генерация">' +
             '<h4>5 бесплатных генераций использованы</h4>' +
-            '<p>Обычные вопросы и возврат к созданным вариантам остаются бесплатными.</p>' +
+            '<p>Обычные вопросы и переключение между созданными вариантами остаются бесплатными.</p>' +
             '<div class="ro-pf-pricebox"><span>Дополнительная генерация</span><span>199 ₽ (демо)</span></div>' +
             '<div class="ro-pf-actions">' +
               '<button type="button" class="btn" data-act="pf-pay-cancel">Отмена</button>' +
               '<button type="button" class="btn pri" data-act="pf-pay-go">Оплатить и создать</button>' +
             '</div>' +
+            (S && S.anon ? '<button type="button" class="ro-pf-rpop-login" data-act="pf-login">Войти, чтобы сохранить проект</button>' : '') +
           '</div>'
         : '';
 
@@ -43068,9 +43092,9 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
             '<p class="ro-pf-rpop-title">Генерации комнаты: ' + qn + ' из ' + FREE_MAX + '</p>' +
             '<div class="ro-pf-rpop-bar"><i style="width:' + Math.round((qn / FREE_MAX) * 100) + '%"></i></div>' +
             '<div class="ro-pf-rpop-lines">' +
-              '<span><b>1 генерация</b> — создание или обновление дизайна комнаты в 3D</span>' +
-              '<span><b>Бесплатно</b> — вопросы в чате и переключение между вариантами</span>' +
-              (S && S.anon ? '<span>Войдите, чтобы снять ограничения и сохранить проект</span>' : '') +
+              '<span><b>1 генерация</b> — создание или обновление интерьера комнаты</span>' +
+              '<span><b>Бесплатно</b> — базовые вопросы в чате и переключение вариантов</span>' +
+              (S && S.anon ? '<span>Войдите, чтобы получить полный доступ и сохранить проект</span>' : '') +
             '</div>' +
             (qn <= 0
               ? '<button type="button" class="btn pri" style="height:34px;min-height:34px;font-size:13px" data-act="pf-rpop-pay">Доп. генерация — 199 ₽ (демо)</button>'
@@ -43081,7 +43105,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
 
       var composerHTML = '<div class="ro-pf-composer">' +
         '<div class="ro-pf-cmp">' +
-          '<textarea id="ro-pf-ai-in" class="ro-pf-in" rows="1" enterkeyhint="send" placeholder="' + (pf.aiMic ? 'Слушаю…' : 'Напишите, что изменить в комнате…') + '" autocomplete="off">' + escH(pf.aiInput) + '</textarea>' +
+          '<textarea id="ro-pf-ai-in" class="ro-pf-in" rows="1" enterkeyhint="send" placeholder="' + (pf.aiMic ? 'Слушаю' : 'Напишите, что изменить в комнате') + '" autocomplete="off">' + escH(pf.aiInput) + '</textarea>' +
           '<div class="ro-pf-cmp-bar">' +
             '<button type="button" class="ro-pf-ringbtn" data-act="pf-ring-toggle" aria-expanded="' + (!!pf.ringOpen) + '" title="Генерации комнаты: осталось ' + qn + ' из ' + FREE_MAX + '">' +
               ringSVG(qn, FREE_MAX, 20) + '<span>' + qn + '/' + FREE_MAX + '</span>' +
@@ -43119,7 +43143,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         ? '<div class="ro-pf-handlebar" data-act="pf-ai-fs" role="button" aria-label="' + (pf.aiFull ? 'Свернуть ИИ-помощник' : 'Развернуть ИИ-помощник') + '"><i></i></div>' +
           '<div class="ro-pf-ai-mhead">' +
             (pf.cardOpen && pf.presetId
-              ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + escH(shortName(pf.presetId)) + '</button>'
+              ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + '<span>' + escH(backLabel) + '</span></button>'
               : '<h3>ИИ-помощник</h3>') +
             vNavHTML +
             '<button type="button" class="ro-pf-ai-mclose" data-act="sheet-x" aria-label="Закрыть панель">' +
@@ -43186,6 +43210,8 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         var _ac = act;
         act = function(a, el, ev) {
           ensureWrapped();
+          window.__roPfForceRender = 1;
+          try {
           var E = S.E, F = E && E.fin, d = (el && el.dataset) || {};
           var pf = E ? getPF(E) : null;
 
@@ -43267,6 +43293,9 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
           }
 
           return _ac.apply(this, arguments);
+          } finally {
+            window.__roPfForceRender = 0;
+          }
         };
         act.__roPF = 1;
       }
@@ -43275,6 +43304,11 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         var _rn = render;
         render = function() {
           ensureWrapped();
+          var actEl = document.activeElement;
+          if (isMob() && actEl && actEl.id === 'ro-pf-ai-in' && !window.__roPfForceRender) {
+            // Never destroy the focused mobile textarea on background resize/MutationObserver!
+            return;
+          }
           var prevTh = document.querySelector('#ui .ro-pf-aithread');
           if (prevTh && S && S.E && S.E._pf && !S.E._pf._scrollBot && typeof S.E._pf._keepScroll !== 'number') {
             S.E._pf._keepScroll = prevTh.scrollTop;
@@ -43313,7 +43347,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         if (pv && ph) kb = Math.max(0, Math.round(ph - pv.height - pv.offsetTop));
       } catch (e) {}
       if (kb > 80) {
-        sh.style.setProperty('top', '56px', 'important');
+        sh.style.setProperty('top', '72px', 'important');
         sh.style.setProperty('bottom', kb + 'px', 'important');
         sh.style.setProperty('height', 'auto', 'important');
         sh.style.setProperty('max-height', 'none', 'important');
@@ -43340,7 +43374,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         var sh = document.querySelector('#ui section.sheet.ro-pf-aihalf');
         if (sh) {
           sh.classList.add('ro-pf-aifull');
-          sh.style.setProperty('top', '56px', 'important');
+          sh.style.setProperty('top', '72px', 'important');
           sh.style.setProperty('height', 'auto', 'important');
           sh.style.setProperty('max-height', 'none', 'important');
           sh.style.setProperty('z-index', '45', 'important');
@@ -43413,7 +43447,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       var pr = pl.getBoundingClientRect();
       var sr = sh.getBoundingClientRect();
       var avail = Math.round(sr.top - pr.top) - 6;
-      if (avail > 40 && Math.abs(avail - lastMobileAvailH) > 2) {
+      if (avail > 40) {
         lastMobileAvailH = avail;
         pl.style.setProperty('height', avail + 'px', 'important');
         pl.style.setProperty('max-height', avail + 'px', 'important');
@@ -43473,7 +43507,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
             sh.style.setProperty('overflow', (isCardSheet && !pf.mobExpanded && pf.catMenuOpen) ? 'visible' : 'hidden', 'important');
             if (isCardSheet) {
               if (pf.mobExpanded) {
-                sh.style.setProperty('top', '56px', 'important');
+                sh.style.setProperty('top', '72px', 'important');
                 sh.style.setProperty('height', 'auto', 'important');
                 sh.style.setProperty('max-height', 'none', 'important');
                 sh.style.setProperty('z-index', '45', 'important');
@@ -43484,7 +43518,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
                 sh.style.removeProperty('z-index');
               }
             } else if (pf.aiFull) {
-              sh.style.setProperty('top', '56px', 'important');
+              sh.style.setProperty('top', '72px', 'important');
               sh.style.setProperty('height', 'auto', 'important');
               sh.style.setProperty('max-height', 'none', 'important');
               sh.style.setProperty('z-index', '45', 'important');
