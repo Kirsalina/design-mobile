@@ -42721,6 +42721,75 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
   font: 600 12px/16px Manrope, system-ui, sans-serif; cursor: pointer;
 }
 
+/* v24: native dictation wave, teal furniture icon, centered bank logos, iOS payment inputs, clean variant cards */
+#ui .ro-pf-cmp.is-rec { border-color: #19CBD8; }
+#ui .ro-pf-wave {
+  display: inline-flex; align-items: center; gap: 3px; height: 18px; margin-bottom: 4px;
+}
+#ui .ro-pf-wave i {
+  display: block; width: 3px; height: 6px; border-radius: 2px; background: #19CBD8;
+  animation: roPfWave 1s ease-in-out infinite;
+}
+#ui .ro-pf-wave i:nth-child(2) { animation-delay: .12s; }
+#ui .ro-pf-wave i:nth-child(3) { animation-delay: .24s; }
+#ui .ro-pf-wave i:nth-child(4) { animation-delay: .36s; }
+#ui .ro-pf-wave i:nth-child(5) { animation-delay: .48s; }
+#ui .ro-pf-wave i:nth-child(6) { animation-delay: .60s; }
+#ui .ro-pf-wave i:nth-child(7) { animation-delay: .72s; }
+@keyframes roPfWave { 0%, 100% { height: 5px; opacity: .55; } 50% { height: 16px; opacity: 1; } }
+html body #ui#ui .ro-pf-mic.rec { background: #19CBD8 !important; color: #FFFFFF !important; border-radius: 6px; }
+html body #ui#ui .ro-pf-mic.rec svg { width: 14px; height: 14px; }
+
+/* Clean single-border teal furniture icon */
+#ui .ro-pf-fur-ic {
+  border: 0 !important; box-shadow: inset 0 0 0 1px rgba(25, 203, 216, .35) !important;
+  background: #EEF8F9 !important; color: #006B79 !important;
+}
+#ui .ro-pf-fur-ic.is-rem {
+  box-shadow: inset 0 0 0 1px rgba(21, 42, 75, .12) !important;
+  background: #F4F7F9 !important; color: #566273 !important;
+}
+
+/* Perfectly centered bank logos & QR wait row */
+#ui .ro-pf-bank-svg {
+  width: 30px; height: 30px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; overflow: hidden;
+}
+#ui .ro-pf-bank-svg svg { width: 28px; height: 28px; display: block; margin: auto; }
+#ui .ro-pf-qrwait {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 6px;
+  font: 500 12.5px/18px Manrope, system-ui, sans-serif; color: #566273;
+}
+#ui .ro-pf-pay-spin.sm { width: 16px; height: 16px; border-width: 2px; }
+
+/* iOS Safari editable inputs in payment modal (stepper + card) */
+html body #ui#ui #ro-pf-pay-qty-in,
+html body #ui#ui .ro-pf-card-in {
+  -webkit-user-select: text !important; user-select: text !important;
+  -webkit-touch-callout: default !important; touch-action: manipulation !important;
+  font-size: 16px !important;
+}
+html body #ui#ui .ro-pf-card-in {
+  height: 44px; padding: 0 12px; border: 1px solid #C7D4DC; border-radius: 6px;
+  background: #FFFFFF; color: #152A4B; font-family: Manrope, system-ui, sans-serif;
+}
+html body #ui#ui .ro-pf-card-in:focus { border-color: #19CBD8; box-shadow: inset 0 0 0 1px #19CBD8; }
+
+/* Variant cards styled identically to native ready-made interior cards */
+#ui .ro-pf-gtile { border-radius: 8px; border: 1px solid #E1E8EC; background: #FFFFFF; }
+#ui .ro-pf-gtile:hover { border-color: #19CBD8; box-shadow: 0 4px 16px rgba(21, 42, 75, .07); }
+#ui .ro-pf-gtile.is-cur { border-color: #19CBD8; box-shadow: inset 0 0 0 1px #19CBD8; }
+html body #ui#ui .ro-pf-gtile-btn {
+  height: 34px; border-radius: 6px; border: 1px solid #E1E8EC; background: #FFFFFF;
+  color: #152A4B; font: 600 12.5px/1 Manrope, system-ui, sans-serif;
+}
+html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4FAFB; color: #006B79; }
+#ui .ro-pf-gtile-cur { height: 34px; border-radius: 6px; background: #EEF8F9; color: #006B79; font: 600 12.5px/1 Manrope, system-ui, sans-serif; }
+
+/* Mobile AI sheet always full-height cleanly */
+#ui#ui.dev-m section.sheet.ro-pf-aihalf { top: 72px !important; bottom: 68px !important; height: auto !important; max-height: none !important; }
+#ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-ai-mhead { padding: 8px 10px 8px 14px; min-height: 44px; }
+
 /* Hide any prices inside "Вся комната" catalog tiles */
 #ui .ro-w11-rc .ro-w11-t .pr { display: none !important; }
 </style>
@@ -43207,13 +43276,7 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
         return;
       }
 
-      if (/(^|[^а-я])(стол|столик|шкаф|кроват|тумб|комод|стул)/.test(low) && !/(диван|кресл)/.test(low) && !/(стен|пол(?:ы|а|у|ом)?(?![а-я])|потол|обои|краск|ламинат|цвет|стил|сканд|светл|темн|графит|олив|тепл)/.test(low)) {
-        pf.aiMsgs.push({ w: 'u', text: prompt });
-        pf.aiMsgs.push({ w: 'a', text: 'Пока я умею добавлять и убирать диван и кресло. Другую мебель можно расставить во вкладке «Мебель».', chips: ['Поставить диван', 'Поставить кресло'] });
-        pf._scrollBot = true;
-        render();
-        return;
-      }
+      /* All catalog furniture handled directly in LIB below */
 
       if (!isErrorTest && !isAmbigFur && !opts.paidUnlock && window.__roPfQuota <= 0) {
         pf.aiMsgs = pf.aiMsgs.filter(function(x) { return x.w !== 'limit'; });
@@ -43224,20 +43287,12 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
         return;
       }
 
-      var isFurOnly = /(уб[еи]?р\S*\s+(\S+\s+)?кресл|удал\S*\s+(\S+\s+)?кресл|без\s+кресл|уб[еи]?р\S*\s+диван|удал\S*\s+диван|без\s+диван|добав\S*\s+диван|постав\S*\s+диван|верн\S*\s+диван|добав\S*\s+кресл|постав\S*\s+кресл)/.test(low) &&
-        !/(стен|пол|потол|светл|ярч|темн|сканд|тепл|уют|беж|бел|сер|зелен|олив|графит|лофт|обои|краск|ламинат|цвет|отделк|стил)/.test(low);
+      var isMoveWall = /(к\s+стен|подвин|передвин|сдвин|придвин|перемест|у\s+стен)/.test(low);
+      var hasAnyFur = /(диван|кресл|кроват|шкаф|столик|стол(?![ьк])|стул|комод|ванн|раковин|унитаз)/.test(low);
+      var isFurOnly = (hasAnyFur || isMoveWall) &&
+        !/(перекрас|покрас|обои|обоев|краск|ламинат|плитк|потол|пол(?:ы|а|у|ом)?(?![а-я])|светл|ярч|темн|сканд|тепл|уют|беж|бел(?:ый|ая|ое|ые)|сер(?:ый|ая|ое|ые)|зелен|олив|графит|лофт|цвет|отделк|стил)/.test(low);
 
-      if (isFurOnly && /(уб[еи]?р|удал|без\s)/.test(low) && !/(добав|постав)/.test(low)) {
-        var wantChair = /кресл/.test(low);
-        var hasSofaNow = (E.fur && E.fur.items || []).some(function(it) { return wantChair ? (it.t === 'chair' || it.t === 'armchair') : (it.t === 'sofa' || it.t === 'sofac'); });
-        if (!hasSofaNow) {
-          pf.aiMsgs.push({ w: 'u', text: prompt });
-          pf.aiMsgs.push({ w: 'a', text: (wantChair ? 'Кресла' : 'Дивана') + ' на плане сейчас нет, убирать нечего. Могу поставить его или обновить отделку.', chips: [wantChair ? 'Поставить кресло' : 'Поставить диван', 'Стены светлее, пол оставить'] });
-          pf._scrollBot = true;
-          render();
-          return;
-        }
-      }
+      /* Catalog furniture preflight handled dynamically */
 
       pf.aiPaywall = null;
       pf.aiBusy = true;
@@ -43312,9 +43367,20 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
             var keepFloor = /(пол\s+остав|остав\S*\s+пол|не\s+трога\S*\s+пол|а\s+пол\s+остав)/.test(low);
             var keepSofa = /((^|[^а-я])остав\S*\s+(диван|мебел)|диван\s+остав|мебел\S*\s+остав)/.test(low);
             var removeSofa = /(уб[еи]?р\S*\s+диван|удал\S*\s+диван|без\s+диван)/.test(low);
-            var addSofa = !removeSofa && !keepSofa && /(добав\S*\s+диван|постав\S*\s+диван|верн\S*\s+диван|хочу\s+диван|нужен\s+диван)/.test(low);
+            var addSofa = !removeSofa && !keepSofa && /(диван)/.test(low) && !isMoveWall;
             var removeChair = /(уб[еи]?р\S*\s+(\S+\s+)?кресл|удал\S*\s+(\S+\s+)?кресл|без\s+кресл)/.test(low);
-            var addChair = !removeChair && /(добав|постав|хочу|нужн)\S*\s+(\S+\s+)?кресл/.test(low);
+            var addChair = !removeChair && /(кресл)/.test(low) && !isMoveWall;
+            var extraFurDefs = [
+              { re: /кроват/, t: 'bed', nm: 'Кровать' },
+              { re: /шкаф/, t: 'ward', nm: 'Шкаф' },
+              { re: /столик/, t: 'coffee', nm: 'Журнальный столик' },
+              { re: /(^|[^а-я])стол(?![ьк])/, t: 'table', nm: 'Стол' },
+              { re: /стул/, t: 'stool', nm: 'Стул' },
+              { re: /комод/, t: 'chest', nm: 'Комод' },
+              { re: /ванн/, t: 'bath', nm: 'Ванна' },
+              { re: /раковин/, t: 'sink', nm: 'Раковина' },
+              { re: /унитаз/, t: 'wc', nm: 'Унитаз' }
+            ];
 
             var curW0 = (nextMats.w0 && nextMats.w0.base) || '';
             var wallMain, wallAccent, floorMat, ceilMat;
@@ -43478,6 +43544,44 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
                   furRows.push({ kind: 'warn', label: 'Кресло не поместилось по проходам' });
                 }
               }
+            }
+            var isRemGen = /(уб[еи]?р|удал|без\s)/.test(low);
+            for (var fi = 0; fi < extraFurDefs.length; fi++) {
+              var fd = extraFurDefs[fi];
+              if (!fd.re.test(low)) continue;
+              if (isRemGen) {
+                var blf = nextFur.length;
+                nextFur = nextFur.filter(function(it) { return it.t !== fd.t; });
+                if (nextFur.length < blf) {
+                  if (!leadText) leadText = 'Готово! Убрал предмет «' + fd.nm + '»:';
+                  furRows.push({ kind: 'rem', label: fd.nm + ' — убрано' });
+                } else {
+                  if (!leadText) leadText = 'Предмета «' + fd.nm + '» на плане сейчас нет.';
+                  furRows.push({ kind: 'warn', label: fd.nm + ' — нет на плане' });
+                }
+              } else if (!isMoveWall && typeof mkItem === 'function' && typeof freeSpot === 'function') {
+                var tEF = { pts: E.pts, ops: E.ops, fur: { items: nextFur } };
+                var itF = mkItem(fd.t, 40, 40, 0);
+                var spF = itF ? freeSpot(tEF, itF) : null;
+                if (spF) {
+                  itF.x = spF[0]; itF.y = spF[1];
+                  nextFur.push(itF);
+                  if (!leadText) leadText = 'Готово! Добавил «' + fd.nm + '» в комнату:';
+                  furRows.push({ kind: 'add', label: fd.nm + ' — добавлено на план' });
+                } else {
+                  if (!leadText) leadText = '«' + fd.nm + '» не поместился без перекрытия прохода.';
+                  furRows.push({ kind: 'warn', label: fd.nm + ' — не поместился' });
+                }
+              }
+            }
+            if (isMoveWall && nextFur.length > 0) {
+              var mv = nextFur[nextFur.length - 1];
+              mv.y = 8;
+              if (!leadText) leadText = 'Готово! Придвинул мебель к стене:';
+              furRows.push({ kind: 'add', label: 'Мебель придвинута к стене' });
+            } else if (isMoveWall && nextFur.length === 0) {
+              if (!leadText) leadText = 'В комнате пока нет мебели, которую можно подвинуть. Напишите, например, «Поставь диван».';
+              furRows.push({ kind: 'warn', label: 'На плане нет мебели' });
             }
             if (keepSofa) {
               furRows.push({ kind: 'keep', label: 'Мебель оставлена на месте' });
@@ -43921,9 +44025,9 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
 
       var composerHTML = '<div class="ro-pf-composer">' +
         ringPopHTML +
-        (pf.aiMic ? '<div class="ro-pf-micbar"><span class="ro-pf-micdot"></span><span>Слушаю…</span><button type="button" data-act="pf-ai-mic">Стоп</button></div>' : '') +
-        '<div class="ro-pf-cmp">' +
-          '<textarea id="ro-pf-ai-in" class="ro-pf-in" rows="1" enterkeyhint="send" placeholder="' + (pf.aiMic ? 'Слушаю' : 'Напишите, что изменить в комнате') + '" autocomplete="off">' + escH(pf.aiInput) + '</textarea>' +
+        '<div class="ro-pf-cmp' + (pf.aiMic ? ' is-rec' : '') + '">' +
+          (pf.aiMic ? '<span class="ro-pf-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' : '') +
+          '<textarea id="ro-pf-ai-in" class="ro-pf-in" rows="1" enterkeyhint="send" placeholder="' + (pf.aiMic ? 'Слушаю вас…' : 'Напишите, что изменить в комнате') + '" autocomplete="off">' + escH(pf.aiInput) + '</textarea>' +
           '<div class="ro-pf-cmp-bar">' +
             '<div class="ro-pf-cmp-l">' +
               '<button type="button" class="ro-pf-ringbtn" data-act="pf-ring-toggle" aria-expanded="' + (!!pf.ringOpen) + '" title="Генерации комнаты: доступно ' + qn + '">' +
@@ -43934,10 +44038,10 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
                 : '') +
             '</div>' +
             '<div class="ro-pf-cmp-r">' +
-              '<button type="button" class="ro-pf-mic' + (pf.aiMic ? ' rec' : '') + '" data-act="pf-ai-mic" aria-label="Голосовой ввод">' + IC.mic + '</button>' +
-              (pf.aiBusy
-                ? '<button type="button" class="ro-pf-stopbtn" data-act="pf-ai-stop" aria-label="Остановить генерацию"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>'
-                : '<button type="button" class="ro-pf-sendarrow" data-act="pf-ai-gen" aria-label="Отправить">' + IC.send + '</button>') +
+              '<button type="button" class="ro-pf-mic' + (pf.aiMic ? ' rec' : '') + '" data-act="pf-ai-mic" aria-label="' + (pf.aiMic ? 'Остановить запись' : 'Голосовой ввод') + '">' +
+                (pf.aiMic ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>' : IC.mic) +
+              '</button>' +
+              '<button type="button" class="ro-pf-sendarrow" data-act="pf-ai-gen" ' + (pf.aiBusy ? 'disabled' : '') + ' aria-label="Отправить">' + IC.send + '</button>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -43961,8 +44065,8 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
               '<button type="button" class="ro-pf-gnav is-r" data-act="pf-gal-step" data-dir="1" ' + (rIdx < vCountTotal - 1 ? '' : 'disabled') + ' aria-label="Следующий вариант">' + IC.next + '</button>' +
             '</div>' +
             '<div class="ro-pf-gdet-head">' +
-              '<h4>' + escH(dv.label || 'Вариант комнаты') + '</h4>' +
-              (dv.prompt && String(dv.prompt).trim().toLowerCase() !== String(dv.label || '').trim().toLowerCase() ? '<p>«' + escH(dv.prompt) + '»</p>' : '') +
+              '<h4>Вариант ' + (dIdx + 1) + '</h4>' +
+              '<p>' + escH((E && E.type && typeof typeName === 'function' && typeName(E.type)) || (E && E.name && E.name !== 'Пробная комната' ? E.name : 'Гостиная')) + '</p>' +
             '</div>' +
             (dCur
               ? '<div class="ro-pf-gdet-cur"><span>Сейчас на плане</span></div>'
@@ -44015,7 +44119,7 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
         ? (galDet
             ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-gal-back">' + IC.back + '<span>Мои варианты</span></button>'
             : '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-myvars-toggle">' + IC.back + '<span>В чат</span></button>')
-        : ((pf.cardOpen && pf.presetId)
+        : ((E.stage === 'finish' && pf.cardOpen && pf.presetId)
             ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + '<span>' + escH(backLabel) + '</span></button>'
             : '');
       var headTitle = '';
@@ -44024,8 +44128,7 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
         : '';
 
       var mobHeadHTML = isMob()
-        ? '<div class="ro-pf-handlebar" data-act="pf-ai-fs" role="button" aria-label="' + (pf.aiMin ? 'Развернуть ИИ-помощник' : 'Свернуть ИИ-помощник') + '"><i></i></div>' +
-          '<div class="ro-pf-ai-mhead">' +
+        ? '<div class="ro-pf-ai-mhead">' +
             (headBackBtn || '<h3>ИИ-помощник</h3>') +
             '<div class="ro-pf-ai-mhead-r">' +
               headTitle +
@@ -44067,8 +44170,7 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
                   '</div>' +
                   '</div>'
               : '<div class="ro-pf-bankstep"><p class="ro-pf-bank-m">Оплата через СБП, ' + sumTx + '</p>' +
-                  '<div class="ro-pf-qrwrap">' + pfQrSvg() + '<span>Наведите камеру телефона на код и подтвердите оплату в приложении банка</span></div>' +
-                  '<button type="button" class="ro-pf-pay-go" data-act="pf-pay-submit">Я оплатил</button></div>';
+                  '<div class="ro-pf-qrwrap">' + pfQrSvg() + '<span>Отсканируйте QR-код камерой телефона или в приложении банка</span><div class="ro-pf-qrwait"><span class="ro-pf-pay-spin sm"></span><span>Ждём подтверждение оплаты…</span></div></div></div>';
           } else {
             pmBody = '<div class="ro-pf-bankstep"><p class="ro-pf-bank-m">Оплата картой, ' + sumTx + '</p>' +
               '<div class="ro-pf-card-f">' +
@@ -44272,6 +44374,14 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
           if (a === 'pf-pay-submit' && pf && pf.payModal && pf.payModal.status === 'form') {
             pf.payModal.status = 'bank';
             render();
+            if ((pf.payMethod || 'card') === 'sbp' && !isMob()) {
+              var pmSnap = pf.payModal;
+              setTimeout(function() {
+                if (S.E && S.E === E && pf.payModal === pmSnap && pf.payModal.status === 'bank') {
+                  act('pf-pay-submit', el, ev);
+                }
+              }, window.__roPfFast ? 150 : 2800);
+            }
             return;
           }
           if (a === 'pf-pay-submit' && pf && pf.payModal) {
@@ -44371,6 +44481,12 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
             if (d.b === 'Другой банк') {
               pf.payModal.otherBank = true;
               render();
+              var pmSnap2 = pf.payModal;
+              setTimeout(function() {
+                if (S.E && S.E === E && pf.payModal === pmSnap2 && pf.payModal.status === 'bank' && pf.payModal.otherBank) {
+                  act('pf-pay-submit', el, ev);
+                }
+              }, window.__roPfFast ? 150 : 2800);
               return;
             }
             return act('pf-pay-submit', el, ev);
@@ -44448,8 +44564,7 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
         render = function() {
           ensureWrapped();
           var actEl = document.activeElement;
-          if (isMob() && actEl && actEl.id === 'ro-pf-ai-in' && !window.__roPfForceRender) {
-            // Never destroy the focused mobile textarea on background resize/MutationObserver!
+          if (isMob() && actEl && (actEl.id === 'ro-pf-ai-in' || actEl.id === 'ro-pf-pay-qty-in' || (actEl.classList && actEl.classList.contains('ro-pf-card-in'))) && !window.__roPfForceRender) {
             return;
           }
           var restoreFocus = false, selS = 0, selE = 0;
@@ -44533,7 +44648,7 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
     // Ensure 1st tap on #ro-pf-ai-in on iOS Safari focuses cleanly without ancestor interference
     ['touchstart', 'pointerdown'].forEach(function(evtName) {
       document.addEventListener(evtName, function(ev) {
-        if (ev.target && ev.target.id === 'ro-pf-ai-in') {
+        if (ev.target && (ev.target.id === 'ro-pf-ai-in' || ev.target.id === 'ro-pf-pay-qty-in' || (ev.target.classList && ev.target.classList.contains('ro-pf-card-in')))) {
           ev.stopPropagation();
         }
       }, true);
@@ -44673,7 +44788,8 @@ html body #ui#ui .ro-pf-stopbtn:hover { background: #233C63; }
           sh.classList.toggle('ro-pf-exp', isCardSheet && pf.mobExpanded);
           sh.classList.toggle('ro-pf-ddopen', isCardSheet && !pf.mobExpanded && !!pf.catMenuOpen);
           sh.classList.toggle('ro-pf-aihalf', isAISheet);
-          sh.classList.toggle('ro-pf-aimin', isAISheet && !!pf.aiMin);
+          if (isAISheet) pf.aiMin = false;
+          sh.classList.toggle('ro-pf-aimin', false);
           if (isCardSheet || isAISheet) {
             sh.style.setProperty('position', 'fixed', 'important');
             sh.style.setProperty('display', 'flex', 'important');
