@@ -41257,7 +41257,7 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
   background: none;
   padding: 0;
   color: #006B79;
-  font: 600 13px/1 Manrope, system-ui, sans-serif;
+  font: 500 13px/18px Manrope, system-ui, sans-serif;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -41458,7 +41458,7 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
   border: 1px solid #E1E8EC; font: 400 12px/16px Manrope, system-ui, sans-serif; color: #566273;
 }
 
-/* Uniform Action Buttons — 100% matched typography, height 40px, zero shadow, zero jitter */
+/* Uniform Action Buttons — refined 12.5px typography, 38px height, crisp Lucide 14px icons */
 #ui .ro-pf-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -41468,11 +41468,11 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
 html body #ui#ui .ro-pf-actions .btn {
   width: 100% !important;
   min-width: 0 !important;
-  height: 40px !important;
-  min-height: 40px !important;
-  padding: 0 12px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 10px !important;
   border-radius: 6px !important;
-  font: 600 13px/1 Manrope, system-ui, sans-serif !important;
+  font: 500 12.5px/1 Manrope, system-ui, sans-serif !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -41483,9 +41483,10 @@ html body #ui#ui .ro-pf-actions .btn {
   transform: none !important;
 }
 #ui#ui .ro-pf-actions .btn svg {
-  width: 15px !important;
-  height: 15px !important;
+  width: 14px !important;
+  height: 14px !important;
   flex: none !important;
+  display: block !important;
   transform-origin: center;
   transition: transform .24s cubic-bezier(.2, .8, .2, 1);
 }
@@ -41493,20 +41494,21 @@ html body #ui#ui .ro-pf-actions .btn {
   background: #19CBD8 !important;
   border-color: #19CBD8 !important;
   color: #152A4B !important;
+  font-weight: 600 !important;
 }
 #ui#ui .ro-pf-actions .btn.pri:hover {
   background: #14B8C4 !important;
   border-color: #14B8C4 !important;
 }
 
-/* Materials Block: 13px/500 zone labels, inset border on ALL thumbs (including white ceiling!) */
+/* Materials Block: no top divider line, native RemOnLine typography, inset border on ALL thumbs */
 #ui .ro-pf-changes {
-  display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid #E1E8EC;
+  display: flex; flex-direction: column; gap: 8px; padding-top: 2px; border-top: 0;
 }
-#ui .ro-pf-changes h4 { margin: 0; font: 600 14px/18px Manrope, system-ui, sans-serif; color: #152A4B; }
+#ui .ro-pf-changes h4 { margin: 0; font: 600 14px/20px Manrope, system-ui, sans-serif; color: #152A4B; }
 #ui .ro-pf-mat-groups { display: flex; flex-direction: column; gap: 8px; }
 #ui .ro-pf-mat-grp { display: flex; flex-direction: column; gap: 4px; }
-#ui .ro-pf-mat-zone { font: 500 13px/18px Manrope, system-ui, sans-serif; color: #566273; }
+#ui .ro-pf-mat-zone { font: 500 12px/16px Manrope, system-ui, sans-serif; color: #566273; }
 #ui .ro-pf-mat-card {
   display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px;
   border: 1px solid #E1E8EC; border-radius: 6px; background: #FFFFFF; color: #152A4B;
@@ -41813,14 +41815,14 @@ html body #ui#ui .ro-pf-diff-badge {
 }
 #ui .ro-pf-rpop-login:hover { border-color: #152A4B; background: #EDF3F6; }
 
-/* Unified Native Composer — NEUTRAL border at rest (#E1E8EC), teal ONLY on :focus-within! */
+/* Unified Native Composer — clean, no top divider line, neutral border */
 #ui .ro-pf-composer {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-top: 8px;
-  border-top: 1px solid #EEF2F5;
+  padding-top: 6px;
+  border-top: 0;
   background: #FFFFFF;
 }
 #ui .ro-pf-cmp {
@@ -41897,13 +41899,24 @@ html body #ui#ui .ro-pf-in:focus-visible {
   border-top: 1px solid #E1E8EC !important;
   background: #FFFFFF !important;
 }
-#ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-exp { max-height: 72dvh !important; }
+#ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-exp {
+  top: 56px !important;
+  bottom: 68px !important;
+  height: auto !important;
+  max-height: none !important;
+  z-index: 45 !important;
+}
+#ui#ui.dev-m section.sheet.ro-pf-half::before,
+#ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
+  display: none !important;
+  content: none !important;
+}
 #ui#ui.dev-m section.sheet.ro-pf-half > .sh { display: none !important; }
 #ui .ro-pf-handlebar {
   display: flex; justify-content: center; align-items: center;
-  padding: 8px 0 4px; cursor: pointer; flex: none; background: #FFFFFF; touch-action: none;
+  min-height: 28px; padding: 10px 0 6px; cursor: pointer; flex: none; background: #FFFFFF; touch-action: none;
 }
-#ui .ro-pf-handlebar i { width: 36px; height: 4px; border-radius: 2px; background: #CBD5DC; display: block; }
+#ui .ro-pf-handlebar i { width: 38px; height: 4px; border-radius: 2px; background: #CBD5DC; display: block; }
 #ui#ui.dev-m section.sheet.ro-pf-half .ro-pf-card {
   display: flex; flex-direction: column; height: 100%; max-height: inherit; gap: 0;
 }
@@ -41912,14 +41925,6 @@ html body #ui#ui .ro-pf-in:focus-visible {
   padding: 2px 14px 12px; display: flex; flex-direction: column; gap: 10px;
 }
 #ui#ui.dev-m section.sheet.ro-pf-half .ro-pf-arr { width: 38px; height: 38px; }
-
-/* Mobile AI expand/collapse button in header */
-#ui .ro-pf-fsbtn {
-  width: 32px; height: 32px; border: 0; border-radius: 4px; background: transparent; color: #566273;
-  display: grid; place-items: center; cursor: pointer; padding: 0; margin-left: auto; margin-right: 4px; flex: none;
-}
-#ui .ro-pf-fsbtn:hover { background: #EEF5F6; color: #152A4B; }
-#ui .ro-pf-fsbtn svg { width: 17px; height: 17px; }
 
 #ui#ui.dev-m section.sheet.ro-pf-aihalf {
   position: fixed !important;
@@ -41941,25 +41946,36 @@ html body #ui#ui .ro-pf-in:focus-visible {
   transition: height .22s cubic-bezier(.2, .8, .2, 1);
 }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf.ro-pf-aifull {
-  top: 64px !important;
+  top: 56px !important;
   bottom: 68px !important;
   height: auto !important;
   max-height: none !important;
+  z-index: 45 !important;
 }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf > .sh {
-  padding: 8px 10px 6px 16px !important;
-  margin: 0 !important;
-  min-height: 44px !important;
-  flex: 0 0 auto !important;
-  box-sizing: border-box !important;
-  border-bottom: 1px solid #EEF3F5 !important;
-  display: flex !important;
-  align-items: center !important;
-  touch-action: none !important;
-  cursor: grab;
+  display: none !important;
 }
-#ui#ui.dev-m section.sheet.ro-pf-aihalf > .sh h3 { margin: 0 !important; padding: 0 !important; pointer-events: none; }
-#ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-aiwrap { padding: 8px 12px 10px; box-sizing: border-box; gap: 6px; }
+#ui .ro-pf-ai-mhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 8px 14px;
+  border-bottom: 1px solid #EEF2F5;
+  flex: none;
+}
+#ui .ro-pf-ai-mhead h3 {
+  margin: 0;
+  font: 600 15px/20px Manrope, system-ui, sans-serif;
+  color: #152A4B;
+}
+#ui .ro-pf-ai-mclose {
+  width: 32px; height: 32px; border: 0; border-radius: 4px; background: transparent;
+  color: #566273; display: grid; place-items: center; cursor: pointer; padding: 0;
+}
+#ui .ro-pf-ai-mclose svg { width: 18px; height: 18px; }
+#ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-aiwrap { padding: 0 12px 10px; box-sizing: border-box; gap: 6px; }
+#ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-ai-mhead { margin: 0 -12px; padding: 0 10px 8px 14px; }
+#ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-handlebar { margin: 0 -12px; }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-in { font-size: 16px !important; height: 38px; }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-aithread { touch-action: pan-y; }
 
@@ -41988,8 +42004,8 @@ html body #ui#ui .ro-pf-in:focus-visible {
       prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
       next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
       down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
-      rot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-2.64-6.36"/><path d="M21 3v6h-6"/></svg>',
-      ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>',
+      rot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>',
+      ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>',
       mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0"/><path d="M12 17v5M8 22h8"/></svg>',
       send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
       check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
@@ -42006,6 +42022,53 @@ html body #ui#ui .ro-pf-in:focus-visible {
 
     function isMob() { return S && S.dev === 'm'; }
     function dsgMap() { return window.RO_W1_DSG || {}; }
+    var PF_PH = {};
+    var PF_WEBP = { 'liv-mocha': 1, 'kit-oak-graphite': 1, 'bed-cocoon': 1, 'bath-malachite': 1 };
+    var pfPhRetry = false;
+    function getPhoto(id) {
+      if (!id) return '';
+      if (PF_PH[id]) return PF_PH[id];
+      var s = '';
+      try {
+        var info = w2Info(id);
+        if (info && info.photo) s = info.photo;
+      } catch (e) {}
+      if (!s) {
+        try {
+          for (var i = 0; i < parent.frames.length; i++) {
+            try {
+              var w = parent.frames[i];
+              if (w && w.RO_W2 && w.RO_W2.designs) {
+                var d = w.RO_W2.designs.find(function(x) { return x.id === id; });
+                if (d && d.img && d.img[0]) {
+                  s = w.RO_W2.img(d.img[0]);
+                  break;
+                }
+              }
+            } catch (e2) {}
+          }
+        } catch (e) {}
+      }
+      if (!s && PF_WEBP[id]) s = '../../assets/' + id + '-1.webp';
+      if (s && s.indexOf('data:') !== 0 && s.indexOf('http') !== 0 && s.indexOf('file:') !== 0) {
+        try { s = new URL(s, parent.location.href).href; } catch (e3) {}
+      }
+      if (s) {
+        PF_PH[id] = s;
+      } else if (!pfPhRetry) {
+        pfPhRetry = true;
+        setTimeout(function() { pfPhRetry = false; if (S && S.page === 'editor') render(); }, 350);
+        setTimeout(function() { if (S && S.page === 'editor') render(); }, 950);
+      }
+      return s;
+    }
+    function preloadAdjacentPhotos(cat, idx) {
+      if (!cat || cat.length < 2) return;
+      [cat[(idx + 1) % cat.length], cat[(idx - 1 + cat.length) % cat.length]].forEach(function(id) {
+        var u = getPhoto(id);
+        if (u && u.indexOf('data:') !== 0) { var im = new Image(); im.src = u; }
+      });
+    }
     function w2Info(id) {
       try { return (window.RO_W2_INT && window.RO_W2_INT.info(id)) || {}; } catch (e) { return {}; }
     }
@@ -42660,7 +42723,8 @@ html body #ui#ui .ro-pf-in:focus-visible {
       var typeN = TYPE_NAMES[d.type] || 'Интерьер';
       var title = shortName(pid);
       var counter = typeN + ', ' + (idx + 1) + ' из ' + cat.length;
-      var photo = w2Info(pid).photo || '';
+      var photo = getPhoto(pid);
+      preloadAdjacentPhotos(cat, idx);
       var mats = E.fin.mats;
       var accent = hasAccentWall(E, mats);
 
@@ -42844,14 +42908,15 @@ html body #ui#ui .ro-pf-in:focus-visible {
           '</div>'
         : '';
 
-      // Single clean progress bar inside popover (NO duplicate ring!), clear rules + Login button for guest
+      // Single clean progress bar inside popover — "1 генерация" wording + Login CTA for guest
       var ringPopHTML = pf.ringOpen
         ? '<div class="ro-pf-ring-pop" role="dialog" aria-label="Лимит бесплатных генераций">' +
             '<p class="ro-pf-rpop-title">Генерации дизайна: ' + qn + ' из ' + FREE_MAX + '</p>' +
             '<div class="ro-pf-rpop-bar"><i style="width:' + Math.round((qn / FREE_MAX) * 100) + '%"></i></div>' +
             '<div class="ro-pf-rpop-lines">' +
-              '<span><b>1 попытка</b> — обновление дизайна комнаты в 3D</span>' +
+              '<span><b>1 генерация</b> — полное обновление дизайна комнаты в 3D</span>' +
               '<span><b>Бесплатно</b> — обычные вопросы и возврат варианта</span>' +
+              (S && S.anon ? '<span>Войдите, чтобы получить больше генераций и сохранить проект</span>' : '') +
             '</div>' +
             (qn <= 0
               ? '<button type="button" class="btn pri" style="height:34px;min-height:34px;font-size:13px" data-act="pf-rpop-pay">Доп. генерация — 199 ₽ (демо)</button>'
@@ -42871,7 +42936,18 @@ html body #ui#ui .ro-pf-in:focus-visible {
         '</div>' +
       '</div>';
 
+      var mobHeadHTML = isMob()
+        ? '<div class="ro-pf-handlebar" data-act="pf-ai-fs" role="button" aria-label="' + (pf.aiFull ? 'Свернуть ИИ-помощник' : 'Развернуть ИИ-помощник') + '"><i></i></div>' +
+          '<div class="ro-pf-ai-mhead">' +
+            '<h3>ИИ-помощник</h3>' +
+            '<button type="button" class="ro-pf-ai-mclose" data-act="sheet-x" aria-label="Закрыть панель">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
+            '</button>' +
+          '</div>'
+        : '';
+
       return '<div class="ro-pf-aiwrap">' +
+        mobHeadHTML +
         vbarHTML +
         '<div class="ro-pf-aithread" aria-live="polite">' + threadItems + '</div>' +
         paywallHTML +
@@ -43039,40 +43115,32 @@ html body #ui#ui .ro-pf-in:focus-visible {
       }
     });
 
-    // Swipe & tap gesture on mobile AI sheet header (.sh) so dragging/tapping handle reliably expands/collapses!
-    var shDrag = null;
-    document.addEventListener('pointerdown', function(ev) {
+    // Capture-phase touch swipe on .ro-pf-handlebar for BOTH mobile sheets (card & AI)
+    var hbTouch = null;
+    document.addEventListener('touchstart', function(ev) {
       if (!isMob()) return;
-      var shHd = ev.target && ev.target.closest && ev.target.closest('#ui section.sheet.ro-pf-aihalf > .sh');
-      if (!shHd || ev.target.closest('button')) return;
-      shDrag = { y0: ev.clientY, moved: false };
-    });
-    document.addEventListener('pointermove', function(ev) {
-      if (!shDrag) return;
-      if (Math.abs(ev.clientY - shDrag.y0) > 10) shDrag.moved = true;
-    });
-    document.addEventListener('pointerup', function(ev) {
-      if (!shDrag || !S || !S.E) { shDrag = null; return; }
-      var dy = ev.clientY - shDrag.y0;
+      var hb = ev.target && ev.target.closest && ev.target.closest('.ro-pf-handlebar');
+      if (!hb || !ev.touches || !ev.touches[0]) return;
+      hbTouch = { y0: ev.touches[0].clientY, act: hb.getAttribute('data-act') };
+    }, { capture: true, passive: true });
+    document.addEventListener('touchend', function(ev) {
+      if (!hbTouch || !S || !S.E) { hbTouch = null; return; }
+      var t = ev.changedTouches && ev.changedTouches[0];
+      if (!t) { hbTouch = null; return; }
+      var dy = t.clientY - hbTouch.y0;
       var pf = getPF(S.E);
-      if (!shDrag.moved) {
-        pf.aiFull = !pf.aiFull;
-        pf._scrollBot = true;
-        render();
-      } else if (dy < -36 && !pf.aiFull) {
-        pf.aiFull = true;
-        pf._scrollBot = true;
-        render();
-      } else if (dy > 36 && pf.aiFull) {
-        pf.aiFull = false;
-        pf._scrollBot = true;
-        render();
-      } else if (dy > 80 && !pf.aiFull) {
-        S.E.sheet = null;
-        render();
+      if (Math.abs(dy) >= 24) {
+        if (hbTouch.act === 'pf-ai-fs') {
+          pf.aiFull = dy < 0;
+          pf._scrollBot = true;
+          render();
+        } else if (hbTouch.act === 'pf-toggle-exp') {
+          pf.mobExpanded = dy < 0;
+          render();
+        }
       }
-      shDrag = null;
-    });
+      hbTouch = null;
+    }, { capture: true, passive: true });
 
     var lastMobileAvailH = -1;
     function fitMobile3D(sh, active) {
@@ -43109,7 +43177,7 @@ html body #ui#ui .ro-pf-in:focus-visible {
         if (!im.dataset.pfErr) {
           im.dataset.pfErr = '1';
           im.addEventListener('error', function() { this.remove(); });
-          if (im.complete && im.naturalWidth === 0) im.remove();
+          if (im.complete && im.naturalWidth > 0) im.style.opacity = '1';
         }
       });
 
@@ -43148,38 +43216,31 @@ html body #ui#ui .ro-pf-in:focus-visible {
             sh.style.setProperty('padding', '0', 'important');
             sh.style.setProperty('overflow', 'hidden', 'important');
             if (isCardSheet) {
-              var ch = pf.mobExpanded ? '72dvh' : '40dvh';
-              sh.style.setProperty('top', 'auto', 'important');
-              sh.style.setProperty('height', 'auto', 'important');
-              sh.style.setProperty('max-height', ch, 'important');
+              if (pf.mobExpanded) {
+                sh.style.setProperty('top', '56px', 'important');
+                sh.style.setProperty('height', 'auto', 'important');
+                sh.style.setProperty('max-height', 'none', 'important');
+                sh.style.setProperty('z-index', '45', 'important');
+              } else {
+                sh.style.setProperty('top', 'auto', 'important');
+                sh.style.setProperty('height', 'auto', 'important');
+                sh.style.setProperty('max-height', '40dvh', 'important');
+                sh.style.removeProperty('z-index');
+              }
             } else if (pf.aiFull) {
-              sh.style.setProperty('top', '64px', 'important');
+              sh.style.setProperty('top', '56px', 'important');
               sh.style.setProperty('height', 'auto', 'important');
               sh.style.setProperty('max-height', 'none', 'important');
+              sh.style.setProperty('z-index', '45', 'important');
             } else {
               sh.style.setProperty('top', 'auto', 'important');
               sh.style.setProperty('height', '46dvh', 'important');
               sh.style.setProperty('max-height', '46dvh', 'important');
+              sh.style.removeProperty('z-index');
             }
             var shHd = sh.querySelector(':scope > .sh');
             if (shHd) {
-              shHd.style.setProperty('display', isCardSheet ? 'none' : 'flex', 'important');
-              if (isAISheet) {
-                shHd.style.setProperty('padding', '8px 10px 6px 16px', 'important');
-                shHd.style.setProperty('margin', '0', 'important');
-                var fsBtn = shHd.querySelector('.ro-pf-fsbtn');
-                if (!fsBtn) {
-                  fsBtn = document.createElement('button');
-                  fsBtn.type = 'button';
-                  fsBtn.className = 'ro-pf-fsbtn';
-                  fsBtn.setAttribute('data-act', 'pf-ai-fs');
-                  var closeBtn = shHd.querySelector('[data-act="sheet-x"]');
-                  if (closeBtn) shHd.insertBefore(fsBtn, closeBtn);
-                  else shHd.appendChild(fsBtn);
-                }
-                fsBtn.setAttribute('aria-label', pf.aiFull ? 'Свернуть чат до полэкрана' : 'Развернуть чат на весь экран');
-                fsBtn.innerHTML = pf.aiFull ? IC.shrink : IC.expand;
-              }
+              shHd.style.setProperty('display', 'none', 'important');
             }
             if (isAISheet) {
               var aw = sh.querySelector('.ro-pf-aiwrap');
