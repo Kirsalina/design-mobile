@@ -43680,6 +43680,16 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
                 { l: 'Предложил уютную природную палитру с шалфейным акцентом:', h: 'Шалфей и дуб', w: 'OB-D03', a: 'KR-D04', f: 'LM-D02', c: 'NT-D04' }
               ];
               var p = pals[vCount % pals.length];
+              if (p.w === curW0) p = pals[(vCount + 1) % pals.length];
+              // Never allow duplicate sofas when suggesting a fresh variant
+              var seenSofa = false;
+              nextFur = nextFur.filter(function(it) {
+                if (it.t === 'sofa' || it.t === 'sofac') {
+                  if (seenSofa) return false;
+                  seenSofa = true;
+                }
+                return true;
+              });
               wallMain = pickSKU([p.w, 'KR-D01'], curW0);
               wallAccent = pickSKU([p.a, wallMain], wallMain);
               floorMat = pickSKU([p.f, 'LM-201'], nextMats.floor.base);
@@ -44262,7 +44272,7 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
             '<p class="ro-pf-rpop-title">' + rpopTitle + '</p>' +
             '<div class="ro-pf-rpop-bar"><i style="width:' + Math.round((qn / totQ) * 100) + '%"></i></div>' +
             '<div class="ro-pf-rpop-lines">' +
-              '<span><b>1 генерация</b> — готовый интерьер от ИИ-помощника: подбор отделки, палитры и мебели</span>' +
+              '<span><b>1 генерация</b> — полный дизайн-вариант комнаты от ИИ: подбор отделки, палитры и мебели сразу в 3D</span>' +
               '<span><b>Бесплатно</b> — любые вопросы в чате и возврат к созданным вариантам</span>' +
               (qn <= 0 ? '<span>Дополнительная генерация — 199 ₽</span>' : '') +
             '</div>' +
@@ -44495,8 +44505,8 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
             '<article class="ro-pf-pcart">' +
               '<span class="ro-pf-pcart-media" aria-hidden="true">' + IC.ai + '</span>' +
               '<div class="ro-pf-pcart-name">' +
-                '<strong>Генерация дизайна комнаты</strong>' +
-                '<span class="meta">Готовый интерьер от ИИ-помощника: отделка, палитра и мебель</span>' +
+                '<strong>Новый дизайн комнаты</strong>' +
+                '<span class="meta">Готовый интерьер от ИИ с подбором материалов и мебели</span>' +
                 '<span class="meta">' + fmtR(199) + ' за генерацию</span>' +
               '</div>' +
               '<div class="ro-pf-pcart-buy">' +
