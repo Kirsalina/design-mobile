@@ -42469,8 +42469,9 @@ html body #ui#ui .ro-pf-galbtn.is-on b { background: #19CBD8; color: #152A4B; }
 #ui#ui.dev-m .ro-pf-galscroll { padding: 12px 14px; }
 #ui .ro-pf-ggrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
 html body #ui#ui .ro-pf-gtile {
-  display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 0; margin: 0;
-  border: 0; background: none; text-align: left; cursor: pointer; box-shadow: none;
+  display: flex; flex-direction: column; gap: 0; min-width: 0; padding: 0; margin: 0;
+  border: 1px solid #DCE4E2; border-radius: 8px; background: #FFFFFF; overflow: hidden;
+  text-align: left; box-shadow: none;
 }
 #ui .ro-pf-gtile-img {
   position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; box-sizing: border-box;
@@ -42795,15 +42796,19 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
 #ui .ro-pf-cmp-r .ro-pf-wave { margin: 0 6px 0 0; height: 22px; }
 
 /* Native constructor .pcd card overrides for «Мои варианты» */
-#ui .ro-pf-ggrid .pcd.ro-pf-gtile {
-  display: flex; flex-direction: column; margin: 0; padding: 0; overflow: hidden;
-  border: 1px solid #E1E8EC; border-radius: 8px; background: #FFFFFF; box-shadow: none;
+html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile {
+  display: flex !important; flex-direction: column !important; margin: 0 !important; padding: 0 !important;
+  overflow: hidden !important; border: 1px solid #DCE4E2 !important; border-radius: 8px !important;
+  background: #FFFFFF !important; box-shadow: none !important;
 }
-#ui .ro-pf-ggrid .pcd.ro-pf-gtile:hover { border-color: #19CBD8; }
-#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur { border-color: #19CBD8; box-shadow: inset 0 0 0 1px #19CBD8; }
-#ui .ro-pf-ggrid .pcd.ro-pf-gtile .pcd-img {
-  width: 100%; height: 96px; padding: 0; margin: 0; border: 0; border-bottom: 1px solid #E1E8EC;
-  border-radius: 0; background: #FAFBFD; overflow: hidden; cursor: pointer; display: block;
+html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile:hover { border-color: #19CBD8 !important; }
+html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur {
+  border-color: #19CBD8 !important; box-shadow: inset 0 0 0 1px #19CBD8 !important;
+}
+html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile .pcd-img {
+  width: 100% !important; height: 100px !important; padding: 0 !important; margin: 0 !important;
+  border: 0 !important; border-bottom: 1px solid #DCE4E2 !important; border-radius: 0 !important;
+  background: #EEF5F6 !important; overflow: hidden !important; cursor: pointer !important; display: block !important;
 }
 #ui .ro-pf-ggrid .pcd.ro-pf-gtile .pcd-b {
   display: flex; flex-direction: column; gap: 6px; padding: 10px; flex: 1 1 auto;
