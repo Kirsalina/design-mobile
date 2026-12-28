@@ -41510,7 +41510,7 @@ html body #ui#ui .ro-pf-actions .btn {
 #ui .ro-pf-changes h4 { margin: 0; font: 600 14px/20px Manrope, system-ui, sans-serif; color: #152A4B; }
 #ui .ro-pf-mat-groups { display: flex; flex-direction: column; gap: 8px; }
 #ui .ro-pf-mat-grp { display: flex; flex-direction: column; gap: 4px; }
-#ui .ro-pf-mat-zone { font: 500 12px/16px Manrope, system-ui, sans-serif; color: #566273; }
+#ui .ro-pf-mat-zone { font: 600 13px/18px Manrope, system-ui, sans-serif; color: #566273; }
 #ui .ro-pf-mat-card {
   display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px;
   border: 1px solid #E1E8EC; border-radius: 6px; background: #FFFFFF; color: #152A4B;
@@ -42004,9 +42004,23 @@ html body #ui#ui .ro-pf-in:focus-visible {
   z-index: 45 !important;
 }
 html body #ui#ui.dev-m section.sheet.ro-pf-half::before,
-html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
+html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before,
+html body #ui#ui.dev-m section.sheet.ro-pf-half > .ro-grab,
+html body #ui#ui.dev-m section.sheet.ro-pf-half > .ro-w6-hdl,
+html body #ui#ui.dev-m section.sheet.ro-pf-half > .ro-w1-hdl,
+html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-grab,
+html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w6-hdl,
+html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
   display: none !important;
   content: none !important;
+}
+#ui#ui.dev-m section.sheet.ro-pf-half:not(.ro-pf-exp) .ro-pf-ddmenu {
+  top: auto !important;
+  bottom: calc(100% + 6px) !important;
+}
+#ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-ddopen,
+#ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-ddopen .ro-pf-mbody {
+  overflow: visible !important;
 }
 #ui#ui.dev-m section.sheet.ro-pf-half > .sh { display: none !important; }
 #ui .ro-pf-handlebar {
@@ -42881,9 +42895,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
 
       var titleRowHTML = '<div class="ro-pf-title-row">' +
         (isMob() && !pf.mobExpanded
-          ? '<div class="ro-pf-mth">' + moodboardHTML(E, mats) +
-              (photo ? '<img src="' + escH(photo) + '" alt="" style="opacity:0;transition:opacity .15s" onload="this.style.opacity=1" onerror="this.remove()">' : '') +
-            '</div>'
+          ? '<div class="ro-pf-mth">' + (photo ? '<img src="' + escH(photo) + '" alt="" onerror="this.remove()">' : moodboardHTML(E, mats)) + '</div>'
           : '') +
         '<div class="ro-pf-title-col">' +
           '<h3 class="ro-pf-title">' + escH(title) + '</h3>' +
@@ -42906,8 +42918,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
           '</div>';
 
       var photoHTML = '<div class="ro-pf-photo">' +
-        moodboardHTML(E, mats) +
-        (photo ? '<img src="' + escH(photo) + '" alt="" style="opacity:0;transition:opacity .15s" onload="this.style.opacity=1" onerror="this.remove()">' : '') +
+        (photo ? '<img src="' + escH(photo) + '" alt="" onerror="this.remove()">' : moodboardHTML(E, mats)) +
       '</div>';
 
       var guestHTML = pf.guestBase
@@ -43447,6 +43458,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
         if (sh) {
           sh.classList.toggle('ro-pf-half', isCardSheet);
           sh.classList.toggle('ro-pf-exp', isCardSheet && pf.mobExpanded);
+          sh.classList.toggle('ro-pf-ddopen', isCardSheet && !pf.mobExpanded && !!pf.catMenuOpen);
           sh.classList.toggle('ro-pf-aihalf', isAISheet);
           sh.classList.toggle('ro-pf-aifull', isAISheet && pf.aiFull);
           if (isCardSheet || isAISheet) {
@@ -43458,7 +43470,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
             sh.style.setProperty('right', '0', 'important');
             sh.style.setProperty('min-height', '0', 'important');
             sh.style.setProperty('padding', '0', 'important');
-            sh.style.setProperty('overflow', 'hidden', 'important');
+            sh.style.setProperty('overflow', (isCardSheet && !pf.mobExpanded && pf.catMenuOpen) ? 'visible' : 'hidden', 'important');
             if (isCardSheet) {
               if (pf.mobExpanded) {
                 sh.style.setProperty('top', '56px', 'important');
