@@ -41874,9 +41874,43 @@ html body #ui#ui .ro-pf-diff-badge {
   gap: 8px;
 }
 #ui .ro-pf-rpop-login {
-  width: 100%; height: 34px; margin-top: 2px; border: 1px solid #DCE4EA; border-radius: 6px;
-  background: #FFFFFF; color: #152A4B; font: 600 13px/1 Manrope, system-ui, sans-serif; cursor: pointer;
+  width: 100%; height: 36px; margin-top: 2px; border: 0 !important; border-radius: 6px;
+  background: #19CBD8; color: #152A4B; font: 600 13px/1 Manrope, system-ui, sans-serif;
+  cursor: pointer; outline: none !important; box-shadow: none !important;
+  transition: background-color .15s ease;
 }
+#ui .ro-pf-rpop-login:hover,
+#ui .ro-pf-rpop-login:focus {
+  background: #14B8C4 !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+#ui .ro-pf-card-aibar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 10px; border-radius: 6px; background: #F7F9FA; border: 1px solid #E1E8EC;
+  font: 500 12px/16px Manrope, system-ui, sans-serif; color: #152A4B;
+}
+#ui .ro-pf-card-aibar-nav { display: inline-flex; align-items: center; gap: 4px; }
+#ui .ro-pf-card-aibar-nav span { color: #566273; font-variant-numeric: tabular-nums; padding: 0 2px; }
+#ui .ro-pf-card-aibar-nav button {
+  width: 26px; height: 26px; border: 1px solid #E1E8EC; border-radius: 4px;
+  background: #FFFFFF; color: #152A4B; display: grid; place-items: center; cursor: pointer; padding: 0;
+}
+#ui .ro-pf-card-aibar-nav button:hover:not(:disabled) { border-color: #19CBD8; background: #F4FAFB; }
+#ui .ro-pf-card-aibar-nav button:disabled { opacity: .35; cursor: default; }
+#ui .ro-pf-card-aibar-nav button svg { width: 13px; height: 13px; }
+#ui .ro-pf-limit-msg {
+  align-self: stretch; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px;
+  border-radius: 6px; background: #F7F9FA; border: 1px solid #E1E8EC;
+  font: 400 13px/18px Manrope, system-ui, sans-serif; color: #152A4B; flex: 0 0 auto;
+}
+#ui .ro-pf-limit-msg p { margin: 0; }
+#ui .ro-pf-limit-cta {
+  width: 100%; height: 36px; border: 0; border-radius: 6px; background: #19CBD8; color: #152A4B;
+  font: 600 13px/1 Manrope, system-ui, sans-serif; cursor: pointer; outline: none !important; box-shadow: none !important;
+}
+#ui .ro-pf-limit-cta:hover { background: #14B8C4; }
 #ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-ring-pop {
   left: 12px;
   right: 12px;
@@ -42074,6 +42108,11 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
   box-shadow: 0 -4px 18px rgba(21, 42, 75, .10) !important;
   background: #FFFFFF !important;
 }
+#ui#ui.dev-m section.sheet.ro-pf-aihalf.ro-pf-aimin {
+  top: auto !important;
+  height: 44dvh !important;
+  max-height: 44dvh !important;
+}
 #ui#ui.dev-m section.sheet.ro-pf-aihalf > .sh {
   display: none !important;
 }
@@ -42084,11 +42123,11 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 44px;
-  padding: 6px 10px 6px 14px;
+  min-height: 40px;
+  padding: 2px 10px 8px 14px;
   border-bottom: 0;
   background: #FFFFFF;
-  box-shadow: 0 2px 10px rgba(21, 42, 75, .06);
+  box-shadow: 0 4px 14px rgba(21, 42, 75, .07);
   flex: none;
 }
 #ui .ro-pf-ai-mhead h3 {
@@ -42553,22 +42592,25 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       }
 
       if (!isErrorTest && !isAmbigFur && !opts.paidUnlock && window.__roPfQuota <= 0) {
-        pf.aiPaywall = prompt;
+        pf.aiMsgs.push({ w: 'u', text: prompt });
+        pf.aiMsgs.push({ w: 'limit', pendingPrompt: prompt });
         pf._scrollBot = true;
         render();
         return;
       }
 
+      var isFurOnly = /(убр\S*\s+диван|удал\S*\s+диван|без\s+диван|добав\S*\s+диван|постав\S*\s+диван|верн\S*\s+диван|добав\S*\s+кресл|постав\S*\s+кресл)/.test(low) &&
+        !/(стен|пол|потол|светл|темн|сканд|тепл|уют|беж|бел|сер|зелен|олив|графит|лофт|обои|краск|ламинат|цвет|отделк|стил)/.test(low);
+
       pf.aiPaywall = null;
       pf.aiBusy = true;
       if (isMob()) {
-        pf.aiFull = false;
         var actEl = document.activeElement;
         if (actEl && actEl.id === 'ro-pf-ai-in') try { actEl.blur(); } catch (e) {}
       }
       if (!opts.isRetry) pf.aiMsgs.push({ w: 'u', text: prompt });
       var loadIdx = pf.aiMsgs.length;
-      pf.aiMsgs.push({ w: 'loading', step: 0, text: 'Генерирую дизайн комнаты…', pct: 28 });
+      pf.aiMsgs.push({ w: 'loading', step: 0, furOnly: isFurOnly, text: isFurOnly ? 'Обновляю расстановку…' : 'Генерирую дизайн комнаты…', pct: 28 });
       pf._scrollBot = true;
       render();
       set3DScan(true);
@@ -42578,13 +42620,13 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
 
       setTimeout(function() {
         if (!S.E || S.E !== E) return;
-        pf.aiMsgs[loadIdx] = { w: 'loading', step: 1, text: 'Генерирую дизайн комнаты…', pct: 64 };
+        pf.aiMsgs[loadIdx] = { w: 'loading', step: 1, furOnly: isFurOnly, text: isFurOnly ? 'Обновляю расстановку…' : 'Генерирую дизайн комнаты…', pct: 64 };
         pf._scrollBot = true;
         render();
 
         setTimeout(function() {
           if (!S.E || S.E !== E) return;
-          pf.aiMsgs[loadIdx] = { w: 'loading', step: 2, text: 'Генерирую дизайн комнаты…', pct: 92 };
+          pf.aiMsgs[loadIdx] = { w: 'loading', step: 2, furOnly: isFurOnly, text: isFurOnly ? 'Обновляю расстановку…' : 'Генерирую дизайн комнаты…', pct: 92 };
           pf._scrollBot = true;
           render();
 
@@ -42622,6 +42664,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
             var keepFloor = /(пол\s+остав|остав\S*\s+пол|не\s+трога\S*\s+пол|а\s+пол\s+остав)/.test(low);
             var keepSofa = /(диван\s+остав|остав\S*\s+диван|мебел\S*\s+остав)/.test(low);
             var removeSofa = /(убр\S*\s+диван|удал\S*\s+диван|без\s+диван)/.test(low);
+            var addSofa = !removeSofa && !keepSofa && /(добав\S*\s+диван|постав\S*\s+диван|верн\S*\s+диван|хочу\s+диван|нужен\s+диван)/.test(low);
             var addChair = /(добав\S*\s+кресл|постав\S*\s+кресл|кресл)/.test(low);
 
             var curW0 = (nextMats.w0 && nextMats.w0.base) || '';
@@ -42670,7 +42713,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
               ceilMat = pickSKU(['NT-D01', 'NT-01'], nextMats.ceil.base);
               histLabel = 'Оливковые стены';
               leadText = 'Готово! Перекрасил стены в спокойный природный оливковый оттенок:';
-            } else if (!removeSofa && !addChair) {
+            } else if (!removeSofa && !addChair && !addSofa) {
               var vCount = pf.aiOrder.length;
               var pals = [
                 { l: 'Готово! Предложил спокойную светлую палитру с тёплым деревом на полу:', h: 'Светлая палитра', w: 'KR-D01', a: 'KR-D01', f: 'LM-D06', c: 'NT-01' },
@@ -42720,6 +42763,23 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
               } else {
                 if (!leadText) leadText = 'Проверил комнату — дивана на плане сейчас нет.';
                 furRows.push({ kind: 'warn', label: 'Дивана в комнате не было' });
+              }
+            }
+            if (addSofa) {
+              var tempES = { pts: E.pts, ops: E.ops, fur: { items: nextFur } };
+              var sf = typeof mkItem === 'function' ? mkItem('sofa', 60, 40, 0) : null;
+              if (sf && typeof freeSpot === 'function') {
+                var spS = freeSpot(tempES, sf);
+                if (spS) {
+                  sf.x = spS[0]; sf.y = spS[1];
+                  nextFur.push(sf);
+                  if (!leadText) leadText = 'Готово! Поставил диван в комнату так, чтобы проходы остались свободными:';
+                  histLabel = 'Добавлен диван';
+                  furRows.push({ kind: 'add', label: 'Диван добавлен на план' });
+                } else {
+                  if (!leadText) leadText = 'Диван не поместился без перекрытия прохода — попробуйте убрать крупную мебель или расширить комнату.';
+                  furRows.push({ kind: 'warn', label: 'Диван не поместился по проходам' });
+                }
               }
             }
             if (addChair) {
@@ -42950,9 +43010,20 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         (photo ? '<img src="' + escH(photo) + '" alt="" onerror="this.remove()">' : moodboardHTML(E, mats)) +
       '</div>';
 
-      var guestHTML = pf.guestBase
-        ? '<p class="ro-pf-guest-note">Показана базовая комната — размеры можно изменить в «Планировке».</p>'
-        : '';
+      var guestHTML = '';
+      var aiVarBarHTML = '';
+      if (pf.aiOrder.length >= 2) {
+        var aiIdx = pf.aiOrder.indexOf(pf.activeVarId);
+        if (aiIdx < 0) aiIdx = pf.aiOrder.length - 1;
+        aiVarBarHTML = '<div class="ro-pf-card-aibar">' +
+          '<span>Варианты ИИ</span>' +
+          '<div class="ro-pf-card-aibar-nav">' +
+            '<button type="button" data-act="pf-vprev" ' + (aiIdx > 0 ? '' : 'disabled') + ' aria-label="Предыдущий вариант ИИ">' + IC.prev + '</button>' +
+            '<span>' + (aiIdx + 1) + ' из ' + pf.aiOrder.length + '</span>' +
+            '<button type="button" data-act="pf-vnext" ' + (aiIdx < pf.aiOrder.length - 1 ? '' : 'disabled') + ' aria-label="Следующий вариант ИИ">' + IC.next + '</button>' +
+          '</div>' +
+        '</div>';
+      }
 
       var matRows = buildMaterialsList(E, mats);
       var materialsHTML = '<div class="ro-pf-changes">' +
@@ -42978,6 +43049,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
             headHTML +
             titleRowHTML +
             actionsHTML +
+            aiVarBarHTML +
             guestHTML +
             (pf.mobExpanded ? (photoHTML + materialsHTML) : '') +
           '</div>' +
@@ -42989,6 +43061,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         photoHTML +
         titleRowHTML +
         actionsHTML +
+        aiVarBarHTML +
         guestHTML +
         materialsHTML +
       '</div>';
@@ -43000,20 +43073,35 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
 
       var threadItems = '';
       if (!pf.aiMsgs.length) {
-        var examples = ['Стены светлее, пол оставить', 'Светлый сканди', 'Убрать диван', 'Предложи свой вариант'];
+        var examples = ['Стены светлее, пол оставить', 'Светлый сканди', 'Поставить диван', 'Предложи свой вариант'];
+        var curName = (pf.cardOpen && pf.presetId && dsgMap()[pf.presetId]) ? shortName(pf.presetId) : '';
+        var welcomeTxt = curName
+          ? ('Сейчас выбран интерьер «' + curName + '». Напишите, что хочется изменить — обновлю комнату в 3D и покажу материалы.')
+          : 'Напишите, что хочется изменить в комнате — обновлю отделку и мебель в 3D и покажу материалы.';
         threadItems =
-          '<div class="ro-pf-msg a">Подскажу по отделке и мебели или сразу обновлю дизайн комнаты в 3D. Напишите, что хочется изменить.</div>' +
+          '<div class="ro-pf-msg a">' + escH(welcomeTxt) + '</div>' +
           '<div class="ro-pf-empty-ex">' +
-            '<span class="ro-pf-empty-ex-lbl">Попробуйте в 1 клик:</span>' +
+            '<span class="ro-pf-empty-ex-lbl">Например:</span>' +
             examples.map(function(ex) {
               return '<button type="button" class="ro-pf-ex-btn" data-act="pf-ai-quick" data-q="' + escH(ex) + '" ' + (pf.aiBusy ? 'disabled' : '') + '><span>' + escH(ex) + '</span>' + IC.arrowR + '</button>';
             }).join('') +
           '</div>';
       } else {
         threadItems = pf.aiMsgs.map(function(m, i) {
+          if (m.w === 'limit') {
+            return '<div class="ro-pf-limit-msg">' +
+              (S && S.anon
+                ? '<p>Бесплатные генерации закончились. Войдите в аккаунт, чтобы продолжить создавать варианты и сохранить проект. Базовые вопросы и возврат к созданным вариантам остаются бесплатными.</p>' +
+                  '<button type="button" class="ro-pf-limit-cta" data-act="pf-login">Войти</button>'
+                : '<p>5 бесплатных генераций использованы. Вы можете создать дополнительный вариант комнаты за 199 ₽ — базовые вопросы и возврат к созданным вариантам остаются бесплатными.</p>' +
+                  '<button type="button" class="ro-pf-limit-cta" data-act="pf-pay-go" data-q="' + escH(m.pendingPrompt || '') + '">Создать ещё вариант · 199 ₽</button>') +
+            '</div>';
+          }
           if (m.w === 'loading') {
             var st = typeof m.step === 'number' ? m.step : 0;
-            var stepLabels = ['Анализирую комнату и свет', 'Подбираю материалы и палитру', 'Обновляю 3D-вид'];
+            var stepLabels = m.furOnly
+              ? ['Анализирую планировку', 'Проверяю расстановку и проходы', 'Обновляю 3D-вид']
+              : ['Анализирую комнату и свет', 'Подбираю материалы и палитру', 'Обновляю 3D-вид'];
             return '<div class="ro-pf-loading" role="status">' +
               '<div class="ro-pf-load-row"><span class="ro-pf-load-ic">' + IC.ai + '</span><span>' + escH(m.text || 'Генерирую дизайн комнаты…') + '</span></div>' +
               '<div class="ro-pf-load-steps">' +
@@ -43079,22 +43167,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         }).join('');
       }
 
-      var paywallHTML = pf.aiPaywall
-        ? '<div class="ro-pf-paywall" role="region" aria-label="Лимит генераций">' +
-            '<h4>Бесплатные генерации закончились</h4>' +
-            '<p>Базовые вопросы и возврат к созданным вариантам остаются бесплатными.</p>' +
-            (S && S.anon
-              ? '<div class="ro-pf-actions">' +
-                  '<button type="button" class="btn" data-act="pf-pay-cancel">Отмена</button>' +
-                  '<button type="button" class="btn pri" data-act="pf-login">Войти и продолжить</button>' +
-                '</div>'
-              : '<div class="ro-pf-pricebox"><span>Дополнительная генерация</span><span>199 ₽</span></div>' +
-                '<div class="ro-pf-actions">' +
-                  '<button type="button" class="btn" data-act="pf-pay-cancel">Отмена</button>' +
-                  '<button type="button" class="btn pri" data-act="pf-pay-go">Оформить и создать</button>' +
-                '</div>') +
-          '</div>'
-        : '';
+      var paywallHTML = '';
 
       // Single clean progress bar inside popover — clear "генерация комнаты" wording + Login CTA for guest
       var ringPopHTML = pf.ringOpen
@@ -43136,7 +43209,8 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         : '';
 
       var mobHeadHTML = isMob()
-        ? '<div class="ro-pf-ai-mhead">' +
+        ? '<div class="ro-pf-handlebar" data-act="pf-ai-fs" role="button" aria-label="' + (pf.aiMin ? 'Развернуть ИИ-помощник' : 'Свернуть ИИ-помощник') + '"><i></i></div>' +
+          '<div class="ro-pf-ai-mhead">' +
             (pf.cardOpen && pf.presetId
               ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + '<span>' + escH(backLabel) + '</span></button>'
               : '<h3>ИИ-помощник</h3>') +
@@ -43236,7 +43310,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
             render();
             return;
           }
-          if (a === 'pf-ai-fs' && pf) { pf.aiFull = !pf.aiFull; pf._scrollBot = true; render(); return; }
+          if (a === 'pf-ai-fs' && pf) { pf.aiMin = !pf.aiMin; render(); return; }
           if (a === 'pf-ring-toggle' && pf) { pf.ringOpen = !pf.ringOpen; render(); return; }
           if (a === 'pf-login' && pf) {
             pf.ringOpen = false;
@@ -43272,10 +43346,9 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
           if (a === 'pf-vnext') { stepAIVariant(1); return; }
           if (a === 'pf-pay-cancel' && pf) { pf.aiPaywall = null; render(); return; }
           if (a === 'pf-pay-go' && pf) {
-            var pend = pf.aiPaywall;
+            var pend = d.q || pf.aiPaywall || 'Предложи свой вариант';
             pf.aiPaywall = null;
-            if (pend) handleUnifiedChatSend(pend, { paidUnlock: true, forceDesign: true });
-            else render();
+            handleUnifiedChatSend(pend, { paidUnlock: true, forceDesign: true, isRetry: true });
             return;
           }
 
@@ -43411,8 +43484,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       var pf = getPF(S.E);
       if (Math.abs(dy) >= 24) {
         if (hbTouch.act === 'pf-ai-fs') {
-          pf.aiFull = dy < 0;
-          pf._scrollBot = true;
+          pf.aiMin = dy > 0;
           render();
         } else if (hbTouch.act === 'pf-toggle-exp') {
           pf.mobExpanded = dy < 0;
@@ -43485,7 +43557,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
           sh.classList.toggle('ro-pf-exp', isCardSheet && pf.mobExpanded);
           sh.classList.toggle('ro-pf-ddopen', isCardSheet && !pf.mobExpanded && !!pf.catMenuOpen);
           sh.classList.toggle('ro-pf-aihalf', isAISheet);
-          sh.classList.toggle('ro-pf-aifull', isAISheet && pf.aiFull);
+          sh.classList.toggle('ro-pf-aimin', isAISheet && !!pf.aiMin);
           if (isCardSheet || isAISheet) {
             sh.style.setProperty('position', 'fixed', 'important');
             sh.style.setProperty('display', 'flex', 'important');
@@ -43508,6 +43580,11 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
                 sh.style.setProperty('max-height', '34dvh', 'important');
                 sh.style.removeProperty('z-index');
               }
+            } else if (pf.aiMin) {
+              sh.style.setProperty('top', 'auto', 'important');
+              sh.style.setProperty('height', '44dvh', 'important');
+              sh.style.setProperty('max-height', '44dvh', 'important');
+              sh.style.removeProperty('z-index');
             } else {
               sh.style.setProperty('top', '72px', 'important');
               sh.style.setProperty('height', 'auto', 'important');
@@ -43526,7 +43603,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
                 aw.style.setProperty('overflow', 'hidden', 'important');
               }
             }
-            fitMobile3D(sh, (isCardSheet && !pf.mobExpanded) || (isAISheet && !pf.aiFull));
+            fitMobile3D(sh, (isCardSheet && !pf.mobExpanded) || (isAISheet && !!pf.aiMin));
           } else {
             fitMobile3D(null, false);
           }
