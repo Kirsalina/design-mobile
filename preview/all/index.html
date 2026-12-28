@@ -42967,6 +42967,54 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur {
 #ui .ro-pf-bank-svg { width: 28px; height: 28px; border-radius: 6px; }
 #ui .ro-pf-bank-svg svg { width: 28px; height: 28px; display: block; }
 
+/* v35: pixel-identical mobile headers, cross buttons, and guaranteed #006B79 back links everywhere */
+html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-back,
+html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-ai-backbtn,
+html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback {
+  color: #006B79 !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  font: 500 13.5px/18px Manrope, system-ui, sans-serif !important;
+}
+html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-back svg,
+html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-ai-backbtn svg,
+html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback svg {
+  color: #006B79 !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+#ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-ai-mhead,
+#ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh {
+  min-height: 48px !important;
+  height: 48px !important;
+  padding: 0 10px 0 14px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+#ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-ai-mclose,
+#ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > button:last-child {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #566273 !important;
+}
+#ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-exp .ro-pf-handlebar {
+  display: none !important;
+}
+#ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-exp .ro-pf-mbody {
+  padding-top: 6px !important;
+}
+#ui#ui.dev-m section.sheet.ro-pf-half.ro-pf-exp .ro-pf-head {
+  min-height: 42px !important;
+}
+
 /* Hide any prices inside "Вся комната" catalog tiles */
 #ui .ro-w11-rc .ro-w11-t .pr { display: none !important; }
 </style>
@@ -44214,7 +44262,7 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur {
             '<p class="ro-pf-rpop-title">' + rpopTitle + '</p>' +
             '<div class="ro-pf-rpop-bar"><i style="width:' + Math.round((qn / totQ) * 100) + '%"></i></div>' +
             '<div class="ro-pf-rpop-lines">' +
-              '<span><b>1 генерация</b> — полный дизайн-вариант комнаты от ИИ: подбор отделки, палитры и мебели сразу в 3D</span>' +
+              '<span><b>1 генерация</b> — готовый интерьер от ИИ-помощника: подбор отделки, палитры и мебели</span>' +
               '<span><b>Бесплатно</b> — любые вопросы в чате и возврат к созданным вариантам</span>' +
               (qn <= 0 ? '<span>Дополнительная генерация — 199 ₽</span>' : '') +
             '</div>' +
@@ -44447,8 +44495,8 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur {
             '<article class="ro-pf-pcart">' +
               '<span class="ro-pf-pcart-media" aria-hidden="true">' + IC.ai + '</span>' +
               '<div class="ro-pf-pcart-name">' +
-                '<strong>Дополнительная генерация</strong>' +
-                '<span class="meta">Новый вариант дизайна комнаты в 3D</span>' +
+                '<strong>Генерация дизайна комнаты</strong>' +
+                '<span class="meta">Готовый интерьер от ИИ-помощника: отделка, палитра и мебель</span>' +
                 '<span class="meta">' + fmtR(199) + ' за генерацию</span>' +
               '</div>' +
               '<div class="ro-pf-pcart-buy">' +
