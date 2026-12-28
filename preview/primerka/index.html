@@ -42790,6 +42790,82 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
 #ui#ui.dev-m section.sheet.ro-pf-aihalf { top: 72px !important; bottom: 68px !important; height: auto !important; max-height: none !important; }
 #ui#ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-ai-mhead { padding: 8px 10px 8px 14px; min-height: 44px; }
 
+/* v25: brand #19CBD8 composer focus, inline wave, native .pcd variant cards, rich payment card & success */
+#ui .ro-pf-cmp:focus-within { border-color: #19CBD8 !important; box-shadow: 0 0 0 1px #19CBD8 !important; }
+#ui .ro-pf-cmp-r .ro-pf-wave { margin: 0 6px 0 0; height: 22px; }
+
+/* Native constructor .pcd card overrides for «Мои варианты» */
+#ui .ro-pf-ggrid .pcd.ro-pf-gtile {
+  display: flex; flex-direction: column; margin: 0; padding: 0; overflow: hidden;
+  border: 1px solid #E1E8EC; border-radius: 8px; background: #FFFFFF; box-shadow: none;
+}
+#ui .ro-pf-ggrid .pcd.ro-pf-gtile:hover { border-color: #19CBD8; }
+#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur { border-color: #19CBD8; box-shadow: inset 0 0 0 1px #19CBD8; }
+#ui .ro-pf-ggrid .pcd.ro-pf-gtile .pcd-img {
+  width: 100%; height: 96px; padding: 0; margin: 0; border: 0; border-bottom: 1px solid #E1E8EC;
+  border-radius: 0; background: #FAFBFD; overflow: hidden; cursor: pointer; display: block;
+}
+#ui .ro-pf-ggrid .pcd.ro-pf-gtile .pcd-b {
+  display: flex; flex-direction: column; gap: 6px; padding: 10px; flex: 1 1 auto;
+}
+#ui .ro-pf-ggrid .pcd.ro-pf-gtile .pcd-n {
+  margin: 0; font: 600 14px/18px Manrope, system-ui, sans-serif; color: #152A4B;
+}
+#ui .ro-pf-ggrid .pcd.ro-pf-gtile .pcd-d {
+  margin: 2px 0 0; font: 400 12px/16px Manrope, system-ui, sans-serif; color: #566273;
+}
+#ui .ro-pf-ggrid .pcd.ro-pf-gtile .pcd-a { margin-top: auto; padding-top: 4px; display: flex; }
+html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile .btn {
+  width: 100% !important; height: 36px !important; min-height: 36px !important;
+  border-radius: 6px !important; font: 600 13px/1 Manrope, system-ui, sans-serif !important;
+  box-shadow: none !important;
+}
+html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile .btn.pri {
+  background: #19CBD8 !important; border: 0 !important; color: #152A4B !important;
+}
+html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile .btn.pri:hover { background: #14B8C4 !important; }
+html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile .ro-pf-gtile-cur {
+  background: #EEF8F9 !important; border: 1px solid #BFEAEF !important; color: #006B79 !important;
+  opacity: 1 !important; cursor: default !important;
+}
+
+/* Polished Bank Card Box, SBP Bank Header & Rich Success Card */
+#ui .ro-pf-cardbox {
+  display: flex; flex-direction: column; gap: 12px; padding: 14px;
+  border-radius: 8px; border: 1px solid #E1E8EC; background: #F7FAFB;
+}
+#ui .ro-pf-cardbox-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#ui .ro-pf-cardbox-sum { font: 700 18px/24px Manrope, system-ui, sans-serif; color: #152A4B; font-variant-numeric: tabular-nums; }
+#ui .ro-pf-cardbadges { display: inline-flex; gap: 4px; }
+#ui .ro-pf-cardbadges span {
+  padding: 2px 6px; border-radius: 4px; border: 1px solid #D5E1E8; background: #FFFFFF;
+  font: 600 11px/16px Manrope, system-ui, sans-serif; color: #566273;
+}
+#ui .ro-pf-cfl { display: flex; flex-direction: column; gap: 4px; flex: 1 1 0%; min-width: 0; }
+#ui .ro-pf-cfl > span { font: 500 12px/16px Manrope, system-ui, sans-serif; color: #566273; }
+#ui .ro-pf-bank-hd {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border-radius: 6px; border: 1px solid #E1E8EC; background: #F7FAFB;
+}
+#ui .ro-pf-bank-hd > div { display: flex; flex-direction: column; gap: 1px; }
+#ui .ro-pf-bank-hd b { font: 600 14px/18px Manrope, system-ui, sans-serif; color: #152A4B; }
+#ui .ro-pf-bank-hd span { font: 500 13px/18px Manrope, system-ui, sans-serif; color: #566273; }
+#ui .ro-pf-pay-done {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 12px 16px;
+  border-radius: 8px; background: #F7FAFB; border: 1px solid #E1E8EC; text-align: center;
+}
+#ui .ro-pf-pay-done .ro-pf-pay-ok {
+  width: 52px; height: 52px; border-radius: 50%; background: #E6F8FA; color: #006B79;
+  display: grid; place-items: center;
+}
+#ui .ro-pf-pay-done .ro-pf-pay-ok svg { width: 26px; height: 26px; }
+#ui .ro-pf-pay-done h4 { margin: 2px 0 0; font: 700 18px/24px Manrope, system-ui, sans-serif; color: #152A4B; }
+#ui .ro-pf-done-sum { margin: 0; font: 600 15px/20px Manrope, system-ui, sans-serif; color: #566273; font-variant-numeric: tabular-nums; }
+#ui .ro-pf-done-pill {
+  margin-top: 4px; padding: 6px 14px; border-radius: 20px; background: #19CBD8; color: #152A4B;
+  font: 600 13px/18px Manrope, system-ui, sans-serif;
+}
+
 /* Hide any prices inside "Вся комната" catalog tiles */
 #ui .ro-w11-rc .ro-w11-t .pr { display: none !important; }
 </style>
@@ -43164,7 +43240,7 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
           var inp = document.getElementById('ro-pf-ai-in');
           if (inp) try { inp.focus({ preventScroll: true }); } catch (e) {}
         }, 40);
-      }, 850);
+      }, window.__roPfFast ? 300 : 2200);
     }
 
     function buildMaterialsList(E, mats) {
@@ -43288,7 +43364,8 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
       }
 
       var isMoveWall = /(к\s+стен|подвин|передвин|сдвин|придвин|перемест|у\s+стен)/.test(low);
-      var hasAnyFur = /(диван|кресл|кроват|шкаф|столик|стол(?![ьк])|стул|комод|ванн|раковин|унитаз)/.test(low);
+      var isClearAllFur = /(уб[еи]?р|удал|очист)\S*\s+(вс[еёу]\s+)?мебел/.test(low);
+      var hasAnyFur = isClearAllFur || /(диван|кресл|кроват|шкаф|столик|стол(?![ьк])|стул|комод|ванн|раковин|унитаз)/.test(low);
       var isFurOnly = (hasAnyFur || isMoveWall) &&
         !/(перекрас|покрас|обои|обоев|краск|ламинат|плитк|потол|пол(?:ы|а|у|ом)?(?![а-я])|светл|ярч|темн|сканд|тепл|уют|беж|бел(?:ый|ая|ое|ые)|сер(?:ый|ая|ое|ые)|зелен|олив|графит|лофт|цвет|отделк|стил)/.test(low);
 
@@ -43572,6 +43649,16 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
                   if (!leadText) leadText = '«' + fd.nm + '» не поместился без перекрытия прохода.';
                   furRows.push({ kind: 'warn', label: fd.nm + ' — не поместился' });
                 }
+              }
+            }
+            if (isClearAllFur) {
+              if (nextFur.length > 0) {
+                nextFur = [];
+                if (!leadText) leadText = 'Готово! Убрал всю мебель из комнаты:';
+                furRows.push({ kind: 'rem', label: 'Вся мебель убрана' });
+              } else {
+                if (!leadText) leadText = 'В комнате сейчас нет мебели.';
+                furRows.push({ kind: 'warn', label: 'Мебели на плане не было' });
               }
             }
             if (isMoveWall && nextFur.length > 0) {
@@ -44026,7 +44113,6 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
       var composerHTML = '<div class="ro-pf-composer">' +
         ringPopHTML +
         '<div class="ro-pf-cmp' + (pf.aiMic ? ' is-rec' : '') + '">' +
-          (pf.aiMic ? '<span class="ro-pf-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' : '') +
           '<textarea id="ro-pf-ai-in" class="ro-pf-in" rows="1" enterkeyhint="send" placeholder="' + (pf.aiMic ? 'Слушаю вас…' : 'Напишите, что изменить в комнате') + '" autocomplete="off">' + escH(pf.aiInput) + '</textarea>' +
           '<div class="ro-pf-cmp-bar">' +
             '<div class="ro-pf-cmp-l">' +
@@ -44038,6 +44124,7 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
                 : '') +
             '</div>' +
             '<div class="ro-pf-cmp-r">' +
+              (pf.aiMic ? '<span class="ro-pf-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' : '') +
               '<button type="button" class="ro-pf-mic' + (pf.aiMic ? ' rec' : '') + '" data-act="pf-ai-mic" aria-label="' + (pf.aiMic ? 'Остановить запись' : 'Голосовой ввод') + '">' +
                 (pf.aiMic ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>' : IC.mic) +
               '</button>' +
@@ -44094,20 +44181,22 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
                 var cur = pf.activeVarId === vid;
                 var vNum = pf.aiOrder.indexOf(vid) + 1;
                 var roomNm = (E && E.type && typeof typeName === 'function' && typeName(E.type)) || (E && E.name && E.name !== 'Пробная комната' ? E.name : 'Гостиная');
-                return '<div class="ro-pf-gtile' + (cur ? ' is-cur' : '') + '">' +
-                  '<button type="button" class="ro-pf-gtile-img" data-act="pf-gal-pick" data-vid="' + escH(vid) + '" aria-label="Открыть вариант ' + vNum + '">' +
+                return '<article class="pcd ro-pf-gtile' + (cur ? ' is-cur' : '') + '">' +
+                  '<button type="button" class="pcd-img ro-pf-gtile-img" data-act="pf-gal-pick" data-vid="' + escH(vid) + '" aria-label="Открыть вариант ' + vNum + '">' +
                     (tv.snap ? tv.snap : moodboardHTML(E, tv.mats)) +
                   '</button>' +
-                  '<div class="ro-pf-gtile-body">' +
+                  '<div class="pcd-b ro-pf-gtile-body">' +
                     '<button type="button" class="ro-pf-gtile-txt" data-act="pf-gal-pick" data-vid="' + escH(vid) + '">' +
-                      '<span class="ro-pf-gtile-nm">Вариант ' + vNum + '</span>' +
-                      '<span class="ro-pf-gtile-q">' + escH(roomNm) + '</span>' +
+                      '<h3 class="pcd-n">Вариант ' + vNum + '</h3>' +
+                      '<p class="pcd-d">' + escH(roomNm) + '</p>' +
                     '</button>' +
-                    (cur
-                      ? '<span class="ro-pf-gtile-cur">Сейчас на плане</span>'
-                      : '<button type="button" class="ro-pf-gtile-btn" data-act="pf-ai-restore" data-vid="' + escH(vid) + '">Вернуть</button>') +
+                    '<div class="pcd-a">' +
+                      (cur
+                        ? '<button type="button" class="btn ro-pf-gtile-cur" disabled>На плане</button>'
+                        : '<button type="button" class="btn pri ro-pf-gtile-btn" data-act="pf-ai-restore" data-vid="' + escH(vid) + '">Вернуть</button>') +
+                    '</div>' +
                   '</div>' +
-                '</div>';
+                '</article>';
               }).join('') +
             '</div>' +
           '</div></div>';
@@ -44150,7 +44239,13 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
         if (pmSt === 'processing') {
           pmBody = '<div class="ro-pf-pay-st"><div class="ro-pf-pay-spin"></div><span>Проверяем оплату…</span></div>';
         } else if (pmSt === 'done') {
-          pmBody = '<div class="ro-pf-pay-st"><div class="ro-pf-pay-ok">' + IC.check + '</div><span>Оплата прошла</span><small>Генераций добавлено: ' + pmQty + '</small></div>';
+          var okSum = String(pmSum).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽';
+          pmBody = '<div class="ro-pf-pay-done">' +
+            '<div class="ro-pf-pay-ok">' + IC.check + '</div>' +
+            '<h4>Оплата прошла</h4>' +
+            '<p class="ro-pf-done-sum">' + okSum + '</p>' +
+            '<div class="ro-pf-done-pill">+' + pmQty + ' ' + pmWord + ' на балансе</div>' +
+          '</div>';
         } else if (pmSt === 'bank') {
           var sumTx = String(pmSum).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽';
           if (pm === 'sbp') {
@@ -44161,7 +44256,8 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
               'ВТБ': '<svg viewBox="0 0 28 28"><rect width="28" height="28" rx="6" fill="#002882"/><path d="M7.5 10.2h13l-.9 2.2H6.6l.9-2.2zm1 3.6h13l-.9 2.2H7.6l.9-2.2zm1 3.6h13l-.9 2.2H8.6l.9-2.2z" fill="#00AAFF"/></svg>',
               'Другой банк': '<svg viewBox="0 0 28 28"><rect width="28" height="28" rx="6" fill="#EEF8F9"/><path d="M14 7l7 4v1.5H7V11l7-4zm-5 7h2v5H9v-5zm4 0h2v5h-2v-5zm4 0h2v5h-2v-5zm-10 6h14v1.5H7V20z" fill="#006B79"/></svg>'
             };
-            pmBody = (isMob() && !pf.payModal.otherBank)
+            var selBank = pf.payModal.selBank || '';
+            pmBody = (isMob() && !selBank)
               ? '<div class="ro-pf-bankstep"><p class="ro-pf-bank-m">Оплата через СБП, ' + sumTx + '</p><h4>Выберите банк</h4>' +
                   '<div class="ro-pf-banklist">' +
                     ['СберБанк', 'Т-Банк', 'Альфа-Банк', 'ВТБ', 'Другой банк'].map(function(bn) {
@@ -44169,15 +44265,26 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
                     }).join('') +
                   '</div>' +
                   '</div>'
-              : '<div class="ro-pf-bankstep"><p class="ro-pf-bank-m">Оплата через СБП, ' + sumTx + '</p>' +
-                  '<div class="ro-pf-qrwrap">' + pfQrSvg() + '<span>Отсканируйте QR-код камерой телефона или в приложении банка</span><div class="ro-pf-qrwait"><span class="ro-pf-pay-spin sm"></span><span>Ждём подтверждение оплаты…</span></div></div></div>';
+              : '<div class="ro-pf-bankstep">' +
+                  '<div class="ro-pf-bank-hd">' +
+                    (selBank && bankLogos[selBank] ? '<span class="ro-pf-bank-svg">' + bankLogos[selBank] + '</span>' : '') +
+                    '<div><b>' + escH(selBank || 'Оплата через СБП') + '</b><span>' + sumTx + '</span></div>' +
+                  '</div>' +
+                  '<div class="ro-pf-qrwrap">' + pfQrSvg() + '<span>Отсканируйте QR-код камерой телефона или подтвердите в приложении банка</span><div class="ro-pf-qrwait"><span class="ro-pf-pay-spin sm"></span><span>Ждём подтверждение оплаты…</span></div></div>' +
+                '</div>';
           } else {
-            pmBody = '<div class="ro-pf-bankstep"><p class="ro-pf-bank-m">Оплата картой, ' + sumTx + '</p>' +
-              '<div class="ro-pf-card-f">' +
-                '<input type="text" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-number" placeholder="Номер карты">' +
-                '<div class="ro-pf-card-row">' +
-                  '<input type="text" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-exp" placeholder="ММ / ГГ">' +
-                  '<input type="password" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC">' +
+            pmBody = '<div class="ro-pf-bankstep">' +
+              '<div class="ro-pf-cardbox">' +
+                '<div class="ro-pf-cardbox-top">' +
+                  '<span class="ro-pf-cardbox-sum">' + sumTx + '</span>' +
+                  '<div class="ro-pf-cardbadges"><span>МИР</span><span>Visa</span><span>MC</span></div>' +
+                '</div>' +
+                '<div class="ro-pf-card-f">' +
+                  '<label class="ro-pf-cfl"><span>Номер карты</span><input type="text" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000"></label>' +
+                  '<div class="ro-pf-card-row">' +
+                    '<label class="ro-pf-cfl"><span>Срок действия</span><input type="text" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-exp" placeholder="ММ / ГГ"></label>' +
+                    '<label class="ro-pf-cfl"><span>CVC</span><input type="password" class="ro-pf-card-in" inputmode="numeric" autocomplete="cc-csc" placeholder="•••"></label>' +
+                  '</div>' +
                 '</div>' +
               '</div>' +
               '<button type="button" class="ro-pf-pay-go" data-act="pf-pay-submit">Оплатить ' + sumTx + '</button></div>';
@@ -44329,8 +44436,10 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
           if (a === 'pf-ai-edit' || a === 'pf-ai-scratch') { openAIMode(); return; }
           if (a === 'pf-ai-back' && E && pf) {
             pf.ringOpen = false;
+            pf.cardOpen = true;
+            if (E.fin) { E.fin.w11room = 1; E.fin.surf = null; }
             E.rtab = 'params';
-            if (isMob()) E.sheet = 'params';
+            if (isMob()) { E.sheet = 'params'; pf.mobExpanded = true; }
             render();
             return;
           }
@@ -44366,7 +44475,7 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
             return;
           }
           if (a === 'pf-pay-back' && pf && pf.payModal) {
-            if (pf.payModal.otherBank) { pf.payModal.otherBank = false; render(); return; }
+            if (pf.payModal.selBank) { pf.payModal.selBank = ''; render(); return; }
             pf.payModal.status = 'form';
             render();
             return;
@@ -44478,18 +44587,15 @@ html body #ui#ui .ro-pf-gtile-btn:hover { border-color: #19CBD8; background: #F4
           }
           if (a === 'pf-pay-bank' && pf && d.b && pf.payModal && pf.payModal.status === 'bank') {
             pf.payBank = d.b;
-            if (d.b === 'Другой банк') {
-              pf.payModal.otherBank = true;
-              render();
-              var pmSnap2 = pf.payModal;
-              setTimeout(function() {
-                if (S.E && S.E === E && pf.payModal === pmSnap2 && pf.payModal.status === 'bank' && pf.payModal.otherBank) {
-                  act('pf-pay-submit', el, ev);
-                }
-              }, window.__roPfFast ? 150 : 2800);
-              return;
-            }
-            return act('pf-pay-submit', el, ev);
+            pf.payModal.selBank = d.b;
+            render();
+            var pmSnap2 = pf.payModal;
+            setTimeout(function() {
+              if (S.E && S.E === E && pf.payModal === pmSnap2 && pf.payModal.status === 'bank' && pf.payModal.selBank === d.b) {
+                act('pf-pay-submit', el, ev);
+              }
+            }, window.__roPfFast ? 150 : 2600);
+            return;
           }
           if (a === 'pf-pay-bank' && pf && d.b) {
             pf.payBank = d.b;
