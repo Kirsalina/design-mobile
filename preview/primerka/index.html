@@ -41487,8 +41487,8 @@ html body #ui#ui .ro-pf-actions .btn {
   transform: none !important;
 }
 #ui#ui .ro-pf-actions .btn svg {
-  width: 14px !important;
-  height: 14px !important;
+  width: 16px !important;
+  height: 16px !important;
   flex: none !important;
   display: block !important;
   transform-origin: center;
@@ -41509,7 +41509,7 @@ html body #ui#ui .ro-pf-actions .btn {
 #ui .ro-pf-changes {
   display: flex; flex-direction: column; gap: 8px; padding-top: 2px; border-top: 0;
 }
-#ui .ro-pf-changes h4 { margin: 0; font: 600 14px/20px Manrope, system-ui, sans-serif; color: #152A4B; }
+#ui .ro-pf-changes h4 { margin: 0; font: 600 15px/21px Manrope, system-ui, sans-serif; color: #152A4B; }
 #ui .ro-pf-mat-groups { display: flex; flex-direction: column; gap: 8px; }
 #ui .ro-pf-mat-grp { display: flex; flex-direction: column; gap: 4px; }
 #ui .ro-pf-mat-zone { font: 600 13px/18px Manrope, system-ui, sans-serif; color: #566273; }
@@ -41683,8 +41683,9 @@ html body #ui#ui:not(.dev-m) .ed > .grid-c > aside.pan.ro-pf-aipan {
 #ui .ro-pf-ai-backbtn {
   display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 2px 0;
   color: #006B79; font: 500 13px/18px Manrope, system-ui, sans-serif; cursor: pointer;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%;
+  white-space: nowrap; flex: 1 1 auto; min-width: 0; max-width: 100%;
 }
+#ui .ro-pf-ai-backbtn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #ui .ro-pf-ai-backbtn:hover { color: #152A4B; }
 #ui .ro-pf-ai-backbtn svg { width: 15px; height: 15px; flex: none; }
 #ui .ro-pf-dots { display: inline-flex; gap: 3px; }
@@ -41863,14 +41864,18 @@ html body #ui#ui .ro-pf-diff-badge {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 12px;
-  border-radius: 6px;
-  border: 1px solid #E1E8EC;
-  background: #FFFFFF;
-  box-shadow: 0 8px 24px rgba(21, 42, 75, .12);
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #DCE4EA;
+  background: #F7F9FA;
+  box-shadow: 0 6px 20px rgba(21, 42, 75, .08);
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+#ui .ro-pf-rpop-login {
+  width: 100%; height: 34px; margin-top: 2px; border: 1px solid #DCE4EA; border-radius: 6px;
+  background: #FFFFFF; color: #152A4B; font: 600 13px/1 Manrope, system-ui, sans-serif; cursor: pointer;
 }
 #ui.dev-m section.sheet.ro-pf-aihalf .ro-pf-ring-pop {
   left: 12px;
@@ -43052,7 +43057,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
               : '';
             var footHTML = isCur
               ? '<div class="ro-pf-res-foot"><span class="ro-pf-res-cur">Сейчас на плане</span></div>'
-              : '<div class="ro-pf-res-foot"><button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Вернуть</button></div>';
+              : '<div class="ro-pf-res-foot"><button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Вернуть этот вариант</button></div>';
             return '<div class="ro-pf-rescard">' +
               '<p class="ro-pf-res-lead">' + escH(m.lead) + '</p>' +
               prevStrip +
@@ -43126,7 +43131,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       var backLabel = (pf.cardOpen && pf.presetId && dsgMap()[pf.presetId]) ? ('К интерьеру «' + shortName(pf.presetId) + '»') : 'К готовым интерьерам';
       var deskBackHTML = (!isMob() && pf.cardOpen && pf.presetId)
         ? '<div class="ro-pf-ai-backbar">' +
-            '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + escH(backLabel) + '</button>' +
+            '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + '<span>' + escH(backLabel) + '</span></button>' +
           '</div>'
         : '';
 
@@ -43356,20 +43361,17 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       }
     } catch (e) {}
 
-    document.addEventListener('focusin', function(ev) {
-      if (ev.target && ev.target.id === 'ro-pf-ai-in' && isMob() && S && S.E) {
-        var pf = getPF(S.E);
-        pf.aiFull = true;
-        var sh = document.querySelector('#ui section.sheet.ro-pf-aihalf');
-        if (sh) {
-          sh.classList.add('ro-pf-aifull');
-          sh.style.setProperty('top', '72px', 'important');
-          sh.style.setProperty('height', 'auto', 'important');
-          sh.style.setProperty('max-height', 'none', 'important');
-          sh.style.setProperty('z-index', '45', 'important');
+    // Ensure 1st tap on #ro-pf-ai-in on iOS Safari focuses cleanly without ancestor interference
+    ['touchstart', 'pointerdown'].forEach(function(evtName) {
+      document.addEventListener(evtName, function(ev) {
+        if (ev.target && ev.target.id === 'ro-pf-ai-in') {
+          ev.stopPropagation();
         }
-        setTimeout(applyMobKeyboardOffset, 120);
-        setTimeout(function() { try { ev.target.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 200);
+      }, true);
+    });
+    document.addEventListener('focusin', function(ev) {
+      if (ev.target && ev.target.id === 'ro-pf-ai-in' && isMob()) {
+        setTimeout(applyMobKeyboardOffset, 150);
       }
     });
     document.addEventListener('focusout', function(ev) {
