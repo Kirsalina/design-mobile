@@ -41469,7 +41469,7 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
   gap: 8px;
 }
 #ui .ro-pf-actions.is-single { grid-template-columns: 1fr; }
-html body #ui#ui .ro-pf-actions .btn {
+html body #ui#ui:not(#z1):not(#z2) .ro-pf-actions .btn {
   width: 100% !important;
   min-width: 0 !important;
   height: 38px !important;
@@ -41613,6 +41613,8 @@ html body #ui#ui:not(.dev-m) .ed > .grid-c > aside.pan.ro-pf-aipan {
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 42, 75, .16) transparent;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -41677,8 +41679,10 @@ html body #ui#ui:not(.dev-m) .ed > .grid-c > aside.pan.ro-pf-aipan {
 #ui .ro-pf-load-st.done i { background: #19CBD8; }
 #ui .ro-pf-load-st.act i { background: #19CBD8; }
 #ui .ro-pf-ai-backbar {
+  position: relative; z-index: 3;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  flex: 0 0 auto; padding-bottom: 4px;
+  flex: 0 0 auto; margin: 0 -12px; padding: 6px 12px 8px;
+  background: #FFFFFF; box-shadow: 0 4px 16px rgba(21, 42, 75, .07);
 }
 #ui .ro-pf-ai-backbtn {
   display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 2px 0;
@@ -41935,18 +41939,24 @@ html body #ui#ui .ro-pf-diff-badge {
 }
 #ui .ro-pf-rpop-login:hover { border-color: #152A4B; background: #EDF3F6; }
 
-/* Unified 2-row ChatGPT/Gemini-style Composer — soft top shadow, zero wasted white gap */
+/* Unified 2-row ChatGPT/Gemini-style Composer — native RemOnLine bottom shadow, zero white glow */
 #ui .ro-pf-composer {
   position: relative;
   z-index: 3;
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-top: 2px;
+  gap: 0;
+  margin: 0 -12px -10px;
+  padding: 8px 12px 10px;
   border-top: 0;
   background: #FFFFFF;
-  box-shadow: 0 -6px 14px rgba(255, 255, 255, .95), 0 -2px 8px rgba(21, 42, 75, .04);
+  box-shadow: 0 -4px 16px rgba(21, 42, 75, .08);
+}
+#ui:not(.dev-m) .ro-pf-composer {
+  margin: 0;
+  padding: 8px 0 0;
+  box-shadow: 0 -4px 14px rgba(21, 42, 75, .06);
 }
 #ui .ro-pf-cmp-l {
   display: inline-flex;
@@ -41962,43 +41972,47 @@ html body #ui#ui .ro-pf-diff-badge {
 #ui .ro-pf-galbtn:hover, #ui .ro-pf-galbtn[aria-expanded="true"] { background: #EEF5F6; color: #006B79; }
 #ui .ro-pf-galbtn svg { width: 16px; height: 16px; flex: none; display: block; }
 
-/* Production Gallery View inside AI panel — uniform full-width 16:9 cards, zero uneven boxes */
+/* Refined Variant Viewer Gallery (exact Ready-Made Interior Card language + full clickable Materials) */
 #ui .ro-pf-galview {
-  flex: 1 1 0%; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+  flex: 1 1 0%; min-height: 0; display: flex; flex-direction: column; gap: 0; overflow: hidden;
 }
 #ui .ro-pf-galhd {
-  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 2px 0 6px; border-bottom: 1px solid #EEF2F5;
+  position: relative; z-index: 3; flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 4px 0 8px; background: #FFFFFF; box-shadow: 0 4px 12px rgba(21, 42, 75, .05);
 }
-#ui .ro-pf-galhd b { font: 600 14px/20px Manrope, system-ui, sans-serif; color: #152A4B; }
 #ui .ro-pf-galback {
   display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 2px 0;
   color: #006B79; font: 500 13px/18px Manrope, system-ui, sans-serif; cursor: pointer;
 }
+#ui .ro-pf-galback:hover { color: #152A4B; }
 #ui .ro-pf-galback svg { width: 15px; height: 15px; }
-#ui .ro-pf-gallist {
+#ui .ro-pf-galbody {
   flex: 1 1 0%; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  display: flex; flex-direction: column; gap: 10px; padding: 2px 2px 6px 0;
+  scrollbar-width: thin; scrollbar-color: rgba(21, 42, 75, .16) transparent;
+  display: flex; flex-direction: column; gap: 10px; padding: 10px 2px 10px 0;
 }
-#ui .ro-pf-galcard {
-  flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; padding: 10px;
-  border-radius: 6px; border: 1.5px solid #E1E8EC; background: #FFFFFF; box-sizing: border-box;
+#ui .ro-pf-gal-stage {
+  width: 100%; aspect-ratio: 16 / 9; max-height: 156px; border-radius: 6px; overflow: hidden;
+  border: 1px solid #E1E8EC; background: #FAFBFD; display: flex; align-items: center; justify-content: center; flex: none;
 }
-#ui .ro-pf-galcard.is-cur { border-color: #19CBD8; }
-#ui .ro-pf-galcard-th {
-  width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden;
-  border: 1px solid #EEF2F5; background: #FAFBFD; display: flex; align-items: center; justify-content: center;
+#ui .ro-pf-gal-stage svg { width: 100% !important; height: 100% !important; display: block; pointer-events: none; }
+#ui .ro-pf-gal-thumbs {
+  display: flex; gap: 6px; overflow-x: auto; flex: none; padding-bottom: 2px;
 }
-#ui .ro-pf-galcard-th svg { width: 100% !important; height: 100% !important; display: block; pointer-events: none; }
-#ui .ro-pf-galcard-info { display: flex; flex-direction: column; gap: 2px; }
-#ui .ro-pf-galcard-t { font: 600 13px/18px Manrope, system-ui, sans-serif; color: #152A4B; }
-#ui .ro-pf-galcard-s {
-  font: 400 12px/16px Manrope, system-ui, sans-serif; color: #566273;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+#ui .ro-pf-gal-th {
+  width: 56px; height: 40px; flex: none; padding: 2px; border-radius: 4px;
+  border: 1.5px solid #E1E8EC; background: #FAFBFD; cursor: pointer; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
 }
-#ui .ro-pf-galcard-ft { display: flex; align-items: center; justify-content: space-between; height: 32px; }
+#ui .ro-pf-gal-th.is-cur { border-color: #19CBD8; background: #EDF6F7; }
+#ui .ro-pf-gal-th svg { width: 100% !important; height: 100% !important; display: block; pointer-events: none; }
+#ui .ro-pf-gal-headrow {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+#ui .ro-pf-gal-headrow h4 { margin: 0; font: 600 16px/21px Manrope, system-ui, sans-serif; color: #152A4B; }
 
-/* Full Production RemOnLine Payment Modal */
+/* Cart-Matched RemOnLine Payment Modal (real 25x25 qrSvg + Bank / Card radio cards) */
 #ui .ro-pf-payovl {
   position: fixed; inset: 0; z-index: 90; background: rgba(21, 42, 75, .44);
   display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;
@@ -42007,7 +42021,7 @@ html body #ui#ui .ro-pf-diff-badge {
 #ui .ro-pf-paymod {
   width: 100%; max-width: 400px; background: #FFFFFF; border-radius: 8px;
   box-shadow: 0 16px 40px rgba(21, 42, 75, .20); padding: 18px; box-sizing: border-box;
-  display: flex; flex-direction: column; gap: 14px; font-family: Manrope, system-ui, sans-serif;
+  display: flex; flex-direction: column; gap: 12px; font-family: Manrope, system-ui, sans-serif;
 }
 #ui.dev-m .ro-pf-paymod { max-width: 100%; border-radius: 12px 12px 0 0; padding: 16px 16px 24px; }
 #ui .ro-pf-paymod-hd { display: flex; align-items: center; justify-content: space-between; }
@@ -42023,21 +42037,41 @@ html body #ui#ui .ro-pf-diff-badge {
   font: 500 13px/18px Manrope, system-ui, sans-serif; color: #152A4B;
 }
 #ui .ro-pf-paymod-sum b { font: 700 15px/18px Manrope, system-ui, sans-serif; color: #152A4B; }
-#ui .ro-pf-pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-#ui .ro-pf-pay-m {
-  height: 38px; border: 1px solid #E1E8EC; border-radius: 6px; background: #FFFFFF; color: #152A4B;
-  font: 500 13px/1 Manrope, system-ui, sans-serif; cursor: pointer;
+#ui .ro-pf-pay-opts { display: flex; flex-direction: column; gap: 6px; }
+#ui .ro-pf-pay-opt {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px;
+  border: 1px solid #E1E8EC; border-radius: 6px; background: #FFFFFF; text-align: left;
+  cursor: pointer; box-sizing: border-box;
 }
-#ui .ro-pf-pay-m.is-sel { border-color: #19CBD8; background: #EDF6F7; color: #006B79; font-weight: 600; }
+#ui .ro-pf-pay-opt.is-sel { border-color: #19CBD8; background: #F4FAFB; }
+#ui .ro-pf-pay-rad {
+  width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #C7D4DC; flex: none;
+  display: grid; place-items: center; box-sizing: border-box;
+}
+#ui .ro-pf-pay-opt.is-sel .ro-pf-pay-rad { border-color: #19CBD8; }
+#ui .ro-pf-pay-opt.is-sel .ro-pf-pay-rad::after {
+  content: ''; width: 8px; height: 8px; border-radius: 50%; background: #19CBD8;
+}
+#ui .ro-pf-pay-otx { display: flex; flex-direction: column; gap: 1px; }
+#ui .ro-pf-pay-otx b { font: 600 13px/17px Manrope, system-ui, sans-serif; color: #152A4B; }
+#ui .ro-pf-pay-otx span { font: 400 12px/16px Manrope, system-ui, sans-serif; color: #566273; }
 #ui .ro-pf-pay-body {
   padding: 12px; border-radius: 6px; background: #FAFBFD; border: 1px solid #E1E8EC;
   display: flex; flex-direction: column; gap: 8px;
   font: 400 12px/17px Manrope, system-ui, sans-serif; color: #566273;
 }
-#ui .ro-pf-pay-qr {
-  display: flex; align-items: center; gap: 12px;
+#ui .ro-pf-qrwrap {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
 }
-#ui .ro-pf-pay-qr svg { width: 56px; height: 56px; flex: none; color: #152A4B; }
+#ui .ro-pf-qrwrap svg {
+  width: 124px; height: 124px; border-radius: 6px; border: 1px solid #E1E8EC; background: #FFFFFF; display: block;
+}
+#ui .ro-pf-banks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#ui .ro-pf-bankb {
+  height: 36px; border: 1px solid #E1E8EC; border-radius: 6px; background: #FFFFFF; color: #152A4B;
+  font: 500 13px/1 Manrope, system-ui, sans-serif; cursor: pointer;
+}
+#ui .ro-pf-bankb.is-sel { border-color: #19CBD8; background: #EDF6F7; color: #006B79; font-weight: 600; }
 #ui .ro-pf-card-f { display: flex; flex-direction: column; gap: 8px; }
 #ui .ro-pf-card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 #ui .ro-pf-card-in {
@@ -42410,6 +42444,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
     }
 
     var FREE_MAX = 5;
+    var liveGenCount = 0;
     if (typeof window.__roPfQuota !== 'number') window.__roPfQuota = FREE_MAX;
 
     function getPF(E) {
@@ -42448,7 +42483,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         if (typeof p.catFilter !== 'string' || !TYPE_NAMES[p.catFilter]) p.catFilter = 'living';
         if (typeof p.rotK !== 'number') p.rotK = 0;
         if (typeof p.browseHistIdx !== 'number') p.browseHistIdx = -1;
-        if (p.aiBusy && !p._liveTimer) p.aiBusy = false;
+        if (p.aiBusy && liveGenCount <= 0) p.aiBusy = false;
       }
       return E._pf;
     }
@@ -42591,6 +42626,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       var pf = getPF(E);
       var keepView = E.view;
       pf.aiFull = false;
+      pf.myVarsOpen = false;
       pf.aiPaywall = null;
       pf.ringOpen = false;
       pf.catMenuOpen = false;
@@ -42668,9 +42704,28 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
 
     var RE_DESIGN = /(стен|пол|потол|светл|ярч|темн|сканд|тепл|уют|беж|бел|сер|зелен|олив|шалфе|графит|лофт|классик|минимал|дерев|дуб|ясен|обои|обоев|краск|плитк|ламинат|керамогран|панел|рейк|диван|кресл|стол|шкаф|кроват|мебел|убр|удал|добав|постав|поменя|сдела|перекрас|обнов|дизайн|интерьер|стил|цвет|отделк|покрыт|контраст|спокойн|акцент|фартук|мокко|шоколад|мят|предлож|вариант|удив|друг|рандом|случайн|ещ[её]|нов(ый|ую|ое|ые))/;
 
-    function set3DScan(on) {
-      var pl = document.querySelector('#ui .ctr .plan');
-      if (pl) pl.classList.toggle('ro-pf-scanning', !!on);
+    function set3DScan() { /* intentionally no cyan overlay over 3D constructor */ }
+    function pfQrSvg() {
+      var r = '', x = 7;
+      for (var i = 0; i < 25; i++) for (var j = 0; j < 25; j++) {
+        x = (x * 1103515245 + 12345) & 0x7fffffff;
+        var f = (i < 7 && j < 7) || (i < 7 && j > 17) || (i > 17 && j < 7);
+        if (f ? (i % 6 === 0 || j % 6 === 0 || (i % 6 > 1 && i % 6 < 5 && j % 6 > 1 && j % 6 < 5)) && !((i === 6 && j > 17) || (j === 6 && i > 17)) : (x >> 16) % 2) {
+          r += '<rect x="' + j + '" y="' + i + '" width="1" height="1"/>';
+        }
+      }
+      return '<svg viewBox="-1 -1 27 27" aria-label="QR-код для оплаты" role="img"><rect x="-1" y="-1" width="27" height="27" fill="#fff"/><g fill="#152A4B">' + r + '</g></svg>';
+    }
+    function updateLoadingInPlace(step, pct) {
+      var box = document.querySelector('#ui .ro-pf-loading');
+      if (!box) return;
+      var sts = box.querySelectorAll('.ro-pf-load-st');
+      sts.forEach(function(el, idx) {
+        el.classList.toggle('done', idx < step);
+        el.classList.toggle('act', idx === step);
+      });
+      var bar = box.querySelector('.ro-pf-load-bar i');
+      if (bar) bar.style.width = pct + '%';
     }
 
     function handleUnifiedChatSend(rawPrompt, opts) {
@@ -42683,10 +42738,11 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
 
       var low = prompt.toLowerCase().replace(/ё/g, 'е');
       var isErrorTest = !opts.skipError && /ошибк/.test(low);
-      var isAmbigFur = !opts.skipClarify && /мебел/.test(low) && !/(убр|удал|добав|постав|остав|диван|кресл|стол|шкаф)/.test(low);
+      var isAmbigFur = !opts.skipClarify && /мебел/.test(low) && !/(уб[еи]?р|удал|добав|постав|остав|диван|кресл|стол|шкаф)/.test(low);
       var isDesignIntent = opts.forceDesign || isErrorTest || isAmbigFur || RE_DESIGN.test(low);
 
       pf.ringOpen = false;
+      pf.myVarsOpen = false;
       pf.aiInput = '';
 
       if (!isDesignIntent) {
@@ -42725,11 +42781,12 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         return;
       }
 
-      var isFurOnly = /(убр\S*\s+диван|удал\S*\s+диван|без\s+диван|добав\S*\s+диван|постав\S*\s+диван|верн\S*\s+диван|добав\S*\s+кресл|постав\S*\s+кресл)/.test(low) &&
-        !/(стен|пол|потол|светл|темн|сканд|тепл|уют|беж|бел|сер|зелен|олив|графит|лофт|обои|краск|ламинат|цвет|отделк|стил)/.test(low);
+      var isFurOnly = /(уб[еи]?р\S*\s+диван|удал\S*\s+диван|без\s+диван|добав\S*\s+диван|постав\S*\s+диван|верн\S*\s+диван|добав\S*\s+кресл|постав\S*\s+кресл)/.test(low) &&
+        !/(стен|пол|потол|светл|ярч|темн|сканд|тепл|уют|беж|бел|сер|зелен|олив|графит|лофт|обои|краск|ламинат|цвет|отделк|стил)/.test(low);
 
       pf.aiPaywall = null;
       pf.aiBusy = true;
+      liveGenCount++;
       var spentNow = false;
       if (!opts.paidUnlock && !isErrorTest && window.__roPfQuota > 0) {
         window.__roPfQuota--;
@@ -42750,19 +42807,18 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
       var tPhase = window.__roPfFast ? 180 : 1500;
 
       setTimeout(function() {
-        if (!S.E || S.E !== E) return;
+        if (!S.E || S.E !== E) { liveGenCount = Math.max(0, liveGenCount - 1); pf.aiBusy = false; return; }
         pf.aiMsgs[loadIdx] = { w: 'loading', step: 1, furOnly: isFurOnly, text: isFurOnly ? 'Обновляю расстановку…' : 'Генерирую дизайн комнаты…', pct: 64 };
-        pf._scrollBot = true;
-        render();
+        updateLoadingInPlace(1, 64);
 
         setTimeout(function() {
-          if (!S.E || S.E !== E) return;
+          if (!S.E || S.E !== E) { liveGenCount = Math.max(0, liveGenCount - 1); pf.aiBusy = false; return; }
           pf.aiMsgs[loadIdx] = { w: 'loading', step: 2, furOnly: isFurOnly, text: isFurOnly ? 'Обновляю расстановку…' : 'Генерирую дизайн комнаты…', pct: 92 };
-          pf._scrollBot = true;
-          render();
+          updateLoadingInPlace(2, 92);
 
           setTimeout(function() {
-            if (!S.E || S.E !== E) return;
+            liveGenCount = Math.max(0, liveGenCount - 1);
+            if (!S.E || S.E !== E) { pf.aiBusy = false; return; }
             pf.aiBusy = false;
             set3DScan(false);
 
@@ -42774,7 +42830,8 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
                 retryText: prompt
               };
               pf._scrollBot = true;
-              render();
+              window.__roPfForceRender = 1;
+              try { render(); } finally { window.__roPfForceRender = 0; }
               return;
             }
 
@@ -42795,7 +42852,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
 
             var keepFloor = /(пол\s+остав|остав\S*\s+пол|не\s+трога\S*\s+пол|а\s+пол\s+остав)/.test(low);
             var keepSofa = /(диван\s+остав|остав\S*\s+диван|мебел\S*\s+остав)/.test(low);
-            var removeSofa = /(убр\S*\s+диван|удал\S*\s+диван|без\s+диван)/.test(low);
+            var removeSofa = /(уб[еи]?р\S*\s+диван|удал\S*\s+диван|без\s+диван)/.test(low);
             var addSofa = !removeSofa && !keepSofa && /(добав\S*\s+диван|постав\S*\s+диван|верн\S*\s+диван|хочу\s+диван|нужен\s+диван)/.test(low);
             var addChair = /(добав\S*\s+кресл|постав\S*\s+кресл|кресл)/.test(low);
 
@@ -42970,19 +43027,19 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
               furRows: furRows
             };
 
-            // On mobile, always stay in split-screen after generation so 3D result is immediately visible above chat
-            if (isMob()) pf.aiFull = false;
             pf._scrollBot = true;
-            render();
-            // Capture real 3D SVG snapshot of this generated room right after render paints it!
+            window.__roPfForceRender = 1;
             try {
+              render();
               var snap = capture3DSnap(varId);
               if (snap && pf.aiVars[varId]) {
                 pf.aiVars[varId].snap = snap;
                 pf._scrollBot = true;
                 render();
               }
-            } catch (e) {}
+            } catch (e) {} finally {
+              window.__roPfForceRender = 0;
+            }
           }, tPhase);
         }, tPhase);
       }, tPhase);
@@ -43117,7 +43174,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
 
       var titleRowHTML = '<div class="ro-pf-title-row">' +
         (isMob() && !pf.mobExpanded
-          ? '<div class="ro-pf-mth">' + (photo ? '<img src="' + escH(photo) + '" alt="" onerror="this.remove()">' : moodboardHTML(E, mats)) + '</div>'
+          ? '<div class="ro-pf-mth">' + (photo ? '<img src="' + escH(photo) + '" alt="" style="opacity:0;transition:opacity .12s" onload="this.style.opacity=1" onerror="this.remove()">' : moodboardHTML(E, mats)) + '</div>'
           : '') +
         '<div class="ro-pf-title-col">' +
           '<h3 class="ro-pf-title">' + escH(title) + '</h3>' +
@@ -43140,7 +43197,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
           '</div>';
 
       var photoHTML = '<div class="ro-pf-photo">' +
-        (photo ? '<img src="' + escH(photo) + '" alt="" onerror="this.remove()">' : moodboardHTML(E, mats)) +
+        (photo ? '<img src="' + escH(photo) + '" alt="" style="opacity:0;transition:opacity .12s" onload="this.style.opacity=1" onerror="this.remove()">' : moodboardHTML(E, mats)) +
       '</div>';
 
       var guestHTML = '';
@@ -43326,33 +43383,62 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         '</div>' +
       '</div>';
 
-      var galViewHTML = (pf.myVarsOpen && pf.aiOrder.length >= 1)
-        ? '<div class="ro-pf-galview">' +
-            '<div class="ro-pf-galhd">' +
-              '<b>Мои генерации (' + pf.aiOrder.length + ')</b>' +
-              '<button type="button" class="ro-pf-galback" data-act="pf-myvars-toggle">' + IC.back + 'В чат</button>' +
+      var galViewHTML = '';
+      if (pf.myVarsOpen && pf.aiOrder.length >= 1) {
+        var gVid = (pf.galViewId && pf.aiVars[pf.galViewId]) ? pf.galViewId : (pf.activeVarId && pf.aiVars[pf.activeVarId] ? pf.activeVarId : pf.aiOrder[pf.aiOrder.length - 1]);
+        var gIdx = pf.aiOrder.indexOf(gVid);
+        if (gIdx < 0) { gIdx = pf.aiOrder.length - 1; gVid = pf.aiOrder[gIdx]; }
+        var gv = pf.aiVars[gVid];
+        var gCur = pf.activeVarId === gVid;
+        var gMats = gv ? buildMaterialsList(E, gv.mats) : [];
+        galViewHTML = '<div class="ro-pf-galview">' +
+          '<div class="ro-pf-galhd">' +
+            '<button type="button" class="ro-pf-galback" data-act="pf-myvars-toggle">' + IC.back + 'В чат</button>' +
+            '<div class="ro-pf-card-aibar-nav">' +
+              '<button type="button" data-act="pf-gal-step" data-dir="-1" ' + (gIdx > 0 ? '' : 'disabled') + ' aria-label="Предыдущий вариант">' + IC.prev + '</button>' +
+              '<span>' + (gIdx + 1) + ' из ' + pf.aiOrder.length + '</span>' +
+              '<button type="button" data-act="pf-gal-step" data-dir="1" ' + (gIdx < pf.aiOrder.length - 1 ? '' : 'disabled') + ' aria-label="Следующий вариант">' + IC.next + '</button>' +
             '</div>' +
-            '<div class="ro-pf-gallist">' +
-              pf.aiOrder.map(function(vid, k) {
-                var vv = pf.aiVars[vid];
-                if (!vv) return '';
-                var cur = pf.activeVarId === vid;
-                return '<div class="ro-pf-galcard' + (cur ? ' is-cur' : '') + '">' +
-                  '<div class="ro-pf-galcard-th">' + (vv.snap ? vv.snap : moodboardHTML(E, vv.mats)) + '</div>' +
-                  '<div class="ro-pf-galcard-info">' +
-                    '<span class="ro-pf-galcard-t">' + (k + 1) + '. ' + escH(vv.label || 'Вариант комнаты') + '</span>' +
-                    (vv.summary ? '<span class="ro-pf-galcard-s">' + escH(vv.summary) + '</span>' : '') +
-                  '</div>' +
-                  '<div class="ro-pf-galcard-ft">' +
-                    (cur
-                      ? '<span class="ro-pf-res-cur">Сейчас на плане</span>'
-                      : '<button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(vid) + '">Вернуть этот вариант</button>') +
-                  '</div>' +
-                '</div>';
-              }).join('') +
+          '</div>' +
+          '<div class="ro-pf-galbody">' +
+            '<div class="ro-pf-gal-stage">' + (gv && gv.snap ? gv.snap : moodboardHTML(E, gv ? gv.mats : E.fin.mats)) + '</div>' +
+            (pf.aiOrder.length > 1
+              ? '<div class="ro-pf-gal-thumbs">' +
+                  pf.aiOrder.map(function(vid) {
+                    var tv = pf.aiVars[vid];
+                    if (!tv) return '';
+                    return '<button type="button" class="ro-pf-gal-th' + (vid === gVid ? ' is-cur' : '') + '" data-act="pf-gal-pick" data-vid="' + escH(vid) + '" aria-label="' + escH(tv.label || 'Вариант') + '">' +
+                      (tv.snap ? tv.snap : moodboardHTML(E, tv.mats)) +
+                    '</button>';
+                  }).join('') +
+                '</div>'
+              : '') +
+            '<div class="ro-pf-gal-headrow">' +
+              '<h4>' + escH((gv && gv.label) || 'Вариант комнаты') + '</h4>' +
+              (gCur
+                ? '<span class="ro-pf-res-cur">Сейчас на плане</span>'
+                : '<button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(gVid) + '">Вернуть этот вариант</button>') +
             '</div>' +
-          '</div>'
-        : '';
+            (gMats.length
+              ? '<div class="ro-pf-changes">' +
+                  '<h4>Материалы</h4>' +
+                  '<div class="ro-pf-mat-groups">' +
+                    gMats.map(function(c, mi) {
+                      var th = '<span class="ro-pf-ch-th" aria-hidden="true">' + (typeof pthumb === 'function' ? pthumb(c.sku, 'gv' + mi, 36) : '') + '</span>';
+                      return '<div class="ro-pf-mat-grp">' +
+                        '<span class="ro-pf-mat-zone">' + escH(c.zone) + '</span>' +
+                        '<button type="button" class="ro-pf-mat-card" data-act="pf-open-surf" data-surf="' + escH(c.surf) + '">' + th +
+                          '<div class="ro-pf-ch-tx"><span class="ro-pf-ch-nm">' + escH(c.name) + '</span></div>' +
+                          '<span class="ro-pf-mat-arr" aria-hidden="true">' + IC.next + '</span>' +
+                        '</button>' +
+                      '</div>';
+                    }).join('') +
+                  '</div>' +
+                '</div>'
+              : '') +
+          '</div>' +
+        '</div>';
+      }
 
       var backLabel = (pf.cardOpen && pf.presetId && dsgMap()[pf.presetId]) ? ('К интерьеру «' + shortName(pf.presetId) + '»') : 'К готовым интерьерам';
       var deskBackHTML = (!isMob() && pf.cardOpen && pf.presetId)
@@ -43385,8 +43471,15 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
         } else {
           var methodBody = '';
           if (pm === 'sbp') {
-            methodBody = '<div class="ro-pf-pay-body"><div class="ro-pf-pay-qr">' + IC.qr + '<span>Отсканируйте QR-код камерой телефона или нажмите «Оплатить 199 ₽» для перехода в банк.</span></div></div>';
-          } else if (pm === 'card') {
+            var bSel = pf.payBank || 'СберБанк';
+            methodBody = isMob()
+              ? '<div class="ro-pf-pay-body"><span>Выберите банк для оплаты через СБП:</span><div class="ro-pf-banks">' +
+                  ['СберБанк', 'Т-Банк', 'Альфа-Банк', 'Другой банк'].map(function(bn) {
+                    return '<button type="button" class="ro-pf-bankb' + (bSel === bn ? ' is-sel' : '') + '" data-act="pf-pay-bank" data-b="' + escH(bn) + '">' + escH(bn) + '</button>';
+                  }).join('') +
+                '</div></div>'
+              : '<div class="ro-pf-pay-body"><div class="ro-pf-qrwrap">' + pfQrSvg() + '<span>Отсканируйте QR-код в приложении банка или нажмите «Оплатить 199 ₽»</span></div></div>';
+          } else {
             methodBody = '<div class="ro-pf-pay-body"><div class="ro-pf-card-f">' +
               '<input type="text" class="ro-pf-card-in" inputmode="numeric" placeholder="Номер карты  0000 0000 0000 0000" value="4276 •••• •••• 4812">' +
               '<div class="ro-pf-card-row">' +
@@ -43394,18 +43487,12 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
                 '<input type="password" class="ro-pf-card-in" inputmode="numeric" placeholder="CVC" value="•••">' +
               '</div>' +
             '</div></div>';
-          } else if (pm === 'sber') {
-            methodBody = '<div class="ro-pf-pay-body"><span>После нажатия «Оплатить 199 ₽» откроется подтверждение в приложении СберБанк Онлайн.</span></div>';
-          } else {
-            methodBody = '<div class="ro-pf-pay-body"><span>После нажатия «Оплатить 199 ₽» откроется подтверждение в приложении Т-Банк.</span></div>';
           }
           pmBody =
             '<div class="ro-pf-paymod-sum"><span>Дополнительная генерация комнаты</span><b>199 ₽</b></div>' +
-            '<div class="ro-pf-pay-methods">' +
-              '<button type="button" class="ro-pf-pay-m' + (pm === 'sbp' ? ' is-sel' : '') + '" data-act="pf-pay-m" data-m="sbp">СБП</button>' +
-              '<button type="button" class="ro-pf-pay-m' + (pm === 'card' ? ' is-sel' : '') + '" data-act="pf-pay-m" data-m="card">Картой</button>' +
-              '<button type="button" class="ro-pf-pay-m' + (pm === 'sber' ? ' is-sel' : '') + '" data-act="pf-pay-m" data-m="sber">SberPay</button>' +
-              '<button type="button" class="ro-pf-pay-m' + (pm === 'tpay' ? ' is-sel' : '') + '" data-act="pf-pay-m" data-m="tpay">T-Pay</button>' +
+            '<div class="ro-pf-pay-opts">' +
+              '<button type="button" class="ro-pf-pay-opt' + (pm === 'sbp' ? ' is-sel' : '') + '" data-act="pf-pay-m" data-m="sbp"><span class="ro-pf-pay-rad"></span><span class="ro-pf-pay-otx"><b>СБП</b><span>Через приложение банка</span></span></button>' +
+              '<button type="button" class="ro-pf-pay-opt' + (pm === 'card' ? ' is-sel' : '') + '" data-act="pf-pay-m" data-m="card"><span class="ro-pf-pay-rad"></span><span class="ro-pf-pay-otx"><b>Банковская карта</b><span>Мир, Visa, Mastercard</span></span></button>' +
             '</div>' +
             methodBody +
             '<button type="button" class="ro-pf-pay-go" data-act="pf-pay-submit">Оплатить 199 ₽</button>';
@@ -43580,7 +43667,33 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
             return;
           }
           if (a === 'pf-ai-restore' && d.vid) { restoreAIVariant(d.vid); return; }
-          if (a === 'pf-myvars-toggle' && pf) { pf.myVarsOpen = !pf.myVarsOpen; render(); return; }
+          if (a === 'pf-myvars-toggle' && pf) {
+            pf.myVarsOpen = !pf.myVarsOpen;
+            if (pf.myVarsOpen) pf.galViewId = pf.activeVarId || pf.aiOrder[pf.aiOrder.length - 1];
+            render();
+            return;
+          }
+          if (a === 'pf-gal-pick' && pf && d.vid) {
+            pf.galViewId = d.vid;
+            restoreAIVariant(d.vid);
+            return;
+          }
+          if (a === 'pf-gal-step' && pf) {
+            var dir = parseInt(d.dir, 10) || 0;
+            var curV = pf.galViewId || pf.activeVarId || pf.aiOrder[pf.aiOrder.length - 1];
+            var ci2 = pf.aiOrder.indexOf(curV);
+            var ni = ci2 + dir;
+            if (ni >= 0 && ni < pf.aiOrder.length) {
+              pf.galViewId = pf.aiOrder[ni];
+              restoreAIVariant(pf.galViewId);
+            }
+            return;
+          }
+          if (a === 'pf-pay-bank' && pf && d.b) {
+            pf.payBank = d.b;
+            render();
+            return;
+          }
           if (a === 'pf-vprev') { stepAIVariant(-1); return; }
           if (a === 'pf-vnext') { stepAIVariant(1); return; }
           if (a === 'pf-pay-cancel' && pf) { pf.aiPaywall = null; render(); return; }
