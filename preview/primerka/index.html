@@ -41722,14 +41722,49 @@ html body #ui#ui:not(.dev-m) .ed > .grid-c > aside.pan.ro-pf-aipan {
 }
 #ui .ro-pf-res-lead { margin: 0; font: 400 13px/18px Manrope, system-ui, sans-serif; color: #152A4B; }
 #ui .ro-pf-res-prev {
-  height: 36px;
-  border-radius: 4px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
   overflow: hidden;
   border: 1px solid #E1E8EC;
+  background: #FAFBFD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+#ui .ro-pf-res-prev .ro-pf-snapsvg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  display: block;
+  pointer-events: none;
+}
+#ui .ro-pf-res-prev .ro-pf-mood { width: 100%; height: 100%; }
 #ui .ro-pf-res-prev .ro-pf-mood-wall { flex: 0 0 62%; }
 #ui .ro-pf-res-prev .ro-pf-mood-floor { flex: 1 1 38%; }
-#ui .ro-pf-res-prev .ro-pf-mood-acc { left: 6px; bottom: 5px; width: 16px; height: 12px; border-width: 1.5px; border-radius: 3px; }
+#ui .ro-pf-res-prev .ro-pf-mood-acc { left: 8px; bottom: 8px; width: 20px; height: 14px; border-width: 1.5px; border-radius: 3px; }
+#ui .ro-pf-ai-vnav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex: none;
+}
+#ui .ro-pf-ai-vnav span {
+  font: 500 12px/16px Manrope, system-ui, sans-serif;
+  color: #566273;
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px;
+}
+#ui .ro-pf-ai-vnav button {
+  width: 26px; height: 26px; border: 1px solid #E1E8EC; border-radius: 4px;
+  background: #FFFFFF; color: #152A4B; display: grid; place-items: center; cursor: pointer; padding: 0;
+}
+#ui .ro-pf-ai-vnav button:hover:not(:disabled) { border-color: #19CBD8; background: #F4FAFB; }
+#ui .ro-pf-ai-vnav button:disabled { opacity: .35; cursor: default; }
+#ui .ro-pf-ai-vnav button svg { width: 13px; height: 13px; }
 #ui .ro-pf-res-cur { font: 500 11px/16px Manrope, system-ui, sans-serif; color: #7A8594; }
 #ui .ro-pf-res-sec { font: 600 12px/16px Manrope, system-ui, sans-serif; color: #566273; margin-top: 2px; }
 #ui .ro-pf-res-rows { display: flex; flex-direction: column; gap: 5px; }
@@ -42360,7 +42395,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
       if (!E) return;
       var pf = getPF(E);
       var keepView = E.view;
-      pf.aiFull = isMob() && window.innerHeight <= 680;
+      pf.aiFull = false;
       pf.aiPaywall = null;
       pf.ringOpen = false;
       pf.catMenuOpen = false;
@@ -42371,10 +42406,12 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
       pf._scrollBot = pf.aiMsgs.length > 0;
       render();
       if (pf.aiMsgs.length > 0) scrollThreadBottom();
-      setTimeout(function() {
-        var inp = document.getElementById('ro-pf-ai-in');
-        if (inp) try { inp.focus({ preventScroll: true }); } catch (e) {}
-      }, 60);
+      if (!isMob()) {
+        setTimeout(function() {
+          var inp = document.getElementById('ro-pf-ai-in');
+          if (inp) try { inp.focus({ preventScroll: true }); } catch (e) {}
+        }, 60);
+      }
     }
 
     function pickSKU(candidates, fallback) {
@@ -42481,6 +42518,11 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
 
       pf.aiPaywall = null;
       pf.aiBusy = true;
+      if (isMob()) {
+        pf.aiFull = false;
+        var actEl = document.activeElement;
+        if (actEl && actEl.id === 'ro-pf-ai-in') try { actEl.blur(); } catch (e) {}
+      }
       if (!opts.isRetry) pf.aiMsgs.push({ w: 'u', text: prompt });
       var loadIdx = pf.aiMsgs.length;
       pf.aiMsgs.push({ w: 'loading', step: 0, text: 'Генерирую дизайн комнаты…', pct: 28 });
@@ -42692,13 +42734,36 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
               furRows: furRows
             };
 
-            // On mobile (non-tiny screens), gently peek 3D result above sheet after generation
-            if (isMob() && window.innerHeight > 680) pf.aiFull = false;
+            // On mobile, always stay in split-screen after generation so 3D result is immediately visible above chat
+            if (isMob()) pf.aiFull = false;
             pf._scrollBot = true;
             render();
+            // Capture real 3D SVG snapshot of this generated room right after render paints it!
+            try {
+              var snap = capture3DSnap(varId);
+              if (snap && pf.aiVars[varId]) {
+                pf.aiVars[varId].snap = snap;
+                pf._scrollBot = true;
+                render();
+              }
+            } catch (e) {}
           }, tPhase);
         }, tPhase);
       }, tPhase);
+    }
+
+    function capture3DSnap(uid) {
+      var sv = document.querySelector('#ui .ctr .plan svg[data-cam]');
+      if (!sv) return '';
+      var cl = sv.cloneNode(true);
+      cl.removeAttribute('data-cam');
+      cl.removeAttribute('style');
+      cl.setAttribute('class', 'ro-pf-snapsvg');
+      var raw = cl.outerHTML;
+      var pref = 'pf_' + String(uid || 's').replace(/[^a-zA-Z0-9_]/g, '') + '_';
+      return raw
+        .replace(/\bid="([^"]+)"/g, 'id="' + pref + '$1"')
+        .replace(/url\(#([^)]+)\)/g, 'url(#' + pref + '$1)');
     }
 
     function restoreAIVariant(varId) {
@@ -42714,7 +42779,9 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
       E.fin.mats = JSON.parse(JSON.stringify(v.mats));
       E.fur.items = JSON.parse(JSON.stringify(v.fur));
       E.fin.dsg = null;
+      E.view = '3d';
       pf.activeVarId = varId;
+      if (isMob()) pf.aiFull = false;
       E.saved = '';
       if (typeof autosave === 'function') autosave(E);
       render();
@@ -42921,8 +42988,8 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
           if (m.w === 'result') {
             var isCur = pf.activeVarId === m.varId;
             var vObj = pf.aiVars && pf.aiVars[m.varId];
-            var prevStrip = (vObj && vObj.mats)
-              ? '<div class="ro-pf-res-prev" aria-hidden="true">' + moodboardHTML(E, vObj.mats) + '</div>'
+            var prevStrip = vObj
+              ? '<div class="ro-pf-res-prev" aria-hidden="true">' + (vObj.snap ? vObj.snap : moodboardHTML(E, vObj.mats)) + '</div>'
               : '';
             var fList = m.finishRows || m.rows || [];
             var finHTML = fList.length
@@ -43016,9 +43083,25 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
         '</div>' +
       '</div>';
 
+      var vNavHTML = '';
+      if (pf.aiOrder.length >= 2) {
+        var vi = pf.aiOrder.indexOf(pf.activeVarId);
+        if (vi < 0) vi = pf.aiOrder.length - 1;
+        vNavHTML = '<div class="ro-pf-ai-vnav" role="group" aria-label="Варианты ИИ">' +
+          '<button type="button" data-act="pf-vprev" ' + (vi > 0 ? '' : 'disabled') + ' aria-label="Предыдущий вариант">' + IC.prev + '</button>' +
+          '<span>' + (vi + 1) + ' из ' + pf.aiOrder.length + '</span>' +
+          '<button type="button" data-act="pf-vnext" ' + (vi < pf.aiOrder.length - 1 ? '' : 'disabled') + ' aria-label="Следующий вариант">' + IC.next + '</button>' +
+        '</div>';
+      }
+
       var backLabel = (pf.cardOpen && pf.presetId && dsgMap()[pf.presetId]) ? ('К интерьеру «' + shortName(pf.presetId) + '»') : 'К готовым интерьерам';
-      var deskBackHTML = (!isMob() && pf.cardOpen && pf.presetId)
-        ? '<div class="ro-pf-ai-backbar"><button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + escH(backLabel) + '</button></div>'
+      var deskBackHTML = (!isMob() && ((pf.cardOpen && pf.presetId) || vNavHTML))
+        ? '<div class="ro-pf-ai-backbar">' +
+            (pf.cardOpen && pf.presetId
+              ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + escH(backLabel) + '</button>'
+              : '<span></span>') +
+            vNavHTML +
+          '</div>'
         : '';
 
       var mobHeadHTML = isMob()
@@ -43027,6 +43110,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf::before {
             (pf.cardOpen && pf.presetId
               ? '<button type="button" class="ro-pf-ai-backbtn" data-act="pf-ai-back">' + IC.back + escH(shortName(pf.presetId)) + '</button>'
               : '<h3>ИИ-помощник</h3>') +
+            vNavHTML +
             '<button type="button" class="ro-pf-ai-mclose" data-act="sheet-x" aria-label="Закрыть панель">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
             '</button>' +
