@@ -42309,9 +42309,9 @@ html body #ui#ui .ro-pf-in:focus-visible {
   bottom: 68px !important;
   left: 0 !important;
   right: 0 !important;
-  height: auto !important;
+  height: 172px !important;
   min-height: 0 !important;
-  max-height: 34dvh !important;
+  max-height: 172px !important;
   display: flex !important;
   flex-direction: column !important;
   padding: 0 !important;
@@ -42358,7 +42358,7 @@ html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-w1-hdl {
   right: 14px !important;
   left: auto !important;
   top: auto !important;
-  bottom: calc(34dvh + 74px) !important;
+  bottom: 246px !important;
   z-index: 80 !important;
 }
 #ui#ui.dev-m section.sheet.ro-pf-half > .sh { display: none !important; }
@@ -43122,6 +43122,7 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur {
       if (!E) return null;
       if (!E._pf || typeof E._pf !== 'object') {
         E._pf = {
+          ver: 34,
           cardOpen: false,
           presetId: null,
           rotK: 0,
@@ -43146,6 +43147,16 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur {
         // Migrate stale E._pf restored from older localStorage versions (e.g. v4 -> v5)
         var p = E._pf;
         if (!Array.isArray(p.aiMsgs)) p.aiMsgs = [];
+        if (p.ver !== 34) {
+          p.ver = 34;
+          p.aiMsgs = [];
+          p.aiOrder = [];
+          p.aiVars = {};
+          p.activeVarId = null;
+          p.galOrder = null;
+          p.myVarsOpen = false;
+          p.galDetailId = null;
+        }
         if (!p.aiVars || typeof p.aiVars !== 'object') p.aiVars = {};
         if (!Array.isArray(p.aiOrder)) {
           p.aiOrder = Object.keys(p.aiVars);
@@ -45103,8 +45114,8 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur {
                 sh.style.setProperty('z-index', '45', 'important');
               } else {
                 sh.style.setProperty('top', 'auto', 'important');
-                sh.style.setProperty('height', 'auto', 'important');
-                sh.style.setProperty('max-height', '34dvh', 'important');
+                sh.style.setProperty('height', '172px', 'important');
+                sh.style.setProperty('max-height', '172px', 'important');
                 sh.style.removeProperty('z-index');
               }
             } else if (pf.aiMin) {
@@ -45141,6 +45152,12 @@ html body #ui#ui .ro-pf-ggrid .pcd.ro-pf-gtile.is-cur {
 
       var aiIn = document.getElementById('ro-pf-ai-in');
       if (aiIn && aiIn.value) autoGrowInput(aiIn);
+      var aiVisibleNow = !!document.querySelector('#ui .ro-pf-aithread');
+      if (aiVisibleNow && !window.__roPfAiWasVis) {
+        pf._scrollBot = true;
+        pf._keepScroll = null;
+      }
+      window.__roPfAiWasVis = aiVisibleNow;
       var gsc = document.querySelector('#ui .ro-pf-galscroll');
       if (gsc) {
         if (pf._galReset) { pf._galReset = false; pf._galKeep = 0; gsc.scrollTop = 0; }
