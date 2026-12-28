@@ -41699,6 +41699,16 @@ html body #ui#ui:not(.dev-m) .ed > .grid-c > aside.pan.ro-pf-aipan {
   flex: 0 0 auto;
 }
 #ui .ro-pf-res-lead { margin: 0; font: 400 13px/18px Manrope, system-ui, sans-serif; color: #152A4B; }
+#ui .ro-pf-res-prev {
+  height: 36px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #E1E8EC;
+}
+#ui .ro-pf-res-prev .ro-pf-mood-wall { flex: 0 0 62%; }
+#ui .ro-pf-res-prev .ro-pf-mood-floor { flex: 1 1 38%; }
+#ui .ro-pf-res-prev .ro-pf-mood-acc { left: 6px; bottom: 5px; width: 16px; height: 12px; border-width: 1.5px; border-radius: 3px; }
+#ui .ro-pf-res-cur { font: 500 11px/16px Manrope, system-ui, sans-serif; color: #7A8594; }
 #ui .ro-pf-res-sec { font: 600 12px/16px Manrope, system-ui, sans-serif; color: #566273; margin-top: 2px; }
 #ui .ro-pf-res-rows { display: flex; flex-direction: column; gap: 5px; }
 #ui .ro-pf-res-row {
@@ -42849,6 +42859,10 @@ html body #ui#ui .ro-pf-in:focus-visible {
           }
           if (m.w === 'result') {
             var isCur = pf.activeVarId === m.varId;
+            var vObj = pf.aiVars && pf.aiVars[m.varId];
+            var prevStrip = (vObj && vObj.mats)
+              ? '<div class="ro-pf-res-prev" aria-hidden="true">' + moodboardHTML(E, vObj.mats) + '</div>'
+              : '';
             var fList = m.finishRows || m.rows || [];
             var finHTML = fList.length
               ? '<div class="ro-pf-res-sec">Материалы</div><div class="ro-pf-res-rows">' +
@@ -42874,10 +42888,11 @@ html body #ui#ui .ro-pf-in:focus-visible {
                 '</div>'
               : '';
             var footHTML = isCur
-              ? ''
-              : '<div class="ro-pf-res-foot"><button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Вернуть</button></div>';
+              ? '<div class="ro-pf-res-foot"><span class="ro-pf-res-cur">Сейчас на плане</span></div>'
+              : '<div class="ro-pf-res-foot"><button type="button" class="ro-pf-res-restore" data-act="pf-ai-restore" data-vid="' + escH(m.varId) + '">Вернуть этот вариант</button></div>';
             return '<div class="ro-pf-rescard">' +
               '<p class="ro-pf-res-lead">' + escH(m.lead) + '</p>' +
+              prevStrip +
               finHTML +
               furHTML +
               footHTML +
@@ -42916,7 +42931,7 @@ html body #ui#ui .ro-pf-in:focus-visible {
             '<div class="ro-pf-rpop-lines">' +
               '<span><b>1 генерация</b> — полное обновление дизайна комнаты в 3D</span>' +
               '<span><b>Бесплатно</b> — обычные вопросы и возврат варианта</span>' +
-              (S && S.anon ? '<span>Войдите, чтобы получить больше генераций и сохранить проект</span>' : '') +
+              (S && S.anon ? '<span>Войдите, чтобы снять ограничения и сохранить проект</span>' : '') +
             '</div>' +
             (qn <= 0
               ? '<button type="button" class="btn pri" style="height:34px;min-height:34px;font-size:13px" data-act="pf-rpop-pay">Доп. генерация — 199 ₽ (демо)</button>'
@@ -43085,6 +43100,10 @@ html body #ui#ui .ro-pf-in:focus-visible {
         var _rn = render;
         render = function() {
           ensureWrapped();
+          var prevTh = document.querySelector('#ui .ro-pf-aithread');
+          if (prevTh && S && S.E && S.E._pf && !S.E._pf._scrollBot && typeof S.E._pf._keepScroll !== 'number') {
+            S.E._pf._keepScroll = prevTh.scrollTop;
+          }
           var r = _rn.apply(this, arguments);
           try { syncUI(); } catch (e) {}
           return r;
