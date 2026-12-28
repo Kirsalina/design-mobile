@@ -41263,16 +41263,16 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
 #ui .ro-pf-back:hover { color: #152A4B; }
 #ui .ro-pf-back svg { width: 16px; height: 16px; flex: none; }
 
-/* Custom RemOnLine Category Dropdown — balanced 36px height & min-width 118px */
+/* Custom RemOnLine Category Dropdown — fixed width from longest label ("Все интерьеры"), centered label */
 #ui .ro-pf-dd { position: relative; flex: none; }
 #ui .ro-pf-ddbtn {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: center;
+  gap: 6px;
   height: 36px;
-  min-width: 118px;
-  padding: 0 12px;
+  width: 156px;
+  padding: 0 10px 0 14px;
   border: 1px solid #E1E8EC;
   border-radius: 6px;
   background: #FFFFFF;
@@ -41280,8 +41280,16 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
   font: 600 13px/1 Manrope, system-ui, sans-serif;
   cursor: pointer;
   white-space: nowrap;
+  box-sizing: border-box;
   transition: border-color .15s ease, background-color .15s ease;
 }
+#ui .ro-pf-ddbtn > span {
+  flex: 1 1 auto;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#ui.dev-m .ro-pf-ddbtn { width: 146px; padding: 0 8px 0 12px; }
 #ui .ro-pf-ddbtn:hover,
 #ui .ro-pf-ddbtn[aria-expanded="true"] { border-color: #19CBD8; background: #FAFDFE; }
 #ui .ro-pf-ddbtn svg {
@@ -41294,7 +41302,8 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
   right: 0;
   top: calc(100% + 4px);
   z-index: 40;
-  min-width: 176px;
+  width: 156px;
+  min-width: 156px;
   padding: 4px;
   border: 1px solid #E1E8EC;
   border-radius: 6px;
@@ -41303,7 +41312,9 @@ html body #ui#ui.ro-cl-real .grid-c>aside.pan:first-of-type :is([data-act=add-me
   display: flex;
   flex-direction: column;
   gap: 2px;
+  box-sizing: border-box;
 }
+#ui.dev-m .ro-pf-ddmenu { width: 146px; min-width: 146px; }
 #ui#ui .ro-pf-dditem {
   display: flex !important;
   align-items: center !important;
@@ -42030,7 +42041,7 @@ html body #ui#ui .ro-pf-diff-badge {
 
     function getPF(E) {
       if (!E) return null;
-      if (!E._pf) {
+      if (!E._pf || typeof E._pf !== 'object') {
         E._pf = {
           cardOpen: false,
           presetId: null,
@@ -42052,6 +42063,19 @@ html body #ui#ui .ro-pf-diff-badge {
           aiPaywall: null,
           _scrollBot: false
         };
+      } else {
+        // Migrate stale E._pf restored from older localStorage versions (e.g. v4 -> v5)
+        var p = E._pf;
+        if (!Array.isArray(p.aiMsgs)) p.aiMsgs = [];
+        if (!p.aiVars || typeof p.aiVars !== 'object') p.aiVars = {};
+        if (!Array.isArray(p.aiOrder)) {
+          p.aiOrder = Object.keys(p.aiVars);
+        }
+        if (typeof p.aiInput !== 'string') p.aiInput = '';
+        if (typeof p.catFilter !== 'string' || !TYPE_NAMES[p.catFilter]) p.catFilter = 'living';
+        if (typeof p.rotK !== 'number') p.rotK = 0;
+        if (typeof p.browseHistIdx !== 'number') p.browseHistIdx = -1;
+        if (p.aiBusy && !p._liveTimer) p.aiBusy = false;
       }
       return E._pf;
     }
@@ -42751,9 +42775,10 @@ html body #ui#ui .ro-pf-diff-badge {
           }
           if (m.w === 'result') {
             var isCur = pf.activeVarId === m.varId;
-            var finHTML = (m.finishRows && m.finishRows.length)
+            var fList = m.finishRows || m.rows || [];
+            var finHTML = fList.length
               ? '<div class="ro-pf-res-sec">Отделка</div><div class="ro-pf-res-rows">' +
-                  m.finishRows.map(function(r, j) {
+                  fList.map(function(r, j) {
                     var th = '<span class="ro-pf-res-th" aria-hidden="true">' + (typeof pthumb === 'function' ? pthumb(r.sku, 'r' + i + '_' + j, 26) : '') + '</span>';
                     return '<button type="button" class="ro-pf-res-row" data-act="pf-open-surf" data-surf="' + escH(r.surf || 'floor') + '">' +
                       th + '<span class="ro-pf-res-tx">' + escH(r.label) + '</span>' +
