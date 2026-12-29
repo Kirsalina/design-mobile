@@ -17052,7 +17052,7 @@ function renderCheckout() {
   addrInput.addEventListener('input',showAddr); addrInput.addEventListener('focus',showAddr);
   addrInput.addEventListener('blur',()=>setTimeout(()=>{ addrList.hidden = true; addrInput.setAttribute('aria-expanded','false'); },150));
   addrList.addEventListener('mousedown',e=>e.preventDefault());
-  addrList.addEventListener('click',e=>{ const b = e.target.closest('[data-addr]'); if (!b) return; addrInput.value = b.dataset.addr; addrList.hidden = true; addrInput.setAttribute('aria-expanded','false'); showCheckoutError(addrInput,''); form.dispatchEvent(new Event('input')); form.elements.unit.focus(); });
+  addrList.addEventListener('click',e=>{ const b = e.target.closest('[data-addr]'); if (!b) return; addrInput.value = b.dataset.addr; addrList.hidden = true; addrInput.setAttribute('aria-expanded','false'); showCheckoutError(addrInput,''); form.dispatchEvent(new Event('input')); if (!form.elements.unit.value.trim()) form.elements.unit.focus(); });
   if (failedExample) {
     const phone = form.elements.phone;
     showCheckoutError(phone,checkoutError(phone));
@@ -21351,7 +21351,7 @@ html body .shop #transaction .ord-items .pos-row .pos-extra{grid-column:1 / -1!i
   dlg.innerHTML='<div class="order-return-heading"><h2 id="ro-w3-dpdlg-t">Дизайн-проект</h2><button class="button secondary" type="button" data-dpd-close aria-label="Закрыть">'+icon('close')+'</button></div>'+
    '<p class="ro-w3-dpdi">Что входит в проект для мастера и распечатки:</p>'+'<div class="ro-w3-dpschema" role="list" aria-label="Что входит в дизайн-проект"><div class="ro-w3-dps-i" role="listitem"><span class="ro-w3-dps-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></span><span>Обмерный план</span></div><div class="ro-w3-dps-i" role="listitem"><span class="ro-w3-dps-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg></span><span>Расстановка мебели</span></div><div class="ro-w3-dps-i" role="listitem"><span class="ro-w3-dps-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><span>Развёртки стен и отделка</span></div><div class="ro-w3-dps-i" role="listitem"><span class="ro-w3-dps-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span><span>Ведомость и расчёт материалов</span></div></div>'+'<p class="ro-w3-dpdx"><a href="'+PDF_URL+'" target="_blank" rel="noopener">Посмотреть пример</a></p>'+
    '<p class="ro-w3-dpdp"><span>'+rub(RO_DP.base)+' за объект</span><span>Один проект в заказе – бесплатно при заказе от '+rub(RO_DP.free)+'</span></p>'+body+
-   (L.length?'<div class="ro-w3-dpdf"><button class="button" type="button" data-dpd-ok>Готово</button><button class="button secondary" type="button" data-dpd-close>Отмена</button></div>':'');
+   (L.length?'<div class="ro-w3-dpdf"><button class="button" type="button" data-dpd-ok>Добавить</button><button class="button secondary" type="button" data-dpd-close>Отмена</button></div>':'');
   document.documentElement.classList.add('ro-w3-lock');dlg.showModal();var f=dlg.querySelector('input:not([disabled])');if(f)f.focus()}
  /* «Мои заказы»: у заказа с проектом – строка о файле (скачать – на странице заказа) */
  var _rh=renderOrderHistory;renderOrderHistory=function(){_rh.apply(this,arguments);try{
@@ -22613,6 +22613,877 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
 }
 }
 </style>
+<!-- RO-CP-MVP2-START -->
+<style id="ro-cp-css">
+/* MVP2 Cart Payment: match RemOnLine AI Payment (no radio circles, #19CBD8 selection, official bank & card SVGs, validation) */
+.shop .ord-pay .pay-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #E1E8EC !important;
+  border-radius: 6px !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.shop .ord-pay .pay-option:hover { border-color: #19CBD8 !important; }
+.shop .ord-pay .pay-option:has(input:checked) {
+  border-color: #19CBD8 !important;
+  background: #F2FBFC !important;
+  box-shadow: inset 0 0 0 1px #19CBD8 !important;
+}
+.shop .ord-pay .pay-option input[type="radio"] {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  pointer-events: none !important;
+}
+.shop .ord-pay .pay-option b { font: 600 15px/20px Manrope, system-ui, sans-serif; color: #152A4B; }
+.shop .ord-pay .pay-option .meta { font: 400 13px/18px Manrope, system-ui, sans-serif; color: #566273; }
+.shop .ord-pay .button {
+  border-radius: 6px !important;
+  background: #19CBD8 !important;
+  color: #152A4B !important;
+  font: 600 15px/1 Manrope, system-ui, sans-serif !important;
+  min-height: 46px !important;
+  border: 0 !important;
+}
+.shop .ord-pay .button:hover { background: #14B8C4 !important; }
+
+/* New Bank Payment Screen */
+.shop .ro-cp-wrap {
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: Manrope, system-ui, sans-serif;
+}
+.shop .ro-cp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+.shop .ro-cp-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shop .ro-cp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #006B79;
+  font: 500 14px/20px Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+.shop .ro-cp-back:hover { color: #152A4B; }
+.shop .ro-cp-back svg { width: 16px; height: 16px; }
+.shop .ro-cp-cardbox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #E1E8EC;
+  background: #F7FAFB;
+}
+.shop .ro-cp-cardbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shop .ro-cp-sum {
+  font: 700 20px/26px Manrope, system-ui, sans-serif;
+  color: #152A4B;
+  font-variant-numeric: tabular-nums;
+}
+.shop .ro-cp-badges { display: inline-flex; align-items: center; gap: 5px; }
+.shop .ro-cp-ps {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid #E1E8EC;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.shop .ro-cp-ps svg { height: 13px; width: auto; display: block; }
+.shop .ro-cp-ps.is-on { border-color: #19CBD8; background: #F2FBFC; }
+.shop .ro-cp-fields { display: flex; flex-direction: column; gap: 10px; }
+.shop .ro-cp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shop .ro-cp-fl { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.shop .ro-cp-fl > span { font: 500 12.5px/16px Manrope, system-ui, sans-serif; color: #566273; }
+.shop .ro-cp-in {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #C7D4DC;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #152A4B;
+  font: 500 16px/20px Manrope, system-ui, sans-serif;
+  outline: none;
+}
+.shop .ro-cp-in:focus { border-color: #19CBD8; box-shadow: inset 0 0 0 1px #19CBD8; }
+.shop .ro-cp-in.is-err { border-color: #D93025; box-shadow: inset 0 0 0 1px #D93025; }
+.shop .ro-cp-err { font: 500 12px/16px Manrope, system-ui, sans-serif; font-style: normal; color: #D93025; }
+.shop .ro-cp-go {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 6px;
+  background: #19CBD8;
+  color: #152A4B;
+  font: 600 15px/1 Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+.shop .ro-cp-go:hover { background: #14B8C4; }
+
+/* SBP Header, Bank List & QR */
+.shop .ro-cp-bhd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #E1E8EC;
+  background: #F7FAFB;
+}
+.shop .ro-cp-bhd > div { display: flex; flex-direction: column; gap: 2px; }
+.shop .ro-cp-bhd b { font: 600 15px/20px Manrope, system-ui, sans-serif; color: #152A4B; }
+.shop .ro-cp-bhd span { font: 500 14px/18px Manrope, system-ui, sans-serif; color: #566273; }
+.shop .ro-cp-bh4 { margin: 2px 0 0; font: 600 16px/22px Manrope, system-ui, sans-serif; color: #152A4B; }
+.shop .ro-cp-blist {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #E1E8EC;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.shop .ro-cp-blist button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 14px;
+  border: 0;
+  border-top: 1px solid #E1E8EC;
+  background: #FFFFFF;
+  color: #152A4B;
+  font: 500 15px/20px Manrope, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.shop .ro-cp-blist button:first-child { border-top: 0; }
+.shop .ro-cp-blist button:hover { background: #F4FAFB; }
+.shop .ro-cp-blist button > span:nth-child(2) { flex: 1 1 auto; }
+.shop .ro-cp-blist button > svg { width: 16px; height: 16px; color: #566273; }
+.shop .ro-cp-bsvg { width: 28px; height: 28px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; overflow: hidden; }
+.shop .ro-cp-bsvg svg { width: 28px; height: 28px; display: block; }
+.shop .ro-cp-qrbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px;
+  border-radius: 8px;
+  border: 1px solid #E1E8EC;
+  background: #FFFFFF;
+  text-align: center;
+}
+.shop .ro-cp-qrbox svg.bank-qr { width: 176px; height: 176px; display: block; }
+.shop .ro-cp-qrbox p { margin: 0; font: 400 13.5px/19px Manrope, system-ui, sans-serif; color: #566273; max-width: 280px; }
+.shop .ro-cp-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 13px/18px Manrope, system-ui, sans-serif;
+  color: #566273;
+}
+.shop .ro-cp-spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #D5E1E8;
+  border-top-color: #19CBD8;
+  animation: roCpSpin .8s linear infinite;
+}
+@keyframes roCpSpin { to { transform: rotate(360deg); } }
+
+/* Clean Success Card */
+.shop .ro-cp-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 16px;
+  border-radius: 8px;
+  border: 1px solid #E1E8EC;
+  background: #FFFFFF;
+  text-align: center;
+}
+.shop .ro-cp-ok-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #F2FBFC;
+  display: grid;
+  place-items: center;
+}
+.shop .ro-cp-ok {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #19CBD8;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+}
+.shop .ro-cp-ok svg { width: 24px; height: 24px; }
+.shop .ro-cp-done h3 { margin: 0; font: 700 20px/26px Manrope, system-ui, sans-serif; color: #152A4B; }
+.shop .ro-cp-done p { margin: 0; font: 400 14px/20px Manrope, system-ui, sans-serif; color: #566273; }
+.shop .ro-cp-done-pill {
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: #EEF8F9;
+  border: 1px solid #BFEAEF;
+  color: #006B79;
+  font: 600 13px/18px Manrope, system-ui, sans-serif;
+}
+
+/* Clean Mobile Cart Row Card (<= 700px) */
+@media (max-width: 700px) {
+  .shop #transaction .cart-rows {
+    overflow: hidden !important;
+    border-radius: 8px !important;
+  }
+  html body.shop #transaction#transaction .cart-list-head,
+  html.shop body #transaction#transaction .cart-list-head,
+  html .shop #transaction#transaction .cart-list-head {
+    min-height: 48px !important;
+    padding: 8px 12px !important;
+    border-bottom: 1px solid #E1E8EC !important;
+    border-radius: 7px 7px 0 0 !important;
+    background: #FFFFFF !important;
+  }
+  .shop #transaction .cart-row {
+    display: grid !important;
+    grid-template-columns: 22px 64px minmax(0, 1fr) !important;
+    grid-template-areas:
+      "pick image name"
+      ".    buy   buy" !important;
+    gap: 8px 10px !important;
+    padding: 14px 12px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #E1E8EC !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+    align-items: start !important;
+    position: relative !important;
+  }
+  .shop #transaction .cart-list-head + .cart-row {
+    border-top: 0 !important;
+  }
+  /* Design Project card in Cart (<= 700px): 2nd Auditor spec — single 34px baseline matching regular product stepper + price */
+  .shop #transaction .cart-row.ro-w3-dprow:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    display: grid !important;
+    grid-template-columns: 22px 64px minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "pick  image name  name"
+      ".     acts  acts  buy"
+      "panel panel panel panel" !important;
+    column-gap: 10px !important;
+    row-gap: 10px !important;
+    padding: 14px 12px !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow > .ro-w3-dpacts:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    grid-area: acts !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    align-self: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex):not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 9px !important;
+    border-radius: 6px !important;
+    border: 1px solid #DCE4E2 !important;
+    background: #F7FAFB !important;
+    color: #006B79 !important;
+    font: 600 12px/1 Manrope, system-ui, sans-serif !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    width: auto !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > .ro-w3-dptog[aria-expanded="true"]:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    border-color: #19CBD8 !important;
+    background: #EEF9FA !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex) svg {
+    width: 14px !important;
+    height: 14px !important;
+    color: #006B79 !important;
+    transition: transform .15s ease !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > .ro-w3-dptog[aria-expanded="true"] svg {
+    transform: rotate(180deg) !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow > .cart-row-buy:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    grid-area: buy !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    align-self: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 34px !important;
+    border: 0 !important;
+    width: auto !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .cart-row-total:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    min-block-size: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: right !important;
+    font: 700 15px/1 Manrope, system-ui, sans-serif !important;
+    color: #152A4B !important;
+    white-space: nowrap !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .cart-row-total.ro-w3-freep:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    color: #006B79 !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow > .ro-w3-dp-cart:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    grid-area: panel !important;
+    margin-top: 2px !important;
+    padding: 10px 12px !important;
+    border-radius: 6px !important;
+    background: #F7FAFB !important;
+    border: 1px solid #E1E8EC !important;
+    font-size: 12.5px !important;
+    color: #566273 !important;
+  }
+  html body.shop #transaction#transaction .cart-row > label.cart-check,
+  html.shop body #transaction#transaction .cart-row > label.cart-check,
+  html .shop #transaction#transaction .cart-row > label.cart-check {
+    grid-area: pick !important;
+    align-self: start !important;
+    margin-top: 2px !important;
+    width: 22px !important;
+    height: 22px !important;
+  }
+  html body.shop #transaction#transaction .cart-row > .cart-row-media,
+  html.shop body #transaction#transaction .cart-row > .cart-row-media,
+  html .shop #transaction#transaction .cart-row > .cart-row-media {
+    grid-area: image !important;
+    align-self: start !important;
+    margin-top: 0 !important;
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: 6px !important;
+  }
+  .shop #transaction .cart-row .cart-row-name {
+    grid-area: name !important;
+    min-width: 0 !important;
+    padding-right: 34px !important;
+  }
+  .shop #transaction .cart-row .cart-row-name a { min-height: 0 !important; padding-right: 0 !important; }
+  .shop #transaction .cart-row .cart-row-name strong {
+    font: 600 14.5px/19px Manrope, system-ui, sans-serif !important;
+    text-decoration: none !important;
+    color: #152A4B !important;
+  }
+  .shop #transaction .cart-row .cart-row-name .meta {
+    font: 400 12.5px/17px Manrope, system-ui, sans-serif !important;
+    color: #566273 !important;
+  }
+  .shop #transaction .cart-row .cart-row-buy {
+    grid-area: buy !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 2px !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
+  }
+  /* Compact Design Project dialog on mobile (centered with clean 12px side margins) */
+  .shop dialog#ro-w3-dpdlg {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    padding: 14px 16px !important;
+    border-radius: 8px !important;
+    max-height: calc(100dvh - 24px) !important;
+    width: calc(100vw - 24px) !important;
+    max-width: 380px !important;
+    box-sizing: border-box !important;
+  }
+  .shop dialog#ro-w3-dpdlg .ro-w3-dpdh,
+  .shop dialog#ro-w3-dpdlg header {
+    min-height: 36px !important;
+    padding: 0 0 8px !important;
+    margin: 0 0 8px !important;
+  }
+  .shop dialog#ro-w3-dpdlg h2,
+  .shop dialog#ro-w3-dpdlg #ro-w3-dpdlg-t {
+    font: 700 17px/22px Manrope, system-ui, sans-serif !important;
+    margin: 0 !important;
+  }
+  .shop dialog#ro-w3-dpdlg p {
+    font: 400 13px/18px Manrope, system-ui, sans-serif !important;
+    margin: 0 0 10px !important;
+  }
+  .shop dialog#ro-w3-dpdlg .ro-w3-dpdf {
+    margin-top: 12px !important;
+    padding-top: 10px !important;
+    gap: 8px !important;
+  }
+  .shop dialog#ro-w3-dpdlg .ro-w3-dpdf .button {
+    min-height: 42px !important;
+    height: 42px !important;
+    border-radius: 6px !important;
+  }
+  .shop #transaction .cart-row .cart-stepper {
+    width: 116px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    border-radius: 6px !important;
+  }
+  .shop #transaction .cart-row .cart-stepper :is(button, input) {
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+  .shop #transaction .cart-row .cart-row-total {
+    font: 700 16px/22px Manrope, system-ui, sans-serif !important;
+    color: #152A4B !important;
+    text-align: right !important;
+    margin-left: auto !important;
+  }
+  .shop #transaction .cart-row .cart-remove {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #7A8594 !important;
+  }
+}
+</style>
+<script id="ro-cp-js">
+(function() {
+  if (window.__roCpInit) return;
+  window.__roCpInit = 1;
+
+  var BANK_SVGS = {
+    'СберБанк': '<svg viewBox="0 0 28 28"><defs><linearGradient id="cpSbG" x1="2" y1="24" x2="26" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAED00"/><stop offset="35%" stop-color="#21A038"/><stop offset="72%" stop-color="#00B956"/><stop offset="100%" stop-color="#009FDF"/></linearGradient></defs><rect width="28" height="28" rx="7" fill="#FFFFFF"/><circle cx="14" cy="14" r="10.2" fill="none" stroke="url(#cpSbG)" stroke-width="2.6" stroke-dasharray="56 10" stroke-dashoffset="-4" stroke-linecap="round"/><path d="M10.2 13.7l3.3 2.5 7.2-5.4" fill="none" stroke="#21A038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'Т-Банк': '<svg viewBox="0 0 28 28"><path d="M4 5.5C4 4.7 4.7 4 5.5 4h17c.8 0 1.5.7 1.5 1.5v9.8c0 4.6-4.2 7.5-10 9.7-5.8-2.2-10-5.1-10-9.7V5.5z" fill="#FFDD2D"/><path d="M9.4 9.2h9.2v2.7h-1.2c-.3-.8-.8-1.2-1.8-1.2h-.3v6.5c0 .9.3 1.3 1.1 1.4v.9h-4.8v-.9c.8-.1 1.1-.5 1.1-1.4v-6.5h-.3c-1 0-1.5.4-1.8 1.2H9.4V9.2z" fill="#1C1C1C"/></svg>',
+    'Альфа-Банк': '<svg viewBox="0 0 28 28"><rect x="2" y="2" width="24" height="24" rx="6" fill="#EF3124"/><path d="M15.3 7.6c-.2-.6-.6-.9-1.3-.9s-1.1.3-1.3.9L9.4 17h2.1l.7-2.1h3.6l.7 2.1h2.2l-3.4-9.4zm-2.5 5.6L14 9.5l1.2 3.7h-2.4zM9.2 19h9.6v2H9.2v-2z" fill="#FFFFFF"/></svg>',
+    'ВТБ': '<svg viewBox="0 0 28 28"><rect x="2" y="2" width="24" height="24" rx="6" fill="#002882"/><path d="M9.4 9.6h10.8l-.9 2.3H8.5l.9-2.3zm-1 3.5h10.8l-.9 2.3H7.5l.9-2.3zm-1 3.5h10.8l-.9 2.3H6.5l.9-2.3z" fill="#00AAFF"/></svg>',
+    'Другой банк': '<svg viewBox="0 0 28 28"><rect x="2" y="2" width="24" height="24" rx="6" fill="#EEF8F9"/><path d="M14 7.5l6.8 3.6v1.4H7.2v-1.4L14 7.5zm-4.8 6.4h1.9v4.6H9.2v-4.6zm3.9 0h1.9v4.6h-1.9v-4.6zm3.8 0h1.9v4.6h-1.9v-4.6zm-9.7 5.6h13.6V21H7.2v-1.5z" fill="#006B79"/></svg>'
+  };
+
+  var PS_MIR = '<svg viewBox="0 0 46 16"><defs><linearGradient id="cpMirG" x1="27" y1="3" x2="45" y2="3" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00B4E6"/><stop offset="100%" stop-color="#0072BC"/></linearGradient></defs><path d="M2 13V3h3.1l2.4 6.1L9.9 3H13v10h-2.5V6.8L8.1 13H6.9L4.5 6.8V13H2zm13.4 0V3h2.5v6.4L21.8 3h2.4v10h-2.5V6.6L17.8 13h-2.4zm11.2 0V7.2h7.6c-.4 1.6-1.8 2.6-3.7 2.6h-1.4V13h-2.5z" fill="#4DB45E"/><path d="M26.6 3h11.3c2.4 0 4.3 1.4 4.7 3.6H30.3c-1.8 0-3.3-1.4-3.7-3.6z" fill="url(#cpMirG)"/></svg>';
+  var PS_VISA = '<svg viewBox="0 0 44 16"><path d="M17.5 13h-2.7l1.7-10h2.7l-1.7 10zm-4.5-10l-2.6 6.9-.3-1.5-.9-4.5c-.2-.6-.7-.9-1.4-.9H3.5l-.1.4c1 .2 2.1.6 2.8 1l2.3 8.6h2.8L15.8 3h-2.8zm21.1 10h2.5L34.4 3h-2.2c-.6 0-1.1.3-1.3.9L26.8 13h2.8l.6-1.5h3.4l.5 1.5zm-3-3.6l1.4-3.8.8 3.8h-2.2zM27.3 5.4l.4-2.1c-.8-.3-1.8-.5-2.9-.5-2.9 0-4.9 1.5-4.9 3.6 0 1.6 1.4 2.4 2.5 3 1.1.5 1.5.9 1.5 1.4 0 .7-.9 1.1-1.7 1.1-1.2 0-1.9-.2-2.9-.6l-.4-.2-.4 2.2c.8.4 2 .6 3.3.6 3.1 0 5.1-1.5 5.1-3.7 0-1.2-.8-2.2-2.4-3-1-.5-1.6-.8-1.6-1.3 0-.5.5-.9 1.6-.9.9 0 1.6.2 2.1.4l.7.2z" fill="#1434CB"/></svg>';
+  var PS_MC = '<svg viewBox="0 0 32 20"><circle cx="11.5" cy="10" r="7.5" fill="#EB001B"/><circle cx="20.5" cy="10" r="7.5" fill="#F79E1B"/><path d="M16 4.1a7.5 7.5 0 0 0 0 11.8 7.5 7.5 0 0 0 0-11.8z" fill="#FF5F00"/></svg>';
+  var IC_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+  var IC_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+  var IC_CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+
+  var cpTimer = null;
+
+  function showCpDone(current, total) {
+    if (cpTimer) { clearTimeout(cpTimer); cpTimer = null; }
+    transaction.innerHTML = '<section class="bank" aria-labelledby="bank-title"><h1 id="bank-title" class="sr-only">Оплата прошла</h1>' +
+      '<div class="ro-cp-wrap"><div class="ro-cp-done">' +
+        '<div class="ro-cp-ok-ring"><div class="ro-cp-ok">' + IC_CHK + '</div></div>' +
+        '<h3>Оплата прошла</h3>' +
+        '<p>Списано ' + total + '</p>' +
+        '<div class="ro-cp-done-pill">Заказ ' + current.id + ' оплачен</div>' +
+      '</div></div></section>';
+    cpTimer = setTimeout(function() {
+      cpTimer = null;
+      if (bankView && bankView.id === current.id) finishBank(current, 'ok');
+    }, 1300);
+  }
+
+  function armSbpAutoPay(current, total, snapView) {
+    if (cpTimer) { clearTimeout(cpTimer); cpTimer = null; }
+    cpTimer = setTimeout(function() {
+      cpTimer = null;
+      if (bankView === snapView) showCpDone(current, total);
+    }, 2600);
+  }
+
+  if (typeof renderBank === 'function') {
+    renderBank = function(current) {
+      if (cpTimer) { clearTimeout(cpTimer); cpTimer = null; }
+      var total = rub(current.due || current.subtotal + current.quote.cost);
+      var mobile = transaction.getBoundingClientRect().width <= 760;
+      var method = bankView.method;
+      var selBank = (bankView.step === 'app' && bankView.app) ? bankView.app : '';
+      var body = '';
+
+      if (method === 'card') {
+        var ccN = bankView.ccNum || '';
+        var ccE = bankView.ccExp || '';
+        var ccC = bankView.ccCvc || '';
+        var ccErr = bankView.ccErr || {};
+        var d0 = ccN.replace(/\D/g, '').charAt(0);
+        body =
+          '<div class="ro-cp-hd">' +
+            '<button type="button" class="ro-cp-back" data-cp-back="1">' + IC_BACK + '<span>Назад</span></button>' +
+          '</div>' +
+          '<form class="ro-cp-form" id="ro-cp-card-form" novalidate>' +
+            '<div class="ro-cp-cardbox">' +
+              '<div class="ro-cp-cardbox-top">' +
+                '<span class="ro-cp-sum">' + total + '</span>' +
+                '<div class="ro-cp-badges">' +
+                  '<span class="ro-cp-ps' + (d0 === '2' ? ' is-on' : '') + '" aria-label="МИР">' + PS_MIR + '</span>' +
+                  '<span class="ro-cp-ps' + (d0 === '4' ? ' is-on' : '') + '" aria-label="Visa">' + PS_VISA + '</span>' +
+                  '<span class="ro-cp-ps' + (d0 === '5' ? ' is-on' : '') + '" aria-label="Mastercard">' + PS_MC + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ro-cp-fields">' +
+                '<label class="ro-cp-fl"><span>Номер карты</span><input type="text" id="ro-cp-num" class="ro-cp-in' + (ccErr.num ? ' is-err' : '') + '" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" value="' + ccN + '">' + (ccErr.num ? '<em class="ro-cp-err">' + ccErr.num + '</em>' : '') + '</label>' +
+                '<div class="ro-cp-row">' +
+                  '<label class="ro-cp-fl"><span>Срок действия</span><input type="text" id="ro-cp-exp" class="ro-cp-in' + (ccErr.exp ? ' is-err' : '') + '" inputmode="numeric" autocomplete="cc-exp" maxlength="7" placeholder="ММ / ГГ" value="' + ccE + '">' + (ccErr.exp ? '<em class="ro-cp-err">' + ccErr.exp + '</em>' : '') + '</label>' +
+                  '<label class="ro-cp-fl"><span>CVC</span><input type="password" id="ro-cp-cvc" class="ro-cp-in' + (ccErr.cvc ? ' is-err' : '') + '" inputmode="numeric" autocomplete="cc-csc" maxlength="3" placeholder="•••" value="' + ccC + '">' + (ccErr.cvc ? '<em class="ro-cp-err">' + ccErr.cvc + '</em>' : '') + '</label>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="submit" class="ro-cp-go">Оплатить ' + total + '</button>' +
+          '</form>';
+      } else if (mobile && !selBank) {
+        body =
+          '<div class="ro-cp-hd">' +
+            '<button type="button" class="ro-cp-back" data-cp-back="1">' + IC_BACK + '<span>Назад</span></button>' +
+          '</div>' +
+          '<div class="ro-cp-bhd"><div><b>Оплата через СБП</b><span>' + total + '</span></div></div>' +
+          '<h2 class="ro-cp-bh4">Выберите банк</h2>' +
+          '<div class="ro-cp-blist">' +
+            ['СберБанк', 'Т-Банк', 'Альфа-Банк', 'ВТБ', 'Другой банк'].map(function(bn) {
+              return '<button type="button" data-bank-app="' + bn + '"><span class="ro-cp-bsvg" aria-hidden="true">' + (BANK_SVGS[bn] || '') + '</span><span>' + bn + '</span>' + IC_NEXT + '</button>';
+            }).join('') +
+          '</div>';
+      } else {
+        var backAttr = (mobile && selBank) ? 'data-bank-app="__list"' : 'data-cp-back="1"';
+        body =
+          '<div class="ro-cp-hd">' +
+            '<button type="button" class="ro-cp-back" ' + backAttr + '>' + IC_BACK + '<span>Назад</span></button>' +
+          '</div>' +
+          '<div class="ro-cp-bhd">' +
+            (selBank && BANK_SVGS[selBank] ? '<span class="ro-cp-bsvg" aria-hidden="true">' + BANK_SVGS[selBank] + '</span>' : '') +
+            '<div><b>' + (selBank || 'Оплата через СБП') + '</b><span>' + total + '</span></div>' +
+          '</div>' +
+          '<div class="ro-cp-qrbox">' +
+            qrSvg() +
+            '<p>Отсканируйте QR-код камерой телефона или подтвердите оплату в приложении банка</p>' +
+            '<div class="ro-cp-wait"><span class="ro-cp-spin" aria-hidden="true"></span><span>Ждём подтверждение оплаты…</span></div>' +
+          '</div>';
+      }
+
+      transaction.innerHTML = '<section class="bank" aria-labelledby="bank-title">' +
+        '<h1 id="bank-title" class="sr-only" tabindex="-1">Оплата заказа</h1>' +
+        '<div class="ro-cp-wrap">' + body + '</div></section>';
+
+      var backPayBtn = transaction.querySelector('[data-cp-back="1"]');
+      if (backPayBtn) {
+        backPayBtn.addEventListener('click', function() {
+          if (cpTimer) { clearTimeout(cpTimer); cpTimer = null; }
+          bankView = null;
+          paymentView = current.id;
+          renderOrder();
+        });
+      }
+
+      if (method === 'card') {
+        var form = document.getElementById('ro-cp-card-form');
+        var nEl = document.getElementById('ro-cp-num');
+        var eEl = document.getElementById('ro-cp-exp');
+        var cEl = document.getElementById('ro-cp-cvc');
+        if (nEl) nEl.addEventListener('input', function() {
+          var dg = nEl.value.replace(/\D/g, '').slice(0, 16);
+          nEl.value = dg.replace(/(.{4})/g, '$1 ').trim();
+          bankView.ccNum = nEl.value;
+          nEl.classList.remove('is-err');
+          var ps = form.querySelectorAll('.ro-cp-ps');
+          var d = dg.charAt(0);
+          if (ps.length === 3) {
+            ps[0].classList.toggle('is-on', d === '2');
+            ps[1].classList.toggle('is-on', d === '4');
+            ps[2].classList.toggle('is-on', d === '5');
+          }
+        });
+        if (eEl) eEl.addEventListener('input', function() {
+          var dg = eEl.value.replace(/\D/g, '').slice(0, 4);
+          eEl.value = dg.length > 2 ? (dg.slice(0, 2) + ' / ' + dg.slice(2)) : dg;
+          bankView.ccExp = eEl.value;
+          eEl.classList.remove('is-err');
+        });
+        if (cEl) cEl.addEventListener('input', function() {
+          cEl.value = cEl.value.replace(/\D/g, '').slice(0, 3);
+          bankView.ccCvc = cEl.value;
+          cEl.classList.remove('is-err');
+        });
+        if (form) form.addEventListener('submit', function(ev) {
+          ev.preventDefault();
+          var numV = (nEl ? nEl.value : '').replace(/\D/g, '');
+          var expV = (eEl ? eEl.value : '').replace(/\D/g, '');
+          var cvcV = (cEl ? cEl.value : '').replace(/\D/g, '');
+          var errs = {};
+          if (numV.length < 16) errs.num = 'Введите 16 цифр номера карты';
+          if (expV.length < 4) errs.exp = 'Укажите ММ / ГГ';
+          else {
+            var mm = parseInt(expV.slice(0, 2), 10), yy = parseInt(expV.slice(2, 4), 10);
+            var now = new Date(), curY = now.getFullYear() % 100, curM = now.getMonth() + 1;
+            if (mm < 1 || mm > 12) errs.exp = 'Месяц от 01 до 12';
+            else if (yy < curY || (yy === curY && mm < curM)) errs.exp = 'Карта просрочена';
+          }
+          if (cvcV.length < 3) errs.cvc = '3 цифры на обороте';
+          if (errs.num || errs.exp || errs.cvc) {
+            bankView.ccErr = errs;
+            renderBank(current);
+            return;
+          }
+          bankView.ccErr = {};
+          showCpDone(current, total);
+        });
+      } else if (!mobile || selBank) {
+        armSbpAutoPay(current, total, bankView);
+      }
+    };
+  }
+
+  /* Promote .ro-w3-dpacts to direct child of .cart-row.ro-w3-dprow on mobile so grid-area: acts sits cleanly inline with grid-area: buy */
+  function alignDpCartRow() {
+    if (window.innerWidth > 700) return;
+    document.querySelectorAll('#transaction .cart-row.ro-w3-dprow').forEach(function(row) {
+      var acts = row.querySelector('.ro-w3-dpacts');
+      var buy = row.querySelector('.cart-row-buy');
+      if (acts && buy && acts.parentElement !== row) {
+        var ex = acts.querySelector('.ro-w3-dpex');
+        if (ex && /посмотреть пример/i.test(ex.textContent || '')) ex.textContent = 'Пример';
+        row.insertBefore(acts, buy);
+      }
+    });
+  }
+  var dpRaf = 0;
+  var dpMo = new MutationObserver(function() {
+    if (dpRaf) return;
+    dpRaf = requestAnimationFrame(function() { dpRaf = 0; alignDpCartRow(); });
+  });
+  var txEl = document.getElementById('transaction');
+  if (txEl) { dpMo.observe(txEl, { childList: true, subtree: true }); alignDpCartRow(); }
+  window.addEventListener('resize', function() { alignDpCartRow(); });
+})();
+<%/script>
+<!-- RO-CP-MVP2-END -->
+<!-- RO-MVP2-P2-SHOP-START -->
+<style id="ro-mvp2-p2-shop-css">
+/* 1. Compact mobile dropdown menu (.mmenu) */
+.mmenu {
+  padding: 6px 14px 10px !important;
+  border-radius: 0 0 8px 8px !important;
+}
+.mmenu .nv {
+  min-height: 44px !important;
+  margin: 1px 0 !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+/* 2. Cart stepper: NO double thick teal focus outline, clean 1px focus-within + 16px iOS-safe input */
+.shop #transaction .cart-stepper {
+  transition: border-color .15s ease;
+}
+.shop #transaction .cart-stepper:focus-within {
+  border-color: #19CBD8 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.shop #transaction .cart-stepper input,
+.shop #transaction .cart-stepper input:focus,
+.shop #transaction .cart-stepper input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 16px !important;
+}
+@media (max-width: 700px) {
+  .shop #transaction input,
+  .shop #transaction textarea {
+    font-size: 16px !important;
+    scroll-margin-bottom: 160px !important;
+  }
+}
+
+/* 3. Compact Catalog AI Hero Banner + RemOnLine style for "Недавно смотрели / Все N" */
+#overview .assistant-hero {
+  padding: 20px 24px !important;
+  gap: 20px !important;
+  border-radius: 8px !important;
+  margin-bottom: 20px !important;
+}
+#overview .assistant-hero .assistant-hero-copy h2,
+#overview #assistant-title {
+  font-size: 24px !important;
+  line-height: 30px !important;
+  margin: 0 0 8px !important;
+}
+#overview .assistant-hero .assistant-hero-copy p {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  margin: 0 0 12px !important;
+}
+#overview .assistant-hero .assistant-points {
+  gap: 6px !important;
+  margin: 0 0 14px !important;
+}
+#overview .assistant-hero .assistant-points li {
+  font-size: 13.5px !important;
+  line-height: 19px !important;
+}
+@media (max-width: 760px) {
+  #overview .assistant-hero,
+  .shop .assistant-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 14px 16px 16px !important;
+    gap: 10px !important;
+    margin-bottom: 14px !important;
+  }
+  #overview .assistant-hero .assistant-hero-copy,
+  .shop .assistant-hero .assistant-hero-copy {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+  #overview .assistant-hero .assistant-hero-copy h2,
+  #overview #assistant-title {
+    font-size: 19px !important;
+    line-height: 24px !important;
+    margin: 0 0 6px !important;
+  }
+  #overview .assistant-hero .assistant-hero-copy p {
+    font-size: 13px !important;
+    line-height: 18px !important;
+    margin: 0 0 10px !important;
+  }
+  #overview .assistant-hero .assistant-points {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+  }
+  #overview .assistant-hero .assistant-points li {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    font: 500 13.5px/18px Manrope, system-ui, sans-serif !important;
+    color: #152A4B !important;
+    margin: 0 !important;
+  }
+  #overview .assistant-hero .assistant-points li > span,
+  #overview .assistant-hero .assistant-points li > svg {
+    flex: none !important;
+    margin-top: 1px !important;
+  }
+  #overview .assistant-hero .button,
+  #overview .assistant-hero a.button {
+    min-height: 40px !important;
+    height: 40px !important;
+    font-size: 14px !important;
+  }
+  /* Hide oversized legacy vertical mockup on narrow phones so real catalog categories/products appear immediately */
+  #overview .assistant-hero .assistant-hero-media,
+  #overview .assistant-hero img {
+    display: none !important;
+  }
+}
+
+/* "Недавно смотрели / Все N" in RemOnLine style */
+#overview #recent-section .recent-all {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 14px !important;
+  border: 1px solid #DCE4E2 !important;
+  border-radius: 6px !important;
+  background: #FFFFFF !important;
+  color: #152A4B !important;
+  font: 500 13.5px/18px Manrope, system-ui, sans-serif !important;
+  box-shadow: none !important;
+}
+#overview #recent-section .recent-all:hover {
+  border-color: #19CBD8 !important;
+  background: #F2FBFC !important;
+  color: #006B79 !important;
+}
+
+/* 4. Filter drawer "Показать N" footer: opaque white background + soft shadow so scrolled rows never bleed behind */
+.shop .filters-footer,
+.shop .filter-actions,
+.shop .catalog-filters-foot,
+.shop .drawer-foot {
+  background: #FFFFFF !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 12 !important;
+  border-top: 1px solid #EEF2F5 !important;
+  box-shadow: 0 -6px 18px rgba(21, 42, 75, .08) !important;
+}
+</style>
+<script id="ro-mvp2-p2-shop-js">
+(function() {
+  if (window.__roMvp2P2Shop) return;
+  window.__roMvp2P2Shop = 1;
+  /* Note: Do NOT scrollIntoView on .cart-stepper input — iOS handles native caret visibility;
+     forced center scroll pushed stepper under fixed header. */
+})();
+<%/script>
+<!-- RO-MVP2-P2-SHOP-END -->
 </body>
 </html>
 </script>
@@ -35588,7 +36459,7 @@ html body #ui#ui.dev-m section.sheet>.sh:not(#z1):not(#z2):not(#z3):not(#z4):not
   fitBusy=1;var keep=sv.style.overflow;sv.style.transform='';sv.style.transformOrigin='';
   var L=[].slice.call(sv.querySelectorAll('line[stroke="#152A4B"],polygon')).filter(function(x){var r=x.getBoundingClientRect();return r.width||r.height});
   if(!L.length){fitBusy=0;return}var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;L.forEach(function(x){var r=x.getBoundingClientRect();x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});
-  var R=sv.getBoundingClientRect(),P=pl.getBoundingClientRect(),top=P.top+8,bot=Math.min(P.bottom,shTop)-8,lft=P.left+8,rgt=P.right-8;var free=shTop>=P.bottom-8;if(free){var lg=ui.querySelector('.ctr .scale'),lb=lg&&lg.offsetParent?lg.getBoundingClientRect().top:P.bottom;top=P.top+16;bot=Math.min(P.bottom,lb)-16;lft=P.left+16;rgt=P.right-16}
+  var R=sv.getBoundingClientRect(),P=pl.getBoundingClientRect(),top=P.top+28,bot=Math.min(P.bottom,shTop)-28,lft=P.left+64,rgt=P.right-64;var free=shTop>=P.bottom-8;if(free){var lg=ui.querySelector('.ctr .scale'),lb=lg&&lg.offsetParent?lg.getBoundingClientRect().top:P.bottom;top=P.top+44;bot=Math.min(P.bottom,lb)-44;lft=P.left+82;rgt=P.right-82}
   var k=Math.min((bot-top)/(y1-y0),(rgt-lft)/(x1-x0),free?1.95:1.8);sv.dataset.w10b=bKey;if(free&&k<=1.02){fitBusy=0;sv.dataset.w10f='';return}if(!(k>0)){fitBusy=0;return}
   var tx=(lft+rgt)/2-R.left-k*((x0+x1)/2-R.left),ty=(top+bot)/2-R.top-k*((y0+y1)/2-R.top);
   sv.style.transformOrigin='0 0';sv.style.transform='translate('+Math.round(tx)+'px,'+Math.round(ty)+'px) scale('+k.toFixed(3)+')';sv.style.overflow=keep||'visible';sv.dataset.w10f=sv.style.transform}catch(e){console.error(e)}fitBusy=0}
@@ -45292,6 +46163,393 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
 })();
 <%/script>
 <!-- RO-PF-W1-END -->
+<!-- RO-MVP2-CTOR-START -->
+<style id="ro-mvp2-ctor-css">
+/* 1. Compact mobile Constructor top bars (save ~30px vertical space for Estimate & 3D) */
+@media (max-width: 700px) {
+  html body #ui#ui.dev-m .objbar:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    padding: 4px 10px !important;
+    gap: 6px !important;
+    min-height: 40px !important;
+  }
+  html body #ui#ui.dev-m .stages:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    padding: 2px 10px 6px !important;
+    min-height: 36px !important;
+  }
+  html body #ui#ui.dev-m .stages > button:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+
+  /* 2. Clean mobile Estimate: ZERO blue/teal gap above .est-foot, breathing room for tabs, ultra-clean centered 44px footer */
+  html body #ui#ui.ro-w5-est .ed .ctr:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40),
+  html body #ui#ui.ro-w5-est .ed .ctr:has(>.est-foot):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    padding: 8px 8px 0 !important;
+    gap: 0 !important;
+  }
+  html body #ui#ui.ro-w5-est .ed .ctr > :not(.estimate-list):not(.est-foot):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    margin-bottom: 8px !important;
+  }
+  html body #ui#ui.ro-w5-est .ed .ctr > .estimate-list:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  html body #ui#ui.ro-w5-est .ed .ctr > .est-foot:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 8 !important;
+    margin: 0 -8px !important;
+    width: calc(100% + 16px) !important;
+    max-width: none !important;
+    padding: 0 12px !important;
+    min-height: 46px !important;
+    height: 46px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    border-top: 1px solid #E1E8EC !important;
+    border-radius: 0 !important;
+    box-shadow: 0 -6px 16px rgba(21, 42, 75, .07) !important;
+    box-sizing: border-box !important;
+  }
+  html body #ui#ui.ro-w5-est .ed .ctr > .est-foot .est-foot-s:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 0 1 auto !important;
+  }
+  html body #ui#ui.ro-w5-est .ed .ctr > .est-foot .est-foot-s .sm:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    display: none !important;
+  }
+  html body #ui#ui.ro-w5-est .ed .ctr > .est-foot .est-foot-s .big:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+  }
+  html body #ui#ui.ro-w5-est .ed .ctr > .est-foot > .btn:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40),
+  html body #ui#ui.ro-w5-est .ed .ctr > .est-foot [data-act="e-cart"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40),
+  html body #ui#ui.ro-w5-est .ed .ctr > .est-foot [data-act="e-cartgo"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    margin: 0 !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 16px !important;
+    font-size: 13.5px !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+  }
+  /* Design Project inside Estimate: remove broken short bottom line & keep full uniform width */
+  html body #ui#ui.ro-w5-est .ro-w5-comp > .ro-w3-dpestimate:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    border-bottom: 0 !important;
+    width: 100% !important;
+  }
+  html body #ui#ui.ro-w5-est .ro-w5-comp > .ro-w3-dpestimate::after:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    display: none !important;
+  }
+  html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpestimate > .ro-w3-dpdescription:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8px 12px 10px !important;
+    border-bottom: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 3. PIXEL-IDENTICAL mobile sheet headers (На плане / Настройки == ИИ-помощник: y=72, h=48, x=36x36 at right:10, identical shadow) */
+  html body #ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    padding-top: 0 !important;
+  }
+  html body #ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    min-height: 48px !important;
+    height: 48px !important;
+    padding: 0 10px 0 14px !important;
+    margin: 0 -12px 4px !important;
+    width: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: #FFFFFF !important;
+    border-bottom: 0 !important;
+    box-shadow: 0 1px 0 #E3E6EA, 0 6px 16px rgba(21, 42, 75, .06) !important;
+    box-sizing: border-box !important;
+  }
+  html body #ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > h3:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    margin: 0 !important;
+    font: 600 15px/20px Manrope, system-ui, sans-serif !important;
+    color: #152A4B !important;
+  }
+  html body #ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > button[data-act="sheet-x"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #566273 !important;
+  }
+  html body #ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > button[data-act="sheet-x"] svg:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  /* 4. Wall/Floor cover settings: trim extra 24px vertical gaps so "Убрать покрытие" fits fully without scroll */
+  html body #ui#ui.dev-m section.sheet .pcard.cv:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    padding: 6px 10px !important;
+    gap: 4px !important;
+    margin-bottom: 4px !important;
+  }
+  html body #ui#ui.dev-m section.sheet .ro-w11-card:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    padding: 6px 10px !important;
+    gap: 4px !important;
+    margin: 0 0 4px !important;
+  }
+  html body #ui#ui.dev-m section.sheet .ro-w11-fold:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    margin: 2px 0 !important;
+  }
+  html body #ui#ui.dev-m section.sheet .ro-w11-fold > button:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    min-height: 34px !important;
+    padding: 4px 10px !important;
+  }
+  html body #ui#ui.dev-m section.sheet .ro-w11-red:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    width: auto !important;
+    margin: 2px 0 12px !important;
+    min-height: 34px !important;
+  }
+}
+</style>
+<!-- RO-MVP2-CTOR-END -->
+<!-- RO-MVP2-P2-CTOR-START -->
+<style id="ro-mvp2-p2-ctor-css">
+/* 1. Compact mobile dropdown menu inside constructor */
+.mmenu {
+  padding: 6px 14px 10px !important;
+  border-radius: 0 0 8px 8px !important;
+}
+.mmenu .nv {
+  min-height: 44px !important;
+  margin: 1px 0 !important;
+}
+
+/* 2. Mobile cover settings spacing rhythm + safe bottom clearance so "Убрать покрытие" is never hidden behind bottom tab bar */
+@media (max-width: 700px) {
+  html body #ui .pcard.cv {
+    gap: 8px !important;
+    padding: 10px 12px !important;
+  }
+  html body #ui .pcard.cv .ro-cvd-b {
+    gap: 8px !important;
+    padding: 2px 0 !important;
+  }
+  html body #ui .pcard.cv .ro-cvd-b .ro-cvd-x {
+    min-height: 34px !important;
+    height: 34px !important;
+    margin-top: 0 !important;
+    font-size: 14.5px !important;
+    line-height: 20px !important;
+  }
+  html body #ui section.sheet .body,
+  html body #ui section.sheet .sh-b {
+    gap: 8px !important;
+    padding-bottom: 20px !important;
+  }
+  /* "Всё для поклейки" (.ro-tk): crisp vertical centering & compact padding so more 3D room is visible above */
+  html body #ui .ro-tk {
+    display: grid !important;
+    grid-template-columns: 22px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 11px !important;
+  }
+  html body #ui .ro-tk .ro-tkt {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    line-height: 18px !important;
+  }
+  html body #ui .ro-tk .ro-tkt b {
+    font: 600 13.5px/18px Manrope, system-ui, sans-serif !important;
+    margin: 0 !important;
+  }
+  html body #ui .ro-tk .ro-tkt span {
+    font: 400 12px/16px Manrope, system-ui, sans-serif !important;
+    color: #566273 !important;
+    margin: 0 !important;
+  }
+  html body #ui .ro-tk .ro-tkp {
+    font: 600 13.5px/18px Manrope, system-ui, sans-serif !important;
+    align-self: center !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* 3. Softer RemOnLine design for Extra Materials section headers (.ro-pm15-g) matching Запас материала */
+html body #ui .ro-pm15-res {
+  border: 1px solid #DCE4E2 !important;
+  border-radius: 8px !important;
+  padding: 11px 12px !important;
+  background: #FFFFFF !important;
+}
+html body #ui .ro-pm15-g {
+  height: 34px !important;
+  margin: 12px 0 6px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #F4F7F8 !important;
+}
+html body #ui .ro-pm15-g b {
+  font: 600 13.5px/18px Manrope, system-ui, sans-serif !important;
+  color: #152A4B !important;
+}
+
+/* 4. Filter sheet footer ("Показать N"): SOLID opaque white background (.fsheet-a) + soft top shadow, matching 12px sheet padding */
+html body #ui .fsheet-a,
+html body #ui .flt-foot,
+html body #ui .fp-foot,
+html body #ui .fpop .acts,
+html body #ui .fpop .foot,
+html body #ui .sh-foot,
+html body #ui .sheet-foot,
+html body #ui .sheet > .foot,
+html body #ui .sheet .flt-actions {
+  background: #FFFFFF !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 25 !important;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  margin: 0 -12px -12px !important;
+  border-top: 1px solid #EEF2F5 !important;
+  box-shadow: 0 -8px 20px rgba(21, 42, 75, .09) !important;
+}
+
+/* 5. Empty estimate AI button */
+html body #ui .ro-mvp2-est-ai {
+  margin-top: 8px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid #DCE4E2;
+  background: #FFFFFF;
+  color: #152A4B;
+  font: 600 14px/20px Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+html body #ui .ro-mvp2-est-ai:hover {
+  border-color: #19CBD8;
+  background: #F2FBFC;
+  color: #006B79;
+}
+
+/* 5. iPhone-safe Reserve Material input (#ro-pm15-rin) — prevent layout-jump focus loss */
+html body #ui#ui.dev-m:not(.dev-t) section.sheet.ro-pm15-on.ro-pm15-keyboard:not(#z1):not(#z2) {
+  position: fixed !important;
+  top: 72px !important;
+  bottom: 0 !important;
+  height: auto !important;
+}
+html body #ui .ro-pm15-ri input,
+html body #ui #ro-pm15-rin {
+  font-size: 16px !important;
+  touch-action: manipulation !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+html body #ui .ro-pm15-ri:focus-within {
+  border-color: #19CBD8 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html body #ui .ro-pm15-ri input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+</style>
+<script id="ro-mvp2-p2-ctor-js">
+(function() {
+  if (window.__roMvp2P2Ctor) return;
+  window.__roMvp2P2Ctor = 1;
+
+  /* 1. Two-finger pinch-zoom for 3D room SVG on mobile (works on Finish / Preview / Plan / Furniture) */
+  var z3 = 1, p0 = 0, zStart = 1, lastTap = 0;
+  function get3dSvg() {
+    var E = window.S && S.E;
+    if (!E || E.view !== '3d') return null;
+    return document.querySelector('#ui .ctr .plan svg');
+  }
+  function dist(t) {
+    var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  document.addEventListener('touchstart', function(e) {
+    var sv = get3dSvg();
+    if (!sv || !e.target.closest || !e.target.closest('.ctr .plan')) return;
+    if (e.touches.length === 2) {
+      p0 = dist(e.touches);
+      zStart = z3;
+      e.preventDefault();
+    } else if (e.touches.length === 1) {
+      var now = Date.now();
+      if (now - lastTap < 280 && z3 !== 1) {
+        z3 = 1;
+        sv.style.transform = '';
+        sv.style.transformOrigin = '';
+      }
+      lastTap = now;
+    }
+  }, { passive: false });
+  document.addEventListener('touchmove', function(e) {
+    if (e.touches.length !== 2 || !p0) return;
+    var sv = get3dSvg();
+    if (!sv) return;
+    e.preventDefault();
+    z3 = Math.max(0.85, Math.min(2.4, zStart * (dist(e.touches) / p0)));
+    sv.style.transformOrigin = '50% 50%';
+    sv.style.transform = 'scale(' + z3.toFixed(3) + ')';
+  }, { passive: false });
+  document.addEventListener('touchend', function(e) {
+    if (e.touches.length < 2) p0 = 0;
+  }, { passive: true });
+
+  /* 2. Empty Estimate: add secondary "Подобрать с ИИ-помощником" button */
+  function enhanceEmptyEst() {
+    var empty = document.querySelector('#ui .ctr .empty');
+    if (!empty || empty.querySelector('.ro-mvp2-est-ai')) return;
+    if ((empty.textContent || '').indexOf('В смете пока нет материалов') < 0) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ro-mvp2-est-ai';
+    b.textContent = 'Подобрать с ИИ-помощником';
+    b.addEventListener('click', function() {
+      var aiBtn = document.querySelector('#ui [data-act="tab-ai"], #ui button[data-sh="ai"], #ui .mb button:last-child');
+      if (aiBtn) aiBtn.click();
+    });
+    empty.appendChild(b);
+  }
+  var rafEst = 0;
+  var mo = new MutationObserver(function() {
+    if (rafEst) return;
+    rafEst = requestAnimationFrame(function() { rafEst = 0; enhanceEmptyEst(); });
+  });
+  if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+})();
+<%/script>
+<!-- RO-MVP2-P2-CTOR-END -->
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
@@ -50947,6 +52205,56 @@ html body #ui header .util .ro-utl:not(#z1):not(#z2){display:inline!important}
 }
 }
 </style>
+<!-- RO-MVP2-SHELL-START -->
+<script id="ro-mvp2-shell-nav">
+(function() {
+  if (window.__roMvp2NavInit) return;
+  window.__roMvp2NavInit = 1;
+
+  function applyToDoc(doc, target) {
+    if (!doc) return;
+    var links = doc.querySelectorAll('header nav a, header nav button, .hd nav a, .hd nav button, .site-header nav a');
+    links.forEach(function(a) {
+      var txt = (a.textContent || '').trim().toLowerCase();
+      var href = (a.getAttribute('href') || '').toLowerCase();
+      var to = (a.getAttribute('data-to') || a.getAttribute('data-nav') || '').toLowerCase();
+      var isHome = txt === 'главная' || to === 'home' || to === '/';
+      var isCat = txt.indexOf('каталог') >= 0 || to === '/catalog';
+      var isDes = txt.indexOf('готовые интерьеры') >= 0 || href.indexOf('design') >= 0;
+      var isCtor = txt.indexOf('создать свой интерьер') >= 0 || to === '/ctor' || href.indexOf('ctor') >= 0;
+      if (!(isHome || isCat || isDes || isCtor)) return;
+      var on = (target === 'home' && isHome) ||
+               (target === 'catalog' && isCat) ||
+               (target === 'designs' && isDes) ||
+               (target === 'ctor' && isCtor);
+      a.classList.toggle('is-active', on);
+      a.classList.toggle('active', on);
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  function syncTopNav() {
+    var h = (location.hash || '').toLowerCase();
+    var target = 'home';
+    if (h.indexOf('design') >= 0) target = 'designs';
+    else if (h.indexOf('ctor') >= 0 || h.indexOf('object') >= 0 || h.indexOf('studio') >= 0) target = 'ctor';
+    else if (h.indexOf('catalog') >= 0 || h.indexOf('product') >= 0) target = 'catalog';
+    else if (h.indexOf('cart') >= 0 || h.indexOf('order') >= 0 || h.indexOf('checkout') >= 0 || h.indexOf('account') >= 0) target = 'none';
+
+    applyToDoc(document, target);
+    document.querySelectorAll('iframe').forEach(function(fr) {
+      try { if (fr.contentDocument) applyToDoc(fr.contentDocument, target); } catch (_) {}
+    });
+  }
+
+  window.addEventListener('hashchange', function() { setTimeout(syncTopNav, 60); setTimeout(syncTopNav, 350); });
+  window.addEventListener('load', function() { setTimeout(syncTopNav, 150); setTimeout(syncTopNav, 600); });
+  setTimeout(syncTopNav, 250);
+})();
+</script>
+<!-- RO-MVP2-SHELL-END -->
 </body>
 </html>
 </script>
