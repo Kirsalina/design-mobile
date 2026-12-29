@@ -22918,7 +22918,24 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
   .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dp-cart {
     grid-area: schema !important;
     grid-column: 1 / -1 !important;
+    margin-top: 2px !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px 14px !important;
     margin-top: 4px !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .cart-row-buy {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    min-height: 0 !important;
+    justify-content: flex-end !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .cart-row-total {
+    min-block-size: 0 !important;
+    line-height: 20px !important;
   }
   html body.shop #transaction#transaction .cart-row > label.cart-check,
   html.shop body #transaction#transaction .cart-row > label.cart-check,
@@ -46065,89 +46082,90 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
 <!-- RO-PF-W1-END -->
 <!-- RO-MVP2-CTOR-START -->
 <style id="ro-mvp2-ctor-css">
-/* 1. Compact mobile Estimate (<= 700px): keep native #EEF5F6 surface & exact widths, tighten vertical rhythm so 3+ items fit */
+/* 1. Compact mobile Estimate (<= 700px): beat legacy :not(#z32) rules cleanly with Z40 specificity */
 @media (max-width: 700px) {
-  html body #ui.ro-w5-est .ed .ctr {
+  html body #ui#ui.ro-w5-est .ed .ctr:has(>.est-foot):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     padding: 6px 6px 0 !important;
-    gap: 6px !important;
+    gap: 0 !important;
   }
-  html body #ui .ed .ctr > .tb.estimate-toolbar {
+  html body #ui#ui.ro-w5-est .ed .ctr > .tb.estimate-toolbar:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     min-height: 34px !important;
     height: 34px !important;
     padding: 0 2px !important;
+    margin-bottom: 6px !important;
     gap: 4px !important;
   }
-  html body #ui .ed .ctr > .tb.estimate-toolbar .icb {
+  html body #ui#ui.ro-w5-est .ed .ctr > .tb.estimate-toolbar .icb:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     width: 32px !important;
     height: 32px !important;
     min-height: 32px !important;
   }
-  html body #ui.ro-w5-est .ed .ctr > .tb.estimate-toolbar button:not(.icb) {
+  html body #ui#ui.ro-w5-est .ed .ctr > .tb.estimate-toolbar button:not(.icb):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     height: 30px !important;
     min-height: 30px !important;
     padding: 0 10px !important;
     font-size: 12.5px !important;
   }
-  /* Filter tabs (Все / Стены / Пол / Потолок) */
-  html body #ui.ro-w5-est .estimate-tabs,
-  html body #ui.ro-w5-est .etabs {
+  html body #ui#ui.ro-w5-est :is(.estimate-tabs, .etabs):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     min-height: 34px !important;
-    margin: 0 !important;
+    margin: 0 0 6px !important;
   }
-  html body #ui.ro-w5-est :is(.estimate-tabs, .etabs) > button {
+  html body #ui#ui.ro-w5-est :is(.estimate-tabs, .etabs) > button:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     height: 34px !important;
     min-height: 34px !important;
     padding: 0 10px !important;
     font-size: 13px !important;
   }
-  /* Compact "Состав сметы" card & group headers */
-  html body #ui.ro-w5-est .estimate-list {
+  /* ZERO blue/teal gap above .est-foot */
+  html body #ui#ui.ro-w5-est .ed .ctr:has(>.est-foot) > .estimate-list:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     gap: 8px !important;
-    padding-bottom: 8px !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 6px !important;
   }
-  html body #ui.ro-w5-est .estimate-list > .ro-w5-comp > :first-child,
-  html body #ui.ro-w5-est .estimate-group > header,
-  html body #ui.ro-w5-est .estimate-group > .gh {
+  /* Compact "Состав сметы" & group headers */
+  html body #ui#ui.ro-w5-est .estimate-list > .ro-w5-comp > :first-child:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40),
+  html body #ui#ui.ro-w5-est .estimate-group > :is(header, .gh):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     min-height: 34px !important;
     padding: 6px 10px !important;
     font-size: 14px !important;
     line-height: 20px !important;
   }
-  html body #ui.ro-w5-est .estimate-list > .ro-w5-comp > :not(:first-child) {
+  html body #ui#ui.ro-w5-est .estimate-list > .ro-w5-comp > :not(:first-child):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     min-height: 36px !important;
     padding: 5px 10px !important;
   }
-  /* Compact product rows inside Estimate */
-  html body #ui.ro-w5-est .estimate-product {
+  /* Design Project inside Estimate: full clean width matching card */
+  html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpestimate > .ro-w3-dpdescription:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8px 12px 10px !important;
+    box-sizing: border-box !important;
+  }
+  /* Compact product rows */
+  html body #ui#ui.ro-w5-est .estimate-product:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     min-height: 48px !important;
     padding: 6px 10px !important;
     gap: 8px !important;
   }
-  html body #ui.ro-w5-est .estimate-product .estimate-th,
-  html body #ui.ro-w5-est .estimate-product .ro-w5-th {
+  html body #ui#ui.ro-w5-est .estimate-product :is(.estimate-th, .ro-w5-th):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     width: 36px !important;
     height: 36px !important;
   }
-  /* Compact white bottom footer: ZERO teal/blue gap above it, perfectly centered price + button */
-  html body #ui.ro-w5-est .ed .ctr {
-    gap: 0 !important;
-  }
-  html body #ui.ro-w5-est .ed .ctr > .tb.estimate-toolbar {
-    margin-bottom: 6px !important;
-  }
-  html body #ui.ro-w5-est :is(.estimate-tabs, .etabs) {
-    margin-bottom: 6px !important;
-  }
-  html body #ui.ro-w5-est .estimate-list {
-    gap: 8px !important;
-    padding-bottom: 8px !important;
-    margin-bottom: 0 !important;
-  }
-  html body #ui .ed .ctr > .est-foot {
+  /* Compact white .est-foot: ZERO teal/blue gap above or below, perfectly vertically centered */
+  html body #ui#ui.ro-w5-est .ed .ctr > .est-foot:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 8 !important;
     margin: 0 -6px !important;
-    padding: 8px 12px !important;
-    min-height: 52px !important;
+    width: calc(100% + 12px) !important;
+    max-width: none !important;
+    padding: 6px 12px !important;
+    min-height: 48px !important;
+    height: 48px !important;
     display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 10px !important;
@@ -46155,32 +46173,35 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
     border: 0 !important;
     border-top: 1px solid #E1E8EC !important;
     border-radius: 0 !important;
-    box-shadow: 0 -6px 16px rgba(21, 42, 75, .09) !important;
+    box-shadow: 0 -6px 16px rgba(21, 42, 75, .08) !important;
     box-sizing: border-box !important;
   }
-  html body #ui .ed .ctr > .est-foot > :not(.btn) {
-    margin: 0 !important;
+  html body #ui#ui.ro-w5-est .ed .ctr > .est-foot .est-foot-s:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-self: center !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 0 1 auto !important;
   }
-  html body #ui .ed .ctr > .est-foot .big {
+  html body #ui#ui.ro-w5-est .ed .ctr > .est-foot .est-foot-s .big:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     margin: 0 !important;
     font-size: 17px !important;
     line-height: 22px !important;
   }
-  html body #ui .ed .ctr > .est-foot > .btn {
+  html body #ui#ui.ro-w5-est .ed .ctr > .est-foot > .btn:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     margin: 0 !important;
-    align-self: center !important;
-    height: 38px !important;
-    min-height: 38px !important;
-    font-size: 14px !important;
+    height: 36px !important;
+    min-height: 36px !important;
     padding: 0 16px !important;
+    font-size: 14px !important;
+    line-height: 20px !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
   }
 
-  /* 2. Unified slim header on mobile sheets (На плане / Настройки) matching ИИ-помощник (.sh), full bleed edge-to-edge */
-  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh {
+  /* 2. Unified slim header on ALL mobile sheets (На плане / Настройки / ИИ-помощник) with Z40 specificity */
+  html body #ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     min-height: 46px !important;
     height: 46px !important;
     padding: 0 12px 0 16px !important;
@@ -46194,12 +46215,12 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
     box-shadow: 0 4px 12px rgba(21, 42, 75, .06) !important;
     box-sizing: border-box !important;
   }
-  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > h3 {
+  html body #ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > h3:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     margin: 0 !important;
     font: 600 15px/20px Manrope, system-ui, sans-serif !important;
     color: #152A4B !important;
   }
-  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > button[data-act="sheet-x"] {
+  html body #ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > button[data-act="sheet-x"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     width: 34px !important;
     height: 34px !important;
     min-height: 34px !important;
@@ -46209,9 +46230,34 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
     padding: 0 !important;
     color: #566273 !important;
   }
-  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > button[data-act="sheet-x"] svg {
+  html body #ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > button[data-act="sheet-x"] svg:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     width: 18px !important;
     height: 18px !important;
+  }
+  html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-pf-hdr:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    min-height: 46px !important;
+    height: 46px !important;
+    padding: 0 12px 0 16px !important;
+    box-shadow: 0 4px 12px rgba(21, 42, 75, .06) !important;
+  }
+
+  /* 3. Wall/Floor cover settings: compact even spacing + "Убрать покрытие" (.ro-w11-red) ALWAYS visible above bottom bar */
+  html body #ui#ui.dev-m section.sheet .ro-w11-card:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+    margin: 0 0 6px !important;
+  }
+  html body #ui#ui.dev-m section.sheet .ro-w11-fold:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    margin: 6px 0 !important;
+  }
+  html body #ui#ui.dev-m section.sheet .ro-w11-fold > button:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    min-height: 38px !important;
+    padding: 6px 10px !important;
+  }
+  html body #ui#ui.dev-m section.sheet .ro-w11-red:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    margin: 6px 0 88px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
   }
 }
 </style>
