@@ -22903,77 +22903,99 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
   .shop #transaction .cart-list-head + .cart-row {
     border-top: 0 !important;
   }
-  .shop #transaction .cart-row.ro-w3-dprow {
-    grid-template-columns: 22px 64px minmax(0, 1fr) !important;
+  /* Design Project card in Cart (<= 700px): 2nd Auditor spec — single 34px baseline matching regular product stepper + price */
+  .shop #transaction .cart-row.ro-w3-dprow:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    display: grid !important;
+    grid-template-columns: 22px 64px minmax(0, 1fr) auto !important;
     grid-template-areas:
-      "pick   image  name"
-      "buy    buy    buy"
-      "schema schema schema" !important;
-    gap: 8px 10px !important;
+      "pick  image name  name"
+      ".     acts  acts  buy"
+      "panel panel panel panel" !important;
+    column-gap: 10px !important;
+    row-gap: 10px !important;
+    padding: 14px 12px !important;
   }
-  html body.shop #transaction#transaction .cart-row.ro-w3-dprow .ro-w3-dpacts,
-  html.shop body #transaction#transaction .cart-row.ro-w3-dprow .ro-w3-dpacts,
-  html .shop #transaction#transaction .cart-row.ro-w3-dprow .ro-w3-dpacts {
-    display: inline-flex !important;
+  .shop #transaction .cart-row.ro-w3-dprow > .ro-w3-dpacts:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    grid-area: acts !important;
+    display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
+    align-self: center !important;
     gap: 6px !important;
+    min-width: 0 !important;
     margin: 0 !important;
-    width: auto !important;
-    flex: 0 0 auto !important;
+    padding: 0 !important;
   }
-  html body.shop #transaction#transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex),
-  html.shop body #transaction#transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex),
-  html .shop #transaction#transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex) {
-    font: 500 12.5px/16px Manrope, system-ui, sans-serif !important;
-    min-height: 30px !important;
-    height: 30px !important;
-    padding: 0 8px !important;
+  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex):not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 9px !important;
     border-radius: 6px !important;
-    background: #FFFFFF !important;
     border: 1px solid #DCE4E2 !important;
-    color: #152A4B !important;
+    background: #F7FAFB !important;
+    color: #006B79 !important;
+    font: 600 12px/1 Manrope, system-ui, sans-serif !important;
     display: inline-flex !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 4px !important;
     white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    text-decoration: none !important;
     box-sizing: border-box !important;
+    margin: 0 !important;
     width: auto !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > .ro-w3-dptog[aria-expanded="true"]:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    border-color: #19CBD8 !important;
+    background: #EEF9FA !important;
   }
   .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex) svg {
     width: 14px !important;
     height: 14px !important;
-    color: #566273 !important;
+    color: #006B79 !important;
+    transition: transform .15s ease !important;
   }
-  .shop #transaction .cart-row.ro-w3-dprow .cart-row-buy {
-    grid-column: 1 / -1 !important;
-    margin-top: 2px !important;
-    padding-top: 0 !important;
-    min-height: 32px !important;
+  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > .ro-w3-dptog[aria-expanded="true"] svg {
+    transform: rotate(180deg) !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow > .cart-row-buy:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    grid-area: buy !important;
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px !important;
+    justify-content: flex-end !important;
+    align-self: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 34px !important;
+    border: 0 !important;
+    width: auto !important;
   }
-  .shop #transaction .cart-row.ro-w3-dprow .cart-row-total {
+  .shop #transaction .cart-row.ro-w3-dprow .cart-row-total:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
     min-block-size: 0 !important;
-    margin: 0 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
     text-align: right !important;
-    font: 700 15px/20px Manrope, system-ui, sans-serif !important;
+    font: 700 15px/1 Manrope, system-ui, sans-serif !important;
     color: #152A4B !important;
     white-space: nowrap !important;
   }
-  .shop #transaction .cart-row.ro-w3-dprow .cart-row-total.ro-w3-freep {
+  .shop #transaction .cart-row.ro-w3-dprow .cart-row-total.ro-w3-freep:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
     color: #006B79 !important;
   }
-  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dp-cart {
-    grid-area: schema !important;
-    margin-top: 4px !important;
+  .shop #transaction .cart-row.ro-w3-dprow > .ro-w3-dp-cart:not(#d1):not(#d2):not(#d3):not(#d4):not(#d5):not(#d6):not(#d7):not(#d8) {
+    grid-area: panel !important;
+    margin-top: 2px !important;
+    padding: 10px 12px !important;
+    border-radius: 6px !important;
+    background: #F7FAFB !important;
+    border: 1px solid #E1E8EC !important;
+    font-size: 12.5px !important;
+    color: #566273 !important;
   }
   html body.shop #transaction#transaction .cart-row > label.cart-check,
   html.shop body #transaction#transaction .cart-row > label.cart-check,
@@ -23271,16 +23293,16 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
     };
   }
 
-  /* Align Design Project buttons ("Что входит", "Пример") on the exact same bottom row as "Бесплатно" on mobile */
+  /* Promote .ro-w3-dpacts to direct child of .cart-row.ro-w3-dprow on mobile so grid-area: acts sits cleanly inline with grid-area: buy */
   function alignDpCartRow() {
     if (window.innerWidth > 700) return;
     document.querySelectorAll('#transaction .cart-row.ro-w3-dprow').forEach(function(row) {
       var acts = row.querySelector('.ro-w3-dpacts');
       var buy = row.querySelector('.cart-row-buy');
-      if (acts && buy && acts.parentElement !== buy) {
+      if (acts && buy && acts.parentElement !== row) {
         var ex = acts.querySelector('.ro-w3-dpex');
         if (ex && /посмотреть пример/i.test(ex.textContent || '')) ex.textContent = 'Пример';
-        buy.insertBefore(acts, buy.firstChild);
+        row.insertBefore(acts, buy);
       }
     });
   }
