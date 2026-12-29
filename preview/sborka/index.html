@@ -22885,8 +22885,8 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
     grid-template-areas:
       "pick image name"
       "buy  buy   buy" !important;
-    gap: 8px 10px !important;
-    padding: 14px 12px !important;
+    gap: 6px 10px !important;
+    padding: 12px !important;
     margin: 0 !important;
     border: 0 !important;
     border-top: 1px solid #E1E8EC !important;
@@ -23303,12 +23303,24 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
     margin: 0 0 10px !important;
   }
   #overview .assistant-hero .assistant-points {
-    gap: 4px !important;
-    margin: 0 0 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    margin: 0 0 14px !important;
+    padding: 0 !important;
   }
   #overview .assistant-hero .assistant-points li {
-    font-size: 13px !important;
-    line-height: 18px !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    font: 500 13.5px/18px Manrope, system-ui, sans-serif !important;
+    color: #152A4B !important;
+    margin: 0 !important;
+  }
+  #overview .assistant-hero .assistant-points li > span,
+  #overview .assistant-hero .assistant-points li > svg {
+    flex: none !important;
+    margin-top: 1px !important;
   }
   #overview .assistant-hero .button,
   #overview .assistant-hero a.button {
@@ -23358,14 +23370,8 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
 (function() {
   if (window.__roMvp2P2Shop) return;
   window.__roMvp2P2Shop = 1;
-  document.addEventListener('focusin', function(e) {
-    if (window.innerWidth > 760) return;
-    var el = e.target;
-    if (!el || !el.matches || !el.matches('#transaction input:not([type=checkbox]):not([type=radio]), #transaction textarea')) return;
-    setTimeout(function() {
-      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
-    }, 260);
-  });
+  /* Note: Do NOT scrollIntoView on .cart-stepper input — iOS handles native caret visibility;
+     forced center scroll pushed stepper under fixed header. */
 })();
 <%/script>
 <!-- RO-MVP2-P2-SHOP-END -->
@@ -46050,83 +46056,16 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
 <!-- RO-PF-W1-END -->
 <!-- RO-MVP2-CTOR-START -->
 <style id="ro-mvp2-ctor-css">
-/* 1. Compact mobile Estimate (<= 700px): more items visible, no blue background gap above footer, soft shadow */
+/* 1. Gentle mobile Estimate polish (<= 700px): keep native background & card width, tighten top bar, soft shadow on footer */
 @media (max-width: 700px) {
-  html body #ui .ed[data-st="est"] .ctr,
-  html body #ui .ed .ctr:has(.estimate-toolbar) {
-    background: #FFFFFF !important;
-    padding: 4px 8px 0 !important;
-    gap: 6px !important;
-  }
   html body #ui .ed .ctr > .tb.estimate-toolbar {
     min-height: 36px !important;
-    height: 36px !important;
-    padding: 0 4px !important;
-    margin: 0 !important;
-    background: transparent !important;
-    border: 0 !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
   }
-  html body #ui .ed .ctr > .tb.estimate-toolbar .icb {
-    width: 34px !important;
-    height: 34px !important;
-    min-height: 34px !important;
-  }
-  html body #ui .ed .ctr .est-tabs,
-  html body #ui .ed .ctr .etabs,
-  html body #ui .ed .ctr .tabs {
-    margin: 0 !important;
-    padding: 2px !important;
-    min-height: 36px !important;
-    background: #F4F7F8 !important;
-    border-radius: 6px !important;
-  }
-  html body #ui .ed .ctr :is(.est-tabs, .etabs, .tabs) > button {
-    height: 32px !important;
-    min-height: 32px !important;
-    padding: 0 10px !important;
-    font-size: 13px !important;
-    line-height: 18px !important;
-    border-radius: 4px !important;
-  }
-  /* Estimate product cards: crisp alignment, tighter vertical rhythm */
-  html body #ui .ed .ctr .est-list,
-  html body #ui .ed .ctr .est-body {
-    padding: 4px 0 8px !important;
-    gap: 8px !important;
-    background: #FFFFFF !important;
-  }
-  html body #ui .ed .ctr .ro-w5-row,
-  html body #ui .ed .ctr .est-row,
-  html body #ui .ed .ctr .est-item {
-    padding: 8px 10px !important;
-    gap: 8px !important;
-    align-items: center !important;
-    border: 1px solid #E1E8EC !important;
-    border-radius: 8px !important;
-    background: #FFFFFF !important;
-  }
-  /* Estimate footer: clean white bar with soft top shadow, no blue padding above it */
   html body #ui .ed .ctr > .est-foot {
-    margin: 0 -8px !important;
-    padding: 8px 12px !important;
-    background: #FFFFFF !important;
-    border: 0 !important;
-    border-top: 1px solid #EEF2F5 !important;
-    border-radius: 0 !important;
     box-shadow: 0 -6px 18px rgba(21, 42, 75, .08) !important;
-    gap: 10px !important;
-    align-items: center !important;
-  }
-  html body #ui .ed .ctr > .est-foot .big {
-    font-size: 17px !important;
-    line-height: 22px !important;
-  }
-  html body #ui .ed .ctr > .est-foot > .btn {
-    height: 38px !important;
-    min-height: 38px !important;
-    padding: 0 14px !important;
-    border-radius: 6px !important;
-    font-size: 14px !important;
+    border-top: 1px solid #E1E8EC !important;
   }
 
   /* 2. Unified slim header on mobile sheets (На плане / Настройки) */
@@ -46165,7 +46104,7 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
   margin: 1px 0 !important;
 }
 
-/* 2. Mobile cover settings spacing rhythm (eliminate 2-4px accidental micro-scroll) */
+/* 2. Mobile cover settings spacing rhythm + safe bottom clearance so "Убрать покрытие" is never hidden behind bottom tab bar */
 @media (max-width: 700px) {
   html body #ui .pcard.cv {
     gap: 8px !important;
@@ -46182,8 +46121,39 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
     font-size: 14.5px !important;
     line-height: 20px !important;
   }
-  html body #ui section.sheet .body {
+  html body #ui section.sheet .body,
+  html body #ui section.sheet .sh-b {
     gap: 8px !important;
+    padding-bottom: 76px !important;
+  }
+  /* "Всё для поклейки" (.ro-tk): crisp vertical centering & compact padding so more 3D room is visible above */
+  html body #ui .ro-tk {
+    display: grid !important;
+    grid-template-columns: 22px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 11px !important;
+  }
+  html body #ui .ro-tk .ro-tkt {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    line-height: 18px !important;
+  }
+  html body #ui .ro-tk .ro-tkt b {
+    font: 600 13.5px/18px Manrope, system-ui, sans-serif !important;
+    margin: 0 !important;
+  }
+  html body #ui .ro-tk .ro-tkt span {
+    font: 400 12px/16px Manrope, system-ui, sans-serif !important;
+    color: #566273 !important;
+    margin: 0 !important;
+  }
+  html body #ui .ro-tk .ro-tkp {
+    font: 600 13.5px/18px Manrope, system-ui, sans-serif !important;
+    align-self: center !important;
+    white-space: nowrap !important;
   }
 }
 
@@ -46207,7 +46177,8 @@ html body #ui .ro-pm15-g b {
   color: #152A4B !important;
 }
 
-/* 4. Filter sheet footer ("Показать N"): solid white opaque background + soft top shadow */
+/* 4. Filter sheet footer ("Показать N"): SOLID opaque white background (.fsheet-a) + soft top shadow so scrolled rows NEVER bleed behind */
+html body #ui .fsheet-a,
 html body #ui .flt-foot,
 html body #ui .fp-foot,
 html body #ui .fpop .acts,
@@ -46219,9 +46190,38 @@ html body #ui .sheet .flt-actions {
   background: #FFFFFF !important;
   position: sticky !important;
   bottom: 0 !important;
-  z-index: 15 !important;
+  z-index: 25 !important;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  margin: 0 -16px -16px !important;
   border-top: 1px solid #EEF2F5 !important;
-  box-shadow: 0 -6px 18px rgba(21, 42, 75, .08) !important;
+  box-shadow: 0 -8px 20px rgba(21, 42, 75, .09) !important;
+}
+
+/* 5. Empty estimate AI button + Extra materials change summary line */
+html body #ui .ro-mvp2-est-ai {
+  margin-top: 8px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid #DCE4E2;
+  background: #FFFFFF;
+  color: #152A4B;
+  font: 600 14px/20px Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+html body #ui .ro-mvp2-est-ai:hover {
+  border-color: #19CBD8;
+  background: #F2FBFC;
+  color: #006B79;
+}
+html body #ui .ro-mvp2-pm15-diff {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #F2FBFC;
+  border: 1px solid #BFEAEF;
+  color: #006B79;
+  font: 500 12.5px/17px Manrope, system-ui, sans-serif;
 }
 
 /* 5. iPhone-safe Reserve Material input (#ro-pm15-rin) — prevent layout-jump focus loss */
@@ -46252,14 +46252,65 @@ html body #ui .ro-pm15-ri input:focus {
 (function() {
   if (window.__roMvp2P2Ctor) return;
   window.__roMvp2P2Ctor = 1;
-  document.addEventListener('focusin', function(e) {
-    if (window.innerWidth > 760) return;
-    var el = e.target;
-    if (!el || !el.matches || !el.matches('#ro-pm15-rin, .ro-pm15-ri input, .wrow input, .range input')) return;
-    setTimeout(function() {
-      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
-    }, 240);
-  });
+
+  /* 1. Two-finger pinch-zoom for 3D room SVG on mobile (works on Finish / Preview / Plan / Furniture) */
+  var z3 = 1, p0 = 0, zStart = 1, lastTap = 0;
+  function get3dSvg() {
+    var E = window.S && S.E;
+    if (!E || E.view !== '3d') return null;
+    return document.querySelector('#ui .ctr .plan svg');
+  }
+  function dist(t) {
+    var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  document.addEventListener('touchstart', function(e) {
+    var sv = get3dSvg();
+    if (!sv || !e.target.closest || !e.target.closest('.ctr .plan')) return;
+    if (e.touches.length === 2) {
+      p0 = dist(e.touches);
+      zStart = z3;
+      e.preventDefault();
+    } else if (e.touches.length === 1) {
+      var now = Date.now();
+      if (now - lastTap < 280 && z3 !== 1) {
+        z3 = 1;
+        sv.style.transform = '';
+        sv.style.transformOrigin = '';
+      }
+      lastTap = now;
+    }
+  }, { passive: false });
+  document.addEventListener('touchmove', function(e) {
+    if (e.touches.length !== 2 || !p0) return;
+    var sv = get3dSvg();
+    if (!sv) return;
+    e.preventDefault();
+    z3 = Math.max(0.85, Math.min(2.4, zStart * (dist(e.touches) / p0)));
+    sv.style.transformOrigin = '50% 50%';
+    sv.style.transform = 'scale(' + z3.toFixed(3) + ')';
+  }, { passive: false });
+  document.addEventListener('touchend', function(e) {
+    if (e.touches.length < 2) p0 = 0;
+  }, { passive: true });
+
+  /* 2. Empty Estimate: add secondary "Подобрать с ИИ-помощником" button */
+  function enhanceEmptyEst() {
+    var empty = document.querySelector('#ui .ctr .empty');
+    if (!empty || empty.querySelector('.ro-mvp2-est-ai')) return;
+    if ((empty.textContent || '').indexOf('В смете пока нет материалов') < 0) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ro-mvp2-est-ai';
+    b.textContent = 'Подобрать с ИИ-помощником';
+    b.addEventListener('click', function() {
+      var aiBtn = document.querySelector('#ui [data-act="tab-ai"], #ui button[data-sh="ai"], #ui .mb button:last-child');
+      if (aiBtn) aiBtn.click();
+    });
+    empty.appendChild(b);
+  }
+  var mo = new MutationObserver(function() { enhanceEmptyEst(); });
+  if (document.body) mo.observe(document.body, { childList: true, subtree: true });
 })();
 <%/script>
 <!-- RO-MVP2-P2-CTOR-END -->
