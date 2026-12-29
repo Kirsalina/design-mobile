@@ -22873,7 +22873,7 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
 @media (max-width: 700px) {
   .shop #transaction .cart-rows {
     overflow: hidden !important;
-    border-radius: 12px !important;
+    border-radius: 8px !important;
   }
   html body.shop #transaction#transaction .cart-list-head,
   html.shop body #transaction#transaction .cart-list-head,
@@ -22881,7 +22881,7 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
     min-height: 48px !important;
     padding: 8px 12px !important;
     border-bottom: 1px solid #E1E8EC !important;
-    border-radius: 11px 11px 0 0 !important;
+    border-radius: 7px 7px 0 0 !important;
     background: #FFFFFF !important;
   }
   .shop #transaction .cart-row {
@@ -22904,38 +22904,43 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
     border-top: 0 !important;
   }
   .shop #transaction .cart-row.ro-w3-dprow {
+    grid-template-columns: 24px 56px minmax(0, 1fr) !important;
     grid-template-areas:
       "pick   image  name"
-      "schema schema schema"
-      "buy    buy    buy" !important;
-  }
-  .shop #transaction .cart-row.ro-w3-dpsug {
-    grid-template-columns: 56px minmax(0, 1fr) !important;
-    grid-template-areas:
-      "image name"
-      "buy   buy" !important;
-  }
-  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dp-cart {
-    grid-area: schema !important;
-    grid-column: 1 / -1 !important;
-    margin-top: 2px !important;
+      "buy    buy    buy"
+      "schema schema schema" !important;
+    gap: 6px 10px !important;
   }
   .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
-    gap: 6px 14px !important;
+    gap: 4px 12px !important;
     margin-top: 4px !important;
   }
+  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex) {
+    font-size: 13px !important;
+    line-height: 18px !important;
+    min-height: 36px !important;
+    height: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
   .shop #transaction .cart-row.ro-w3-dprow .cart-row-buy {
-    margin-top: 0 !important;
+    margin-top: 2px !important;
     padding-top: 0 !important;
     min-height: 0 !important;
     justify-content: flex-end !important;
   }
   .shop #transaction .cart-row.ro-w3-dprow .cart-row-total {
     min-block-size: 0 !important;
+    font-size: 15px !important;
     line-height: 20px !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dp-cart {
+    grid-area: schema !important;
+    grid-column: 1 / -1 !important;
+    margin-top: 4px !important;
   }
   html body.shop #transaction#transaction .cart-row > label.cart-check,
   html.shop body #transaction#transaction .cart-row > label.cart-check,
@@ -22959,8 +22964,9 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
   .shop #transaction .cart-row .cart-row-name {
     grid-area: name !important;
     min-width: 0 !important;
+    padding-right: 36px !important;
   }
-  .shop #transaction .cart-row .cart-row-name a { min-height: 0 !important; padding-right: 36px !important; }
+  .shop #transaction .cart-row .cart-row-name a { min-height: 0 !important; padding-right: 0 !important; }
   .shop #transaction .cart-row .cart-row-name strong {
     font: 600 14.5px/19px Manrope, system-ui, sans-serif !important;
     text-decoration: none !important;
@@ -22987,7 +22993,7 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
     inset: 0 !important;
     margin: auto !important;
     padding: 14px 16px !important;
-    border-radius: 10px !important;
+    border-radius: 8px !important;
     max-height: calc(100dvh - 24px) !important;
     width: calc(100vw - 24px) !important;
     max-width: 380px !important;
@@ -23214,8 +23220,9 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
           if (expV.length < 4) errs.exp = 'Укажите ММ / ГГ';
           else {
             var mm = parseInt(expV.slice(0, 2), 10), yy = parseInt(expV.slice(2, 4), 10);
+            var now = new Date(), curY = now.getFullYear() % 100, curM = now.getMonth() + 1;
             if (mm < 1 || mm > 12) errs.exp = 'Месяц от 01 до 12';
-            else if (yy < 25) errs.exp = 'Карта просрочена';
+            else if (yy < curY || (yy === curY && mm < curM)) errs.exp = 'Карта просрочена';
           }
           if (cvcV.length < 3) errs.cvc = '3 цифры на обороте';
           if (errs.num || errs.exp || errs.cvc) {
@@ -23239,7 +23246,7 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
 /* 1. Compact mobile dropdown menu (.mmenu) */
 .mmenu {
   padding: 6px 14px 10px !important;
-  border-radius: 0 0 12px 12px !important;
+  border-radius: 0 0 8px 8px !important;
 }
 .mmenu .nv {
   min-height: 44px !important;
@@ -23278,7 +23285,7 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
 #overview .assistant-hero {
   padding: 20px 24px !important;
   gap: 20px !important;
-  border-radius: 12px !important;
+  border-radius: 8px !important;
   margin-bottom: 20px !important;
 }
 #overview .assistant-hero .assistant-hero-copy h2,
@@ -46082,98 +46089,39 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
 <!-- RO-PF-W1-END -->
 <!-- RO-MVP2-CTOR-START -->
 <style id="ro-mvp2-ctor-css">
-/* 1. Compact mobile Estimate (<= 700px): beat legacy :not(#z32) rules cleanly with Z40 specificity */
+/* 1. Clean mobile Estimate (<= 700px): preserve native breathing room & uniform row rhythm,
+      ONLY remove the blue/teal gap above .est-foot, perfectly center price + CTA, and fix DP bottom line */
 @media (max-width: 700px) {
   html body #ui#ui.ro-w5-est .ed .ctr:has(>.est-foot):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    padding: 6px 6px 0 !important;
-    gap: 0 !important;
-  }
-  html body #ui#ui.ro-w5-est .ed .ctr > .tb.estimate-toolbar:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    min-height: 34px !important;
-    height: 34px !important;
-    padding: 0 2px !important;
-    margin-bottom: 6px !important;
-    gap: 4px !important;
-  }
-  html body #ui#ui.ro-w5-est .ed .ctr > .tb.estimate-toolbar .icb:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    width: 32px !important;
-    height: 32px !important;
-    min-height: 32px !important;
-  }
-  html body #ui#ui.ro-w5-est .ed .ctr > .tb.estimate-toolbar button:not(.icb):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    height: 30px !important;
-    min-height: 30px !important;
-    padding: 0 10px !important;
-    font-size: 12.5px !important;
-  }
-  html body #ui#ui.ro-w5-est :is(.estimate-tabs, .etabs):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    min-height: 34px !important;
-    margin: 0 0 6px !important;
-  }
-  html body #ui#ui.ro-w5-est :is(.estimate-tabs, .etabs) > button:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    height: 34px !important;
-    min-height: 34px !important;
-    padding: 0 10px !important;
-    font-size: 13px !important;
+    padding-bottom: 0 !important;
   }
   /* ZERO blue/teal gap above .est-foot */
   html body #ui#ui.ro-w5-est .ed .ctr:has(>.est-foot) > .estimate-list:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    gap: 8px !important;
     margin-bottom: 0 !important;
-    padding-bottom: 6px !important;
+    padding-bottom: 8px !important;
   }
-  /* Compact "Состав сметы" & group headers */
-  html body #ui#ui.ro-w5-est .estimate-list > .ro-w5-comp > :first-child:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40),
-  html body #ui#ui.ro-w5-est .estimate-group > :is(header, .gh):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    min-height: 34px !important;
-    padding: 6px 10px !important;
-    font-size: 14px !important;
-    line-height: 20px !important;
-  }
-  html body #ui#ui.ro-w5-est .estimate-list > .ro-w5-comp > :not(:first-child):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    min-height: 36px !important;
-    padding: 5px 10px !important;
-  }
-  /* Design Project inside Estimate: full clean width matching card */
-  html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpestimate > .ro-w3-dpdescription:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 8px 12px 10px !important;
-    box-sizing: border-box !important;
-  }
-  /* Compact product rows */
-  html body #ui#ui.ro-w5-est .estimate-product:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    min-height: 48px !important;
-    padding: 6px 10px !important;
-    gap: 8px !important;
-  }
-  html body #ui#ui.ro-w5-est .estimate-product :is(.estimate-th, .ro-w5-th):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    width: 36px !important;
-    height: 36px !important;
-  }
-  /* Compact white .est-foot: ZERO teal/blue gap above or below, perfectly vertically centered */
+  /* Clean, balanced, perfectly vertically centered white .est-foot */
   html body #ui#ui.ro-w5-est .ed .ctr > .est-foot:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     position: sticky !important;
     bottom: 0 !important;
     z-index: 8 !important;
-    margin: 0 -6px !important;
-    width: calc(100% + 12px) !important;
+    margin: 0 -8px !important;
+    width: calc(100% + 16px) !important;
     max-width: none !important;
-    padding: 6px 12px !important;
-    min-height: 48px !important;
-    height: 48px !important;
+    padding: 8px 14px !important;
+    min-height: 54px !important;
+    height: auto !important;
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 10px !important;
+    gap: 12px !important;
     background: #FFFFFF !important;
     border: 0 !important;
     border-top: 1px solid #E1E8EC !important;
     border-radius: 0 !important;
-    box-shadow: 0 -6px 16px rgba(21, 42, 75, .08) !important;
+    box-shadow: 0 -6px 16px rgba(21, 42, 75, .07) !important;
     box-sizing: border-box !important;
   }
   html body #ui#ui.ro-w5-est .ed .ctr > .est-foot .est-foot-s:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
@@ -46184,27 +46132,50 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
     padding: 0 !important;
     flex: 0 1 auto !important;
   }
+  html body #ui#ui.ro-w5-est .ed .ctr > .est-foot .est-foot-s .sm:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    display: none !important;
+  }
   html body #ui#ui.ro-w5-est .ed .ctr > .est-foot .est-foot-s .big:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     margin: 0 !important;
-    font-size: 17px !important;
+    padding: 0 !important;
+    font-size: 18px !important;
     line-height: 22px !important;
   }
   html body #ui#ui.ro-w5-est .ed .ctr > .est-foot > .btn:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     margin: 0 !important;
-    height: 36px !important;
-    min-height: 36px !important;
-    padding: 0 16px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 18px !important;
     font-size: 14px !important;
     line-height: 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     flex: 0 0 auto !important;
     align-self: center !important;
   }
+  /* Design Project inside Estimate: remove broken short bottom line & keep full uniform width */
+  html body #ui#ui.ro-w5-est .ro-w5-comp > .ro-w3-dpestimate:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    border-bottom: 0 !important;
+    width: 100% !important;
+  }
+  html body #ui#ui.ro-w5-est .ro-w5-comp > .ro-w3-dpestimate::after:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    display: none !important;
+  }
+  html body #ui#ui.ro-w5-est .ro-w5-comp .ro-w3-dpestimate > .ro-w3-dpdescription:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8px 12px 10px !important;
+    border-bottom: 0 !important;
+    box-sizing: border-box !important;
+  }
 
-  /* 2. Unified slim header on ALL mobile sheets (На плане / Настройки / ИИ-помощник) with Z40 specificity */
+  /* 2. Unified mobile sheet headers (На плане / Настройки) matching ИИ-помощник (.ro-pf-ai-mhead: 48px, 0 10px 0 14px, 36x36 close btn) */
   html body #ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    min-height: 46px !important;
-    height: 46px !important;
-    padding: 0 12px 0 16px !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    padding: 0 10px 0 14px !important;
     margin: 0 -12px 8px !important;
     width: auto !important;
     display: flex !important;
@@ -46221,9 +46192,9 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
     color: #152A4B !important;
   }
   html body #ui#ui.dev-m section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > button[data-act="sheet-x"]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    width: 34px !important;
-    height: 34px !important;
-    min-height: 34px !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -46234,30 +46205,24 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
     width: 18px !important;
     height: 18px !important;
   }
-  html body #ui#ui.dev-m section.sheet.ro-pf-aihalf > .ro-pf-hdr:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    min-height: 46px !important;
-    height: 46px !important;
-    padding: 0 12px 0 16px !important;
-    box-shadow: 0 4px 12px rgba(21, 42, 75, .06) !important;
-  }
 
-  /* 3. Wall/Floor cover settings: compact even spacing + "Убрать покрытие" (.ro-w11-red) ALWAYS visible above bottom bar */
+  /* 3. Wall/Floor cover settings: tighten vertical gaps between sections (keep button width untouched!) so "Убрать покрытие" fits cleanly */
   html body #ui#ui.dev-m section.sheet .ro-w11-card:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     padding: 8px 10px !important;
     gap: 6px !important;
     margin: 0 0 6px !important;
   }
   html body #ui#ui.dev-m section.sheet .ro-w11-fold:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    margin: 6px 0 !important;
+    margin: 4px 0 !important;
   }
   html body #ui#ui.dev-m section.sheet .ro-w11-fold > button:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
     min-height: 38px !important;
     padding: 6px 10px !important;
   }
   html body #ui#ui.dev-m section.sheet .ro-w11-red:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24):not(#q25):not(#q26):not(#q27):not(#q28):not(#q29):not(#q30):not(#q31):not(#q32):not(#q33):not(#q34):not(#q35):not(#q36):not(#q37):not(#q38):not(#q39):not(#q40) {
-    margin: 6px 0 88px !important;
+    width: auto !important;
+    margin: 4px 0 28px !important;
     min-height: 36px !important;
-    padding: 0 !important;
   }
 }
 </style>
@@ -46267,7 +46232,7 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
 /* 1. Compact mobile dropdown menu inside constructor */
 .mmenu {
   padding: 6px 14px 10px !important;
-  border-radius: 0 0 12px 12px !important;
+  border-radius: 0 0 8px 8px !important;
 }
 .mmenu .nv {
   min-height: 44px !important;
@@ -46291,13 +46256,10 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
     font-size: 14.5px !important;
     line-height: 20px !important;
   }
-  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) {
-    padding-bottom: 92px !important;
-  }
   html body #ui section.sheet .body,
   html body #ui section.sheet .sh-b {
     gap: 8px !important;
-    padding-bottom: 24px !important;
+    padding-bottom: 20px !important;
   }
   /* "Всё для поклейки" (.ro-tk): crisp vertical centering & compact padding so more 3D room is visible above */
   html body #ui .ro-tk {
@@ -46350,7 +46312,7 @@ html body #ui .ro-pm15-g b {
   color: #152A4B !important;
 }
 
-/* 4. Filter sheet footer ("Показать N"): SOLID opaque white background (.fsheet-a) + soft top shadow so scrolled rows NEVER bleed behind */
+/* 4. Filter sheet footer ("Показать N"): SOLID opaque white background (.fsheet-a) + soft top shadow, matching 12px sheet padding */
 html body #ui .fsheet-a,
 html body #ui .flt-foot,
 html body #ui .fp-foot,
@@ -46364,13 +46326,13 @@ html body #ui .sheet .flt-actions {
   position: sticky !important;
   bottom: 0 !important;
   z-index: 25 !important;
-  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
-  margin: 0 -16px -16px !important;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  margin: 0 -12px -12px !important;
   border-top: 1px solid #EEF2F5 !important;
   box-shadow: 0 -8px 20px rgba(21, 42, 75, .09) !important;
 }
 
-/* 5. Empty estimate AI button + Extra materials change summary line */
+/* 5. Empty estimate AI button */
 html body #ui .ro-mvp2-est-ai {
   margin-top: 8px;
   width: 100%;
@@ -46386,15 +46348,6 @@ html body #ui .ro-mvp2-est-ai:hover {
   border-color: #19CBD8;
   background: #F2FBFC;
   color: #006B79;
-}
-html body #ui .ro-mvp2-pm15-diff {
-  margin: 0 0 8px;
-  padding: 7px 10px;
-  border-radius: 6px;
-  background: #F2FBFC;
-  border: 1px solid #BFEAEF;
-  color: #006B79;
-  font: 500 12.5px/17px Manrope, system-ui, sans-serif;
 }
 
 /* 5. iPhone-safe Reserve Material input (#ro-pm15-rin) — prevent layout-jump focus loss */
@@ -46482,7 +46435,11 @@ html body #ui .ro-pm15-ri input:focus {
     });
     empty.appendChild(b);
   }
-  var mo = new MutationObserver(function() { enhanceEmptyEst(); });
+  var rafEst = 0;
+  var mo = new MutationObserver(function() {
+    if (rafEst) return;
+    rafEst = requestAnimationFrame(function() { rafEst = 0; enhanceEmptyEst(); });
+  });
   if (document.body) mo.observe(document.body, { childList: true, subtree: true });
 })();
 <%/script>
