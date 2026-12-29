@@ -22871,12 +22871,17 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
 
 /* Clean Mobile Cart Row Card (<= 700px) */
 @media (max-width: 700px) {
+  .shop #transaction .cart-rows {
+    overflow: hidden !important;
+    border-radius: 12px !important;
+  }
   html body.shop #transaction#transaction .cart-list-head,
   html.shop body #transaction#transaction .cart-list-head,
   html .shop #transaction#transaction .cart-list-head {
     min-height: 48px !important;
     padding: 8px 12px !important;
     border-bottom: 1px solid #E1E8EC !important;
+    border-radius: 11px 11px 0 0 !important;
     background: #FFFFFF !important;
   }
   .shop #transaction .cart-row {
@@ -22959,13 +22964,17 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
     padding-top: 4px !important;
     border-top: 0 !important;
   }
-  /* Compact Design Project dialog on mobile (fits without scroll on 393x852) */
+  /* Compact Design Project dialog on mobile (centered with clean 12px side margins) */
   .shop dialog#ro-w3-dpdlg {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
     padding: 14px 16px !important;
     border-radius: 10px !important;
     max-height: calc(100dvh - 24px) !important;
     width: calc(100vw - 24px) !important;
-    max-width: 420px !important;
+    max-width: 380px !important;
+    box-sizing: border-box !important;
   }
   .shop dialog#ro-w3-dpdlg .ro-w3-dpdh,
   .shop dialog#ro-w3-dpdlg header {
@@ -46119,41 +46128,78 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
     width: 36px !important;
     height: 36px !important;
   }
-  /* Compact white bottom footer with soft shadow and zero bottom gap */
+  /* Compact white bottom footer: ZERO teal/blue gap above it, perfectly centered price + button */
+  html body #ui.ro-w5-est .ed .ctr {
+    gap: 0 !important;
+  }
+  html body #ui.ro-w5-est .ed .ctr > .tb.estimate-toolbar {
+    margin-bottom: 6px !important;
+  }
+  html body #ui.ro-w5-est :is(.estimate-tabs, .etabs) {
+    margin-bottom: 6px !important;
+  }
+  html body #ui.ro-w5-est .estimate-list {
+    gap: 8px !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 0 !important;
+  }
   html body #ui .ed .ctr > .est-foot {
     margin: 0 -6px !important;
-    padding: 7px 10px !important;
-    min-height: 46px !important;
+    padding: 8px 12px !important;
+    min-height: 52px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
     background: #FFFFFF !important;
     border: 0 !important;
     border-top: 1px solid #E1E8EC !important;
     border-radius: 0 !important;
     box-shadow: 0 -6px 16px rgba(21, 42, 75, .09) !important;
+    box-sizing: border-box !important;
+  }
+  html body #ui .ed .ctr > .est-foot > :not(.btn) {
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-self: center !important;
   }
   html body #ui .ed .ctr > .est-foot .big {
+    margin: 0 !important;
     font-size: 17px !important;
     line-height: 22px !important;
   }
   html body #ui .ed .ctr > .est-foot > .btn {
-    height: 36px !important;
-    min-height: 36px !important;
+    margin: 0 !important;
+    align-self: center !important;
+    height: 38px !important;
+    min-height: 38px !important;
     font-size: 14px !important;
-    padding: 0 14px !important;
+    padding: 0 16px !important;
   }
 
-  /* 2. Unified slim header on mobile sheets (На плане / Настройки) */
-  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh-h,
-  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > header,
-  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .hd {
+  /* 2. Unified slim header on mobile sheets (На плане / Настройки) matching ИИ-помощник (.sh), full bleed edge-to-edge */
+  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh {
     min-height: 46px !important;
     height: 46px !important;
     padding: 0 12px 0 16px !important;
+    margin: 0 -12px 8px !important;
+    width: auto !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
+    background: #FFFFFF !important;
+    border-bottom: 0 !important;
+    box-shadow: 0 4px 12px rgba(21, 42, 75, .06) !important;
     box-sizing: border-box !important;
   }
-  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > :is(.sh-h, header, .hd) button {
+  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > h3 {
+    margin: 0 !important;
+    font: 600 15px/20px Manrope, system-ui, sans-serif !important;
+    color: #152A4B !important;
+  }
+  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > button[data-act="sheet-x"] {
     width: 34px !important;
     height: 34px !important;
     min-height: 34px !important;
@@ -46161,6 +46207,11 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
     align-items: center !important;
     justify-content: center !important;
     padding: 0 !important;
+    color: #566273 !important;
+  }
+  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh > button[data-act="sheet-x"] svg {
+    width: 18px !important;
+    height: 18px !important;
   }
 }
 </style>
@@ -46194,10 +46245,13 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
     font-size: 14.5px !important;
     line-height: 20px !important;
   }
+  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) {
+    padding-bottom: 92px !important;
+  }
   html body #ui section.sheet .body,
   html body #ui section.sheet .sh-b {
     gap: 8px !important;
-    padding-bottom: 76px !important;
+    padding-bottom: 24px !important;
   }
   /* "Всё для поклейки" (.ro-tk): crisp vertical centering & compact padding so more 3D room is visible above */
   html body #ui .ro-tk {
