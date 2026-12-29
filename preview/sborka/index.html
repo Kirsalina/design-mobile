@@ -22906,33 +22906,42 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
   .shop #transaction .cart-row.ro-w3-dprow {
     grid-template-columns: 22px 64px minmax(0, 1fr) !important;
     grid-template-areas:
-      "pick image  name"
-      ".    buy    buy"
-      ".    schema schema" !important;
+      "pick   image  name"
+      "buy    buy    buy"
+      "schema schema schema" !important;
     gap: 8px 10px !important;
   }
-  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts {
-    display: flex !important;
+  html body.shop #transaction#transaction .cart-row.ro-w3-dprow .ro-w3-dpacts,
+  html.shop body #transaction#transaction .cart-row.ro-w3-dprow .ro-w3-dpacts,
+  html .shop #transaction#transaction .cart-row.ro-w3-dprow .ro-w3-dpacts {
+    display: inline-flex !important;
+    flex-direction: row !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
     gap: 6px !important;
     margin: 0 !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
   }
-  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex) {
+  html body.shop #transaction#transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex),
+  html.shop body #transaction#transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex),
+  html .shop #transaction#transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex) {
     font: 500 12.5px/16px Manrope, system-ui, sans-serif !important;
     min-height: 30px !important;
     height: 30px !important;
-    padding: 0 9px !important;
+    padding: 0 8px !important;
     border-radius: 6px !important;
     background: #FFFFFF !important;
     border: 1px solid #DCE4E2 !important;
     color: #152A4B !important;
     display: inline-flex !important;
+    flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 4px !important;
     white-space: nowrap !important;
     box-sizing: border-box !important;
+    width: auto !important;
   }
   .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex) svg {
     width: 14px !important;
@@ -22940,9 +22949,10 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
     color: #566273 !important;
   }
   .shop #transaction .cart-row.ro-w3-dprow .cart-row-buy {
+    grid-column: 1 / -1 !important;
     margin-top: 2px !important;
     padding-top: 0 !important;
-    min-height: 34px !important;
+    min-height: 32px !important;
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
