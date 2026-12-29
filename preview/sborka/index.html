@@ -22613,6 +22613,524 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
 }
 }
 </style>
+<!-- RO-CP-MVP2-START -->
+<style id="ro-cp-css">
+/* MVP2 Cart Payment: match RemOnLine AI Payment (no radio circles, #19CBD8 selection, official bank & card SVGs, validation) */
+.shop .ord-pay .pay-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #E1E8EC !important;
+  border-radius: 6px !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.shop .ord-pay .pay-option:hover { border-color: #19CBD8 !important; }
+.shop .ord-pay .pay-option:has(input:checked) {
+  border-color: #19CBD8 !important;
+  background: #F2FBFC !important;
+  box-shadow: inset 0 0 0 1px #19CBD8 !important;
+}
+.shop .ord-pay .pay-option input[type="radio"] {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  pointer-events: none !important;
+}
+.shop .ord-pay .pay-option b { font: 600 15px/20px Manrope, system-ui, sans-serif; color: #152A4B; }
+.shop .ord-pay .pay-option .meta { font: 400 13px/18px Manrope, system-ui, sans-serif; color: #566273; }
+.shop .ord-pay .button {
+  border-radius: 6px !important;
+  background: #19CBD8 !important;
+  color: #152A4B !important;
+  font: 600 15px/1 Manrope, system-ui, sans-serif !important;
+  min-height: 46px !important;
+  border: 0 !important;
+}
+.shop .ord-pay .button:hover { background: #14B8C4 !important; }
+
+/* New Bank Payment Screen */
+.shop .ro-cp-wrap {
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: Manrope, system-ui, sans-serif;
+}
+.shop .ro-cp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+.shop .ro-cp-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shop .ro-cp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #006B79;
+  font: 500 14px/20px Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+.shop .ro-cp-back:hover { color: #152A4B; }
+.shop .ro-cp-back svg { width: 16px; height: 16px; }
+.shop .ro-cp-cardbox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #E1E8EC;
+  background: #F7FAFB;
+}
+.shop .ro-cp-cardbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shop .ro-cp-sum {
+  font: 700 20px/26px Manrope, system-ui, sans-serif;
+  color: #152A4B;
+  font-variant-numeric: tabular-nums;
+}
+.shop .ro-cp-badges { display: inline-flex; align-items: center; gap: 5px; }
+.shop .ro-cp-ps {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid #E1E8EC;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.shop .ro-cp-ps svg { height: 13px; width: auto; display: block; }
+.shop .ro-cp-ps.is-on { border-color: #19CBD8; background: #F2FBFC; }
+.shop .ro-cp-fields { display: flex; flex-direction: column; gap: 10px; }
+.shop .ro-cp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shop .ro-cp-fl { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.shop .ro-cp-fl > span { font: 500 12.5px/16px Manrope, system-ui, sans-serif; color: #566273; }
+.shop .ro-cp-in {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #C7D4DC;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #152A4B;
+  font: 500 16px/20px Manrope, system-ui, sans-serif;
+  outline: none;
+}
+.shop .ro-cp-in:focus { border-color: #19CBD8; box-shadow: inset 0 0 0 1px #19CBD8; }
+.shop .ro-cp-in.is-err { border-color: #D93025; box-shadow: inset 0 0 0 1px #D93025; }
+.shop .ro-cp-err { font: 500 12px/16px Manrope, system-ui, sans-serif; font-style: normal; color: #D93025; }
+.shop .ro-cp-go {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 6px;
+  background: #19CBD8;
+  color: #152A4B;
+  font: 600 15px/1 Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+.shop .ro-cp-go:hover { background: #14B8C4; }
+
+/* SBP Header, Bank List & QR */
+.shop .ro-cp-bhd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #E1E8EC;
+  background: #F7FAFB;
+}
+.shop .ro-cp-bhd > div { display: flex; flex-direction: column; gap: 2px; }
+.shop .ro-cp-bhd b { font: 600 15px/20px Manrope, system-ui, sans-serif; color: #152A4B; }
+.shop .ro-cp-bhd span { font: 500 14px/18px Manrope, system-ui, sans-serif; color: #566273; }
+.shop .ro-cp-bh4 { margin: 2px 0 0; font: 600 16px/22px Manrope, system-ui, sans-serif; color: #152A4B; }
+.shop .ro-cp-blist {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #E1E8EC;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.shop .ro-cp-blist button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 14px;
+  border: 0;
+  border-top: 1px solid #E1E8EC;
+  background: #FFFFFF;
+  color: #152A4B;
+  font: 500 15px/20px Manrope, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.shop .ro-cp-blist button:first-child { border-top: 0; }
+.shop .ro-cp-blist button:hover { background: #F4FAFB; }
+.shop .ro-cp-blist button > span:nth-child(2) { flex: 1 1 auto; }
+.shop .ro-cp-blist button > svg { width: 16px; height: 16px; color: #566273; }
+.shop .ro-cp-bsvg { width: 28px; height: 28px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; overflow: hidden; }
+.shop .ro-cp-bsvg svg { width: 28px; height: 28px; display: block; }
+.shop .ro-cp-qrbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px;
+  border-radius: 8px;
+  border: 1px solid #E1E8EC;
+  background: #FFFFFF;
+  text-align: center;
+}
+.shop .ro-cp-qrbox svg.bank-qr { width: 176px; height: 176px; display: block; }
+.shop .ro-cp-qrbox p { margin: 0; font: 400 13.5px/19px Manrope, system-ui, sans-serif; color: #566273; max-width: 280px; }
+.shop .ro-cp-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 13px/18px Manrope, system-ui, sans-serif;
+  color: #566273;
+}
+.shop .ro-cp-spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #D5E1E8;
+  border-top-color: #19CBD8;
+  animation: roCpSpin .8s linear infinite;
+}
+@keyframes roCpSpin { to { transform: rotate(360deg); } }
+
+/* Clean Success Card */
+.shop .ro-cp-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 16px;
+  border-radius: 8px;
+  border: 1px solid #E1E8EC;
+  background: #FFFFFF;
+  text-align: center;
+}
+.shop .ro-cp-ok-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #F2FBFC;
+  display: grid;
+  place-items: center;
+}
+.shop .ro-cp-ok {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #19CBD8;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+}
+.shop .ro-cp-ok svg { width: 24px; height: 24px; }
+.shop .ro-cp-done h3 { margin: 0; font: 700 20px/26px Manrope, system-ui, sans-serif; color: #152A4B; }
+.shop .ro-cp-done p { margin: 0; font: 400 14px/20px Manrope, system-ui, sans-serif; color: #566273; }
+.shop .ro-cp-done-pill {
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: #EEF8F9;
+  border: 1px solid #BFEAEF;
+  color: #006B79;
+  font: 600 13px/18px Manrope, system-ui, sans-serif;
+}
+
+/* Clean Mobile Cart Row Card (<= 700px) */
+@media (max-width: 700px) {
+  .shop #transaction .cart-row {
+    display: grid !important;
+    grid-template-columns: 28px 56px minmax(0, 1fr) !important;
+    grid-template-areas:
+      "pick image name"
+      "buy  buy   buy" !important;
+    gap: 8px 10px !important;
+    padding: 14px 12px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #E1E8EC !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+    align-items: start !important;
+    position: relative !important;
+  }
+  html.shop body #transaction#transaction .cart-row > label.cart-check {
+    grid-area: pick !important;
+    align-self: start !important;
+    margin-top: 2px !important;
+  }
+  html.shop body #transaction#transaction .cart-row > .cart-row-media {
+    grid-area: image !important;
+    align-self: start !important;
+    margin-top: 2px !important;
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 6px !important;
+  }
+  .shop #transaction .cart-row .cart-row-name {
+    grid-area: name !important;
+    min-width: 0 !important;
+  }
+  .shop #transaction .cart-row .cart-row-name a { min-height: 0 !important; padding-right: 36px !important; }
+  .shop #transaction .cart-row .cart-row-name strong {
+    font: 600 14.5px/19px Manrope, system-ui, sans-serif !important;
+    text-decoration: none !important;
+    color: #152A4B !important;
+  }
+  .shop #transaction .cart-row .cart-row-name .meta {
+    font: 400 12.5px/17px Manrope, system-ui, sans-serif !important;
+    color: #566273 !important;
+  }
+  .shop #transaction .cart-row .cart-row-buy {
+    grid-area: buy !important;
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-top: 6px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid #EEF2F5 !important;
+  }
+  .shop #transaction .cart-row .cart-stepper {
+    width: 116px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    border-radius: 6px !important;
+  }
+  .shop #transaction .cart-row .cart-stepper :is(button, input) {
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+  .shop #transaction .cart-row .cart-row-total {
+    font: 700 16px/22px Manrope, system-ui, sans-serif !important;
+    color: #152A4B !important;
+    text-align: right !important;
+    margin-left: auto !important;
+  }
+  .shop #transaction .cart-row .cart-remove {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #7A8594 !important;
+  }
+}
+</style>
+<script id="ro-cp-js">
+(function() {
+  if (window.__roCpInit) return;
+  window.__roCpInit = 1;
+
+  var BANK_SVGS = {
+    'СберБанк': '<svg viewBox="0 0 28 28"><defs><linearGradient id="cpSbG" x1="2" y1="24" x2="26" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FAED00"/><stop offset="35%" stop-color="#21A038"/><stop offset="72%" stop-color="#00B956"/><stop offset="100%" stop-color="#009FDF"/></linearGradient></defs><rect width="28" height="28" rx="7" fill="#FFFFFF"/><circle cx="14" cy="14" r="10.2" fill="none" stroke="url(#cpSbG)" stroke-width="2.6" stroke-dasharray="56 10" stroke-dashoffset="-4" stroke-linecap="round"/><path d="M10.2 13.7l3.3 2.5 7.2-5.4" fill="none" stroke="#21A038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'Т-Банк': '<svg viewBox="0 0 28 28"><path d="M4 5.5C4 4.7 4.7 4 5.5 4h17c.8 0 1.5.7 1.5 1.5v9.8c0 4.6-4.2 7.5-10 9.7-5.8-2.2-10-5.1-10-9.7V5.5z" fill="#FFDD2D"/><path d="M9.4 9.2h9.2v2.7h-1.2c-.3-.8-.8-1.2-1.8-1.2h-.3v6.5c0 .9.3 1.3 1.1 1.4v.9h-4.8v-.9c.8-.1 1.1-.5 1.1-1.4v-6.5h-.3c-1 0-1.5.4-1.8 1.2H9.4V9.2z" fill="#1C1C1C"/></svg>',
+    'Альфа-Банк': '<svg viewBox="0 0 28 28"><rect x="2" y="2" width="24" height="24" rx="6" fill="#EF3124"/><path d="M15.3 7.6c-.2-.6-.6-.9-1.3-.9s-1.1.3-1.3.9L9.4 17h2.1l.7-2.1h3.6l.7 2.1h2.2l-3.4-9.4zm-2.5 5.6L14 9.5l1.2 3.7h-2.4zM9.2 19h9.6v2H9.2v-2z" fill="#FFFFFF"/></svg>',
+    'ВТБ': '<svg viewBox="0 0 28 28"><rect x="2" y="2" width="24" height="24" rx="6" fill="#002882"/><path d="M9.4 9.6h10.8l-.9 2.3H8.5l.9-2.3zm-1 3.5h10.8l-.9 2.3H7.5l.9-2.3zm-1 3.5h10.8l-.9 2.3H6.5l.9-2.3z" fill="#00AAFF"/></svg>',
+    'Другой банк': '<svg viewBox="0 0 28 28"><rect x="2" y="2" width="24" height="24" rx="6" fill="#EEF8F9"/><path d="M14 7.5l6.8 3.6v1.4H7.2v-1.4L14 7.5zm-4.8 6.4h1.9v4.6H9.2v-4.6zm3.9 0h1.9v4.6h-1.9v-4.6zm3.8 0h1.9v4.6h-1.9v-4.6zm-9.7 5.6h13.6V21H7.2v-1.5z" fill="#006B79"/></svg>'
+  };
+
+  var PS_MIR = '<svg viewBox="0 0 46 16"><defs><linearGradient id="cpMirG" x1="27" y1="3" x2="45" y2="3" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00B4E6"/><stop offset="100%" stop-color="#0072BC"/></linearGradient></defs><path d="M2 13V3h3.1l2.4 6.1L9.9 3H13v10h-2.5V6.8L8.1 13H6.9L4.5 6.8V13H2zm13.4 0V3h2.5v6.4L21.8 3h2.4v10h-2.5V6.6L17.8 13h-2.4zm11.2 0V7.2h7.6c-.4 1.6-1.8 2.6-3.7 2.6h-1.4V13h-2.5z" fill="#4DB45E"/><path d="M26.6 3h11.3c2.4 0 4.3 1.4 4.7 3.6H30.3c-1.8 0-3.3-1.4-3.7-3.6z" fill="url(#cpMirG)"/></svg>';
+  var PS_VISA = '<svg viewBox="0 0 44 16"><path d="M17.5 13h-2.7l1.7-10h2.7l-1.7 10zm-4.5-10l-2.6 6.9-.3-1.5-.9-4.5c-.2-.6-.7-.9-1.4-.9H3.5l-.1.4c1 .2 2.1.6 2.8 1l2.3 8.6h2.8L15.8 3h-2.8zm21.1 10h2.5L34.4 3h-2.2c-.6 0-1.1.3-1.3.9L26.8 13h2.8l.6-1.5h3.4l.5 1.5zm-3-3.6l1.4-3.8.8 3.8h-2.2zM27.3 5.4l.4-2.1c-.8-.3-1.8-.5-2.9-.5-2.9 0-4.9 1.5-4.9 3.6 0 1.6 1.4 2.4 2.5 3 1.1.5 1.5.9 1.5 1.4 0 .7-.9 1.1-1.7 1.1-1.2 0-1.9-.2-2.9-.6l-.4-.2-.4 2.2c.8.4 2 .6 3.3.6 3.1 0 5.1-1.5 5.1-3.7 0-1.2-.8-2.2-2.4-3-1-.5-1.6-.8-1.6-1.3 0-.5.5-.9 1.6-.9.9 0 1.6.2 2.1.4l.7.2z" fill="#1434CB"/></svg>';
+  var PS_MC = '<svg viewBox="0 0 32 20"><circle cx="11.5" cy="10" r="7.5" fill="#EB001B"/><circle cx="20.5" cy="10" r="7.5" fill="#F79E1B"/><path d="M16 4.1a7.5 7.5 0 0 0 0 11.8 7.5 7.5 0 0 0 0-11.8z" fill="#FF5F00"/></svg>';
+  var IC_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+  var IC_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+  var IC_CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+
+  var cpTimer = null;
+
+  function showCpDone(current, total) {
+    if (cpTimer) { clearTimeout(cpTimer); cpTimer = null; }
+    transaction.innerHTML = '<section class="bank" aria-labelledby="bank-title"><h1 id="bank-title" class="sr-only">Оплата прошла</h1>' +
+      '<div class="ro-cp-wrap"><div class="ro-cp-done">' +
+        '<div class="ro-cp-ok-ring"><div class="ro-cp-ok">' + IC_CHK + '</div></div>' +
+        '<h3>Оплата прошла</h3>' +
+        '<p>Списано ' + total + '</p>' +
+        '<div class="ro-cp-done-pill">Заказ ' + current.id + ' оплачен</div>' +
+      '</div></div></section>';
+    cpTimer = setTimeout(function() {
+      cpTimer = null;
+      if (bankView && bankView.id === current.id) finishBank(current, 'ok');
+    }, 1300);
+  }
+
+  function armSbpAutoPay(current, total, snapView) {
+    if (cpTimer) { clearTimeout(cpTimer); cpTimer = null; }
+    cpTimer = setTimeout(function() {
+      cpTimer = null;
+      if (bankView === snapView) showCpDone(current, total);
+    }, 2600);
+  }
+
+  if (typeof renderBank === 'function') {
+    renderBank = function(current) {
+      if (cpTimer) { clearTimeout(cpTimer); cpTimer = null; }
+      var total = rub(current.due || current.subtotal + current.quote.cost);
+      var mobile = transaction.getBoundingClientRect().width <= 760;
+      var method = bankView.method;
+      var selBank = (bankView.step === 'app' && bankView.app) ? bankView.app : '';
+      var body = '';
+
+      if (method === 'card') {
+        var ccN = bankView.ccNum || '';
+        var ccE = bankView.ccExp || '';
+        var ccC = bankView.ccCvc || '';
+        var ccErr = bankView.ccErr || {};
+        var d0 = ccN.replace(/\D/g, '').charAt(0);
+        body =
+          '<div class="ro-cp-hd">' +
+            '<button type="button" class="ro-cp-back" data-bank="abort">' + IC_BACK + '<span>Назад</span></button>' +
+          '</div>' +
+          '<form class="ro-cp-form" id="ro-cp-card-form" novalidate>' +
+            '<div class="ro-cp-cardbox">' +
+              '<div class="ro-cp-cardbox-top">' +
+                '<span class="ro-cp-sum">' + total + '</span>' +
+                '<div class="ro-cp-badges">' +
+                  '<span class="ro-cp-ps' + (d0 === '2' ? ' is-on' : '') + '" aria-label="МИР">' + PS_MIR + '</span>' +
+                  '<span class="ro-cp-ps' + (d0 === '4' ? ' is-on' : '') + '" aria-label="Visa">' + PS_VISA + '</span>' +
+                  '<span class="ro-cp-ps' + (d0 === '5' ? ' is-on' : '') + '" aria-label="Mastercard">' + PS_MC + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ro-cp-fields">' +
+                '<label class="ro-cp-fl"><span>Номер карты</span><input type="text" id="ro-cp-num" class="ro-cp-in' + (ccErr.num ? ' is-err' : '') + '" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" value="' + ccN + '">' + (ccErr.num ? '<em class="ro-cp-err">' + ccErr.num + '</em>' : '') + '</label>' +
+                '<div class="ro-cp-row">' +
+                  '<label class="ro-cp-fl"><span>Срок действия</span><input type="text" id="ro-cp-exp" class="ro-cp-in' + (ccErr.exp ? ' is-err' : '') + '" inputmode="numeric" autocomplete="cc-exp" maxlength="7" placeholder="ММ / ГГ" value="' + ccE + '">' + (ccErr.exp ? '<em class="ro-cp-err">' + ccErr.exp + '</em>' : '') + '</label>' +
+                  '<label class="ro-cp-fl"><span>CVC</span><input type="password" id="ro-cp-cvc" class="ro-cp-in' + (ccErr.cvc ? ' is-err' : '') + '" inputmode="numeric" autocomplete="cc-csc" maxlength="3" placeholder="•••" value="' + ccC + '">' + (ccErr.cvc ? '<em class="ro-cp-err">' + ccErr.cvc + '</em>' : '') + '</label>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="submit" class="ro-cp-go">Оплатить ' + total + '</button>' +
+          '</form>';
+      } else if (mobile && !selBank) {
+        body =
+          '<div class="ro-cp-hd">' +
+            '<button type="button" class="ro-cp-back" data-bank="abort">' + IC_BACK + '<span>Назад</span></button>' +
+          '</div>' +
+          '<div class="ro-cp-bhd"><div><b>Оплата через СБП</b><span>' + total + '</span></div></div>' +
+          '<h2 class="ro-cp-bh4">Выберите банк</h2>' +
+          '<div class="ro-cp-blist">' +
+            ['СберБанк', 'Т-Банк', 'Альфа-Банк', 'ВТБ', 'Другой банк'].map(function(bn) {
+              return '<button type="button" data-bank-app="' + bn + '"><span class="ro-cp-bsvg" aria-hidden="true">' + (BANK_SVGS[bn] || '') + '</span><span>' + bn + '</span>' + IC_NEXT + '</button>';
+            }).join('') +
+          '</div>';
+      } else {
+        var backAttr = (mobile && selBank) ? 'data-bank-app="__list"' : 'data-bank="abort"';
+        body =
+          '<div class="ro-cp-hd">' +
+            '<button type="button" class="ro-cp-back" ' + backAttr + '>' + IC_BACK + '<span>Назад</span></button>' +
+          '</div>' +
+          '<div class="ro-cp-bhd">' +
+            (selBank && BANK_SVGS[selBank] ? '<span class="ro-cp-bsvg" aria-hidden="true">' + BANK_SVGS[selBank] + '</span>' : '') +
+            '<div><b>' + (selBank || 'Оплата через СБП') + '</b><span>' + total + '</span></div>' +
+          '</div>' +
+          '<div class="ro-cp-qrbox">' +
+            qrSvg() +
+            '<p>Отсканируйте QR-код камерой телефона или подтвердите оплату в приложении банка</p>' +
+            '<div class="ro-cp-wait"><span class="ro-cp-spin" aria-hidden="true"></span><span>Ждём подтверждение оплаты…</span></div>' +
+          '</div>';
+      }
+
+      transaction.innerHTML = '<section class="bank" aria-labelledby="bank-title">' +
+        '<h1 id="bank-title" class="sr-only" tabindex="-1">Оплата заказа</h1>' +
+        '<div class="ro-cp-wrap">' + body + '</div></section>';
+
+      if (method === 'card') {
+        var form = document.getElementById('ro-cp-card-form');
+        var nEl = document.getElementById('ro-cp-num');
+        var eEl = document.getElementById('ro-cp-exp');
+        var cEl = document.getElementById('ro-cp-cvc');
+        if (nEl) nEl.addEventListener('input', function() {
+          var dg = nEl.value.replace(/\D/g, '').slice(0, 16);
+          nEl.value = dg.replace(/(.{4})/g, '$1 ').trim();
+          bankView.ccNum = nEl.value;
+          nEl.classList.remove('is-err');
+          var ps = form.querySelectorAll('.ro-cp-ps');
+          var d = dg.charAt(0);
+          if (ps.length === 3) {
+            ps[0].classList.toggle('is-on', d === '2');
+            ps[1].classList.toggle('is-on', d === '4');
+            ps[2].classList.toggle('is-on', d === '5');
+          }
+        });
+        if (eEl) eEl.addEventListener('input', function() {
+          var dg = eEl.value.replace(/\D/g, '').slice(0, 4);
+          eEl.value = dg.length > 2 ? (dg.slice(0, 2) + ' / ' + dg.slice(2)) : dg;
+          bankView.ccExp = eEl.value;
+          eEl.classList.remove('is-err');
+        });
+        if (cEl) cEl.addEventListener('input', function() {
+          cEl.value = cEl.value.replace(/\D/g, '').slice(0, 3);
+          bankView.ccCvc = cEl.value;
+          cEl.classList.remove('is-err');
+        });
+        if (form) form.addEventListener('submit', function(ev) {
+          ev.preventDefault();
+          var numV = (nEl ? nEl.value : '').replace(/\D/g, '');
+          var expV = (eEl ? eEl.value : '').replace(/\D/g, '');
+          var cvcV = (cEl ? cEl.value : '').replace(/\D/g, '');
+          var errs = {};
+          if (numV.length < 16) errs.num = 'Введите 16 цифр номера карты';
+          if (expV.length < 4) errs.exp = 'Укажите ММ / ГГ';
+          else {
+            var mm = parseInt(expV.slice(0, 2), 10), yy = parseInt(expV.slice(2, 4), 10);
+            if (mm < 1 || mm > 12) errs.exp = 'Месяц от 01 до 12';
+            else if (yy < 25) errs.exp = 'Карта просрочена';
+          }
+          if (cvcV.length < 3) errs.cvc = '3 цифры на обороте';
+          if (errs.num || errs.exp || errs.cvc) {
+            bankView.ccErr = errs;
+            renderBank(current);
+            return;
+          }
+          bankView.ccErr = {};
+          showCpDone(current, total);
+        });
+      } else if (!mobile || selBank) {
+        armSbpAutoPay(current, total, bankView);
+      }
+    };
+  }
+})();
+<%/script>
+<!-- RO-CP-MVP2-END -->
 </body>
 </html>
 </script>
