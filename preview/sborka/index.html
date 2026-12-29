@@ -17052,7 +17052,7 @@ function renderCheckout() {
   addrInput.addEventListener('input',showAddr); addrInput.addEventListener('focus',showAddr);
   addrInput.addEventListener('blur',()=>setTimeout(()=>{ addrList.hidden = true; addrInput.setAttribute('aria-expanded','false'); },150));
   addrList.addEventListener('mousedown',e=>e.preventDefault());
-  addrList.addEventListener('click',e=>{ const b = e.target.closest('[data-addr]'); if (!b) return; addrInput.value = b.dataset.addr; addrList.hidden = true; addrInput.setAttribute('aria-expanded','false'); showCheckoutError(addrInput,''); form.dispatchEvent(new Event('input')); form.elements.unit.focus(); });
+  addrList.addEventListener('click',e=>{ const b = e.target.closest('[data-addr]'); if (!b) return; addrInput.value = b.dataset.addr; addrList.hidden = true; addrInput.setAttribute('aria-expanded','false'); showCheckoutError(addrInput,''); form.dispatchEvent(new Event('input')); if (!form.elements.unit.value.trim()) form.elements.unit.focus(); });
   if (failedExample) {
     const phone = form.elements.phone;
     showCheckoutError(phone,checkoutError(phone));
@@ -21351,7 +21351,7 @@ html body .shop #transaction .ord-items .pos-row .pos-extra{grid-column:1 / -1!i
   dlg.innerHTML='<div class="order-return-heading"><h2 id="ro-w3-dpdlg-t">Дизайн-проект</h2><button class="button secondary" type="button" data-dpd-close aria-label="Закрыть">'+icon('close')+'</button></div>'+
    '<p class="ro-w3-dpdi">Что входит в проект для мастера и распечатки:</p>'+'<div class="ro-w3-dpschema" role="list" aria-label="Что входит в дизайн-проект"><div class="ro-w3-dps-i" role="listitem"><span class="ro-w3-dps-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg></span><span>Обмерный план</span></div><div class="ro-w3-dps-i" role="listitem"><span class="ro-w3-dps-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg></span><span>Расстановка мебели</span></div><div class="ro-w3-dps-i" role="listitem"><span class="ro-w3-dps-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><span>Развёртки стен и отделка</span></div><div class="ro-w3-dps-i" role="listitem"><span class="ro-w3-dps-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span><span>Ведомость и расчёт материалов</span></div></div>'+'<p class="ro-w3-dpdx"><a href="'+PDF_URL+'" target="_blank" rel="noopener">Посмотреть пример</a></p>'+
    '<p class="ro-w3-dpdp"><span>'+rub(RO_DP.base)+' за объект</span><span>Один проект в заказе – бесплатно при заказе от '+rub(RO_DP.free)+'</span></p>'+body+
-   (L.length?'<div class="ro-w3-dpdf"><button class="button" type="button" data-dpd-ok>Готово</button><button class="button secondary" type="button" data-dpd-close>Отмена</button></div>':'');
+   (L.length?'<div class="ro-w3-dpdf"><button class="button" type="button" data-dpd-ok>Добавить</button><button class="button secondary" type="button" data-dpd-close>Отмена</button></div>':'');
   document.documentElement.classList.add('ro-w3-lock');dlg.showModal();var f=dlg.querySelector('input:not([disabled])');if(f)f.focus()}
  /* «Мои заказы»: у заказа с проектом – строка о файле (скачать – на странице заказа) */
  var _rh=renderOrderHistory;renderOrderHistory=function(){_rh.apply(this,arguments);try{
@@ -22871,9 +22871,17 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
 
 /* Clean Mobile Cart Row Card (<= 700px) */
 @media (max-width: 700px) {
+  html body.shop #transaction#transaction .cart-list-head,
+  html.shop body #transaction#transaction .cart-list-head,
+  html .shop #transaction#transaction .cart-list-head {
+    min-height: 48px !important;
+    padding: 8px 12px !important;
+    border-bottom: 1px solid #E1E8EC !important;
+    background: #FFFFFF !important;
+  }
   .shop #transaction .cart-row {
     display: grid !important;
-    grid-template-columns: 28px 56px minmax(0, 1fr) !important;
+    grid-template-columns: 24px 56px minmax(0, 1fr) !important;
     grid-template-areas:
       "pick image name"
       "buy  buy   buy" !important;
@@ -22887,12 +22895,38 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
     align-items: start !important;
     position: relative !important;
   }
-  html.shop body #transaction#transaction .cart-row > label.cart-check {
+  .shop #transaction .cart-list-head + .cart-row {
+    border-top: 0 !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow {
+    grid-template-areas:
+      "pick   image  name"
+      "schema schema schema"
+      "buy    buy    buy" !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dpsug {
+    grid-template-columns: 56px minmax(0, 1fr) !important;
+    grid-template-areas:
+      "image name"
+      "buy   buy" !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dp-cart {
+    grid-area: schema !important;
+    grid-column: 1 / -1 !important;
+    margin-top: 4px !important;
+  }
+  html body.shop #transaction#transaction .cart-row > label.cart-check,
+  html.shop body #transaction#transaction .cart-row > label.cart-check,
+  html .shop #transaction#transaction .cart-row > label.cart-check {
     grid-area: pick !important;
     align-self: start !important;
     margin-top: 2px !important;
+    width: 24px !important;
+    height: 24px !important;
   }
-  html.shop body #transaction#transaction .cart-row > .cart-row-media {
+  html body.shop #transaction#transaction .cart-row > .cart-row-media,
+  html.shop body #transaction#transaction .cart-row > .cart-row-media,
+  html .shop #transaction#transaction .cart-row > .cart-row-media {
     grid-area: image !important;
     align-self: start !important;
     margin-top: 2px !important;
@@ -22921,9 +22955,42 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
     align-items: center !important;
     justify-content: space-between !important;
     gap: 10px !important;
-    margin-top: 6px !important;
+    margin-top: 4px !important;
+    padding-top: 4px !important;
+    border-top: 0 !important;
+  }
+  /* Compact Design Project dialog on mobile (fits without scroll on 393x852) */
+  .shop dialog#ro-w3-dpdlg {
+    padding: 14px 16px !important;
+    border-radius: 10px !important;
+    max-height: calc(100dvh - 24px) !important;
+    width: calc(100vw - 24px) !important;
+    max-width: 420px !important;
+  }
+  .shop dialog#ro-w3-dpdlg .ro-w3-dpdh,
+  .shop dialog#ro-w3-dpdlg header {
+    min-height: 36px !important;
+    padding: 0 0 8px !important;
+    margin: 0 0 8px !important;
+  }
+  .shop dialog#ro-w3-dpdlg h2,
+  .shop dialog#ro-w3-dpdlg #ro-w3-dpdlg-t {
+    font: 700 17px/22px Manrope, system-ui, sans-serif !important;
+    margin: 0 !important;
+  }
+  .shop dialog#ro-w3-dpdlg p {
+    font: 400 13px/18px Manrope, system-ui, sans-serif !important;
+    margin: 0 0 10px !important;
+  }
+  .shop dialog#ro-w3-dpdlg .ro-w3-dpdf {
+    margin-top: 12px !important;
     padding-top: 10px !important;
-    border-top: 1px solid #EEF2F5 !important;
+    gap: 8px !important;
+  }
+  .shop dialog#ro-w3-dpdlg .ro-w3-dpdf .button {
+    min-height: 42px !important;
+    height: 42px !important;
+    border-radius: 6px !important;
   }
   .shop #transaction .cart-row .cart-stepper {
     width: 116px !important;
@@ -23017,7 +23084,7 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
         var d0 = ccN.replace(/\D/g, '').charAt(0);
         body =
           '<div class="ro-cp-hd">' +
-            '<button type="button" class="ro-cp-back" data-bank="abort">' + IC_BACK + '<span>Назад</span></button>' +
+            '<button type="button" class="ro-cp-back" data-cp-back="1">' + IC_BACK + '<span>Назад</span></button>' +
           '</div>' +
           '<form class="ro-cp-form" id="ro-cp-card-form" novalidate>' +
             '<div class="ro-cp-cardbox">' +
@@ -23042,7 +23109,7 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
       } else if (mobile && !selBank) {
         body =
           '<div class="ro-cp-hd">' +
-            '<button type="button" class="ro-cp-back" data-bank="abort">' + IC_BACK + '<span>Назад</span></button>' +
+            '<button type="button" class="ro-cp-back" data-cp-back="1">' + IC_BACK + '<span>Назад</span></button>' +
           '</div>' +
           '<div class="ro-cp-bhd"><div><b>Оплата через СБП</b><span>' + total + '</span></div></div>' +
           '<h2 class="ro-cp-bh4">Выберите банк</h2>' +
@@ -23052,7 +23119,7 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
             }).join('') +
           '</div>';
       } else {
-        var backAttr = (mobile && selBank) ? 'data-bank-app="__list"' : 'data-bank="abort"';
+        var backAttr = (mobile && selBank) ? 'data-bank-app="__list"' : 'data-cp-back="1"';
         body =
           '<div class="ro-cp-hd">' +
             '<button type="button" class="ro-cp-back" ' + backAttr + '>' + IC_BACK + '<span>Назад</span></button>' +
@@ -23071,6 +23138,16 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
       transaction.innerHTML = '<section class="bank" aria-labelledby="bank-title">' +
         '<h1 id="bank-title" class="sr-only" tabindex="-1">Оплата заказа</h1>' +
         '<div class="ro-cp-wrap">' + body + '</div></section>';
+
+      var backPayBtn = transaction.querySelector('[data-cp-back="1"]');
+      if (backPayBtn) {
+        backPayBtn.addEventListener('click', function() {
+          if (cpTimer) { clearTimeout(cpTimer); cpTimer = null; }
+          bankView = null;
+          paymentView = current.id;
+          renderOrder();
+        });
+      }
 
       if (method === 'card') {
         var form = document.getElementById('ro-cp-card-form');
@@ -36106,7 +36183,7 @@ html body #ui#ui.dev-m section.sheet>.sh:not(#z1):not(#z2):not(#z3):not(#z4):not
   fitBusy=1;var keep=sv.style.overflow;sv.style.transform='';sv.style.transformOrigin='';
   var L=[].slice.call(sv.querySelectorAll('line[stroke="#152A4B"],polygon')).filter(function(x){var r=x.getBoundingClientRect();return r.width||r.height});
   if(!L.length){fitBusy=0;return}var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;L.forEach(function(x){var r=x.getBoundingClientRect();x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});
-  var R=sv.getBoundingClientRect(),P=pl.getBoundingClientRect(),top=P.top+8,bot=Math.min(P.bottom,shTop)-8,lft=P.left+8,rgt=P.right-8;var free=shTop>=P.bottom-8;if(free){var lg=ui.querySelector('.ctr .scale'),lb=lg&&lg.offsetParent?lg.getBoundingClientRect().top:P.bottom;top=P.top+16;bot=Math.min(P.bottom,lb)-16;lft=P.left+16;rgt=P.right-16}
+  var R=sv.getBoundingClientRect(),P=pl.getBoundingClientRect(),top=P.top+28,bot=Math.min(P.bottom,shTop)-28,lft=P.left+64,rgt=P.right-64;var free=shTop>=P.bottom-8;if(free){var lg=ui.querySelector('.ctr .scale'),lb=lg&&lg.offsetParent?lg.getBoundingClientRect().top:P.bottom;top=P.top+44;bot=Math.min(P.bottom,lb)-44;lft=P.left+82;rgt=P.right-82}
   var k=Math.min((bot-top)/(y1-y0),(rgt-lft)/(x1-x0),free?1.95:1.8);sv.dataset.w10b=bKey;if(free&&k<=1.02){fitBusy=0;sv.dataset.w10f='';return}if(!(k>0)){fitBusy=0;return}
   var tx=(lft+rgt)/2-R.left-k*((x0+x1)/2-R.left),ty=(top+bot)/2-R.top-k*((y0+y1)/2-R.top);
   sv.style.transformOrigin='0 0';sv.style.transform='translate('+Math.round(tx)+'px,'+Math.round(ty)+'px) scale('+k.toFixed(3)+')';sv.style.overflow=keep||'visible';sv.dataset.w10f=sv.style.transform}catch(e){console.error(e)}fitBusy=0}
@@ -45810,6 +45887,111 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
 })();
 <%/script>
 <!-- RO-PF-W1-END -->
+<!-- RO-MVP2-CTOR-START -->
+<style id="ro-mvp2-ctor-css">
+/* 1. Compact mobile Estimate (<= 700px): more items visible, no blue background gap above footer, soft shadow */
+@media (max-width: 700px) {
+  html body #ui .ed[data-st="est"] .ctr,
+  html body #ui .ed .ctr:has(.estimate-toolbar) {
+    background: #FFFFFF !important;
+    padding: 4px 8px 0 !important;
+    gap: 6px !important;
+  }
+  html body #ui .ed .ctr > .tb.estimate-toolbar {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0 4px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+  html body #ui .ed .ctr > .tb.estimate-toolbar .icb {
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+  html body #ui .ed .ctr .est-tabs,
+  html body #ui .ed .ctr .etabs,
+  html body #ui .ed .ctr .tabs {
+    margin: 0 !important;
+    padding: 2px !important;
+    min-height: 36px !important;
+    background: #F4F7F8 !important;
+    border-radius: 6px !important;
+  }
+  html body #ui .ed .ctr :is(.est-tabs, .etabs, .tabs) > button {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    line-height: 18px !important;
+    border-radius: 4px !important;
+  }
+  /* Estimate product cards: crisp alignment, tighter vertical rhythm */
+  html body #ui .ed .ctr .est-list,
+  html body #ui .ed .ctr .est-body {
+    padding: 4px 0 8px !important;
+    gap: 8px !important;
+    background: #FFFFFF !important;
+  }
+  html body #ui .ed .ctr .ro-w5-row,
+  html body #ui .ed .ctr .est-row,
+  html body #ui .ed .ctr .est-item {
+    padding: 8px 10px !important;
+    gap: 8px !important;
+    align-items: center !important;
+    border: 1px solid #E1E8EC !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+  }
+  /* Estimate footer: clean white bar with soft top shadow, no blue padding above it */
+  html body #ui .ed .ctr > .est-foot {
+    margin: 0 -8px !important;
+    padding: 8px 12px !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    border-top: 1px solid #EEF2F5 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 -6px 18px rgba(21, 42, 75, .08) !important;
+    gap: 10px !important;
+    align-items: center !important;
+  }
+  html body #ui .ed .ctr > .est-foot .big {
+    font-size: 17px !important;
+    line-height: 22px !important;
+  }
+  html body #ui .ed .ctr > .est-foot > .btn {
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 14px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+  }
+
+  /* 2. Unified slim header on mobile sheets (На плане / Настройки) */
+  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .sh-h,
+  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > header,
+  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > .hd {
+    min-height: 46px !important;
+    height: 46px !important;
+    padding: 0 12px 0 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+  }
+  html body #ui section.sheet:not(.ro-pf-half):not(.ro-pf-aihalf) > :is(.sh-h, header, .hd) button {
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+}
+</style>
+<!-- RO-MVP2-CTOR-END -->
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
@@ -51465,6 +51647,56 @@ html body #ui header .util .ro-utl:not(#z1):not(#z2){display:inline!important}
 }
 }
 </style>
+<!-- RO-MVP2-SHELL-START -->
+<script id="ro-mvp2-shell-nav">
+(function() {
+  if (window.__roMvp2NavInit) return;
+  window.__roMvp2NavInit = 1;
+
+  function applyToDoc(doc, target) {
+    if (!doc) return;
+    var links = doc.querySelectorAll('header nav a, header nav button, .hd nav a, .hd nav button, .site-header nav a');
+    links.forEach(function(a) {
+      var txt = (a.textContent || '').trim().toLowerCase();
+      var href = (a.getAttribute('href') || '').toLowerCase();
+      var to = (a.getAttribute('data-to') || a.getAttribute('data-nav') || '').toLowerCase();
+      var isHome = txt === 'главная' || to === 'home' || to === '/';
+      var isCat = txt.indexOf('каталог') >= 0 || to === '/catalog';
+      var isDes = txt.indexOf('готовые интерьеры') >= 0 || href.indexOf('design') >= 0;
+      var isCtor = txt.indexOf('создать свой интерьер') >= 0 || to === '/ctor' || href.indexOf('ctor') >= 0;
+      if (!(isHome || isCat || isDes || isCtor)) return;
+      var on = (target === 'home' && isHome) ||
+               (target === 'catalog' && isCat) ||
+               (target === 'designs' && isDes) ||
+               (target === 'ctor' && isCtor);
+      a.classList.toggle('is-active', on);
+      a.classList.toggle('active', on);
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  function syncTopNav() {
+    var h = (location.hash || '').toLowerCase();
+    var target = 'home';
+    if (h.indexOf('design') >= 0) target = 'designs';
+    else if (h.indexOf('ctor') >= 0 || h.indexOf('object') >= 0 || h.indexOf('studio') >= 0) target = 'ctor';
+    else if (h.indexOf('catalog') >= 0 || h.indexOf('product') >= 0) target = 'catalog';
+    else if (h.indexOf('cart') >= 0 || h.indexOf('order') >= 0 || h.indexOf('checkout') >= 0 || h.indexOf('account') >= 0) target = 'none';
+
+    applyToDoc(document, target);
+    document.querySelectorAll('iframe').forEach(function(fr) {
+      try { if (fr.contentDocument) applyToDoc(fr.contentDocument, target); } catch (_) {}
+    });
+  }
+
+  window.addEventListener('hashchange', function() { setTimeout(syncTopNav, 60); setTimeout(syncTopNav, 350); });
+  window.addEventListener('load', function() { setTimeout(syncTopNav, 150); setTimeout(syncTopNav, 600); });
+  setTimeout(syncTopNav, 250);
+})();
+</script>
+<!-- RO-MVP2-SHELL-END -->
 </body>
 </html>
 </script>
