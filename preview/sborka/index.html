@@ -23208,6 +23208,167 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
 })();
 <%/script>
 <!-- RO-CP-MVP2-END -->
+<!-- RO-MVP2-P2-SHOP-START -->
+<style id="ro-mvp2-p2-shop-css">
+/* 1. Compact mobile dropdown menu (.mmenu) */
+.mmenu {
+  padding: 6px 14px 10px !important;
+  border-radius: 0 0 12px 12px !important;
+}
+.mmenu .nv {
+  min-height: 44px !important;
+  margin: 1px 0 !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+/* 2. Cart stepper: NO double thick teal focus outline, clean 1px focus-within + 16px iOS-safe input */
+.shop #transaction .cart-stepper {
+  transition: border-color .15s ease;
+}
+.shop #transaction .cart-stepper:focus-within {
+  border-color: #19CBD8 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.shop #transaction .cart-stepper input,
+.shop #transaction .cart-stepper input:focus,
+.shop #transaction .cart-stepper input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 16px !important;
+}
+@media (max-width: 700px) {
+  .shop #transaction input,
+  .shop #transaction textarea {
+    font-size: 16px !important;
+    scroll-margin-bottom: 160px !important;
+  }
+}
+
+/* 3. Compact Catalog AI Hero Banner + RemOnLine style for "Недавно смотрели / Все N" */
+#overview .assistant-hero {
+  padding: 20px 24px !important;
+  gap: 20px !important;
+  border-radius: 12px !important;
+  margin-bottom: 20px !important;
+}
+#overview .assistant-hero .assistant-hero-copy h2,
+#overview #assistant-title {
+  font-size: 24px !important;
+  line-height: 30px !important;
+  margin: 0 0 8px !important;
+}
+#overview .assistant-hero .assistant-hero-copy p {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  margin: 0 0 12px !important;
+}
+#overview .assistant-hero .assistant-points {
+  gap: 6px !important;
+  margin: 0 0 14px !important;
+}
+#overview .assistant-hero .assistant-points li {
+  font-size: 13.5px !important;
+  line-height: 19px !important;
+}
+@media (max-width: 760px) {
+  #overview .assistant-hero,
+  .shop .assistant-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 14px 16px 16px !important;
+    gap: 10px !important;
+    margin-bottom: 14px !important;
+  }
+  #overview .assistant-hero .assistant-hero-copy,
+  .shop .assistant-hero .assistant-hero-copy {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+  #overview .assistant-hero .assistant-hero-copy h2,
+  #overview #assistant-title {
+    font-size: 19px !important;
+    line-height: 24px !important;
+    margin: 0 0 6px !important;
+  }
+  #overview .assistant-hero .assistant-hero-copy p {
+    font-size: 13px !important;
+    line-height: 18px !important;
+    margin: 0 0 10px !important;
+  }
+  #overview .assistant-hero .assistant-points {
+    gap: 4px !important;
+    margin: 0 0 12px !important;
+  }
+  #overview .assistant-hero .assistant-points li {
+    font-size: 13px !important;
+    line-height: 18px !important;
+  }
+  #overview .assistant-hero .button,
+  #overview .assistant-hero a.button {
+    min-height: 40px !important;
+    height: 40px !important;
+    font-size: 14px !important;
+  }
+  /* Hide oversized legacy vertical mockup on narrow phones so real catalog categories/products appear immediately */
+  #overview .assistant-hero .assistant-hero-media,
+  #overview .assistant-hero img {
+    display: none !important;
+  }
+}
+
+/* "Недавно смотрели / Все N" in RemOnLine style */
+#overview #recent-section .recent-all {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 14px !important;
+  border: 1px solid #DCE4E2 !important;
+  border-radius: 6px !important;
+  background: #FFFFFF !important;
+  color: #152A4B !important;
+  font: 500 13.5px/18px Manrope, system-ui, sans-serif !important;
+  box-shadow: none !important;
+}
+#overview #recent-section .recent-all:hover {
+  border-color: #19CBD8 !important;
+  background: #F2FBFC !important;
+  color: #006B79 !important;
+}
+
+/* 4. Filter drawer "Показать N" footer: opaque white background + soft shadow so scrolled rows never bleed behind */
+.shop .filters-footer,
+.shop .filter-actions,
+.shop .catalog-filters-foot,
+.shop .drawer-foot {
+  background: #FFFFFF !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 12 !important;
+  border-top: 1px solid #EEF2F5 !important;
+  box-shadow: 0 -6px 18px rgba(21, 42, 75, .08) !important;
+}
+</style>
+<script id="ro-mvp2-p2-shop-js">
+(function() {
+  if (window.__roMvp2P2Shop) return;
+  window.__roMvp2P2Shop = 1;
+  document.addEventListener('focusin', function(e) {
+    if (window.innerWidth > 760) return;
+    var el = e.target;
+    if (!el || !el.matches || !el.matches('#transaction input:not([type=checkbox]):not([type=radio]), #transaction textarea')) return;
+    setTimeout(function() {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+    }, 260);
+  });
+})();
+<%/script>
+<!-- RO-MVP2-P2-SHOP-END -->
 </body>
 </html>
 </script>
@@ -45992,6 +46153,116 @@ html body #ui#ui:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5) .ro-pf-pay-topback
 }
 </style>
 <!-- RO-MVP2-CTOR-END -->
+<!-- RO-MVP2-P2-CTOR-START -->
+<style id="ro-mvp2-p2-ctor-css">
+/* 1. Compact mobile dropdown menu inside constructor */
+.mmenu {
+  padding: 6px 14px 10px !important;
+  border-radius: 0 0 12px 12px !important;
+}
+.mmenu .nv {
+  min-height: 44px !important;
+  margin: 1px 0 !important;
+}
+
+/* 2. Mobile cover settings spacing rhythm (eliminate 2-4px accidental micro-scroll) */
+@media (max-width: 700px) {
+  html body #ui .pcard.cv {
+    gap: 8px !important;
+    padding: 10px 12px !important;
+  }
+  html body #ui .pcard.cv .ro-cvd-b {
+    gap: 8px !important;
+    padding: 2px 0 !important;
+  }
+  html body #ui .pcard.cv .ro-cvd-b .ro-cvd-x {
+    min-height: 34px !important;
+    height: 34px !important;
+    margin-top: 0 !important;
+    font-size: 14.5px !important;
+    line-height: 20px !important;
+  }
+  html body #ui section.sheet .body {
+    gap: 8px !important;
+  }
+}
+
+/* 3. Softer RemOnLine design for Extra Materials section headers (.ro-pm15-g) matching Запас материала */
+html body #ui .ro-pm15-res {
+  border: 1px solid #DCE4E2 !important;
+  border-radius: 8px !important;
+  padding: 11px 12px !important;
+  background: #FFFFFF !important;
+}
+html body #ui .ro-pm15-g {
+  height: 34px !important;
+  margin: 12px 0 6px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: #F4F7F8 !important;
+}
+html body #ui .ro-pm15-g b {
+  font: 600 13.5px/18px Manrope, system-ui, sans-serif !important;
+  color: #152A4B !important;
+}
+
+/* 4. Filter sheet footer ("Показать N"): solid white opaque background + soft top shadow */
+html body #ui .flt-foot,
+html body #ui .fp-foot,
+html body #ui .fpop .acts,
+html body #ui .fpop .foot,
+html body #ui .sh-foot,
+html body #ui .sheet-foot,
+html body #ui .sheet > .foot,
+html body #ui .sheet .flt-actions {
+  background: #FFFFFF !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 15 !important;
+  border-top: 1px solid #EEF2F5 !important;
+  box-shadow: 0 -6px 18px rgba(21, 42, 75, .08) !important;
+}
+
+/* 5. iPhone-safe Reserve Material input (#ro-pm15-rin) — prevent layout-jump focus loss */
+html body #ui#ui.dev-m:not(.dev-t) section.sheet.ro-pm15-on.ro-pm15-keyboard:not(#z1):not(#z2) {
+  position: fixed !important;
+  top: 72px !important;
+  bottom: 0 !important;
+  height: auto !important;
+}
+html body #ui .ro-pm15-ri input,
+html body #ui #ro-pm15-rin {
+  font-size: 16px !important;
+  touch-action: manipulation !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+html body #ui .ro-pm15-ri:focus-within {
+  border-color: #19CBD8 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html body #ui .ro-pm15-ri input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+</style>
+<script id="ro-mvp2-p2-ctor-js">
+(function() {
+  if (window.__roMvp2P2Ctor) return;
+  window.__roMvp2P2Ctor = 1;
+  document.addEventListener('focusin', function(e) {
+    if (window.innerWidth > 760) return;
+    var el = e.target;
+    if (!el || !el.matches || !el.matches('#ro-pm15-rin, .ro-pm15-ri input, .wrow input, .range input')) return;
+    setTimeout(function() {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+    }, 240);
+  });
+})();
+<%/script>
+<!-- RO-MVP2-P2-CTOR-END -->
 </body></html></script>
 <script type="text/x-ro-module" id="mod-account"><!doctype html>
 <html lang="ru">
