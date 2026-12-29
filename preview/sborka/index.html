@@ -22915,35 +22915,44 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
     display: flex !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
-    gap: 10px !important;
+    gap: 6px !important;
     margin: 0 !important;
   }
   .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex) {
-    font: 500 12.5px/18px Manrope, system-ui, sans-serif !important;
-    min-height: 28px !important;
-    height: auto !important;
-    padding: 4px 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    border: 0 !important;
-    color: #006B79 !important;
+    font: 500 12.5px/16px Manrope, system-ui, sans-serif !important;
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 0 9px !important;
+    border-radius: 6px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #DCE4E2 !important;
+    color: #152A4B !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 3px !important;
+    justify-content: center !important;
+    gap: 4px !important;
     white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+  .shop #transaction .cart-row.ro-w3-dprow .ro-w3-dpacts > :is(.ro-w3-dptog, .ro-w3-dpex) svg {
+    width: 14px !important;
+    height: 14px !important;
+    color: #566273 !important;
   }
   .shop #transaction .cart-row.ro-w3-dprow .cart-row-buy {
     margin-top: 2px !important;
     padding-top: 0 !important;
-    min-height: 30px !important;
+    min-height: 34px !important;
     display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 8px !important;
   }
   .shop #transaction .cart-row.ro-w3-dprow .cart-row-total {
     min-block-size: 0 !important;
-    margin-left: auto !important;
+    margin: 0 0 0 auto !important;
     text-align: right !important;
     font: 700 15px/20px Manrope, system-ui, sans-serif !important;
     color: #152A4B !important;
@@ -23252,11 +23261,11 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
     };
   }
 
-  /* Align Design Project links ("Что входит", "Пример") on the exact same bottom row as "Бесплатно" on mobile */
+  /* Align Design Project buttons ("Что входит", "Пример") on the exact same bottom row as "Бесплатно" on mobile */
   function alignDpCartRow() {
     if (window.innerWidth > 700) return;
     document.querySelectorAll('#transaction .cart-row.ro-w3-dprow').forEach(function(row) {
-      var acts = row.querySelector('.cart-row-name .ro-w3-dpacts');
+      var acts = row.querySelector('.ro-w3-dpacts');
       var buy = row.querySelector('.cart-row-buy');
       if (acts && buy && acts.parentElement !== buy) {
         var ex = acts.querySelector('.ro-w3-dpex');
@@ -23272,6 +23281,7 @@ html body .product-card-actions:has([data-add]) .ro-card-try:is(:disabled,[aria-
   });
   var txEl = document.getElementById('transaction');
   if (txEl) { dpMo.observe(txEl, { childList: true, subtree: true }); alignDpCartRow(); }
+  window.addEventListener('resize', function() { alignDpCartRow(); });
 })();
 <%/script>
 <!-- RO-CP-MVP2-END -->
